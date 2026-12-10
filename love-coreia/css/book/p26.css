@@ -1,0 +1,108 @@
+/* p26 · A trilha da gente */
+.pg-p26 .x26-scrim{height:30%;background:linear-gradient(180deg,rgba(14,8,34,.5),rgba(14,8,34,0))}
+.pg-p26 .x26-head{left:30cqw;right:8cqw;top:6.5cqw;gap:1.2cqw}
+.pg-p26 .x26-head .k-title{font-size:7.6cqw}
+.pg-p26 .x26-hint{position:absolute;left:50%;bottom:5.6cqw;transform:translateX(-50%);white-space:nowrap;justify-content:center;z-index:6;padding:1.1cqw 3cqw;border-radius:99cqw;background:rgba(20,8,30,.55)}
+.pg-p26.is-rest .x26-hint.k-in{animation-name:k-fade}
+
+/* poste: luz que tremula (acende tremendo na entrada) */
+.x26-lamp{position:absolute;left:10cqw;top:49cqw;width:40cqw;height:40cqw;margin:-20cqw;border-radius:50%;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,220,150,.6) 0,rgba(255,190,110,.22) 32%,rgba(255,170,90,0) 66%);opacity:.75}
+.pg-p26.is-rest .x26-lamp{animation:p26-on .9s steps(1) .3s both,p26-flick 3.1s steps(1) 1.2s infinite}
+@keyframes p26-on{0%{opacity:.2}12%{opacity:.8}24%{opacity:.3}40%{opacity:.85}52%{opacity:.5}70%,100%{opacity:.78}}
+@keyframes p26-flick{0%{opacity:.78}17%{opacity:.68}23%{opacity:.82}48%{opacity:.72}61%{opacity:.8}83%{opacity:.7}}
+
+/* janela (casada com a pintura) */
+.pg-p26 .x26-win{position:absolute;left:66.5cqw;top:35.5cqw;width:17cqw;height:35cqw;z-index:3;border-radius:8.5cqw 8.5cqw .6cqw .6cqw}
+.x26-lit{position:absolute;left:1.7cqw;top:.9cqw;width:15.4cqw;height:31.6cqw;border-radius:7.7cqw 7.7cqw .4cqw .4cqw;opacity:0;mix-blend-mode:screen;transition:opacity .35s;
+  background:radial-gradient(circle at 50% 40%,rgba(255,236,190,.9),rgba(255,196,120,.75) 45%,rgba(230,140,80,.55) 80%),
+    radial-gradient(circle,rgba(255,255,255,.35) .35cqw,transparent .45cqw) 0 0/2.2cqw 2.2cqw}
+.x26-spill{position:absolute;left:75cqw;top:60cqw;width:70cqw;height:56cqw;margin:-28cqw -35cqw;border-radius:50%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .6s .15s;
+  background:radial-gradient(closest-side,rgba(255,206,140,.42),rgba(255,180,110,0))}
+.pg-p26.x26-on .x26-lit{opacity:1}
+.pg-p26.x26-on .x26-spill{opacity:1}
+.pg-p26.is-rest.x26-on .x26-lit{animation:p26-light 3.6s ease-in-out infinite alternate}
+@keyframes p26-light{from{opacity:.92}to{opacity:1}}
+.x26-win.is-tink::after{content:'';position:absolute;left:50%;top:62%;width:6cqw;height:6cqw;margin:-3cqw;border-radius:50%;border:.3cqw solid rgba(255,255,255,.9);animation:p26-tink .5s ease-out forwards;pointer-events:none}
+@keyframes p26-tink{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+.x26-win:focus-visible,.x26-moon:focus-visible,.x26-sign:focus-visible{outline:.4cqw solid rgba(243,221,168,.85);outline-offset:.6cqw}
+
+/* pedrinha em arco: x linear (fora), y com curva (dentro) */
+.x26-peb{position:absolute;left:0;top:0;z-index:7;pointer-events:none;opacity:0;transform:translateX(36cqw)}
+.x26-peb i{display:block;width:1.8cqw;height:1.5cqw;border-radius:45% 55% 50% 50%;background:radial-gradient(circle at 35% 30%,#D8D0C8,#7D746E 70%);transform:translateY(140cqw)}
+.x26-peb.is-go{animation:p26-px .6s linear both}
+.x26-peb.is-go i{animation:p26-py .6s linear both}
+@keyframes p26-px{0%{opacity:1;transform:translateX(36cqw)}90%{opacity:1}100%{opacity:0;transform:translateX(74cqw)}}
+@keyframes p26-py{0%{transform:translateY(140cqw) rotate(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}55%{transform:translateY(44cqw) rotate(200deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateY(58cqw) rotate(340deg)}}
+
+.x26-wnote{position:absolute;left:44cqw;right:6cqw;top:89.4cqw;z-index:5;text-align:center;font-size:4.3cqw;color:#5C0E24;text-shadow:0 0 1.2cqw rgba(255,226,214,.9);transform:rotate(-2deg);opacity:0}
+.x26-wnote:not(:empty){opacity:1}
+.x26-wnote.is-new{animation:p26-note .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes p26-note{from{opacity:0;transform:rotate(-2deg) translateY(2cqw)}to{opacity:1;transform:rotate(-2deg)}}
+
+/* lua e desejo */
+.pg-p26 .x26-moon{position:absolute;left:15cqw;top:10.5cqw;width:13cqw;height:13cqw;margin:-6.5cqw;border-radius:50%;z-index:4}
+.x26-moon i{position:absolute;inset:-30%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,246,214,.5) 20%,rgba(255,240,200,0) 62%);mix-blend-mode:screen;opacity:.55}
+.pg-p26.is-rest .x26-moon i{animation:p26-halo 5s ease-in-out infinite alternate}
+@keyframes p26-halo{from{opacity:.4;transform:scale(.95)}to{opacity:.7;transform:scale(1.05)}}
+.x26-moon.is-wish i{animation:p26-wish 1s cubic-bezier(.2,.8,.3,1) both!important}
+@keyframes p26-wish{0%{opacity:1;transform:scale(.9)}40%{opacity:1;transform:scale(1.6)}100%{opacity:.55;transform:scale(1)}}
+.x26-wish{position:absolute;left:4cqw;width:27cqw;top:18cqw;z-index:5;text-align:center;font-size:4cqw;line-height:1.02;color:#FFF3E4;text-shadow:0 .2cqw 1.2cqw rgba(10,4,30,.9);transform:rotate(-3deg);opacity:0}
+.x26-wish:not(:empty){opacity:.95}
+.x26-wish.is-new{animation:p26-note2 .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes p26-note2{from{opacity:0;transform:rotate(-3deg) translateY(-2cqw)}to{opacity:.95;transform:rotate(-3deg)}}
+
+/* vaga-lumes */
+.x26-ff i{position:absolute;left:88cqw;top:112cqw;width:1cqw;height:1cqw;border-radius:50%;z-index:3;pointer-events:none;background:#FFF0A8;box-shadow:0 0 1.4cqw .5cqw rgba(255,232,140,.7);opacity:0}
+.x26-ff i:nth-child(2){left:60cqw;top:120cqw}
+.x26-ff i:nth-child(3){left:24cqw;top:96cqw}
+.pg-p26.is-rest .x26-ff i{animation:p26-ff 7s ease-in-out infinite}
+.pg-p26.is-rest .x26-ff i:nth-child(2){animation-duration:9s;animation-delay:-3s}
+.pg-p26.is-rest .x26-ff i:nth-child(3){animation-duration:8s;animation-delay:-5.5s}
+@keyframes p26-ff{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}35%{opacity:.2}50%{opacity:.9;transform:translate(-4cqw,-6cqw)}75%{opacity:.3;transform:translate(2cqw,-10cqw)}100%{opacity:0;transform:translate(-2cqw,-14cqw)}}
+
+/* placa pendurada no braço do poste */
+.pg-p26 .x26-sign{position:absolute;left:17.5cqw;top:65.6cqw;width:21cqw;height:21.5cqw;z-index:4;transform-origin:50% 0}
+.pg-p26.is-rest .x26-sign{animation:p26-sway 4.6s ease-in-out infinite alternate}
+.pg-p26 .x26-sign.is-swing{animation:p26-swing 2.2s cubic-bezier(.3,.1,.3,1) both}
+@keyframes p26-sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+@keyframes p26-swing{0%{transform:rotate(0)}12%{transform:rotate(16deg)}30%{transform:rotate(-11deg)}48%{transform:rotate(7deg)}64%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.x26-ch{position:absolute;top:0;width:.5cqw;height:4cqw;background:repeating-linear-gradient(180deg,#2A2024 0 .7cqw,#6E6266 .7cqw 1cqw)}
+.x26-ch:first-child{left:4cqw}
+.x26-ch:nth-child(2){right:4cqw}
+.x26-board{position:absolute;left:0;right:0;top:3.8cqw;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;border-radius:.8cqw;
+  background:radial-gradient(100% 90% at 50% 30%,#FBF3E2,#EAD7B4);box-shadow:inset 0 0 0 .55cqw #6A3B22,inset 0 0 0 .9cqw #C9A25E,0 1.2cqw 2cqw rgba(10,4,20,.55)}
+.x26-board small{font:600 2.65cqw/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:#8E2846}
+.x26-board em{font:italic 600 5cqw/1 var(--serif);color:#3A1E26}
+
+/* cartão "tocando agora" */
+.x26-card{position:absolute;left:14cqw;top:103.5cqw;width:52cqw;height:22.5cqw;z-index:5;border-radius:1.4cqw;padding:2.4cqw 3cqw;color:#3A1E26;
+  background:linear-gradient(180deg,rgba(252,246,236,.96),rgba(240,226,204,.96));box-shadow:0 .4cqw .8cqw rgba(10,4,20,.3),0 2.4cqw 4cqw -1.6cqw rgba(10,4,20,.7)}
+.x26-now{display:flex;align-items:center;gap:1.4cqw;font:600 2.65cqw/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:#8E2846}
+.x26-eq{display:inline-flex;align-items:flex-end;gap:.35cqw;height:2.6cqw}
+.x26-eq i{width:.55cqw;height:100%;background:#8E2846;border-radius:.2cqw;transform-origin:50% 100%;transform:scaleY(.3)}
+.pg-p26.x26-playing .x26-eq i{animation:p26-eq .9s ease-in-out infinite alternate}
+.pg-p26.x26-playing .x26-eq i:nth-child(2){animation-duration:.6s;animation-delay:-.2s}
+.pg-p26.x26-playing .x26-eq i:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
+.pg-p26.x26-playing .x26-eq i:nth-child(4){animation-duration:.5s;animation-delay:-.1s}
+.pg-p26.x26-playing .x26-eq i:nth-child(5){animation-duration:.8s;animation-delay:-.35s}
+@keyframes p26-eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.x26-tt{display:flex;align-items:center;gap:1cqw;margin-top:1.6cqw!important;font:italic 600 4.6cqw/1.05 var(--serif);color:#3A1E26;white-space:nowrap}
+.x26-tt svg{width:3.6cqw;height:3.6cqw;color:#B08A4A;flex:none}
+.x26-ar{margin-top:.8cqw!important;font:italic 500 2.65cqw/1.1 var(--serif);color:#6B4450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34.5cqw}
+.x26-bar{position:absolute;left:3cqw;top:15.4cqw;width:30cqw;height:.7cqw;border-radius:.4cqw;background:rgba(107,68,80,.22)}
+.x26-fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#B08A4A,#8E2846);transform-origin:0 50%;transform:scaleX(0)}
+.x26-knob{position:absolute;left:-1cqw;top:-.65cqw;width:2cqw;height:2cqw;border-radius:50%;background:#8E2846;box-shadow:0 .2cqw .4cqw rgba(40,0,10,.35)}
+.x26-time{position:absolute;left:3cqw;top:17.6cqw;width:30cqw;display:flex;justify-content:space-between;font:600 2.65cqw/1 var(--serif);font-variant-numeric:tabular-nums;color:#6B4450}
+.pg-p26 .x26-play{position:absolute;right:3cqw;top:50%;width:11cqw;height:11cqw;margin-top:-5.5cqw;border-radius:50%;display:grid;place-items:center;color:#FFF3E4;
+  background:radial-gradient(circle at 35% 30%,#B23A5C,#8E2846 55%,#5C0E24);box-shadow:inset 0 .3cqw 0 rgba(255,255,255,.2),0 .8cqw 1.4cqw -.4cqw rgba(60,0,20,.6);transition:transform .15s}
+.pg-p26 .x26-play:active{transform:scale(.94)}
+.x26-play svg{width:5.4cqw;height:5.4cqw}
+.x26-ia{display:none}
+.pg-p26.x26-playing .x26-ia{display:inline}
+.pg-p26.x26-playing .x26-ip{display:none}
+.pg-p26.is-rest:not(.x26-playing) .x26-play::after{content:'';position:absolute;inset:-18%;border-radius:50%;border:.35cqw solid rgba(142,40,70,.6);animation:k-ring 2.6s ease-out 3s infinite;opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p26.is-rest .x26-lamp,.pg-p26.is-rest .x26-moon i,.pg-p26.is-rest .x26-ff i,.pg-p26.is-rest .x26-sign,.pg-p26 .x26-sign.is-swing,.pg-p26.x26-playing .x26-eq i,.pg-p26.is-rest.x26-on .x26-lit,.x26-peb.is-go,.x26-peb.is-go i{animation:none!important}
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Love Cupido</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF8F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140C10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z' fill='%23E11D48'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin/admin.css">
+<script>
+  /* tema antes de pintar (evita piscar): escolha salva ou a do sistema */
+  (function () { var t; try { t = localStorage.getItem('lc.admin.theme'); } catch (e) {} if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+</script>
+</head>
+<!-- Painel administrativo — MODO DEMONSTRAÇÃO: sem servidor; dados e login só neste navegador (js/gift/db.js). -->
+<body>
+<a class="skip" href="#view">Pular para o conteúdo</a>
+<div id="app"><p class="boot" role="status">Abrindo o painel…</p></div>
+<div id="toasts" class="toasts" role="region" aria-label="Avisos" aria-live="polite"></div>
+<noscript><p class="boot">O painel precisa de JavaScript.</p></noscript>
+<script src="js/gift/config.js"></script>
+<script src="js/gift/store.js"></script>
+<script src="js/gift/qr.js"></script>
+<script src="js/gift/plans.js"></script>
+<script src="js/gift/pay.js"></script>
+<script src="js/gift/db.js"></script>
+<script src="js/admin/ui.js"></script>
+<script src="js/admin/locales.js"></script>
+<script src="js/admin/charts.js"></script>
+<script src="js/admin/seed.js"></script>
+<script src="js/admin/views-dashboard.js"></script>
+<script src="js/admin/views-orders.js"></script>
+<script src="js/admin/views-customers.js"></script>
+<script src="js/admin/views-gifts.js"></script>
+<script src="js/admin/views-coupons.js"></script>
+<script src="js/admin/views-plans.js"></script>
+<script src="js/admin/views-content.js"></script>
+<script src="js/admin/views-system.js"></script>
+<script src="js/admin/views-payments.js"></script>
+<script src="js/admin/app.js"></script>
+</body>
+</html>

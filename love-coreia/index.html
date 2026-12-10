@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Cupido — 커플을 위한 디지털 선물</title>
+<meta name="description" content="우리 사진과 노래, 함께한 이야기를 스토리형 회고나 일러스트 포토북으로 만들어요. 카톡 링크나 QR 코드로 보내면 앱 설치 없이 바로 열려요.">
+<meta name="theme-color" content="#7A0F2E">
+<meta property="og:title" content="Love Cupido — 마음에 콕 꽂히는 커플 선물">
+<meta property="og:description" content="사진·노래·날짜로 만드는 스토리형 회고와 일러스트 포토북. 링크 하나로 선물해요.">
+<meta property="og:image" content="assets/landing-ko/st-open.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="css/landing-ko.css">
+<link rel="stylesheet" href="css/lang-switch.css">
+<link rel="stylesheet" href="css/landing-v2.css?v=mascote-20261209">
+<script src="js/landing-v2.js?v=20261209"></script>
+</head>
+<body class="lp">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12.5s-3-1.9-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.1-3 4-3 4z" fill="currentColor"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M3 15h18M8 4v5M16 4v5M8 15v5M16 15v5" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 12 4-4 4 4-4 4z" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2.5v12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h10v6.5H7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.5 5 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="1.4" fill="currentColor"/></symbol>
+    <!-- Cupid mark: heart pierced by arrow (Higgsfield Recraft V4.1 vector, recoloured to the site palette) -->
+        <symbol id="logo-mark" viewBox="532 529 1025 992">
+      <path fill="#E11D48" d="M 846.484 668.397 C 855.608 667.001 875.72 667.596 885.194 668.23 C 944.544 672.199 980.517 692.189 1027.21 724.766 C 1055.53 703.467 1083.41 688.128 1117.66 677.555 C 1164.9 662.973 1222.49 664.968 1269.13 680.87 C 1286.78 686.886 1308.32 698.626 1324.81 707.575 C 1297.93 735.373 1269.97 761.726 1242.78 789.066 C 1157.31 756.336 1068.45 806.954 1027.31 883.235 C 1005.42 851.897 987.356 825.805 953.947 804.869 C 879.187 758.019 791.195 771.084 742.933 847.155 C 728.19 872.851 723.789 896.735 724.888 925.654 C 726.576 976.137 757.756 1009.39 791.999 1042.29 C 822.951 1072.02 851.81 1106.2 883.567 1135.07 C 858.398 1158.14 830.193 1186.98 805.687 1211.15 C 794.89 1198.41 779.816 1184.5 767.723 1172.74 C 748.768 1154.4 729.954 1135.91 711.282 1117.28 C 675.171 1081.32 648.393 1055.35 629.997 1005.49 C 622.113 984.125 617.711 970.122 615.344 946.986 C 607.959 878.901 628.543 810.736 672.376 758.117 C 716.744 704.125 777.571 675.214 846.484 668.397 z"/>
+      <path fill="#E11D48" d="M 1374.79 754.734 C 1380.4 759.409 1390.67 775.128 1394.66 781.292 C 1446.13 860.861 1448.78 966.507 1397.68 1046.97 C 1379.03 1076.34 1355.59 1097.41 1330.95 1121.34 L 1269.09 1181.36 C 1222.64 1226.95 1176.52 1272.86 1130.72 1319.09 C 1097.44 1352.24 1054.32 1393.84 1023.16 1428.62 C 989.647 1392.41 948.513 1353.41 913.044 1318.31 C 894.359 1299.76 873.843 1278.61 854.523 1261.11 C 879.852 1234.81 906.839 1209.8 932.597 1183.83 C 961.304 1212.61 993.27 1246.53 1022.78 1273.71 C 1037.18 1260.78 1052.2 1244.27 1066.17 1230.36 L 1171.26 1124.98 L 1251.22 1045.56 C 1262.28 1034.54 1284.41 1013.59 1293.23 1002.24 C 1306.23 985.485 1315.52 966.16 1320.5 945.543 C 1330.79 902.787 1319.57 866.99 1297.55 830.727 C 1322.5 807.82 1348.93 779.026 1374.79 754.734 z"/>
+      <path fill="#2A0E18" d="M 1360.31 630.222 C 1368.69 628.074 1402.52 611.518 1412.11 607.302 C 1451.96 589.795 1492.57 569.583 1532.72 552.912 C 1505.95 608.451 1475.27 664.908 1446.32 719.531 C 1447.67 698.127 1450.43 667.904 1450.25 647.433 L 1038.83 1047.79 C 938.312 1143.82 838.646 1240.73 739.846 1338.53 C 739.657 1376.46 733.827 1400.76 705.803 1428.4 C 682.958 1450.93 656.971 1473.31 635.358 1496.67 C 636.638 1459.35 642.301 1438 656.108 1404.07 C 616.649 1415.69 597.305 1419.79 555.662 1419.17 C 562.176 1413.12 568.426 1406.83 574.943 1400.81 C 617.733 1361.27 646.949 1316.02 711.474 1318.04 C 716.436 1318.23 721.388 1318.61 726.321 1319.18 L 1190.85 867.028 C 1270.06 789.556 1349.83 714.633 1428.46 636.126 C 1413.62 635.338 1377.25 632.427 1363.81 633.23 L 1360.31 630.222 z"/>
+      <path fill="#2A0E18" d="M 1363.81 633.23 C 1362.83 633.175 1357.9 633.282 1357.62 632.446 C 1357.91 631.951 1358.24 631.668 1358.72 631.356 L 1360.31 630.222 L 1363.81 633.23 z"/>
+    </symbol>
+    <!-- Gold line-art ornament for book cover -->
+    <symbol id="cover-art" viewBox="0 0 300 420">
+      <g fill="none" stroke="#E7C27A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+        <rect x="12" y="12" width="276" height="396" rx="6"/>
+        <rect x="20" y="20" width="260" height="380" rx="4" stroke-dasharray="2 5"/>
+        <path d="M150 30c-3-5-10-3-10 2.5 0 5 10 10 10 10s10-5 10-10c0-5.5-7-7.5-10-2.5z"/>
+        <path d="M44 120l30-22M74 98l-6 1 3 4M44 120l2-5M44 120l5-1"/>
+        <path d="M256 120l-30-22M226 98l6 1-3 4M256 120l-2-5M256 120l-5-1"/>
+        <circle cx="52" cy="190" r="10"/><circle cx="52" cy="190" r="4"/>
+        <circle cx="248" cy="190" r="10"/><circle cx="248" cy="190" r="4"/>
+        <path d="M36 250c8 6 8 18 0 24M264 250c-8 6-8 18 0 24"/>
+        <path d="M46 300c-6-8-18-3-14 6 3 6 14 10 14 10s11-4 14-10c4-9-8-14-14-6zM254 300c-6-8-18-3-14 6 3 6 14 10 14 10s11-4 14-10c4-9-8-14-14-6z"/>
+        <path d="M70 372c18-10 40-10 58 0M172 372c18-10 40-10 58 0"/>
+        <path d="M128 380l22-14 22 14"/>
+        <path d="M36 150l4 4M40 150l-4 4M262 150l4 4M266 150l-4 4M34 336l4 4M38 336l-4 4M262 336l4 4M266 336l-4 4"/>
+        <path d="M92 327c28 7 88 7 116 0"/>
+      </g>
+      <g fill="#E7C27A"><circle cx="150" cy="392" r="2"/><circle cx="30" cy="30" r="2"/><circle cx="270" cy="30" r="2"/><circle cx="30" cy="390" r="2"/><circle cx="270" cy="390" r="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<div class="topbar" data-loop>
+  <div class="topbar__msgs" id="topbarMsgs" aria-live="off">
+    <p class="is-on"><svg class="ic"><use href="#i-calendar"/></svg><span id="topOcc">기념일 선물은 당일에도 10분이면 완성돼요.</span></p>
+    <p><svg class="ic"><use href="#i-qr"/></svg><span>링크나 QR 코드로 도착해요. 앱 설치는 필요 없어요.</span></p>
+    <p><svg class="ic"><use href="#i-eye"/></svg><span>지금 만들고, 미리보기를 보고, 마음에 들 때만 결제해요.</span></p>
+    <p><svg class="ic"><use href="#i-shield"/></svg><span data-guarantee>7일 환불 보장: 마음에 들지 않으면 전액 돌려드려요.</span></p>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="header__inner wrap">
+    <a href="#topo" class="logo" aria-label="Love Cupido 처음으로">
+      <svg class="logo__mark"><use href="#logo-mark"/></svg>
+      <span class="logo__word">Love<em>Cupido</em></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#como-funciona">이용 방법</a>
+      <a href="#presentes">선물 종류</a>
+      <a href="#exemplos">예시</a>
+      <a href="#planos">요금</a>
+      <a href="#duvidas">자주 묻는 질문</a>
+    </nav>
+    <div class="header__actions">
+      <a href="https://lovecupido.com/minha-conta/" class="btn btn--ghost btn--sm">로그인</a>
+      <a href="criar.html" class="btn btn--primary btn--sm" data-cta="header">선물 만들기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="logo"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">Love<em>Cupido</em></span></span>
+      <button class="burger" id="drawerClose" aria-label="메뉴 닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="drawer__nav" aria-label="메뉴">
+      <a href="#como-funciona">이용 방법 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#calc">기념일 계산기 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#presentes">선물 종류 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#por-dentro">선물 속 구경 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#exemplos">라이브 예시 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#planos">요금 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#duvidas">자주 묻는 질문 <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="https://lovecupido.com/minha-conta/">내 계정 <svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+    </nav>
+    <a href="criar.html" class="btn btn--primary btn--block" data-cta="drawer">내 선물 만들기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="topo" data-loop>
+  <div class="hero__bg" aria-hidden="true">
+    <span class="fh fh--1"><svg><use href="#i-heart"/></svg></span>
+    <span class="fh fh--2"><svg><use href="#i-heart"/></svg></span>
+    <span class="fh fh--3"><svg><use href="#i-heart"/></svg></span>
+  </div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="pill reveal"><svg class="ic"><use href="#i-heart"/></svg> 커플을 위한 디지털 선물 <span class="pill__sep" aria-hidden="true"></span> <span class="pill__soft">10분이면 완성</span></p>
+      <h1 class="hero__title reveal">
+        마음 한가운데에<br>콕 꽂히는 선물
+        <span class="hand">우리 이야기로 만들어요</span>
+      </h1>
+      <p class="hero__lead reveal">우리 사진과 노래, 직접 쓴 편지가 스토리형 회고나 일러스트 포토북이 돼요. 폰으로 만들어서 카톡 링크나 QR 코드로 건네요.</p>
+      <div class="hero__ctas reveal">
+        <a href="criar.html" class="btn btn--primary btn--lg btn--shine" id="heroCta" data-cta="hero">내 선물 만들기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#exemplos" class="link-down">완성된 예시 보기 <svg class="ic"><use href="#i-down"/></svg></a>
+      </div>
+      <ul class="hero__facts reveal">
+        <li><svg class="ic"><use href="#i-eye"/></svg> 결제 전에 미리보기</li>
+        <li><svg class="ic"><use href="#i-bolt"/></svg> 만들면 바로 전달</li>
+        <li><svg class="ic"><use href="#i-phone"/></svg> 앱 설치 없이</li>
+      </ul>
+    </div>
+
+    <div class="hero__stage reveal" id="heroStage" data-show="livro" aria-label="선물 미리보기">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="hero-switch" role="tablist" aria-label="선물 보기">
+        <button role="tab" type="button" data-hero-tab="livro" aria-selected="true" class="is-active"><svg class="ic"><use href="#i-book"/></svg> 포토북</button>
+        <button role="tab" type="button" data-hero-tab="retro" aria-selected="false"><svg class="ic"><use href="#i-film"/></svg> 회고</button>
+        <span class="hero-switch__thumb" aria-hidden="true"></span>
+      </div>
+      <!-- this heart belongs to the stage (not to the page background), so it keeps its place between the note and the cupid at every width -->
+      <span class="fh fh--4" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+      <svg class="cupid-arrow" viewBox="0 0 600 300" aria-hidden="true">
+        <path class="cupid-arrow__path" d="M30 250 C 190 205, 360 125, 560 50" fill="none" stroke="#2A0E18" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+        <g class="cupid-arrow__head"><path d="M560 50 l-22 -1 l7 14 z" fill="#E11D48"/></g>
+        <g stroke="#E7A93B" stroke-width="3" stroke-linecap="round"><path d="M30 250 l-6 -14 M30 250 l-14 4 M44 245 l-6 -14 M44 245 l-14 4"/></g>
+      </svg>
+      <div class="hs hs--book"><figure class="real-phone real-cycle capture-mark" data-cycle="3000"><img class="is-on" src="assets/real/book-cover.jpg" alt="실제 책 화면" width="560" height="1126"><img class="" src="assets/real/book-p1.jpg" alt="실제 책 화면" width="560" height="1126"><img class="" src="assets/real/book-p2.jpg" alt="실제 책 화면" width="560" height="1126"><img class="" src="assets/real/book-p3.jpg" alt="실제 책 화면" width="560" height="1126"></figure></div>
+      <div class="hs hs--phone" aria-hidden="true"><figure class="real-phone real-cycle capture-mark" data-cycle="2800"><img class="is-on" src="assets/real/retro-1.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-2.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-3.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-4.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-5.jpg" alt="실제 회고 화면" width="560" height="1126"></figure></div>
+      <div class="chip chip--music">
+        <span class="chip__disc"><svg class="ic"><use href="#i-music"/></svg></span>
+        <span><small>재생 중</small><b>우리 노래</b></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="chip chip--note">
+        <span class="hand">보고 싶을 때 열어 봐</span>
+      </div>
+      <img class="hero__cupid" src="assets/img/mascote-hero.webp" alt="" width="600" height="600" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section real stories-live" id="storiesLive" aria-labelledby="storiesH">
+  <div class="wrap stories-live__inner">
+    <div class="real-head"><span class="kicker">회고 스토리</span><h2 id="storiesH">실제 회고 모습 그대로</h2><p>실제 화면, 음악과 사진이 함께. 자동으로 넘어갑니다.</p></div>
+    <figure class="real-phone real-cycle stories-live__phone" data-cycle="2400"><img class="is-on" src="assets/real/retro-1.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-2.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-3.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-4.jpg" alt="실제 회고 화면" width="560" height="1126"><img class="" src="assets/real/retro-5.jpg" alt="실제 회고 화면" width="560" height="1126"></figure>
+  </div>
+</section>
+
+<section class="proof" aria-label="이런 분께 잘 맞아요">
+  <div class="wrap proof__inner reveal">
+    <div class="proof__people">
+      <span class="proof__faces" aria-hidden="true">
+        <img src="assets/img/selfie.jpg" alt="" width="720" height="1286" loading="lazy">
+        <img src="assets/img/festa.jpg" alt="" width="800" height="1000" loading="lazy">
+        <img src="assets/img/cozinha.jpg" alt="" width="800" height="1000" loading="lazy">
+        <span><svg class="ic"><use href="#i-heart"/></svg></span>
+      </span>
+      <p><b>추억을 다 모아 두는 사람을 위해</b>첫 대화 캡처, 흔들린 사진, 우리 노래가 된 그 곡까지.</p>
+    </div>
+    <ul class="proof__stats">
+      <li><b><span data-count-to="10">10</span>분</b><span>한 번에 하나씩 물어봐서 금방 끝나요</span></li>
+      <li><b data-count-to="36">36</b><span>회고 속 애니메이션 장면</span></li>
+      <li><b data-count-to="44">44</b><span>포토북의 일러스트 페이지</span></li>
+      <li><b><span data-count-to="7">7</span>일</b><span>마음이 바뀌면 환불 보장</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="ribbon-wrap"><div class="ribbon" aria-label="어울리는 날">
+  <div class="ribbon__track">
+    <ul class="ribbon__list">
+      <li>100일</li><li class="hand">200일</li><li>1주년</li><li class="hand">생일</li><li>화이트데이</li><li class="hand">크리스마스</li><li>빼빼로데이</li><li class="hand">장거리 연애</li>
+    </ul>
+    <ul class="ribbon__list" aria-hidden="true">
+      <li>100일</li><li class="hand">200일</li><li>1주년</li><li class="hand">생일</li><li>화이트데이</li><li class="hand">크리스마스</li><li>빼빼로데이</li><li class="hand">장거리 연애</li>
+    </ul>
+  </div>
+</div></div>
+
+<!-- COMO FUNCIONA -->
+<section class="section section--tint" id="como-funciona">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-heart"/></svg> 이용 방법</p>
+        <h2 class="h2">폰 속 사진이<br><span class="accent">진짜 선물이 되기까지</span></h2>
+      </div>
+      <p class="sec-lead">한 화면에 질문 하나, 만드는 동안 자동으로 저장돼요. 사진만 골라 두면 10분이면 충분해요.</p>
+    </header>
+
+    <div class="steps" id="steps">
+      <ol class="steps__tabs" role="tablist">
+        <li><button role="tab" class="is-active" data-step="0" aria-selected="true"><i class="bar"><b></b></i><span>01</span> 선물 고르기</button></li>
+        <li><button role="tab" data-step="1" aria-selected="false"><i class="bar"><b></b></i><span>02</span> 이야기 채우기</button></li>
+        <li><button role="tab" data-step="2" aria-selected="false"><i class="bar"><b></b></i><span>03</span> 완성본 보기</button></li>
+        <li><button role="tab" data-step="3" aria-selected="false"><i class="bar"><b></b></i><span>04</span> 보내서 놀라게 하기</button></li>
+      </ol>
+
+      <div class="steps__body">
+        <div class="steps__copy">
+          <div class="step-copy is-active" data-step-copy="0">
+            <p class="kicker">1단계 / 4</p>
+            <h3 class="h3">선물 고르기</h3>
+            <p>스토리 회고, 일러스트 포토북, 아니면 둘 다 링크 하나에. 종류마다 완성된 예시가 있어서 먼저 구경할 수 있어요.</p>
+          </div>
+          <div class="step-copy" data-step-copy="1">
+            <p class="kicker">2단계 / 4</p>
+            <h3 class="h3">이야기 채우기</h3>
+            <p>이름, 사귄 날, 우리 노래, 제일 아끼는 사진들. 편지는 정해진 틀 없이 내 말투로 직접 써요.</p>
+          </div>
+          <div class="step-copy" data-step-copy="2">
+            <p class="kicker">3단계 / 4</p>
+            <h3 class="h3">완성본 보기</h3>
+            <p>미리보기가 장면마다 완성된 채로 열려요. 사진을 바꾸고 문장을 고쳐 보고, 마음에 쏙 들 때 요금제를 골라요.</p>
+          </div>
+          <div class="step-copy" data-step-copy="3">
+            <p class="kicker">4단계 / 4</p>
+            <h3 class="h3">보내서 놀라게 하기</h3>
+            <p>링크는 바로 만들어져요. 카톡으로 보내거나, QR 코드를 인쇄해서 카드나 초콜릿 상자, 책 사이에 숨겨 두세요.</p>
+          </div>
+          <p class="assure"><svg class="ic"><use href="#i-heart"/></svg> 결제 전에 전부 볼 수 있어요</p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="cta-row reveal">
+      <a href="criar.html" class="btn btn--primary btn--lg btn--shine" data-cta="steps">지금 시작하기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <span>만들고 미리보기까지는 무료예요. 결제는 마지막에 해요.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA DE DATAS (Korea) -->
+<section class="section" id="calc">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-calendar"/></svg> 기념일 계산기</p>
+        <h2 class="h2">사귄 날만 넣으면<br><span class="accent">다음 기념일을 알려 드려요</span></h2>
+      </div>
+      <p class="sec-lead">100일, 200일, 1주년, 1000일까지. 사귄 날을 1일로 세는 한국식 계산이에요. 입력한 날짜는 이 화면 안에서만 계산되고 어디에도 저장되지 않아요.</p>
+    </header>
+    <div class="calc reveal">
+      <div class="calc__form-card">
+        <form class="calc__form" id="calcForm" novalidate>
+          <label for="calcDate">우리가 사귄 날</label>
+          <div class="calc__row">
+            <input id="calcDate" name="start" type="date" required min="1950-01-01" autocomplete="off">
+            <button class="btn btn--primary" type="submit">계산하기 <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="calc__err" id="calcErr" role="alert" hidden></p>
+        </form>
+        <div class="calc__eg"><span>예시로 보기</span>
+          <button type="button" data-eg="97">D+97 커플</button>
+          <button type="button" data-eg="352">곧 1주년</button>
+          <button type="button" data-eg="985">곧 1000일</button>
+        </div>
+      </div>
+      <div class="calc__card" id="calcCard" data-state="empty" aria-live="polite">
+        <div class="calc__empty">
+          <svg class="ic calc__cal"><use href="#i-calendar"/></svg>
+          <p>날짜를 넣으면<br><b>다음 기념일과 D-day</b>가 여기에 나타나요</p>
+        </div>
+        <div class="calc__result">
+          <p class="calc__today">오늘은 <b id="cToday">D+0</b></p>
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" id="cRing" cx="60" cy="60" r="52"/></svg>
+            <div class="ring__txt"><span id="cName">100일</span><b id="cDday">D-0</b></div>
+          </div>
+          <p class="calc__date" id="cDate">-</p>
+          <p class="calc__live" id="cLive"></p>
+          <ol class="calc__list" id="cList"></ol>
+          <a class="btn btn--primary btn--block" id="cCta" data-cta="retro" href="criar.html?produto=retro"><span>그날 보낼 회고 만들기</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <p class="calc__note">링크로 보내는 선물이라 당일에 만들어도 늦지 않아요</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTES -->
+<section class="section real" id="presentes" aria-labelledby="realH">
+  <div class="wrap">
+    <div class="real-head">
+      <span class="kicker">꾸밈없이</span>
+      <h2 id="realH">실제 모습 그대로 보세요</h2>
+      <p>아래 화면은 하린과 도윤의 예시 선물에서 찍은 실제 화면입니다. 목업이 아닙니다.</p>
+    </div>
+    <div class="real-group">
+      <h3>책</h3>
+      <div class="real-track">
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-cover.jpg" alt="하린과 도윤의 실제 책 표지" loading="lazy" width="560" height="1126"></span><figcaption>표지</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p1.jpg" alt="하린과 도윤의 실제 책 표지" loading="lazy" width="560" height="1126"></span><figcaption>첫 장</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p2.jpg" alt="하린과 도윤의 실제 책 표지" loading="lazy" width="560" height="1126"></span><figcaption>본문</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p3.jpg" alt="하린과 도윤의 실제 책 표지" loading="lazy" width="560" height="1126"></span><figcaption>추억 페이지</figcaption></figure>
+      </div>
+    </div>
+    <div class="real-group">
+      <h3>회고</h3>
+      <div class="real-track">
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-1.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span><figcaption>시작 화면</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-2.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span><figcaption>음악과 메시지</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-3.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span><figcaption>커플 기록</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-4.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span><figcaption>회고</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-5.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span><figcaption>마지막</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIPBOOK -->
+<section class="section section--tint" id="por-dentro">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-gift"/></svg> 선물 속 구경</p>
+      <h2 class="h2">선물 안에는 <span class="accent">이런 게 담겨요</span></h2>
+      <p class="sec-lead">챕터는 미리 준비돼 있고, 내가 들려준 이야기로 채워져요. 어떤 챕터를 넣을지, 순서는 어떻게 할지 마음대로 정해요.</p>
+    </header>
+    <div class="inside-grid reveal">
+      <div class="inside-col"><p class="kicker">책 속 추가 페이지</p>
+        <ul class="inside-list"><li>좋아하는 이유 정원</li><li>커플 사전</li><li>이럴 때 열어 봐</li><li>스크래치 카드</li><li>어둠 속 비밀</li><li>이유 저금통</li><li>타임캡슐</li><li>옛날 옛적에</li><li>누가 누구를 더 알까?</li><li>사랑 계약서</li><li>다리 위 자물쇠</li><li>질문 하나</li></ul></div>
+      <div class="inside-col"><p class="kicker">회고 챕터</p>
+        <ol class="inside-list inside-list--num"><li>표지와 노래</li><li>1일차 퀴즈</li><li>타임라인</li><li>우리만 아는 이야기</li><li>우리의 장소들</li><li>데이트 룰렛</li><li>다음 여행지</li><li>커플 회원증</li><li>엔딩 크레딧</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS -->
+<section class="section real" id="exemplos" aria-labelledby="exH">
+  <div class="wrap">
+    <div class="real-head">
+      <span class="kicker">예시 열어 보기</span>
+      <h2 id="exH">실제 예시 두 개를 열어 보세요</h2>
+    </div>
+    <div class="real-examples">
+      <a class="real-ex" href="presente/bia-e-leo.html" target="_blank" rel="noopener">
+        <span class="capture-mark"><img src="assets/real/retro-1.jpg" alt="하린과 도윤의 실제 회고 화면" loading="lazy" width="560" height="1126"></span>
+        <span><b>회고</b><small>음악, 사진, 기록, 마지막 메시지.</small><span class="go">회고 열어 보기 →</span></span>
+      </a>
+      <a class="real-ex" href="presente/livro-bia-e-leo.html" target="_blank" rel="noopener">
+        <span class="capture-mark"><img src="assets/real/book-cover.jpg" alt="하린과 도윤의 실제 책 표지" loading="lazy" width="560" height="1126"></span>
+        <span><b>일러스트 책</b><small>휴대폰에서 넘겨 보거나 인쇄할 수 있습니다.</small><span class="go">책 넘겨 보기 →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGA -->
+<section class="section section--tint" id="entrega">
+  <div class="wrap delivery">
+    <div class="delivery__visual reveal">
+      <div class="phone phone--lock">
+        <div class="phone__notch"></div>
+        <div class="phone__screen lock" style="background-image:url(assets/img/selfie.jpg)">
+          <svg class="ic lock__pad"><use href="#i-lock"/></svg>
+          <p class="lock__date">3월 14일 토요일</p>
+          <p class="lock__time">20:30</p>
+          <div class="notif">
+            <span class="notif__app"><svg class="ic"><use href="#i-chat"/></svg></span>
+            <span class="notif__body"><b>하린 <svg class="ic"><use href="#i-heart"/></svg></b><span>혼자 있을 때 열어 봐</span><small>lovecupido.com/gift/harin</small></span>
+            <span class="notif__time">지금</span>
+          </div>
+        </div>
+      </div>
+      <img class="delivery__card" src="assets/img/cartao.jpg" alt="하트 모양 QR 코드가 인쇄된 카드" loading="lazy" width="1000" height="753">
+    </div>
+    <div class="delivery__copy">
+      <p class="eyebrow reveal"><svg class="ic"><use href="#i-gift"/></svg> 전하는 순간</p>
+      <h2 class="h2 reveal">링크 한 번 누르면<br><span class="accent">서프라이즈가 시작돼요</span></h2>
+      <p class="sec-lead reveal">받는 사람은 링크를 누르거나 카메라로 QR 코드를 비추기만 하면 돼요. 브라우저에서 바로, 내가 만든 그대로 열려요.</p>
+      <ul class="feats">
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-link"/></svg></span><div><b>우리만의 주소</b><p>자정에 딱 맞춰서, 근무 중에, 사소하게 다툰 뒤에도. 카톡으로 원할 때 보내요.</p></div></li>
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-print"/></svg></span><div><b>바로 인쇄하는 QR 코드</b><p>카드나 초콜릿 상자, 종이책 첫 장에 붙여 보세요.</p></div></li>
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>설치할 건 없어요</b><p>휴대폰이든 컴퓨터든 열려요. 받는 사람은 가입도, 앱 설치도 필요 없어요.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-tag"/></svg> 요금</p>
+      <h2 class="h2">한 번 결제하면 <span class="accent">우리 것</span></h2>
+      <p class="sec-lead">선물 종류와 공개 기간을 골라 보세요. 모든 요금제에 링크와 QR 코드가 들어 있고, 미리보기는 언제나 무료예요.</p>
+    </header>
+
+    <div class="switch switch--plans reveal" role="tablist" aria-label="선물 고르기" data-switch="plans">
+      <button role="tab" type="button" class="is-active" data-value="livro" aria-selected="true"><svg class="ic"><use href="#i-book"/></svg> 포토북</button>
+      <button role="tab" type="button" data-value="retro" aria-selected="false"><svg class="ic"><use href="#i-film"/></svg> 회고</button>
+      <button role="tab" type="button" data-value="both" aria-selected="false"><svg class="ic"><use href="#i-gift"/></svg> 둘 다</button>
+      <span class="switch__thumb" aria-hidden="true"></span>
+    </div>
+
+    <div class="plans" id="plans" aria-live="polite"></div>
+    <p class="fine reveal">프리미엄의 인쇄용 구성품은 원하는 곳에서 직접 인쇄하는 디지털 파일이에요. 우편 발송은 없어요.</p>
+    <p class="fine fine--launch reveal" id="launchNote" hidden></p>
+
+    <ul class="trust reveal">
+      <li><span><svg class="ic"><use href="#i-eye"/></svg></span>결제 전 무료 미리보기</li>
+      <li><span><svg class="ic"><use href="#i-lock"/></svg></span>카드 · 간편결제</li>
+      <li><span><svg class="ic"><use href="#i-bolt"/></svg></span>결제하면 링크가 바로 열려요</li>
+      <li><span><svg class="ic"><use href="#i-shield"/></svg></span>7일 환불 보장</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+
+<!-- FAQ -->
+<section class="section section--tint" id="duvidas">
+  <div class="wrap faq">
+    <aside class="faq__side">
+      <p class="eyebrow reveal"><svg class="ic"><use href="#i-help"/></svg> 자주 묻는 질문</p>
+      <h2 class="h2 reveal">만들기 전에<br><span class="accent">궁금한 것부터</span></h2>
+      <p class="sec-lead reveal">선물이 어떻게 만들어지고 어떻게 전해지는지, 요금제는 뭐가 다른지 알려 드려요.</p>
+      <nav class="faq__topics reveal" aria-label="주제">
+        <p class="kicker">주제</p>
+        <a href="#faq-presente" class="is-active"><svg class="ic"><use href="#i-gift"/></svg> 선물에 대해 <span>05</span></a>
+        <a href="#faq-entrega"><svg class="ic"><use href="#i-send"/></svg> 전달 <span>03</span></a>
+        <a href="#faq-planos"><svg class="ic"><use href="#i-tag"/></svg> 요금과 환불 <span>04</span></a>
+        <a href="#faq-confianca"><svg class="ic"><use href="#i-shield"/></svg> 개인정보와 사진 <span>03</span></a>
+      </nav>
+      <form class="ask reveal" id="askForm">
+        <div class="ask__head"><img src="assets/img/mascote-suporte.webp" alt="" width="600" height="600" loading="lazy"><span><b>Love Cupido 고객센터</b><small>이메일로 답해 드려요</small></span></div>
+        <label for="askInput" class="ask__bubble">더 궁금한 게 있나요? 여기에 적어 주세요.</label>
+        <div class="ask__field">
+          <input id="askInput" name="q" type="text" placeholder="궁금한 점을 적어 주세요…" autocomplete="off" required>
+          <button type="submit" aria-label="질문 보내기"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+        <p class="ask__hint"><span class="ph">[운영 시간 — 정식 오픈 시 안내]</span></p>
+      </form>
+    </aside>
+
+    <div class="faq__list">
+      <div class="faq__group" id="faq-presente">
+        <p class="faq__cat"><svg class="ic"><use href="#i-gift"/></svg> 선물에 대해</p>
+        <details open><summary><span class="n">01</span>정확히 무엇을 받게 되나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>함께한 시간으로 만든 디지털 선물이에요. 사진, 우리 노래, 날짜, 직접 쓴 편지가 스토리형 회고나 일러스트 포토북(또는 둘 다)이 되고, 링크나 QR 코드로 휴대폰에서 열려요.</p></div></details>
+        <details><summary><span class="n">02</span>회고와 포토북, 어떻게 고르죠?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>회고는 빠르고 뭉클해요. 노래가 흐르고 챕터가 스토리처럼 알아서 넘어가요. 포토북은 천천히 한 장씩 넘기며 사진과 편지를 더 많이 담아요. 고민되면 예시 두 개를 다 열어 보거나 둘 다 선택하세요.</p></div></details>
+        <details><summary><span class="n">03</span>어떤 날에 어울려요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>100일, 200일, 1주년 같은 기념일, 생일, 크리스마스, 빼빼로데이, 화이트데이, 로즈데이, 멀리 떨어져 있는 날까지. 특별한 날이 아니어도 좋아요. 때로는 그게 제일 좋은 이유예요.</p></div></details>
+        <details><summary><span class="n">04</span>만드는 데 얼마나 걸려요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>사진이 준비돼 있다면 10분 정도예요. 만드는 동안 이 브라우저에 자동 저장돼서, 멈췄다가 나중에 이어서 만들 수 있어요.</p></div></details>
+        <details><summary><span class="n">05</span>포토북도 한국어인가요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>아직은 아니에요. 회고는 한국어로 지원하지만, 일러스트 포토북 속 문구는 지금은 포르투갈어예요. 한국어 버전은 준비 중이니 샘플을 먼저 확인해 주세요.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-entrega">
+        <p class="faq__cat"><svg class="ic"><use href="#i-send"/></svg> 전달</p>
+        <details><summary><span class="n">06</span>카톡으로 보낼 수 있나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>네. 완성되면 나만의 링크가 생겨요. 카톡 대화창에 붙여넣어 보내면 되고, 문자나 인스타 DM도 마찬가지예요. QR 코드를 인쇄하거나 화면으로 보여 줘도 돼요.</p></div></details>
+        <details><summary><span class="n">07</span>받는 사람이 앱을 설치하거나 가입해야 하나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>아니요. 휴대폰이든 컴퓨터든 브라우저에서 바로 열려요. 앱도, 가입도 필요 없어요.</p></div></details>
+        <details><summary><span class="n">08</span>나중에 수정할 수 있나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>24시간 요금제는 선물이 열려 있는 동안만 고칠 수 있어요. 평생 소장과 프리미엄은 언제든 고칠 수 있고, 링크와 QR 코드는 그대로예요.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-planos">
+        <p class="faq__cat"><svg class="ic"><use href="#i-tag"/></svg> 요금과 환불</p>
+        <details><summary><span class="n">09</span>얼마예요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p><span data-faq-price>요금은 위의 요금 섹션에서 확인할 수 있어요.</span> 구독 없이 한 번만 결제해요. <a href="#planos" class="faq__link">요금 보기</a></p></div></details>
+        <details><summary><span class="n">10</span>결제 전에 미리 볼 수 있나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>그럼요. 다 만들고 미리보기를 열어서 마음껏 고쳐 본 다음, 마지막에 요금제를 골라요.</p></div></details>
+        <details><summary><span class="n">11</span>결제는 어떻게 하나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>카드나 간편결제로 해요. 지금 보이는 결제 단계는 정식 오픈 전 데모 화면이라 실제로 결제되지 않아요. 결제 수단은 오픈 때 이 페이지와 결제 화면에서 안내해 드려요.</p></div></details>
+        <details><summary><span class="n">12</span>마음에 안 들면 환불되나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p><span data-guarantee>7일 환불 보장: 마음에 들지 않으면 전액 돌려드려요.</span> 자세한 환불 기준은 <span class="ph">[환불 정책 — 운영자가 확정할 문구]</span>에서 안내해요. 결제 전에 미리보기로 끝까지 확인하는 게 가장 좋아요.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-confianca">
+        <p class="faq__cat"><svg class="ic"><use href="#i-shield"/></svg> 개인정보와 사진</p>
+        <details><summary><span class="n">13</span>올린 사진은 어디에 보관되고, 누가 볼 수 있나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>사진은 선물을 보여 주는 용도로만 쓰여요. 링크나 QR 코드를 가진 사람만 열 수 있고, 검색엔진에는 나타나지 않아요. 보관 기간과 삭제 요청 방법은 <span class="ph">[개인정보처리방침 — 보관 기간·삭제 절차 확정 필요]</span>에서 안내해요.</p></div></details>
+        <details><summary><span class="n">14</span>개인정보는 얼마나 받나요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>선물을 만들 때 회원가입은 필요 없어요. 화면에 넣는 이름, 날짜, 사진, 메시지와 결제에 필요한 정보만 받아요. 이 페이지의 기념일 계산기에 넣은 날짜는 내 폰 안에서만 계산되고 저장되지 않아요.</p></div></details>
+        <details><summary><span class="n">15</span>링크는 언제까지 열려요?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>24시간 요금제는 24시간 동안, 평생 소장과 프리미엄은 계속 열려요. 다시 보고 싶을 때, 다음 기념일에 또 꺼내 볼 수 있어요. <span class="ph">[서비스 종료 시 고지·백업 정책 — 운영자 확인]</span></p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCASIÕES -->
+<section class="section" id="ocasioes">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-calendar"/></svg> 어떤 날이든</p>
+      <h2 class="h2">기념일이 있다면 <span class="accent">선물이 있어요</span></h2>
+      <p class="sec-lead">이유를 고르면 어울리는 형식으로 시작해요. 나중에 바꿀 수도 있어요.</p>
+    </header>
+    <div class="occasions reveal">
+      <ul>
+        <li><span>100일</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>200일</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>1주년</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>생일</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>프러포즈</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>크리스마스</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>빼빼로데이</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>화이트데이</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>로즈데이</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>장거리 연애</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>연말결산</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>러브레터</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>여행 앨범</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>당일에 급하게 준비한 선물</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">회고 <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">포토북 <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" id="comecar" data-loop>
+  <div class="wrap final__inner reveal">
+    <img class="final__cupid" src="assets/img/mascote-suporte.webp" alt="" width="600" height="600" loading="lazy">
+    <div>
+      <h2 class="h2">이제 마음에 <span class="hand hand--xl">콕 꽂아 볼까요?</span></h2>
+      <p><span data-occ-final></span>사진 한 장과 우리 노래로 시작해요. 미리보기는 무료이고, 마음에 들 때만 결제해요. <span data-from-line></span></p>
+    </div>
+    <a href="criar.html" class="btn btn--light btn--lg" data-cta="final">내 선물 만들기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#topo" class="logo"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">Love<em>Cupido</em></span></a>
+        <p>커플을 위한 디지털 선물: 같이 보는 회고, 천천히 넘기는 일러스트 포토북.</p>
+        <div class="social"><span>Love Cupido 팔로우</span><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a><a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a></div>
+      </div>
+      <div class="footer__col footer__col--products">
+        <p class="kicker">선물</p>
+        <a href="criar.html?produto=retro" class="fprod" data-cta="footer-retro"><span class="fprod__ic fprod__ic--film"><svg class="ic"><use href="#i-film"/></svg></span><span><b>회고</b><small>음악이 흐르는 스토리</small></span><svg class="ic"><use href="#i-ext"/></svg></a>
+        <a href="criar.html?produto=livro" class="fprod" data-cta="footer-livro"><span class="fprod__ic"><svg class="ic"><use href="#i-book"/></svg></span><span><b>일러스트 포토북</b><small>넘겨 보는 책</small></span><svg class="ic"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="footer__col"><p class="kicker">서비스</p><a href="#como-funciona">이용 방법</a><a href="#planos">요금</a><a href="#exemplos">예시</a><a href="criar.html" data-cta="footer">선물 만들기</a></div>
+      <div class="footer__col"><p class="kicker">도움말</p><a href="#duvidas">자주 묻는 질문</a><a href="#askForm">고객센터</a><a href="#entrega">전달 방법</a></div>
+      <div class="footer__col"><p class="kicker">약관 · 정책</p><a href="#termos" data-toast="이용약관은 정식 오픈 전에 채워질 자리표시예요.">이용약관</a><a href="#privacidade" data-toast="개인정보처리방침은 정식 오픈 전에 채워질 자리표시예요.">개인정보처리방침</a><a href="#reembolso" data-toast="환불 정책은 정식 오픈 전에 채워질 자리표시예요.">환불 정책</a></div>
+    </div>
+    <dl class="biz">
+      <div><dt>상호</dt><dd class="ph">[상호명]</dd></div>
+      <div><dt>대표자</dt><dd class="ph">[대표자명]</dd></div>
+      <div><dt>사업자등록번호</dt><dd class="ph">[000-00-00000]</dd></div>
+      <div><dt>통신판매업 신고번호</dt><dd class="ph">[제0000-지역-0000호]</dd></div>
+      <div><dt>주소</dt><dd class="ph">[사업장 주소]</dd></div>
+      <div><dt>고객센터</dt><dd class="ph">[이메일 · 운영시간]</dd></div>
+    </dl>
+    <p class="biz__note">대괄호 안의 사업자 정보와 약관·정책 링크는 정식 오픈 전에 채워질 자리표시예요. 데모 속 인물과 이름은 예시예요.</p>
+    <div class="footer__bar">
+      <span><svg class="ic"><use href="#i-eye"/></svg> 결제 전 미리보기</span>
+      <span><svg class="ic"><use href="#i-lock"/></svg> 링크를 가진 사람만 열 수 있어요</span>
+      <span class="footer__made"><svg class="ic"><use href="#i-heart"/></svg> 사랑을 담아 만들었어요</span>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Love Cupido. 모든 권리 보유.<br><a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm" target="_blank" rel="noopener noreferrer">브라질 저작권법 제9.610/1998호</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/l9609.htm" target="_blank" rel="noopener noreferrer">소프트웨어 보호법 제9.609/1998호</a></p>
+  </div>
+  <p class="footer__word" aria-hidden="true">Love Cupido</p>
+</footer>
+
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <p><small>미리보기 무료</small><b data-from-short>디지털 선물</b></p>
+  <a href="criar.html" class="btn btn--primary" data-cta="sticky" tabindex="-1">내 선물 만들기 <svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+
+<div class="demo-modal" id="demoModal" hidden>
+  <div class="demo-modal__box" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="demo-modal__bar"><p id="demoModalTitle">예시</p><a href="#" id="demoModalFull" class="demo-modal__full">전체 화면 <svg class="ic"><use href="#i-ext"/></svg></a><button type="button" class="demo-modal__close" id="demoModalClose" aria-label="예시 닫기"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="demo-modal__frame"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/gift/plans.js"></script>
+<script src="js/landing-ko.js" defer></script>
+<script src="js/lang-switch.js" defer></script>
+</body>
+</html>

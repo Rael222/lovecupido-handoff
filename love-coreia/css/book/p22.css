@@ -1,0 +1,93 @@
+/* p22 · Coisas que eu guardo — a caixinha de música (dupla, direita). Todo seletor começa com .pg-p22 */
+.pg-p22 .x22-scrim{height:30%;opacity:.8}
+.pg-p22 .x22-head{top:8cqw}
+.pg-p22 .x22-head .k-title{font-size:7.6cqw}
+.pg-p22 .x22-hint{position:absolute;left:6cqw;right:0;top:27.5cqw;z-index:6;justify-content:center}
+
+/* a caixinha: medidas internas em cqw a partir do canto da caixa (x 16..80, y 30..95 na página) */
+.pg-p22 .x22-box{position:absolute;left:16cqw;width:64cqw;top:30cqw;height:66cqw;z-index:4;perspective:140cqw;perspective-origin:50% -10cqw}
+.pg-p22 .x22-box::after{content:'';position:absolute;left:-2cqw;right:-2cqw;bottom:-.6cqw;height:3.4cqw;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(40,12,10,.55),rgba(40,12,10,0))}
+
+.pg-p22 .x22-well{position:absolute;left:2.6cqw;right:2.6cqw;top:34.5cqw;height:7cqw;border-radius:.6cqw .6cqw 0 0;overflow:hidden;
+  background:linear-gradient(180deg,#2A0E1A,#5C1A32);box-shadow:inset 0 .8cqw 1.2cqw rgba(0,0,0,.55);border:.7cqw solid #6E4028;border-bottom:0}
+.pg-p22 .x22-cyl{position:absolute;left:3cqw;width:24cqw;top:.9cqw;height:3.6cqw;border-radius:1.8cqw;overflow:hidden;
+  background:linear-gradient(180deg,#8C6A32,#F3DDA0 35%,#C9A25E 60%,#7E5A22)}
+.pg-p22 .x22-pins{position:absolute;left:0;top:0;bottom:0;width:calc(100% + 6cqw);
+  background:radial-gradient(circle,rgba(70,44,10,.85) .28cqw,transparent .34cqw) 0 .6cqw/2cqw 1.2cqw,radial-gradient(circle,rgba(70,44,10,.85) .28cqw,transparent .34cqw) 1cqw 1.2cqw/3cqw 1.4cqw}
+.pg-p22 .x22-comb{position:absolute;left:3.4cqw;width:23cqw;top:4.6cqw;height:1.6cqw;background:repeating-linear-gradient(90deg,#D9D4CC 0 .5cqw,#8A8278 .5cqw .7cqw)}
+
+/* tampa: veludo por dentro (com o retrato), nogueira por fora; abre na entrada */
+.pg-p22 .x22-lid{position:absolute;left:2.2cqw;right:2.2cqw;top:2.5cqw;height:32cqw;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-90deg) scaleY(.56)}
+.pg-p22.is-rest .x22-lid{animation:p22-lid .9s cubic-bezier(.3,1.2,.5,1) .1s both}
+.pg-p22.is-shown .x22-lid{transform:rotateX(14deg)}
+@keyframes p22-lid{from{transform:rotateX(-90deg) scaleY(.56)}to{transform:rotateX(14deg) scaleY(1)}}
+.pg-p22 .x22-lid-in,.pg-p22 .x22-lid-out{position:absolute;inset:0;border-radius:1.2cqw 1.2cqw .4cqw .4cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pg-p22 .x22-lid-in{border:1.6cqw solid #6E4028;
+  background:radial-gradient(circle,rgba(255,206,214,.32) .3cqw,rgba(0,0,0,.12) .9cqw,transparent 1.4cqw) 0 0/5cqw 5cqw,radial-gradient(circle,rgba(255,206,214,.22) .3cqw,transparent .8cqw) 2.5cqw 2.5cqw/5cqw 5cqw,
+    linear-gradient(180deg,#7A1D3A,#5C0E24);box-shadow:inset 0 0 0 .4cqw #C9A25E,inset 0 0 2.4cqw rgba(0,0,0,.45),0 -1cqw 2cqw rgba(20,6,10,.35)}
+.pg-p22 .x22-oval{position:absolute;left:50%;top:2.2cqw;width:19cqw;height:24cqw;margin-left:-9.5cqw;padding:1.3cqw;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,#F3DDA0,#C9A25E 45%,#8C6A32 70%,#E7C27A);box-shadow:0 .6cqw 1.2cqw rgba(20,6,10,.5)}
+.pg-p22 .x22-pic{width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 .3cqw rgba(80,50,10,.5)}
+.pg-p22 .x22-gleam{position:absolute;left:50%;top:2.2cqw;width:19cqw;height:24cqw;margin-left:-9.5cqw;border-radius:50%;overflow:hidden;pointer-events:none}
+.pg-p22 .x22-gleam::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:rotate(18deg) translateX(0);opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,248,230,.45),rgba(255,255,255,0))}
+.pg-p22.is-rest .x22-gleam::after{animation:p22-gleam 6.5s ease-in-out 2.4s infinite}
+@keyframes p22-gleam{0%{opacity:0;transform:rotate(18deg) translateX(0)}6%{opacity:1}20%{opacity:0;transform:rotate(18deg) translateX(420%)}100%{opacity:0;transform:rotate(18deg) translateX(420%)}}
+.pg-p22 .x22-lid-out{transform:rotateX(180deg);display:grid;place-items:center;
+  background:linear-gradient(180deg,#6E4028,#4A2818);box-shadow:inset 0 0 0 1.4cqw rgba(0,0,0,.12),inset 0 0 0 1.7cqw rgba(201,162,94,.7)}
+.pg-p22 .x22-lid-out svg{width:7cqw;height:7cqw;color:#C9A25E}
+
+/* prato giratório com o casalzinho */
+.pg-p22 .x22-plate{position:absolute;left:36.5cqw;width:19cqw;top:17cqw;height:22.6cqw;perspective:40cqw;opacity:0}
+.pg-p22.is-rest .x22-plate{animation:p22-rise .45s cubic-bezier(.3,1.4,.5,1) .9s both}
+.pg-p22.is-shown .x22-plate{opacity:1}
+@keyframes p22-rise{from{opacity:0;transform:translateY(4cqw)}to{opacity:1;transform:none}}
+.pg-p22 .x22-disc{position:absolute;left:0;right:0;bottom:0;height:4.6cqw;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#FFF3D2,#C9A25E 55%,#7E5A22);box-shadow:0 .4cqw .6cqw rgba(0,0,0,.45)}
+.pg-p22 .x22-couple{position:absolute;left:3.5cqw;width:12cqw;bottom:1.9cqw;height:18cqw;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.35))}
+.pg-p22.is-rest:not(.x22-playing) .x22-couple g{animation:p22-bob 3.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes p22-bob{from{transform:none}to{transform:translateY(-.6px) rotate(1.2deg)}}
+
+/* frente da caixa com a plaquinha da música */
+.pg-p22 .x22-front{position:absolute;left:1.6cqw;right:1.6cqw;top:41.2cqw;height:23cqw;border-radius:.4cqw .4cqw 1cqw 1cqw;border-top:1cqw solid #9A6A44;
+  background:linear-gradient(180deg,#7A4A2E,#5A3220 55%,#43251A);box-shadow:inset 0 0 0 1.4cqw rgba(0,0,0,.1),inset 0 0 0 1.75cqw rgba(201,162,94,.65),inset 0 -1.6cqw 2cqw rgba(0,0,0,.3)}
+.pg-p22 .x22-plaque{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38cqw;padding:1.6cqw 2cqw;border-radius:5cqw/2.6cqw;text-align:center;
+  display:flex;flex-direction:column;gap:.7cqw;background:linear-gradient(180deg,#F3DDA0,#C9A25E 55%,#A07E40);box-shadow:inset 0 0 0 .3cqw rgba(74,11,31,.3),0 .5cqw 1cqw rgba(0,0,0,.4)}
+.pg-p22 .x22-plaque b{font:italic 500 4cqw/1 var(--serif);color:#4A0B1F}
+.pg-p22 .x22-plaque small{font:600 2.65cqw/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#5B2A4A}
+.pg-p22 .x22-feet::before,.pg-p22 .x22-feet::after{content:'';position:absolute;bottom:-2cqw;width:4cqw;height:2.6cqw;border-radius:50%;background:radial-gradient(circle at 40% 30%,#F3DDA0,#A07E40 60%,#5E4318)}
+.pg-p22 .x22-feet::before{left:2cqw}
+.pg-p22 .x22-feet::after{right:2cqw}
+
+/* manivela lateral */
+.pg-p22 .x22-crank{position:absolute;left:62.5cqw;top:52cqw;width:0;height:0;z-index:3}
+.pg-p22 .x22-hub{position:absolute;left:-2.2cqw;top:-2.2cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C8,#C9A25E 50%,#6E5020);box-shadow:0 .4cqw .6cqw rgba(0,0,0,.4)}
+.pg-p22 .x22-arm{position:absolute;left:-.8cqw;top:0;width:1.6cqw;height:8cqw;transform-origin:50% 0;border-radius:.8cqw;background:linear-gradient(90deg,#8C6A32,#F3DDA0 45%,#A07E40);box-shadow:.2cqw .4cqw .6cqw rgba(0,0,0,.35)}
+.pg-p22 .x22-knob{position:absolute;left:50%;bottom:-2.2cqw;width:4.2cqw;height:4.2cqw;margin-left:-2.1cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C2546E,#8E2846 55%,#4A0B1F);box-shadow:0 .4cqw .6cqw rgba(0,0,0,.45)}
+.pg-p22 .x22-hit{position:absolute;left:51cqw;top:40.5cqw;width:23cqw;height:23cqw;z-index:5;border-radius:50%;touch-action:none;cursor:grab}
+.pg-p22 .x22-hit:focus-visible{outline:.4cqw dashed rgba(255,243,228,.8)}
+.pg-p22 .x22-hit::after{content:'';position:absolute;inset:30%;border-radius:50%;border:.35cqw solid rgba(255,236,190,.9);opacity:0}
+.pg-p22.is-rest .x22-hit::after{animation:k-ring 2.6s ease-out 2.4s 3}
+.pg-p22.x22-playing .x22-hit::after{animation:none}
+
+.pg-p22 .x22-mote{position:absolute;left:var(--mx);top:var(--my);width:.7cqw;height:.7cqw;border-radius:50%;z-index:3;pointer-events:none;opacity:0;
+  background:rgba(255,236,200,.9);box-shadow:0 0 1cqw .3cqw rgba(255,214,150,.55)}
+.pg-p22.is-rest .x22-mote{animation:p22-mote var(--t) ease-in-out var(--dl) infinite}
+@keyframes p22-mote{0%{opacity:0;transform:translate(0,0)}25%{opacity:.7}50%{transform:translate(3cqw,-3cqw)}75%{opacity:.45}100%{opacity:0;transform:translate(-2cqw,-7cqw)}}
+
+/* notinhas que sobem */
+.pg-p22 .x22-notes{position:absolute;inset:0;z-index:7;pointer-events:none}
+.pg-p22 .x22-note{position:absolute;top:58cqw;width:4.6cqw;height:4.6cqw;color:#F3DDA0;opacity:0;animation:p22-note 1.9s cubic-bezier(.2,.6,.4,1) forwards;filter:drop-shadow(0 .2cqw .6cqw rgba(60,10,20,.5))}
+.pg-p22 .x22-note svg{width:100%;height:100%}
+@keyframes p22-note{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--nx),-30cqw) rotate(var(--nr)) scale(1.1)}}
+
+.pg-p22 .x22-line{position:absolute;left:14cqw;right:12cqw;top:104cqw;z-index:6;text-align:center;font-size:5.6cqw;color:#FFF3E4;opacity:0;transform:rotate(-2deg);
+  text-shadow:0 .3cqw 1.4cqw rgba(30,6,14,.85)}
+.pg-p22 .x22-line.is-on{opacity:1;animation:p22-line .7s cubic-bezier(.16,1,.3,1)}
+@keyframes p22-line{from{opacity:0;transform:rotate(-2deg) translateY(2cqw)}to{opacity:1;transform:rotate(-2deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p22.is-rest .x22-lid{animation:none;transform:rotateX(14deg)}
+  .pg-p22.is-rest .x22-plate{animation:none;opacity:1}
+.pg-p22.is-rest .x22-mote,
+  .pg-p22.is-rest .x22-gleam::after,.pg-p22.is-rest .x22-couple g,.pg-p22.is-rest .x22-hit::after,.pg-p22 .x22-line.is-on{animation:none}
+}

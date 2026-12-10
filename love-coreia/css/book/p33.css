@@ -1,0 +1,76 @@
+/* p33 · Medalhas da gente — colcha de retalhos sobre a mesa */
+.pg-p33,.pg-p33 *{font-variant-numeric:lining-nums!important}
+.x33-lamp{position:absolute;right:-14cqw;top:4cqw;width:52cqw;height:44cqw;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(255,214,150,0));mix-blend-mode:screen}
+.pg-p33.is-rest .x33-lamp{animation:x33-lamp 4.2s ease-in-out infinite alternate}
+@keyframes x33-lamp{0%{opacity:.7}40%{opacity:1}55%{opacity:.86}100%{opacity:.96}}
+.pg-p33 .x33-head{top:8.4cqw;left:28cqw;right:19cqw;gap:1.2cqw}
+.pg-p33 .x33-head .k-eyebrow{color:#4E0A1E;opacity:1;font-weight:700;text-shadow:0 0 .5cqw rgba(255,236,226,.55),0 0 1.8cqw rgba(255,236,226,.7)}
+.pg-p33 .x33-head .k-title{font-size:6.9cqw;color:#3A1E26;text-shadow:0 .1cqw .7cqw rgba(255,236,226,.45)}
+.pg-p33 .x33-head .k-hint{color:#5C0E24;text-shadow:0 0 1.4cqw rgba(255,236,226,.7)}
+
+.x33-spool{position:absolute;left:2.6cqw;top:46cqw;width:14cqw;height:14cqw;z-index:6;overflow:visible;filter:drop-shadow(.4cqw .8cqw .6cqw rgba(30,20,10,.4))}
+.x33-thread{fill:none;stroke:#E7C27A;stroke-width:1.2;stroke-linecap:round}
+
+.x33-quilt{position:absolute;left:8cqw;top:55cqw;width:83.6cqw;height:75cqw;z-index:4;padding:1.5cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:.6cqw;
+  background:radial-gradient(circle,rgba(255,226,214,.5) .35cqw,transparent .4cqw) 0 0/2cqw 2cqw,linear-gradient(135deg,#8E2846,#6A1531);border-radius:.8cqw;transform:rotate(-.6deg);
+  box-shadow:inset 0 0 0 .3cqw rgba(255,226,214,.25),0 1cqw 1.6cqw rgba(30,20,10,.3),0 3cqw 5cqw -2cqw rgba(30,20,10,.55)}
+.pg-p33.is-shown .x33-quilt,.pg-p33 .x33-quilt.k-in{transform:rotate(-.6deg)}
+.pg-p33.is-rest .x33-quilt.k-in{animation-name:x33-quilt}
+@keyframes x33-quilt{from{opacity:0;transform:rotate(-2deg) scale(.94)}to{opacity:1;transform:rotate(-.6deg)}}
+
+.pg .x33-patch{position:relative;perspective:80cqw;padding:0;border:0;background:none;color:#3A1E26;text-align:center}
+.x33-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.5,1)}
+.x33-patch.is-flip .x33-in{transform:rotateY(180deg)}
+.x33-f,.x33-b{position:absolute;inset:0;border-radius:.4cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 1.4cqw rgba(60,20,30,.18)}
+.x33-patch:active .x33-in{scale:.97}
+/* tecidos */
+.x33-f0 .x33-f{background:repeating-linear-gradient(0deg,rgba(142,40,70,.16) 0 1.3cqw,transparent 1.3cqw 2.6cqw),repeating-linear-gradient(90deg,rgba(142,40,70,.16) 0 1.3cqw,transparent 1.3cqw 2.6cqw),#F4DAD6}
+.x33-f1 .x33-f{background:radial-gradient(circle,#93A88C .42cqw,transparent .48cqw) 0 0/2.4cqw 2.4cqw,radial-gradient(circle,#93A88C .42cqw,transparent .48cqw) 1.2cqw 1.2cqw/2.4cqw 2.4cqw,#E4EAD9}
+.x33-f2 .x33-f{background:repeating-linear-gradient(45deg,#EAD5E0 0 1.2cqw,#DCBFD0 1.2cqw 2.4cqw)}
+.x33-f3 .x33-f{background:radial-gradient(circle at 30% 30%,#D9A3A0 .6cqw,transparent .66cqw) 0 0/4cqw 4cqw,radial-gradient(circle at 75% 72%,#C9A25E .4cqw,transparent .46cqw) 0 0/4cqw 4cqw,#F7ECDD}
+.x33-f4 .x33-f{background:repeating-linear-gradient(90deg,rgba(91,42,74,.12) 0 .5cqw,transparent .5cqw 2.2cqw),repeating-linear-gradient(0deg,rgba(91,42,74,.12) 0 .5cqw,transparent .5cqw 2.2cqw),#EBD3C9}
+.x33-patch.is-soon .x33-f{filter:saturate(.55);background-color:#EFE4DA}
+/* costura */
+.x33-st{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.x33-st rect{fill:none;stroke:rgba(255,250,240,.9);stroke-width:2.6;stroke-linecap:round}
+.x33-patch.is-soon .x33-st rect{stroke:rgba(142,40,70,.5)}
+.pg-p33.x33-sewn .x33-st rect,.pg-p33.pg.is-shown .x33-st rect{stroke-dasharray:9 7;stroke-dashoffset:0;animation:none}
+/* medalha */
+.x33-medal{position:absolute;left:50%;top:2.8cqw;width:10.6cqw;height:10.6cqw;margin-left:-5.3cqw;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#FFF1C4,#E7C27A 40%,#B08A4A 75%,#8C6A32);box-shadow:inset 0 0 0 .55cqw rgba(140,100,40,.55),inset 0 0 0 .9cqw rgba(255,240,200,.45),0 .6cqw 1cqw rgba(60,30,10,.35)}
+.x33-medal b{font:700 4.8cqw/1 var(--serif);color:#5A3A12;text-shadow:0 .15cqw 0 rgba(255,240,200,.6);position:relative;z-index:1}
+.x33-sheen{position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%)}
+.pg-p33.is-rest .x33-sheen{animation:x33-sheen 6s ease-in-out calc(2.4s + var(--gl)) infinite}
+@keyframes x33-sheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+.x33-medal--soon{background:none;box-shadow:none;border:.32cqw dashed rgba(142,40,70,.55)}
+.x33-medal--soon b{color:rgba(142,40,70,.55);text-shadow:none}
+.x33-rib{position:absolute;left:50%;top:0;width:9cqw;height:5cqw;margin-left:-4.5cqw}
+.x33-rib::before,.x33-rib::after{content:'';position:absolute;top:0;width:4.6cqw;height:100%;background:linear-gradient(90deg,#8E2846,#B5304F 50%,#8E2846)}
+.x33-rib::before{left:0;clip-path:polygon(0 0,45% 0,100% 100%,55% 100%)}
+.x33-rib::after{right:0;clip-path:polygon(55% 0,100% 0,45% 100%,0 100%);background:linear-gradient(90deg,#4E7D86,#6E9AA2 50%,#4E7D86)}
+.pg-p33 .x33-medal,.pg-p33 .x33-rib{opacity:0}
+.pg-p33.is-shown .x33-medal,.pg-p33.is-shown .x33-rib{opacity:1}
+.pg-p33.is-rest .x33-medal{animation:x33-pop .6s cubic-bezier(.3,1.6,.5,1) var(--dm) both}
+.pg-p33.is-rest .x33-rib{animation:x33-fade .4s ease-out var(--dm) both}
+@keyframes x33-pop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes x33-fade{from{opacity:0;transform:translateY(-1cqw)}to{opacity:1;transform:none}}
+.x33-tag{position:absolute;left:1.4cqw;right:1.4cqw;bottom:1.3cqw;padding:.8cqw .6cqw .7cqw;border-radius:.4cqw;background:rgba(253,248,238,.94);display:flex;flex-direction:column;gap:.5cqw;box-shadow:0 .2cqw .4cqw rgba(60,20,30,.15)}
+.x33-tag b{font:700 2.65cqw/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:#3A1E26;white-space:nowrap}
+.x33-tag small{font:italic 600 2.65cqw/1 var(--serif);color:#8E2846;white-space:nowrap}
+.x33-tag--soon small{font-size:2.65cqw;color:#6B4450;letter-spacing:-.01em}
+/* verso */
+.x33-b{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;padding:1.4cqw 1.6cqw;
+  background:repeating-linear-gradient(180deg,#FBF5EA 0 3.6cqw,#EFE2CF 3.6cqw 3.72cqw);box-shadow:inset 0 0 0 .3cqw rgba(176,138,74,.45)}
+.x33-bd{font:700 2.65cqw/1.15 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:#8E2846}
+.x33-bl{font-size:3.5cqw;line-height:1.02;color:#3A1E26}
+.x33-bb{font:italic 600 2.65cqw/1 var(--serif);color:#6B4450}
+
+.x33-label{position:absolute;right:9cqw;top:128.4cqw;z-index:6;padding:.7cqw 2cqw .5cqw;background:#FBF5EA;color:#8E2846;font-size:3.8cqw;border-radius:.3cqw;transform:rotate(-2deg);
+  box-shadow:0 .4cqw .8cqw rgba(30,20,10,.35);border:.2cqw dashed rgba(142,40,70,.35)}
+.pg-p33.is-shown .x33-label,.pg-p33 .x33-label.k-in{transform:rotate(-2deg)}
+.pg-p33.is-rest .x33-label.k-in{animation-name:x33-label}
+@keyframes x33-label{from{opacity:0;transform:rotate(-6deg) translateY(2cqw)}to{opacity:1;transform:rotate(-2deg)}}
+
+.pg-p33.x33-red *{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:150ms!important}
+@media (prefers-reduced-motion:reduce){.pg-p33 .x33-medal,.pg-p33 .x33-rib{opacity:1!important;animation:none!important}.pg-p33 .x33-sheen,.pg-p33 .x33-lamp{animation:none!important}}

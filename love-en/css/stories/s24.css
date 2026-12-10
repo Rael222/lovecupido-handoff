@@ -1,0 +1,204 @@
+/* Love Cupido · tela 24 · Capítulo 08 · "Um presente com o seu nome" (papel de presente vermelho)
+   A tela inteira é um presente: o papel com corações, as duas fitas creme que se esticam com a onda,
+   o laço que estoura no cruzamento e a etiqueta "Para Léo / De Bia" que cai do laço e balança até parar.
+   Medidas da referência a 390 x 844 (1cqw = 3.9px). --du = unidade da composição: 1cqw em telas no formato
+   da referência (h >= 2.164 w); encolhe em telas baixas para a etiqueta nunca encostar no título. */
+.st-24 {
+  --du: min(1cqw, calc(100cqh / 216.4));
+  --knot-x: 66cqw;                       /* cruzamento das fitas (ref 66 % W) */
+  --knot-y: 33cqh;                       /* (ref 71.4cqw de 216.4 = 33 % H) */
+  --rib: calc(12 * var(--du));           /* largura da fita (ref 12cqw) */
+  --s24-cream: var(--c-cream);
+  --s24-line: color-mix(in srgb, var(--c-ink) 88%, var(--c-red));
+  /* laço: mola (zeta .363, wn 17.9 rad/s; pico 1.288 a +189 ms), medida na referência */
+  --s24-bow: linear(0, 0.0887, 0.306, 0.5797, 0.8482, 1.0677, 1.215, 1.2852, 1.288, 1.2416, 1.1675, 1.0857, 1.0122, 0.9571, 0.9244, 0.9136, 0.9202, 0.9385, 0.962, 0.9854, 1.0047, 1.0179, 1.0245, 1.0251, 1.0213, 1.015, 1.0079, 1.0014, 0.9966, 0.9936, 0.9925, 0.993, 0.9945, 0.9966, 0.9986, 1.0003, 1.0015, 1.0021, 1.0022, 1.0019, 1);
+  /* etiqueta: mola mais solta (zeta .404, wn 7.42 rad/s; -80deg -> 13deg, pico 35.9deg a +450 ms) */
+  --s24-swing: linear(0, 0.0163, 0.0617, 0.1307, 0.2178, 0.3177, 0.4254, 0.5364, 0.6468, 0.753, 0.8524, 0.9426, 1.022, 1.0898, 1.1452, 1.1883, 1.2194, 1.2391, 1.2485, 1.2487, 1.2409, 1.2266, 1.207, 1.1835, 1.1575, 1.13, 1.1023, 1.0751, 1.0494, 1.0256, 1.0043, 0.9859, 0.9705, 0.9581, 0.9488, 0.9425, 0.9388, 0.9376, 0.9386, 0.9414, 0.9457, 0.9511, 0.9573, 0.964, 0.9709, 0.9778, 0.9844, 0.9906, 0.9963, 1.0012, 1.0055, 1.009, 1.0117, 1.0136, 1.0149, 1.0155, 1.0155, 1.015, 1.0142, 1.0129, 1.0115, 1.0099, 1.0082, 1.0064, 1.0047, 1.0031, 1.0016, 1.0003, 0.9992, 0.9982, 0.9974, 0.9968, 0.9964, 0.9962, 0.9961, 0.9962, 0.9963, 0.9966, 0.9969, 0.9973, 0.9977, 0.9982, 0.9986, 0.999, 0.9994, 0.9998, 1.0001, 1.0003, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-24 { --s24-bow: cubic-bezier(.3, 1.9, .5, 1); --s24-swing: cubic-bezier(.3, 1.45, .45, 1); }
+}
+
+/* ---------- camera: the whole present settles as the wave lands (ref: scale 1.039 + -1.65 % H -> none) ---------- */
+.st-24 .s24-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-24.is-in .s24-cam { animation: s24-settle 1s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes s24-settle { from { scale: 1.039; translate: 0 -1.65cqh; } }
+
+/* ---------- wrapping paper: hearts + dots in a half-drop repeat (own pattern), fades .65 -> 1 (800 ms ease-out) ---------- */
+.st-24 .s24-paper {
+  position: absolute; inset: -2%;
+  background:
+    radial-gradient(120% 70% at 30% 18%, rgb(255 120 120 / .16), transparent 60%),
+    radial-gradient(90% 60% at 85% 95%, rgb(70 0 12 / .28), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%237E0716' fill-opacity='.5'%3E%3Cpath d='M12 9.6c-1.5-2.2-5-1.7-5 1.2 0 2.5 3 4.5 5 6 2-1.5 5-3.5 5-6 0-2.9-3.5-3.4-5-1.2z'/%3E%3Cpath d='M36 34.4c-1.1-1.6-3.6-1.2-3.6.9 0 1.8 2.2 3.2 3.6 4.3 1.4-1.1 3.6-2.5 3.6-4.3 0-2.1-2.5-2.5-3.6-.9z'/%3E%3Ccircle cx='36' cy='12.5' r='1.1'/%3E%3Ccircle cx='12' cy='37' r='1.1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / calc(11.8 * var(--du)) calc(11.8 * var(--du)),
+    var(--bg);
+}
+.st-24.is-in .s24-paper { animation: s24-paper .8s ease-out both; }
+@keyframes s24-paper { from { opacity: .65; } }
+
+/* ---------- ribbons: cream grosgrain with ink edges and stitched seams; they stretch with the wave ---------- */
+.st-24 .s24-rib { position: absolute; z-index: 1; box-shadow: 0 0 calc(2.6 * var(--du)) rgb(60 0 10 / .32); }
+.st-24 .s24-rib--v {
+  top: -2%; bottom: -2%; left: calc(var(--knot-x) - var(--rib) / 2); width: var(--rib); transform-origin: 50% 0;
+  background:
+    linear-gradient(90deg, var(--s24-line) 0 calc(.42 * var(--du)), transparent 0 calc(100% - .42 * var(--du)), var(--s24-line) 0) ,
+    repeating-linear-gradient(180deg, rgb(23 9 13 / .5) 0 calc(1.3 * var(--du)), transparent 0 calc(2.3 * var(--du))) calc(1.55 * var(--du)) 0 / calc(.26 * var(--du)) 100% no-repeat,
+    repeating-linear-gradient(180deg, rgb(23 9 13 / .5) 0 calc(1.3 * var(--du)), transparent 0 calc(2.3 * var(--du))) calc(100% - 1.55 * var(--du)) 0 / calc(.26 * var(--du)) 100% no-repeat,
+    linear-gradient(90deg, rgb(120 40 30 / .16), transparent 28%, rgb(255 255 255 / .42) 47%, transparent 66%, rgb(120 40 30 / .2)),
+    var(--s24-cream);
+}
+.st-24 .s24-rib--h {
+  left: -2%; right: -2%; top: calc(var(--knot-y) - var(--rib) / 2); height: var(--rib); transform-origin: 0 50%;
+  background:
+    linear-gradient(180deg, var(--s24-line) 0 calc(.42 * var(--du)), transparent 0 calc(100% - .42 * var(--du)), var(--s24-line) 0),
+    repeating-linear-gradient(90deg, rgb(23 9 13 / .5) 0 calc(1.3 * var(--du)), transparent 0 calc(2.3 * var(--du))) 0 calc(1.55 * var(--du)) / 100% calc(.26 * var(--du)) no-repeat,
+    repeating-linear-gradient(90deg, rgb(23 9 13 / .5) 0 calc(1.3 * var(--du)), transparent 0 calc(2.3 * var(--du))) 0 calc(100% - 1.55 * var(--du)) / 100% calc(.26 * var(--du)) no-repeat,
+    linear-gradient(180deg, rgb(120 40 30 / .14), transparent 28%, rgb(255 255 255 / .42) 47%, transparent 66%, rgb(120 40 30 / .22)),
+    var(--s24-cream);
+}
+/* ref: vertical scaleY .45 -> 1 from the top (545 ms, cubic-bezier(.73,.05,.24,.96), +9 ms);
+        horizontal scaleX .55 -> 1 from the left (580 ms, (.77,0,.26,.97), +15 ms) */
+.st-24.is-in .s24-rib--v { animation: s24-ribv 545ms cubic-bezier(.73, .05, .24, .96) 9ms both; }
+.st-24.is-in .s24-rib--h { animation: s24-ribh 580ms cubic-bezier(.77, 0, .26, .97) 15ms both; }
+@keyframes s24-ribv { from { scale: 1 .45; } }
+@keyframes s24-ribh { from { scale: .55 1; } }
+
+/* ---------- the outlined chapter numeral, printed faintly on the paper (kit chapter layout) ---------- */
+.st-24 .s24-num {
+  position: absolute; z-index: 1; left: calc(var(--k-pad) - .6cqw); top: calc(26.5 * var(--du));
+  font-size: calc(44 * var(--du)); -webkit-text-stroke-color: var(--s24-cream); opacity: .3; pointer-events: none;
+}
+.st-24.is-in .s24-num { animation: s24-num .9s var(--k-ease) 120ms both; }
+@keyframes s24-num { from { opacity: 0; translate: -4cqw 0; } }
+
+/* ---------- bow: pops at the crossing (scale 0 -> 1, rotate -30deg -> 0 on one spring, +394 ms) ---------- */
+.st-24 .s24-bow {
+  position: absolute; z-index: 4; left: var(--knot-x); top: var(--knot-y); width: calc(40 * var(--du));
+  translate: -50% -58%; pointer-events: none;
+}
+.st-24 .s24-bow__pop { transform-origin: 50% 58%; }
+.st-24 .s24-bow svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 calc(.7 * var(--du)) 0 rgb(60 0 10 / .28)); }
+.st-24:not(.is-in):not(.is-old):not(.is-out) .s24-bow__pop { scale: 0; }
+.st-24.is-in .s24-bow__pop { animation: s24-bow 1s var(--s24-bow) 394ms both; }
+@keyframes s24-bow { from { scale: 0; rotate: -30deg; } to { scale: 1; rotate: 0deg; } }
+.st-24 .s24-knotpt { position: absolute; left: var(--knot-x); top: var(--knot-y); width: 2px; height: 2px; margin: -1px 0 0 -1px; pointer-events: none; }
+
+/* ---------- gift tag: hangs from the knot on an ink string ---------- */
+.st-24 .s24-hang { position: absolute; z-index: 3; left: var(--knot-x); top: var(--knot-y); width: 0; height: 0; }
+.st-24 .s24-sway, .st-24 .s24-swing { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.st-24 .s24-swing { rotate: 13deg; }
+/* ref: rotate -80deg -> 13deg on a soft spring from 1 224 ms, opacity 0 -> 1 in 200 ms ease-out from 1 250 ms */
+.st-24:not(.is-in):not(.is-old):not(.is-out) .s24-swing { opacity: 0; rotate: -80deg; }
+.st-24.is-in .s24-swing { animation: s24-swing 2.2s var(--s24-swing) 1224ms both, s24-tagin .2s ease-out 1250ms both; }
+@keyframes s24-swing { from { rotate: -80deg; } to { rotate: 13deg; } }
+@keyframes s24-tagin { from { opacity: 0; } }
+/* idle: the pendulum keeps breathing (ref tagSway +-2.5deg, 3.2 s alternate, from 3 400 ms). Ours eases out of
+   the rest angle first so the hand-over from the spring is seamless (the reference jumps 2.5deg there). */
+.st-24.is-in .s24-sway {
+  animation: s24-sway-in 1.6s var(--k-ease-sway) 3400ms both, s24-sway 3.2s var(--k-ease-sway) 5000ms infinite alternate;
+}
+@keyframes s24-sway-in { from { rotate: 0deg; } to { rotate: -2.5deg; } }
+@keyframes s24-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+
+.st-24 .s24-string {
+  position: absolute; z-index: 2; left: calc(-.4 * var(--du)); top: calc(-1 * var(--du)); width: calc(.8 * var(--du)); height: calc(21.3 * var(--du));
+  border-radius: 99cqw; background: linear-gradient(90deg, var(--c-ink), color-mix(in srgb, var(--c-ink) 70%, var(--c-red)) 60%, var(--c-ink));
+}
+.st-24 .s24-tag { position: absolute; z-index: 1; left: calc(-20 * var(--du)); top: calc(15.8 * var(--du)); width: calc(40 * var(--du)); height: calc(57.5 * var(--du)); }
+.st-24 .s24-tag__shadow, .st-24 .s24-tag__body {
+  position: absolute; inset: 0;
+  clip-path: polygon(23% 0, 77% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+}
+.st-24 .s24-tag__shadow { translate: calc(1.4 * var(--du)) calc(2.4 * var(--du)); background: var(--c-ink); }
+.st-24 .s24-tag__body {
+  background:
+    radial-gradient(130% 80% at 20% 0%, rgb(255 255 255 / .55), transparent 55%),
+    linear-gradient(180deg, transparent 70%, rgb(120 60 40 / .08)),
+    var(--s24-cream);
+  color: var(--c-ink);
+  padding: calc(11.2 * var(--du)) calc(6.4 * var(--du)) 0;
+}
+/* thin ink rim inside the die-cut */
+.st-24 .s24-tag__body::before {
+  content: ""; position: absolute; inset: calc(1.5 * var(--du));
+  clip-path: polygon(23% 0, 77% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+  box-shadow: inset 0 0 0 calc(.26 * var(--du)) rgb(23 9 13 / .22);
+  border-radius: calc(.6 * var(--du));
+}
+.st-24 .s24-tag__hole {
+  position: absolute; left: 50%; top: calc(4.5 * var(--du)); width: calc(4.2 * var(--du)); height: calc(4.2 * var(--du));
+  margin: calc(-2.1 * var(--du)) 0 0 calc(-2.1 * var(--du)); border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #ff6b72, var(--c-red) 55%, #a50f1e);
+  box-shadow: 0 0 0 calc(.77 * var(--du)) var(--c-ink);
+}
+.st-24 .s24-tag__k {
+  margin: 0; font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%; font-size: calc(2.82 * var(--du));
+  line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--c-red);
+}
+.st-24 .s24-tag__to {
+  margin: calc(.8 * var(--du)) 0 0; font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w);
+  font-size: calc(11 * var(--du)); line-height: .92; letter-spacing: -.01em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.st-24 .s24-tag__rule {
+  display: block; height: 0; margin: calc(2.4 * var(--du)) 0 calc(2.2 * var(--du)) calc(-.6 * var(--du));
+  border-top: calc(.42 * var(--du)) dashed rgb(23 9 13 / .45);
+}
+.st-24 .s24-tag__from {
+  margin: calc(.2 * var(--du)) 0 0; font-family: var(--f-hand); font-weight: 700; font-size: calc(8 * var(--du)); line-height: 1;
+  rotate: -4deg; transform-origin: left center; display: flex; align-items: center; gap: calc(1.4 * var(--du)); white-space: nowrap;
+}
+.st-24 .s24-tag__from svg { width: calc(4.4 * var(--du)); height: auto; flex: none; translate: 0 calc(.4 * var(--du)); }
+
+/* ---------- type: kicker on top, title + sentence at the bottom (reference flex column) ---------- */
+.st-24 .s24-frame {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  padding: max(var(--k-top), calc(var(--lcs-top, 0px) + 2 * var(--k-fs))) var(--k-pad) var(--k-bottom); pointer-events: none;
+}
+.st-24 .s24-kick { --k-dy: 2.05cqw; flex: none; }
+.st-24 .s24-foot { margin-top: auto; color: var(--ink); }
+.st-24 .s24-title { font-size: calc(15 * var(--k-fs)); line-height: .84; color: var(--ink); }
+.st-24 .s24-lede { --k-dy: 2.56cqw; margin-top: calc(3.1 * var(--k-fs)); max-width: 77cqw; font-weight: 700; letter-spacing: -.012em; }
+
+/* ---------- reduced motion: everything lands with short fades, the tag hangs still ---------- */
+.st-24.k-reduced.is-in :is(.s24-cam, .s24-rib--v, .s24-rib--h, .s24-sway) { animation: none; }
+.st-24.k-reduced.is-in .s24-paper { animation: none; }
+.st-24.k-reduced.is-in .s24-num { animation: k-fade .24s ease-out 40ms both; }
+.st-24.k-reduced.is-in .s24-bow__pop { animation: k-fade .24s ease-out 140ms both; scale: 1; }
+.st-24.k-reduced.is-in .s24-swing { animation: k-fade .24s ease-out 300ms both; rotate: 13deg; }
+@media (prefers-reduced-motion: reduce) {
+  .st-24.is-in :is(.s24-cam, .s24-rib--v, .s24-rib--h, .s24-sway, .s24-paper) { animation: none; }
+  .st-24.is-in .s24-num { animation: k-fade .24s ease-out 40ms both; }
+  .st-24.is-in .s24-bow__pop { animation: k-fade .24s ease-out 140ms both; scale: 1; }
+  .st-24.is-in .s24-swing { animation: k-fade .24s ease-out 300ms both; rotate: 13deg; }
+}
+
+/* hold-to-pause: segurar congela a cena inteira */
+.st-24.is-held, .st-24.is-held *, .st-24.is-held *::before, .st-24.is-held *::after { animation-play-state: paused !important; }
+
+/* polish: the vertical ribbon runs up under the cream progress bar; fade its top so the bar stays legible */
+.st-24 .s24-rib--v {
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / .28) 0, rgb(0 0 0 / .28) calc(var(--lcs-top, 57px) - 1.2cqw), #000 calc(var(--lcs-top, 57px) + 5cqw));
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / .28) 0, rgb(0 0 0 / .28) calc(var(--lcs-top, 57px) - 1.2cqw), #000 calc(var(--lcs-top, 57px) + 5cqw));
+}
+
+/* polish: satin catches the light. Once the bow has popped (~0.8 s) a soft sheen runs along both ribbons, out from
+   the knot, filling the beat before the tag drops. Transform / opacity only, inside each ribbon; reduced: none. */
+.st-24 .s24-rib { overflow: hidden; }
+.st-24 .s24-rib::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
+.st-24 .s24-rib--h::after {
+  top: 0; bottom: 0; left: 0; width: 34%;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / .55) 50%, rgb(255 255 255 / 0));
+  transform: translateX(-110%);
+}
+.st-24 .s24-rib--v::after {
+  left: 0; right: 0; top: 0; height: 26%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / .55) 50%, rgb(255 255 255 / 0));
+  transform: translateY(-110%);
+}
+.st-24.is-in .s24-rib--h::after { animation: s24-sheen-h 1150ms cubic-bezier(.45, 0, .3, 1) 820ms both; }
+.st-24.is-in .s24-rib--v::after { animation: s24-sheen-v 1250ms cubic-bezier(.45, 0, .3, 1) 900ms both; }
+@keyframes s24-sheen-h { 0% { opacity: 0; transform: translateX(-60%); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(300%); } }
+@keyframes s24-sheen-v { 0% { opacity: 0; transform: translateY(-40%); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(390%); } }
+.st-24.k-reduced .s24-rib::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-24 .s24-rib::after { animation: none !important; } }

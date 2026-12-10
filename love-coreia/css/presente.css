@@ -1,0 +1,868 @@
+/* Love Cupido — presente (playlist) */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+[hidden]{display:none!important}
+:root{
+  /* 한국판: 먹(밤) 시트 · 한지 페이지 · 오방색 포인트 */
+  --bg:#1A1311;--bg-2:#2A201C;--bg-3:#382B25;--tx:#FBF6EC;--tx-2:#CDBFB2;--tx-3:#9A8B7C;
+  --wine:#7D1F3C;--wine-d:#3A1220;--rose:#C8283A;--ac:#F2BE3C;--ac-d:#D9A93F;--cream:#F5EDDD;--ink:#1B1714;
+  --f-ui:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-display:"Noto Sans KR",var(--f-ui);
+  --f-hand:"Nanum Pen Script","Gaegu",cursive;--f-poster:"Black Han Sans","Noto Sans KR",sans-serif;
+  --f-myeong:"Nanum Myeongjo","Gowun Batang",serif;--f-serif:"Gowun Batang","Nanum Myeongjo",serif;--f-num:"Archivo","Noto Sans KR",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--sheet:cubic-bezier(.32,.72,0,1);--col:480px;
+}
+html{background:#0B0B0B;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:400 16px/1.45 var(--f-ui);color:var(--tx);background:#0B0B0B;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+ol,ul{list-style:none;padding:0}
+svg{width:24px;height:24px;flex:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.grow{flex:1}
+.ambient{position:fixed;inset:0;overflow:hidden;background:#0B0B0B;pointer-events:none}
+/* ambiente (telas largas): a foto vira só LUZ (tons de cinza, bem desfocada) e a cor vem do vinho da marca por cima.
+   Antes a foto colorida a 55% de brilho dava um marrom sujo em volta da coluna. A foto é desenhada a 1/4 do tamanho e
+   ampliada 4x: mesmo desfoque, 16x menos pixels para filtrar. O ::after também traça um fio de luz nas bordas da coluna. */
+.ambient::before{content:"";position:absolute;left:-20%;top:-20%;width:35%;height:35%;transform-origin:0 0;transform:scale(4);background:url(../assets/img/casal.jpg) 50% 30%/cover;filter:blur(20px) grayscale(1) contrast(1.15) brightness(1.05)}
+.ambient::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent calc(50% - var(--col)/2 - 1px),rgba(255,255,255,.08) calc(50% - var(--col)/2 - 1px),rgba(255,255,255,.08) calc(50% - var(--col)/2),transparent calc(50% - var(--col)/2),transparent calc(50% + var(--col)/2),rgba(255,255,255,.08) calc(50% + var(--col)/2),rgba(255,255,255,.08) calc(50% + var(--col)/2 + 1px),transparent calc(50% + var(--col)/2 + 1px)),
+  linear-gradient(180deg,rgba(11,11,11,0) 30%,rgba(11,11,11,.55) 70%,rgba(11,11,11,.9) 100%),
+  radial-gradient(90% 75% at 50% 0,rgba(163,20,62,.82),rgba(122,15,46,.8) 45%,rgba(74,11,31,.86) 100%)}
+@media (max-width:520px){.ambient::before,.ambient::after{display:none}}
+
+.app{position:relative;width:min(100%,var(--col));margin:0 auto;min-height:100dvh;background:var(--bg);padding-bottom:170px;box-shadow:0 0 80px rgba(0,0,0,.6);transition:transform .55s var(--sheet),opacity .55s var(--sheet)}
+body.has-sheet .app{transform:scale(.93);opacity:.45}
+.i-pause,.is-playing .i-play{display:none}
+.is-playing .i-pause{display:block}
+.ico{display:grid;place-items:center}
+.ico svg{grid-area:1/1;display:block!important;transition:opacity .16s ease,transform .3s var(--ease),filter .16s ease}
+.ico .i-pause,.is-playing .ico .i-play{opacity:0;transform:scale(.55) rotate(-25deg);filter:blur(2px)}
+.is-playing .ico .i-pause{opacity:1;transform:none;filter:none}
+
+/* barra do topo */
+.topbar{position:fixed;z-index:15;left:50%;top:0;width:min(100%,var(--col));translate:-50% 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 90px 0 12px;pointer-events:none}
+.topbar::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6A0E29,#560B22);opacity:var(--tb,0);box-shadow:0 8px 24px rgba(0,0,0,calc(var(--tb,0) * .35))}
+.topbar>*{position:relative;pointer-events:auto}
+.topbar__back{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,calc(.32 - var(--tb,0) * .32));transition:background-color .2s}
+@media (hover:hover) and (pointer:fine){.topbar__back:hover{background:rgba(0,0,0,.4)}}
+.topbar__back:active{transform:scale(.92)}
+.topbar__t{font:800 18px/1.1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--tt,0);transform:translateY(calc((1 - var(--tt,0)) * 10px))}
+.stick{position:sticky;top:66px;z-index:16;height:0;display:flex;justify-content:flex-end;padding-right:20px;pointer-events:none}
+.stick .playbtn{position:relative;top:-66px;pointer-events:auto;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) .7s backwards}
+/* o play entra por último no cabeçalho, com mola (passa de 1 e assenta). Usa a propriedade scale: o transform continua livre
+   para :hover/:active e para o encaixe na barra (.is-stuck) */
+@keyframes popIn{from{opacity:0;scale:.55}}
+.stick.is-stuck .playbtn{transform:scale(.78);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+@media (hover:hover) and (pointer:fine){.stick.is-stuck .playbtn:hover{transform:scale(.84)}}
+/* encaixado na barra, o .playbtn:active (0,2,0) perdia para .stick.is-stuck .playbtn (0,3,0): o toque não tinha resposta nenhuma */
+.stick.is-stuck .playbtn:active{transform:scale(.72)}
+.pl__slot{width:60px;height:60px;flex:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+
+/* playlist header */
+/* a capa fica ATRÁS do texto (z-index:-1 dentro do contexto isolado): ao rolar, o título passa por cima dela, nunca o contrário */
+.app>.pl{position:relative;isolation:isolate;padding:26px 20px 6px;background:linear-gradient(180deg,#A3143E 0,#8A1135 34%,#4A0B1F 68%,var(--bg) 100%)}
+.pl__cover{position:relative;z-index:-1;display:block;width:min(68%,300px);aspect-ratio:1;margin:28px auto 0;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:coverIn .9s var(--ease) backwards;transition:transform .35s var(--ease);will-change:opacity}
+@media (hover:hover) and (pointer:fine){.pl__cover:hover{transform:scale(1.02)}}
+.pl__cover:active{transform:scale(.98)}
+@keyframes coverIn{from{opacity:0;transform:translateY(22px) scale(.9)}}
+.pl__grid{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
+.pl__grid img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.pl__cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72))}
+.pl__heart{position:absolute;z-index:1;left:9%;top:9%;width:13%;height:13%;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(.96)}}
+.pl__label{position:absolute;z-index:1;left:9%;bottom:9%;text-align:left;line-height:1.05;opacity:calc(1 - var(--p,0)*2.4)}
+.pl__label small{display:block;font:800 clamp(9px,2.6vw,12px)/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.pl__label b{font:800 clamp(24px,7.6vw,36px)/1 var(--f-display);letter-spacing:-.03em}
+.pl__title{font:800 clamp(27px,7.8vw,34px)/1.12 var(--f-display);letter-spacing:-.035em;margin-top:28px;text-wrap:balance}
+.pl__title em{font-style:normal;color:var(--ac)}
+/* entrada de cima para baixo: capa (0s) > título palavra a palavra > subtítulo > "Feito para" > meta > juntos > ações e
+   play (.66s) > faixas (.74s em diante) > dock (1s). O título SOBE DE TRÁS DE UMA LINHA: o clip-path anda junto com o
+   translate e mantém fixa a janela da caixa original (com folga para acentos e o "ç"), sem mexer no layout */
+.pl__title span{display:inline-block;animation:wordRise .7s var(--ease) backwards}
+.pl__title span:nth-child(1){animation-delay:.18s}.pl__title span:nth-child(2){animation-delay:.26s}.pl__title span:nth-child(3){animation-delay:.34s}
+@keyframes wordRise{from{transform:translateY(118%);clip-path:inset(-25% -8% 103% -8%)}to{transform:none;clip-path:inset(-25% -8% -15% -8%)}}
+.pl__sub,.pl__for,.pl__meta,.pl__together,.pl__actions{animation:fadeUp .7s var(--ease) backwards}
+.pl__sub{animation-delay:.42s}.pl__for{animation-delay:.48s}.pl__meta{animation-delay:.54s}.pl__together{animation-delay:.6s}.pl__actions{animation-delay:.66s}
+.pl__sub{color:#E8CBD3;font-size:15.5px;margin-top:8px;max-width:38ch}
+.pl__for{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:15px}
+.pl__avatars{display:flex}
+.pl__avatars img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #5a0d24}
+.pl__avatars img+img{margin-left:-9px}
+.pl__meta{color:#D7B9C1;font-size:14px;margin-top:8px}
+.pl__together{display:flex;align-items:center;gap:7px;margin-top:8px;font:700 14.5px/1.2 var(--f-ui)}
+.pl__together svg{width:17px;height:17px;color:var(--ac);animation:beat 1.6s ease-in-out infinite}
+.pl__actions{display:flex;align-items:center;gap:18px;margin-top:18px}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--tx-2);transition:color .2s,transform .2s var(--ease),background-color .2s}
+@media (hover:hover) and (pointer:fine){.ib:hover{color:#fff}}
+.ib:active{transform:scale(.9)}
+.ib svg{width:28px;height:28px}
+.ib--ac.is-on{color:var(--ac);position:relative}
+.ib--ac.is-on::after{content:"";position:absolute;bottom:-3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ac)}
+.ib[aria-pressed="true"]#addBtn{color:var(--ac)}
+.ib--lg svg{width:34px;height:34px}
+.ib--lg{color:#fff;width:48px;height:48px}
+.playbtn{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#17090D;box-shadow:0 8px 22px rgba(245,192,78,.3);transition:transform .3s var(--ease),background-color .2s,box-shadow .3s;touch-action:manipulation}
+@media (hover:hover) and (pointer:fine){.playbtn:hover{transform:scale(1.06);background:#FFD06A}}
+.playbtn:active{transform:scale(.94)}
+.playbtn svg{width:28px;height:28px}
+/* anel de "tocando": mora num pseudo-elemento e só anima transform/opacity. O botão em si nunca troca de animação
+   (antes, ao pausar, a entrada fadeUp recomeçava com atraso de .75s e o botão sumia). */
+.playbtn{position:relative;isolation:isolate}
+.playbtn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:inherit;opacity:0;pointer-events:none}
+.is-playing .playbtn::after{animation:ring 1.66s ease-out infinite}
+@keyframes ring{0%{opacity:.42;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.54)}}
+
+/* cabeçalho sensível à ALTURA: na primeira dobra o botão de tocar tem de caber inteiro acima do dock (mini + abas = 131px).
+   Quem cede é a capa (100svh menos tudo o que não é capa); telas baixas apertam os respiros; celular deitado vira duas colunas.
+   O rótulo da capa é medido em cqi para encolher junto com ela. */
+.pl__cover{container-type:inline-size;width:clamp(120px,min(68%,300px),calc(100svh - 500px))}
+.pl__label small{font-size:max(9px,4cqi)}
+.pl__label b{font-size:12cqi}
+@container (max-width:172px){.pl__label small{display:none}}
+@media (max-height:740px){
+  .app>.pl{padding-top:20px}
+  .pl__cover{margin-top:20px;width:clamp(120px,min(68%,300px),calc(100svh - 470px))}
+  .pl__title{margin-top:20px}
+  .pl__actions{margin-top:14px}
+}
+@media (max-height:600px){
+  .app>.pl{padding-top:14px}
+  .pl__cover{margin-top:14px;width:clamp(120px,min(68%,300px),calc(100svh - 430px))}
+  .pl__title{margin-top:14px;font-size:min(27px,7.6vw)}
+  .pl__sub{font-size:14.5px;margin-top:6px}
+  .pl__for{margin-top:12px}
+  .pl__meta,.pl__together{margin-top:6px}
+  .pl__actions{margin-top:12px}
+}
+/* telas mais estreitas que 320 (capa de dobrável, 280x653): título e subtítulo quebram uma linha a mais, a capa cede o equivalente */
+@media (max-width:319px) and (max-height:740px){.pl__cover{width:clamp(96px,min(68%,300px),calc(100svh - 556px))}}
+@media (max-height:500px) and (min-width:560px){
+  .app>.pl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;align-items:start;padding-top:14px}
+  /* a capa fica logo abaixo do botão de voltar (que termina em y=53): 46px de margem dão 7px de respiro entre os dois;
+     a largura perde os mesmos 6px para o resto do cabeçalho não descer */
+  .pl__cover{grid-row:1/span 3;margin:46px 0 0;width:126px;width:clamp(100px,calc(100svh - 262px),150px)}
+  .pl__title,.pl__sub,.pl__for{grid-column:2}
+  .pl__title{margin-top:4px;font-size:27px}
+  .pl__sub{margin-top:6px}
+  .pl__for{margin-top:10px}
+  .pl__meta,.pl__together,.pl__actions{grid-column:1/-1}
+  .pl__actions{margin-top:8px}
+}
+
+/* tracks */
+.tracks{padding:10px 8px 0}
+.tr{width:100%;display:grid;grid-template-columns:56px 1fr 28px;gap:14px;align-items:center;padding:8px 12px;border-radius:8px;text-align:left;transition:background-color .2s,transform .16s var(--ease);touch-action:manipulation}
+@media (hover:hover) and (pointer:fine){.tr:hover{background:rgba(255,255,255,.07)}}
+.tr:active{background:rgba(255,255,255,.12);transform:scale(.985)}
+.tr>img,.tr__thumb{transition:transform .35s var(--ease),box-shadow .35s}
+@media (hover:hover) and (pointer:fine){.tr:hover>img,.tr:hover .tr__thumb{transform:scale(1.06) rotate(-2deg);box-shadow:0 8px 18px rgba(0,0,0,.45)}}
+.tr>img,.tr__thumb{width:56px;height:56px;object-fit:cover;border-radius:4px}
+.tr__thumb{display:grid;place-items:center}
+.tr__thumb--club{background:#2A1245}
+.tr__thumb--club svg{width:44px;height:44px}
+.tr__thumb--retro{background:var(--rose);align-items:end;justify-items:start;padding:5px}
+.tr__thumb--retro b{font:400 19px/1 var(--f-poster);color:var(--ink);letter-spacing:.01em}
+.tr__t{min-width:0;line-height:1.3}
+.tr__t b{display:flex;align-items:center;gap:8px;font:600 16.5px/1.3 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr__t small{display:block;font-size:14px;color:var(--tx-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr>svg{color:var(--tx-2);width:22px;height:22px}
+.eq{display:none;align-items:flex-end;gap:2px;height:13px}
+.eq i{width:3px;height:100%;background:var(--ac);border-radius:1px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.is-playing .tr--song b{color:var(--ac)}
+.is-playing .tr--song .eq{display:flex}
+.tracks li{opacity:0;animation:rowIn .6s var(--ease) forwards}
+.tracks li:nth-child(1){animation-delay:.74s}.tracks li:nth-child(2){animation-delay:.8s}.tracks li:nth-child(3){animation-delay:.86s}.tracks li:nth-child(4){animation-delay:.92s}.tracks li:nth-child(5){animation-delay:.98s}
+@keyframes rowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+
+.plfoot{padding:22px 20px 0;font-size:14px;color:var(--tx-2)}
+.plfoot>b{display:block;color:#fff;font-size:15.5px;margin-bottom:6px}
+.plfoot__book{display:grid;grid-template-columns:64px 1fr 24px;gap:14px;align-items:center;margin-top:24px;padding:10px;border-radius:12px;background:var(--bg-2);color:#fff;transition:background-color .2s,transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.plfoot__book:hover{background:var(--bg-3);transform:translateY(-2px)}}
+.plfoot__book:active{background:var(--bg-3);transform:scale(.98)}
+.plfoot__book img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.plfoot__book small{display:block;color:var(--tx-2);font-size:12.5px}
+.plfoot__book b{font:700 16px/1.25 var(--f-display)}
+.plfoot__make{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;color:var(--tx-3);font-size:13px}
+.plfoot__make svg{width:18px;height:18px;color:var(--rose)}
+@media (hover:hover) and (pointer:fine){.plfoot__make:hover{color:#fff}}
+
+/* dock */
+/* base OPACA: o conteúdo da página some num véu de 16px acima do mini player e nunca aparece por trás das abas
+   (antes o degradê parava em 92% e ícones, textos e o botão dourado vazavam atrás dos rótulos) */
+.dock{position:fixed;z-index:20;left:50%;bottom:0;width:min(100%,var(--col));translate:-50% 0;padding:16px 8px 0;background:linear-gradient(180deg,rgba(6,6,6,0) 0,rgba(6,6,6,.78) 16px,#060606 54px);pointer-events:none;transition:transform .5s var(--sheet)}
+body.has-sheet .dock{transform:translateY(105%)}
+.dock{animation:dockIn .8s var(--ease) 1s backwards}
+@keyframes dockIn{from{transform:translateY(100%)}}
+.dock>*{pointer-events:auto}
+.mini{position:relative;display:flex;align-items:center;gap:6px;height:58px;padding:0 10px 0 8px;border-radius:10px;background:#6B0F2A;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
+.mini__open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;height:100%}
+.mini__open img{width:42px;height:42px;border-radius:6px;object-fit:cover}
+.mini__open span{min-width:0;line-height:1.25}
+.mini__open b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini__open small{display:block;font-size:13px;color:#E3BFC9}
+.mini__btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:transform .2s var(--ease)}
+.mini__btn:active{transform:scale(.88)}
+.mini__btn svg{width:26px;height:26px}
+.mini__bar{position:absolute;left:8px;right:8px;bottom:0;height:2px;background:rgba(255,255,255,.2);border-radius:2px}
+.mini__bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.tabs>*{display:grid;justify-items:center;gap:4px;font:600 11.5px/1 var(--f-ui);color:var(--tx-2);padding:6px 0;transition:color .2s}
+.tabs .is-on{color:#fff}
+@media (hover:hover) and (pointer:fine){.tabs>*:hover{color:#fff}}
+.tabs svg{transition:transform .2s var(--ease)}
+.tabs>*:active svg{transform:scale(.88)}
+.tabs svg{width:26px;height:26px}
+/* celular deitado: mini player e abas dividem UMA linha (abas só com ícone), para sobrar altura para o conteúdo */
+@media (max-height:500px) and (min-width:560px){
+  .dock{display:flex;align-items:center;gap:2px;padding:16px 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,6,6,0) 0,rgba(6,6,6,.78) 16px,#060606 50px)}
+  .mini{flex:1;min-width:0}
+  .tabs{display:flex;padding:0}
+  .tabs>*{width:50px;height:58px;padding:0;place-content:center;font-size:0}
+  .app{padding-bottom:104px}
+}
+
+/* sheets */
+.sheet{position:fixed;z-index:30;left:50%;top:0;width:min(100%,var(--col));height:100dvh;translate:-50% 0;transform:translateY(103%);visibility:hidden;transition:transform .55s var(--sheet),visibility 0s .55s;overflow:hidden}
+.sheet.is-open{transform:none;visibility:visible;transition:transform .55s var(--sheet)}
+.np{background:var(--bg)}
+.np__scroll,.club__scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:40px}
+.np__scroll::-webkit-scrollbar,.club__scroll::-webkit-scrollbar{display:none}
+.np__scroll{position:relative;z-index:0;background:var(--bg)}
+/* faixa vinho ACIMA do conteúdo: só aparece no "elástico" do iOS ao puxar no topo (senão surgiria o fundo escuro do contêiner) */
+.np__scroll::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:60vh;background:#A3143E;pointer-events:none}
+/* o degradê vinho mora no .np__bg (rola junto com o conteúdo); no contêiner de rolagem ele ficava preso à viewport e abria uma emenda */
+.np__bg{position:absolute;z-index:-1;left:0;right:0;top:0;height:820px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#A3143E 0,#7A0F2E 420px,var(--bg) 780px)}
+.np__bg img{position:absolute;left:-15%;top:-10%;width:130%;height:110%;object-fit:cover;filter:blur(46px) saturate(1.5) brightness(.8);opacity:0}
+.np__bg img.is-on{opacity:.8}
+.np__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(122,15,46,.45),rgba(122,15,46,.1) 35%,rgba(18,18,18,.6) 70%,var(--bg))}
+.np__top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(120,14,44,.5);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}
+.np__top p{text-align:center;line-height:1.25}
+.np__top small{display:block;font:700 11px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#F2D3DA}
+.np__top b{font-size:14px}
+.np__top .ib{color:#fff}
+.np__art{position:relative;margin:18px 20px 0;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#3a0a1a;transition:transform .6s var(--ease)}
+/* a troca de foto é um carrossel feito no JS (translate + opacity, WAAPI); aqui só o Ken Burns. touch-action:pan-y deixa a
+   rolagem vertical com o navegador e o arrasto horizontal (trocar foto) com o JS */
+.np__art{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.np__art img{-webkit-user-drag:none}
+.np__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:transform 6s linear}
+.np__art img.is-on{opacity:1;transform:scale(1)}
+body:not(.is-playing) .np__art{transform:scale(.94)}
+.np__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 20px 0}
+.np__head b{display:block;font:800 23px/1.2 var(--f-display);letter-spacing:-.02em}
+.np__head small{color:#EBCFD6;font-size:15.5px}
+.np__like{position:relative;width:36px;height:36px;display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease)}
+.np__like[aria-pressed="true"] .on{color:var(--ac);animation:likeIn .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes likeIn{0%{transform:scale(.3)}}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--ac));transform:rotate(var(--a)) translateY(0) scale(1);animation:burst .65s var(--ease) forwards}
+@keyframes burst{to{transform:rotate(var(--a)) translateY(-30px) scale(0)}}
+.np__pop{position:absolute;z-index:3;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
+.np__pop.is-on{animation:pop 1s var(--ease)}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.18)}32%{transform:scale(.94)}46%{transform:scale(1.02)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-12%)}}
+.flyer{position:fixed;z-index:70;object-fit:cover;margin:0;max-width:none;pointer-events:none;border-radius:10px;transform-origin:0 0;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+/* capa voando: mosaico + coração + rótulo clonados (o rótulo é medido em cqi, por isso o clone também é um contêiner) e a
+   foto do player acendendo por cima */
+.flyer--cover{overflow:hidden;container-type:inline-size;background:#3a0a1a}
+.flyer--cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72))}
+.flyer__to{position:absolute;z-index:2;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.is-flying{opacity:0!important}
+/* abertura do player em etapas: a folha (ou o fade, no modo capa) e a imagem voando primeiro; depois o cabeçalho, título +
+   curtir, barra de progresso, controles e extras, 40ms um do outro, subindo 10px. O cabeçalho é sticky, então só fade. */
+.np.is-open .np__head,.np.is-open .np__seek,.np.is-open .np__ctrl,.np.is-open .np__extra{animation:npIn .45s var(--ease) backwards}
+.np.is-open .np__top{animation:npFade .4s ease-out .1s backwards}
+.np.is-open .np__head{animation-delay:.16s}.np.is-open .np__seek{animation-delay:.2s}.np.is-open .np__ctrl{animation-delay:.24s}.np.is-open .np__extra{animation-delay:.28s}
+@keyframes npIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes npFade{from{opacity:0}}
+/* modo capa: a folha não desliza, acende; ao fechar, apaga (o par) */
+.np.is-zoom{transform:none;opacity:0;transition:opacity .3s ease,visibility 0s .3s}
+.np.is-zoom.is-open{opacity:1;transition:opacity .26s ease-out}
+.np__like:active{transform:scale(.8)}
+.np__like svg{width:28px;height:28px}
+.np__like .off,.np__like[aria-pressed="false"] .on{display:none}
+.np__like[aria-pressed="false"] .off{display:block}
+.np__seek{padding:14px 20px 0}
+.np__seek input{width:100%;display:block;-webkit-appearance:none;appearance:none;height:16px;background:transparent;cursor:pointer}
+.np__seek input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.28) var(--p,0%))}
+.np__seek input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.28) var(--p,0%))}
+.np__seek input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-4.5px;border-radius:50%;background:#fff}
+.np__seek input::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#fff}
+.np__seek p{display:flex;justify-content:space-between;font-size:12px;color:#EBCFD6;margin-top:2px;font-variant-numeric:tabular-nums}
+.np__ctrl{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 0}
+.np__play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#A3143E;transition:transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.np__play:hover{transform:scale(1.05)}}
+.np__play:active{transform:scale(.92)}
+.np__play svg{width:32px;height:32px}
+.np__extra{display:flex;justify-content:flex-end;gap:20px;padding:18px 20px 0}
+.np__extra .ib{color:#fff}
+.np__extra svg{width:24px;height:24px}
+.np__end{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--tx-3);font-size:13px;margin-top:26px}
+.np__end svg{width:14px;height:14px;color:var(--rose)}
+
+.card{position:relative;margin:18px 14px 0;border-radius:16px;overflow:hidden;opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.card.is-in{opacity:1;transform:none}
+.about{background:#2A2A2A}
+.about__photo{position:relative;aspect-ratio:1/.92}
+.about__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.about__photo::before{content:"";position:absolute;z-index:1;inset:0 0 55%;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.about__photo h2{position:absolute;z-index:2;left:18px;top:16px;font:800 18px/1 var(--f-display)}
+.about__body{padding:18px}
+.about__body h3{font:800 21px/1.2 var(--f-display)}
+.about__body>p{color:var(--tx-2);font-size:15px}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.count div{background:#333;border-radius:12px;padding:14px 6px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 6px rgba(0,0,0,.25)}
+.count b{display:block;font:800 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.count b.tick{animation:tick .45s var(--ease)}
+@keyframes tick{0%{transform:translateY(-35%);opacity:0}}
+.count span{font-size:13.5px;color:#D5CFD1}
+
+.msg{background:linear-gradient(160deg,#F0214F,#D8163F);padding:18px 18px 16px}
+.msg header{display:flex;align-items:center;justify-content:space-between}
+.msg h2{font:800 18px/1 var(--f-display)}
+.msg__exp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.22)}
+.msg__exp svg{width:16px;height:16px}
+.msg__lines{position:relative;height:196px;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.msg__lines>div{transition:transform .8s var(--ease)}
+/* versos ainda não cantados: vinho profundo SÓLIDO (3:1 a 4,3:1 sobre o vermelho). Antes era tinta a 55% de alfa, 2:1 a 2,5:1 */
+.msg__lines p,.lyr__lines p{font:800 25px/1.22 var(--f-display);letter-spacing:-.02em;color:#33060F;padding:5px 0;transition:color .5s,opacity .5s}
+.msg__lines p.is-past{color:#fff}
+.msg__lines p.is-on span,.lyr__lines p.is-on span{-webkit-box-decoration-break:slice;box-decoration-break:slice;color:transparent;background:linear-gradient(90deg,#fff 0 50%,#33060F 50% 100%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:karaoke var(--ld,5.2s) linear forwards}
+@keyframes karaoke{to{background-position:0 0}}
+body:not(.is-playing) .msg__lines p.is-on span,body:not(.is-playing) .lyr__lines p.is-on span{animation-play-state:paused}
+.msg footer{display:flex;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font:700 14.5px/1 var(--f-ui);white-space:nowrap;transition:transform .25s var(--ease),background-color .2s}
+/* os dois botões da mensagem cabem sempre numa linha: compactos, e abaixo de 350px o compartilhar vira só ícone */
+.msg footer .pill{height:40px;padding:0 15px;font-size:14px}
+@media (max-width:371px){.msg footer .pill{padding:0 12px;font-size:13px}}
+@media (max-width:349px){
+  .msg footer .pill--light{flex:1 1 auto;font-size:13.5px}
+  .msg footer .pill--ghost{flex:none;width:40px;padding:0}
+  .msg footer .pill--ghost span{display:none}
+}
+@media (hover:hover) and (pointer:fine){.pill:hover{transform:scale(1.03)}}
+.pill:active{transform:scale(.96)}
+.pill svg{width:18px;height:18px}
+.pill--light{background:#fff;color:var(--ink)}
+.pill--ghost{background:rgba(0,0,0,.22);color:#fff}
+.pill--cream{background:var(--cream);color:var(--ink)}
+.pill--gold{background:var(--ac);color:var(--ink)}
+.pill--block{display:flex;width:100%;height:52px;font-size:15.5px}
+.pill__ico{width:32px;height:32px;margin-left:-10px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#fff}
+.pill__ico svg{width:15px;height:15px}
+
+/* clube: o texto ocupa a esquerda; o crachá pende à direita e só começa ABAIXO do título, então nada se cruza.
+   Tamanhos em cqi (largura útil do card) para encolher junto nos celulares estreitos. */
+.clubcard{container-type:inline-size;background:radial-gradient(120% 90% at 100% 0,#43206B,#2A1245 60%);padding:20px 18px 18px}
+.clubcard__txt{position:relative;z-index:2}
+.clubcard small{font:800 11.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#D9C7F2}
+.clubcard__txt small{display:block;white-space:nowrap;line-height:1.2;letter-spacing:.13em;font-size:clamp(11px,4.1cqi,11.5px)}
+.clubcard p{font:700 16px/1.3 var(--f-ui);color:var(--ac);margin-top:14px}
+.clubcard__txt>p{white-space:nowrap;margin-top:12px;font-size:clamp(14px,5.6cqi,16px)}
+/* entrelinha 1.12: com 1 o acento do "Á" de INSEPARÁVEIS encostava no "O" de cima e "DOS" lia-se "DQS" */
+.clubcard h2{font:400 30px/1.12 var(--f-poster);text-transform:uppercase;color:var(--ac);margin-top:5px;letter-spacing:.005em;white-space:nowrap;font-size:clamp(24px,10.6cqi,30px)}
+.clubcard__meta{color:#fff!important;font-size:14px!important;font-size:clamp(13px,4.9cqi,14px)!important;margin-top:12px!important}
+.clubcard__badge{position:absolute;right:20px;top:0;width:50%;width:min(54%,calc(100% - 54px - 7.9*clamp(13px,4.9cqi,14px)),215px);height:260px;container-type:inline-size;transform-origin:calc(42% + 13px) -10px;animation:swing 5s ease-in-out infinite}
+.clubcard__badge .lanyard{left:42%;height:166px}
+.lanyard{position:absolute;left:38%;top:-10px;width:26px;height:150px;background:var(--ac);overflow:hidden;transform-origin:top center;border-radius:0 0 3px 3px;box-shadow:inset -4px 0 0 rgba(0,0,0,.12)}
+.lanyard i{position:absolute;inset:0;white-space:nowrap;font:800 9px/26px var(--f-ui);letter-spacing:.18em;color:#2A1245;font-style:normal;writing-mode:vertical-rl;text-orientation:sideways}
+.idcard{position:relative;background:var(--cream);color:var(--ink);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 3px #17090D}
+.idcard i{font-style:normal}
+/* o crachá inclina em torno do ponto onde a fita prende; o balanço fica no .clubcard__badge (fita + crachá como um pêndulo só) */
+.idcard--sm{position:absolute;right:0;top:142px;width:100%;display:grid;grid-template-columns:38% 1fr;gap:8px;gap:4.1cqi;padding:8px;padding:4.1cqi;transform:rotate(-3deg);transform-origin:calc(42% + 13px) 0}
+@keyframes swing{0%,100%{rotate:1.5deg}50%{rotate:-1.5deg}}
+.idcard--sm img{width:100%;aspect-ratio:.82;object-fit:cover;border-radius:5px;border:2px solid var(--ink)}
+.idcard small{display:block;font:800 7px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#6B5560}
+.idcard b{display:block;font:400 21px/1.05 var(--f-poster);text-transform:uppercase;margin-top:4px}
+.idcard p{display:flex;gap:10px;margin-top:6px;color:var(--ink)!important;font:800 11px/1.2 var(--f-ui)!important}
+.idcard p i{display:block;font:700 6.5px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#6B5560}
+.idcard em{font-style:normal}
+/* miniatura do crachá: tudo proporcional à largura dele (195px no desenho de 390) */
+.idcard--sm small{font-size:3.6cqi}
+.idcard--sm b{font-size:10.8cqi}
+.idcard--sm p{font-size:5.65cqi!important;gap:5cqi}
+.idcard--sm p i{font-size:3.35cqi}
+.clubcard .pill{position:relative;z-index:2;margin-top:108px;margin-top:clamp(88px,34cqi,112px);padding:0 14px;font-size:clamp(13.5px,5.2cqi,15.5px)}
+
+.retrocard{container-type:inline-size;background:var(--rose);color:var(--ink);padding:18px 18px 20px;min-height:540px}
+.retrocard header{display:flex;justify-content:space-between;font:800 12.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.retrocard header span{display:flex;align-items:center;gap:7px}
+.retrocard header svg{width:18px;height:18px}
+.retrocard h2{margin-top:14px;line-height:.86;text-transform:uppercase}
+/* "RETROSPECTIVA" mede 5,69em em Anton: o corpo sai da largura útil do card, então a palavra vai de margem a margem sem cortar */
+.retrocard h2 span{display:block;font:400 clamp(40px,calc((min(100vw,480px) - 64px)/5.72),74px)/.9 var(--f-poster);font-size:min(74px,calc(100cqi/5.72));color:var(--cream);letter-spacing:.005em;white-space:nowrap}
+.retrocard h2 b{display:block;font:400 clamp(120px,40vw,188px)/.84 var(--f-poster);letter-spacing:-.01em;margin-left:-4px}
+/* disco e faixa medidos pela largura do card (cqi): o disco fica ACIMA/à direita do texto (nunca atrás dele), com o rótulo
+   inteiro à vista, e a faixa cruza o disco acima do rótulo, sempre com 30px ou mais de folga até o subtítulo */
+.retrocard__vinyl{position:absolute;right:-96px;bottom:56px;width:270px;right:calc(-11.5cqi - 31px);bottom:calc(305px - 67cqi);width:calc(36cqi + 98px);aspect-ratio:1;border-radius:50%;background:#0b0b0b url(../assets/retro/vinyl.webp) center/101% no-repeat;display:grid;place-items:center;animation:spin 9s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.retrocard__vinyl img{width:33%;aspect-ratio:1;border-radius:50%;object-fit:cover;filter:saturate(0) contrast(1.1);mix-blend-mode:luminosity;border:3px solid var(--cream);background:var(--rose)}
+.retrocard__vinyl::before{content:"";position:absolute;width:33%;aspect-ratio:1;border-radius:50%;background:var(--rose)}
+.retrocard__vinyl img{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.retrocard__band{position:absolute;left:-10%;right:-10%;bottom:168px;bottom:max(calc(332px - 38.5cqi),calc(371px - 49cqi));height:38px;background:var(--ink);transform:rotate(-5deg);overflow:hidden;display:flex;align-items:center}
+.retrocard__band i{display:flex;white-space:nowrap;font:800 13px/1 var(--f-ui);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);animation:marq 16s linear infinite}
+.retrocard__band span{padding-right:14px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.retrocard p{position:absolute;left:18px;bottom:84px;font:700 16px/1.25 var(--f-ui);color:var(--cream)}
+.retrocard .pill{position:absolute;left:18px;bottom:20px}
+
+/* lyrics */
+.lyr{background:linear-gradient(160deg,#F0214F,#C8103A);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lyr header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.lyr header p{text-align:center;line-height:1.25}
+.lyr header small{display:block;font-size:13px;color:#FFD3DC}
+.lyr header .ib{color:#fff}
+.lyr__lines{min-height:0;overflow-y:auto;padding:30px 24px 55vh;padding-bottom:55svh;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask:linear-gradient(transparent,#000 12%,#000 80%,transparent)}
+.lyr__lines::-webkit-scrollbar{display:none}
+.lyr__lines p{font-size:30px;padding:8px 0;cursor:pointer;transform-origin:left center;transition:color .5s,opacity .5s,transform .6s var(--ease)}
+.lyr__lines p:not(.is-on){transform:scale(.95)}
+.lyr__lines p.is-past{color:rgba(255,255,255,.8)}
+.lyr footer{display:flex;align-items:center;gap:16px;padding:14px 24px max(24px,env(safe-area-inset-bottom))}
+.lyr__play{width:54px;height:54px;border-radius:50%;background:#fff;color:#C8103A;display:grid;place-items:center;flex:none}
+/* só a barra (#lyrBar, filha direta): "footer span" pegava também o .ico do botão, que ficava com 4px de altura e o ícone caía 10px */
+.lyr footer>span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+.lyr footer>span i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
+
+/* club */
+.club{background:#1B0B2E}
+.club__scroll{background:radial-gradient(100% 420px at 50% 0,#4B257A,#1B0B2E);padding:0 18px 48px}
+/* cabeçalho do clube: parado é transparente (o cordão pende do topo da folha); ao rolar, um fundo OPACO da cor do topo da
+   folha entra por baixo do título e termina num esfumado. Antes o fundo ia de 60% a 0% e o título branco ficava sobre o
+   cartão creme e o título dourado (1,7:1 a 2,3:1). O fundo mora no ::before, então só a opacidade dele anima. */
+.club__scroll>header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;margin:0 -18px}
+.club__scroll>header::before{content:"";position:absolute;z-index:-1;inset:0 0 -18px;background:radial-gradient(100% 420px at 50% 0,#4B257A,#1B0B2E);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent);opacity:0;transition:opacity .28s ease;pointer-events:none}
+.club__scroll.is-scrolled>header::before{opacity:1}
+.club__scroll>header .ib{color:#fff}
+.club__hero{position:relative;height:378px}
+/* fita + crachá num pêndulo só (.hang), preso no topo da fita. A queda espera a folha quase assentar (.26s) e cai acelerando;
+   quando a fita estica, dá um tranco para cima e balança amortecido em torno do ponto de fixação. Antes o crachá caía
+   escondido atrás da folha subindo e girava no próprio centro com a fita parada. A perspectiva do giro 3D do crachá mora aqui. */
+.hang{position:absolute;inset:0;perspective:900px;transform-origin:50% 0}
+.club.is-open .hang{animation:hangDrop .6s .26s both,hangSwing 1.7s .26s both}
+@keyframes hangDrop{
+  0%{translate:0 -102%;animation-timing-function:cubic-bezier(.45,0,.85,.55)}
+  58%{translate:0 0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  78%{translate:0 -10px;animation-timing-function:cubic-bezier(.5,0,.6,1)}
+  100%{translate:0 0}}
+@keyframes hangSwing{
+  0%,20%{rotate:-9deg;animation-timing-function:cubic-bezier(.3,0,.55,1)}
+  37%{rotate:6.5deg;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  53%{rotate:-3.6deg;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  68%{rotate:1.9deg;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  83%{rotate:-.8deg;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  100%{rotate:0deg}}
+.lanyard--big{left:50%;top:-6px;width:34px;height:90px;margin-left:-17px}
+.lanyard--big i{font-size:10px;line-height:34px}
+/* carteirinha grande: um pouco mais larga em telas estreitas (94%), foto em 35% e respiros menores, para que
+   'Inseparáveis' + 'Para sempre' caibam sem cortar na borda direita (a 320px o texto era decepado pelo overflow:hidden) */
+.idcard--big{position:absolute;left:50%;top:74px;width:min(320px,94%);margin-left:calc(min(320px,94%) / -2);container-type:inline-size;padding:26px 16px 14px;transform-style:preserve-3d;transition:transform .25s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));overflow:hidden}
+.idcard__hole{position:absolute;left:50%;top:8px;width:44px;height:9px;margin-left:-22px;border-radius:9px;background:#1B0B2E}
+.idcard--big header{position:static;display:flex;justify-content:space-between;align-items:center;padding:0;margin:0}
+.idcard--big header small{font-size:9px}
+.idcard--big header svg{width:22px;height:22px;color:var(--rose)}
+.idcard__row{display:grid;grid-template-columns:35% minmax(0,1fr);gap:12px;margin-top:10px}
+.idcard__row img{width:100%;aspect-ratio:.8;object-fit:cover;border-radius:6px;border:2.5px solid var(--ink)}
+.idcard--big b{font-size:32px}
+.idcard--big p{font-size:13px!important;gap:12px;margin-top:10px}
+.idcard--big p i{font-size:7.5px}
+@container (max-width:300px){.idcard--big b{font-size:28px}.idcard--big p{font-size:12px!important;gap:9px}.idcard__row{gap:10px}}
+/* cartão de 267px (tela de 320): foto 33% e 11.5px para 'Inseparáveis' + 'Para sempre' ficarem numa linha só */
+@container (max-width:280px){.idcard__row{grid-template-columns:33% minmax(0,1fr);gap:9px}.idcard--big p{font-size:11.5px!important;gap:8px}}
+.idcard--big footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1.5px dashed #C9B4A6;font:800 9px/1 var(--f-ui);letter-spacing:.14em;color:#6B5560}
+.idcard__code{width:46%;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px,var(--ink) 3px 6px,transparent 6px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+.idcard__shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,120,200,.28) 42%,rgba(120,220,255,.28) 50%,rgba(255,240,150,.28) 58%,transparent 70%);background-size:250% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:hard-light;transition:background-position .25s ease-out}
+.club__h{font:400 34px/1 var(--f-poster);text-transform:uppercase;color:var(--ac);letter-spacing:.01em}
+.club__p{color:#CDBDE3;font-size:15px;margin-top:8px;max-width:36ch}
+/* selos: minmax(0,1fr) impede que o quadrado (aspect-ratio 1 + conteúdo de 94px) estoure a grade — a 320px a
+   terceira coluna encostava na borda direita da tela. Abaixo de 346px o selo e os respiros encolhem para o quadrado caber. */
+.marcos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 24px}
+.marcos li{position:relative;aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.07);display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:8px;opacity:0;transform:scale(.8)}
+.club.is-open .marcos li{animation:stampIn .6s var(--ease) forwards;animation-delay:calc(.85s + var(--i) * 60ms)}
+@keyframes stampIn{to{opacity:1;transform:none}}
+.marcos .seal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:400 20px/1 var(--f-poster);color:var(--ink);background:var(--c,var(--ac));box-shadow:0 0 0 3px #1B0B2E,0 0 0 5px var(--c,var(--ac));rotate:var(--r,-6deg)}
+.marcos small{font:700 11.5px/1.2 var(--f-ui);color:#E6DAF5}
+.marcos .is-locked .seal{background:transparent;color:#7D6A9A;box-shadow:0 0 0 2px #1B0B2E,0 0 0 3.5px #4F3A72;border:1.5px dashed #4F3A72}
+.marcos .is-locked small{color:#7D6A9A}
+.marcos .seal svg{width:20px;height:20px}
+@media (max-width:345px){.marcos{gap:8px}.marcos li{padding:6px;gap:5px;min-width:0}.marcos .seal{width:48px;height:48px;font-size:17px}.marcos .seal svg{width:18px;height:18px}.club__hero{height:364px}}
+
+.toast{position:fixed;z-index:90;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));translate:-50% 14px;scale:.96;max-width:calc(min(100vw,var(--col)) - 32px);overflow:hidden;text-overflow:ellipsis;background:#fff;color:var(--ink);font:700 14px/1.2 var(--f-ui);padding:12px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s ease,translate .32s var(--ease),scale .32s var(--ease);white-space:nowrap}
+.toast.is-on{opacity:1;translate:-50% 0;scale:1}
+/* folha aberta (ou tela baixa): o aviso desce do topo, logo abaixo do cabeçalho, nunca sobre os controles. Classe posta pelo JS. */
+.toast--top{bottom:auto;top:calc(68px + env(safe-area-inset-top));translate:-50% -14px}
+
+/* resposta ao mouse: vários controles já eram brancos e o :hover só trocava a cor para branco, ou seja, nada mudava.
+   Agora todo botão de ícone ganha um disco de luz, e o que não tinha estado nenhum (mini player, expandir, curtir) passa a ter.
+   Só vale para mouse: no toque o :hover gruda depois do tap. O toque fica com o :active. */
+.mini{transition:background-color .25s ease}
+.mini__btn{transition:transform .2s var(--ease),background-color .2s ease}
+.mini__open img{transition:transform .35s var(--ease)}
+.msg__exp,.lyr__play{transition:transform .25s var(--ease),background-color .2s ease}
+.msg__exp:active{transform:scale(.9)}
+.lyr__play:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){
+  button.ib:hover{background:rgba(255,255,255,.12)}
+  .ib--ac.is-on:hover{color:#FFD88A}
+  .ib--lg:hover{transform:scale(1.06)}
+  .mini:hover{background:#7C1332}
+  .mini__btn:hover{background:rgba(255,255,255,.14)}
+  .mini__open:hover img{transform:scale(1.06)}
+  .msg__exp:hover{background:rgba(0,0,0,.4);transform:scale(1.08)}
+  .np__like:hover{transform:scale(1.12)}
+  .lyr__play:hover{transform:scale(1.05)}
+  .lyr__lines p:not(.is-on):hover{transform:scale(.97)}
+  .ib:active,.ib--lg:active,.msg__exp:active{transform:scale(.9)}
+  .np__like:active{transform:scale(.8)}
+  .lyr__play:active{transform:scale(.92)}
+}
+
+@media (min-width:700px){
+  .app{margin-top:0}
+  .sheet,.dock{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){
+  /* the stories player (.lcs) has its own reduced-motion handling (k-reduced); a global 0.01ms transition there
+     turns every synchronous measure into the old value (s05 fitted its title at the wrong width) */
+  :where(:not(.lcs,.lcs *)),:where(:not(.lcs,.lcs *))::before,:where(:not(.lcs,.lcs *))::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .tracks li,.card,.marcos li{opacity:1;transform:none}
+  body.has-sheet .app{transform:none}
+  /* a duração some, mas o atraso ficava: título, faixas, dock e selos esperavam até 1s invisíveis */
+  .pl__cover,.pl__title span,.pl__sub,.pl__for,.pl__meta,.pl__together,.pl__actions,.stick .playbtn,.tracks li,.dock,.np.is-open .np__top,.np.is-open .np__head,.np.is-open .np__seek,.np.is-open .np__ctrl,.np.is-open .np__extra,.club.is-open .hang,.club.is-open .marcos li{animation-delay:0s!important}
+}
+
+/* =====================================================================
+   한국판 (Korean edition) — 한지 페이지 · 자주 머리 · 처마 곡선 · 단청 띠 · 오방색 카드
+   같은 선택자를 다시 쓰는 덮어쓰기 블록 (위의 레이아웃 계산은 그대로 둔다)
+   ===================================================================== */
+:root{
+  --hj:#F5EDDD;--hj-2:#EDE2CC;--hj-3:#E2D3B6;--meok:#1B1714;--meok-2:#5E5248;--meok-3:#8C7E70;
+  --dahong:#C8283A;--chija:#F2BE3C;--jjok:#23439A;--jade:#3E8E7E;--jaju:#7D1F3C;
+  --hb-hanji:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .5 -.05'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 1.6 -.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.55'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.6' transform='rotate(18 130 130)'/%3E%3C/svg%3E");
+  --hb-dancheong:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Crect width='48' height='28' fill='%232F7D6D'/%3E%3Crect width='48' height='3' fill='%23C8283A'/%3E%3Crect y='25' width='48' height='3' fill='%23C8283A'/%3E%3Crect y='3' width='48' height='1.3' fill='%23F7F0E1'/%3E%3Crect y='23.7' width='48' height='1.3' fill='%23F7F0E1'/%3E%3Cpath d='M0 8l6 6-6 6zM48 8l-6 6 6 6z' fill='%2323439A' stroke='%23F7F0E1' stroke-width='.8'/%3E%3Cg fill='%23F2BE3C' stroke='%23F7F0E1' stroke-width='.8'%3E%3Cellipse cx='24' cy='14' rx='3.6' ry='7.2'/%3E%3Cellipse cx='24' cy='14' rx='7.2' ry='3.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='14' r='3' fill='%23C8283A' stroke='%23F7F0E1' stroke-width='.7'/%3E%3Ccircle cx='24' cy='14' r='1.1' fill='%23F7F0E1'/%3E%3Ccircle cx='12' cy='14' r='1.6' fill='%23F08CAB'/%3E%3Ccircle cx='36' cy='14' r='1.6' fill='%23F08CAB'/%3E%3C/svg%3E");
+  --hb-saekdong:linear-gradient(90deg,#C8283A 0 14.3%,#F2BE3C 0 28.6%,#3E8E7E 0 42.9%,#23439A 0 57.1%,#F08CAB 0 71.4%,#F5EDDD 0 85.7%,#7D1F3C 0 100%);
+}
+html,body{background:#140F0D}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.ambient{background:#140F0D}
+.ambient::after{background:
+  linear-gradient(90deg,transparent calc(50% - var(--col)/2 - 1px),rgba(242,190,60,.16) calc(50% - var(--col)/2 - 1px),rgba(242,190,60,.16) calc(50% - var(--col)/2),transparent calc(50% - var(--col)/2),transparent calc(50% + var(--col)/2),rgba(242,190,60,.16) calc(50% + var(--col)/2),rgba(242,190,60,.16) calc(50% + var(--col)/2 + 1px),transparent calc(50% + var(--col)/2 + 1px)),
+  linear-gradient(180deg,rgba(20,15,13,0) 30%,rgba(20,15,13,.6) 70%,rgba(20,15,13,.92) 100%),
+  radial-gradient(90% 75% at 50% 0,rgba(125,31,60,.86),rgba(94,22,48,.82) 45%,rgba(35,16,20,.9) 100%)}
+.app{background:var(--hb-hanji) 0 0/260px 260px,var(--hj);background-blend-mode:multiply;color:var(--meok)}
+.app :focus-visible{outline-color:var(--dahong)}
+.app>.pl :focus-visible{outline-color:var(--chija)}
+
+/* 상단 바 */
+.topbar::before{background:linear-gradient(180deg,#6A1A33,#4E1428)}
+.topbar__t{font:800 17px/1.2 var(--f-ui);letter-spacing:-.01em}
+
+/* 머리: 자주 → 먹, 끝은 한옥 처마 곡선 + 단청 선으로 한지에 내려앉는다 */
+.app>.pl{color:var(--tx);background:
+  radial-gradient(110% 55% at 50% 0,rgba(200,40,58,.5),transparent 72%),
+  linear-gradient(180deg,#7D1F3C 0,#621832 36%,#3E1323 70%,#2A1018 100%)}
+.app>.pl::after{content:"";position:absolute;z-index:0;left:0;right:0;top:calc(100% - 1px);height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C330 40 70 40 0 14z' fill='%232A1018'/%3E%3Cpath d='M0 4C70 30 330 30 400 4' fill='none' stroke='%233E8E7E' stroke-width='2'/%3E%3Cpath d='M0 9C70 35 330 35 400 9' fill='none' stroke='%23F2BE3C' stroke-width='1.4'/%3E%3Cpath d='M0 14C70 40 330 40 400 14' fill='none' stroke='%23C8283A' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+.pl__petals{position:absolute;z-index:-2;inset:0 0 40px;overflow:hidden;pointer-events:none}
+.pl__petals i{position:absolute;top:-24px;left:var(--x);width:11px;height:13px;border-radius:80% 0 80% 0;background:var(--pc,#F7C9D3);opacity:0;animation:petal var(--t,15s) linear var(--dl,0s) infinite}
+.pl__petals i:nth-child(1){--x:8%;--t:16s;--dl:-2s;--dx:40px}
+.pl__petals i:nth-child(2){--x:24%;--t:19s;--dl:-9s;--dx:-30px;--pc:#F5EDDD;width:8px;height:10px}
+.pl__petals i:nth-child(3){--x:47%;--t:17s;--dl:-5s;--dx:50px;--pc:#F08CAB}
+.pl__petals i:nth-child(4){--x:66%;--t:21s;--dl:-13s;--dx:-45px;width:9px;height:11px}
+.pl__petals i:nth-child(5){--x:84%;--t:18s;--dl:-1s;--dx:-25px;--pc:#F2BE3C;width:7px;height:9px}
+.pl__petals i:nth-child(6){--x:93%;--t:23s;--dl:-16s;--dx:-60px;--pc:#F5EDDD}
+@keyframes petal{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}8%{opacity:.75}85%{opacity:.55}100%{transform:translate3d(var(--dx),760px,0) rotate(400deg);opacity:0}}
+.pl__cover{box-shadow:0 18px 50px rgba(20,6,10,.55);outline:1px solid rgba(242,190,60,.55);outline-offset:7px}
+.pl__heart{width:15%;height:15%;color:#F7C9D3;--mg-in:#C8283A;--mg-dot:#F2BE3C;animation:bloom 7s ease-in-out infinite}
+@keyframes bloom{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(36deg) scale(1.08)}}
+.pl__label small{font-weight:700;letter-spacing:.08em}
+.pl__label b{font-family:var(--f-myeong);font-weight:800;letter-spacing:-.01em}
+.pl__title{font:800 clamp(25px,7.2vw,32px)/1.3 var(--f-myeong);letter-spacing:-.02em}
+.pl__title em{color:var(--chija)}
+.pl__sub{color:#E9D2CB;font-size:15px;line-height:1.6}
+.pl__for b{font-weight:700}
+.pl__avatars img{border-color:#4A1626}
+.pl__meta{color:#D9C0B8}
+.pl__together{flex-wrap:wrap;row-gap:4px}
+.pl__together b{font:inherit;font-variant-numeric:tabular-nums}
+.pl__together .pl__dot{font-style:normal;opacity:.55}
+.pl__together svg{color:var(--chija)}
+.playbtn{background:var(--chija);color:var(--meok);box-shadow:0 8px 22px rgba(242,190,60,.28)}
+@media (hover:hover) and (pointer:fine){.playbtn:hover{background:#FFD066}}
+.stick.is-stuck .playbtn{box-shadow:0 6px 16px rgba(60,20,20,.35)}
+/* 첫 화면에 재생 버튼이 독 위로 다 보이도록: 명조 제목 3줄 + 처마 여백만큼 표지가 양보한다 */
+.pl__cover{width:clamp(120px,min(64%,290px),calc(100svh - 560px))}
+@media (max-height:740px){.pl__cover{width:clamp(120px,min(64%,290px),calc(100svh - 520px))}}
+@media (max-height:600px){.pl__cover{width:clamp(110px,min(64%,290px),calc(100svh - 470px))}.pl__title{font-size:min(25px,7vw)}}
+
+/* 트랙 (한지 위) */
+.tracks{padding:44px 8px 0}
+@media (hover:hover) and (pointer:fine){.tr:hover{background:rgba(27,23,20,.05)}}
+.tr:active{background:rgba(27,23,20,.09)}
+.tr>img,.tr__thumb{border-radius:6px;box-shadow:0 2px 8px rgba(70,40,20,.18)}
+@media (hover:hover) and (pointer:fine){.tr:hover>img,.tr:hover .tr__thumb{box-shadow:0 8px 18px rgba(70,40,20,.28)}}
+.tr__t b{font:700 16px/1.35 var(--f-ui);color:var(--meok)}
+.tr__t small{font-size:13.5px;color:var(--meok-2)}
+.tr>svg{color:var(--meok-3)}
+.eq i{background:var(--dahong)}
+.is-playing .tr--song b{color:var(--dahong)}
+.tr__thumb--club{background:var(--jjok);color:var(--chija)}
+.tr__thumb--club svg{width:40px;height:40px}
+.tr__thumb--retro{position:relative;overflow:hidden;background:var(--jaju)}
+.tr__thumb--retro::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--hb-saekdong)}
+.tr__thumb--retro b{font:800 19px/1 var(--f-num);font-stretch:70%;color:var(--chija);letter-spacing:0}
+
+/* 발문 + 책 */
+.plfoot{color:var(--meok-2);padding-top:26px}
+.plfoot__band{position:relative;display:block;height:12px;margin:0 -20px 24px;overflow:hidden;background:var(--hb-dancheong) 0 50%/auto 100% repeat-x}
+.plfoot__band i{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,250,235,.75) 50%,transparent);transform:translateX(-110%);animation:hbShine 5.5s cubic-bezier(.45,0,.25,1) 1.8s infinite}
+.plfoot>b{color:var(--meok);font:800 16px/1.3 var(--f-myeong)}
+.plfoot__book{background:var(--hj-2);color:var(--meok);box-shadow:inset 0 0 0 1px rgba(27,23,20,.08)}
+@media (hover:hover) and (pointer:fine){.plfoot__book:hover{background:var(--hj-3)}}
+.plfoot__book:active{background:var(--hj-3)}
+.plfoot__book small{color:var(--meok-2)}
+.plfoot__book b{font:800 17px/1.3 var(--f-myeong)}
+.plfoot__book>svg{color:var(--dahong)}
+.plfoot__make{color:var(--meok-3)}
+.plfoot__make svg{color:var(--dahong)}
+@media (hover:hover) and (pointer:fine){.plfoot__make:hover{color:var(--meok)}}
+
+/* 독 */
+.dock{background:linear-gradient(180deg,rgba(243,234,216,0) 0,rgba(243,234,216,.88) 16px,#F3EAD8 54px)}
+.mini{background:linear-gradient(100deg,#7D1F3C,#651830);color:var(--tx);box-shadow:0 10px 26px rgba(70,20,30,.32)}
+.mini__open small{color:#E9C6CD}
+.mini__bar i{background:var(--chija)}
+.tabs>*{color:var(--meok-3);font-weight:700}
+.tabs .is-on{color:var(--dahong)}
+@media (hover:hover) and (pointer:fine){.tabs>*:hover{color:var(--meok)}.mini:hover{background:linear-gradient(100deg,#8A2445,#6E1A35)}}
+@media (max-height:500px) and (min-width:560px){.dock{background:linear-gradient(180deg,rgba(243,234,216,0) 0,rgba(243,234,216,.88) 16px,#F3EAD8 50px)}}
+
+/* 지금 재생 중 (먹 밤) */
+.np__scroll::before{background:#6A1A33}
+.np__bg{background:linear-gradient(180deg,#7D1F3C 0,#561530 420px,var(--bg) 780px)}
+.np__bg::after{background:linear-gradient(180deg,rgba(125,31,60,.45),rgba(125,31,60,.1) 35%,rgba(26,19,17,.6) 70%,var(--bg))}
+.np__top{background:rgba(94,22,48,.55)}
+.np__top small{letter-spacing:.06em;color:#F1D6CF}
+.np__art{background:#3A1420}
+.np__head b{font:800 24px/1.25 var(--f-myeong);letter-spacing:-.01em}
+.np__head small{color:#EBD3CB}
+.np__seek input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--hj) var(--p,0%),rgba(245,237,221,.25) var(--p,0%))}
+.np__seek input::-moz-range-track{background:linear-gradient(90deg,var(--hj) var(--p,0%),rgba(245,237,221,.25) var(--p,0%))}
+.np__seek input::-webkit-slider-thumb{background:var(--chija)}
+.np__seek input::-moz-range-thumb{background:var(--chija)}
+.np__seek p{color:#E5CEC6}
+.np__play{background:var(--hj);color:var(--dahong)}
+.np__end svg{color:var(--dahong)}
+
+/* 우리 이야기: 한지 카드 */
+.about{background:var(--hb-hanji) 0 0/260px 260px,var(--hj);background-blend-mode:multiply;color:var(--meok)}
+.about__photo h2{color:#FBF6EC;font:800 18px/1 var(--f-ui)}
+.about__dday{position:absolute;z-index:2;right:16px;top:13px;padding:6px 11px;border-radius:999px;background:var(--dahong);color:var(--hj);font:800 14px/1 var(--f-num);font-stretch:85%;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.about__body h3{font:800 23px/1.25 var(--f-myeong)}
+.about__body h3 i{font-style:normal;color:var(--dahong)}
+.about__body>p{color:var(--meok-2);font-size:14px;line-height:1.55;margin-top:4px}
+.count div{position:relative;overflow:hidden;background:#FBF6EC;box-shadow:inset 0 0 0 1px rgba(27,23,20,.07),0 2px 6px rgba(70,40,20,.08)}
+.count div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.count div:nth-child(1){--c:#C8283A}.count div:nth-child(2){--c:#F2BE3C}.count div:nth-child(3){--c:#3E8E7E}
+.count div:nth-child(4){--c:#23439A}.count div:nth-child(5){--c:#7D1F3C}.count div:nth-child(6){--c:#F08CAB}
+.count b{font:800 27px/1.1 var(--f-num);font-stretch:85%;color:var(--meok)}
+.count span{color:var(--meok-2);font-size:13px}
+/* 구매자 선물이 1년(또는 한 달)이 안 됐을 때: "0년"/"0개월" 칸을 숨기고 남은 5칸(2+3) / 4칸(2+2)으로 */
+.count--5{grid-template-columns:repeat(6,1fr)}.count--5 div{grid-column:span 2}.count--5 div:nth-child(2),.count--5 div:nth-child(3){grid-column:span 3}
+.count--4{grid-template-columns:repeat(2,1fr)}.count--4 div{grid-column:auto}
+.count div[hidden]{display:none}
+.about__first{margin-top:16px;padding-left:12px;border-left:2px solid var(--dahong);font:400 15px/1.65 var(--f-serif);color:var(--meok-2)}
+
+/* 특별한 메시지: 다홍 + 한지 결 + 무궁화 */
+.msg{background:var(--hb-hanji) 0 0/260px 260px,linear-gradient(160deg,#D23545,#B01F33);background-blend-mode:multiply,normal;color:var(--hj)}
+.msg::after{content:"";position:absolute;z-index:0;right:-34px;bottom:-40px;width:170px;height:170px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23F5EDDD'%3E%3Cpath id='p' d='M12 12C8.3 9.6 7.8 4.6 12 2.1c4.2 2.5 3.7 7.5 0 9.9z'/%3E%3Cuse href='%23p' transform='rotate(72 12 12)'/%3E%3Cuse href='%23p' transform='rotate(144 12 12)'/%3E%3Cuse href='%23p' transform='rotate(216 12 12)'/%3E%3Cuse href='%23p' transform='rotate(288 12 12)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.1;pointer-events:none}
+.msg>*{position:relative;z-index:1}
+.msg h2{font:800 18px/1 var(--f-ui)}
+.msg__lines{height:206px}
+.msg__lines p,.lyr__lines p{font:800 23px/1.4 var(--f-myeong);letter-spacing:-.01em;color:#3D0A12}
+.msg__lines p.is-past{color:#FBF6EC}
+.msg__lines p.is-on span,.lyr__lines p.is-on span{background-image:linear-gradient(90deg,#FBF6EC 0 50%,#3D0A12 50% 100%)}
+.pill--light{background:#FBF6EC;color:var(--meok)}
+.pill--ghost{background:rgba(40,0,8,.22)}
+.pill--cream{background:var(--hj);color:var(--meok)}
+.pill--gold{background:var(--chija);color:var(--meok)}
+.pill__ico{background:var(--dahong);color:var(--hj)}
+
+/* 찰떡 커플 클럽: 쪽빛 + 다홍 매듭끈 + 단청 회원증 */
+.clubcard{background:var(--hb-hanji) 0 0/260px 260px,radial-gradient(120% 90% at 100% 0,#3157B8,#23439A 45%,#172E6E);background-blend-mode:soft-light,normal}
+.clubcard small{letter-spacing:.06em;color:#C9D5F2;font-weight:700}
+.clubcard__txt small{letter-spacing:.06em}
+.clubcard p{color:var(--chija)}
+.clubcard h2{font:400 34px/1.14 var(--f-poster);font-size:clamp(26px,9.4cqi,34px);color:var(--chija);letter-spacing:0;text-transform:none}
+.clubcard__meta{color:var(--hj)!important}
+.lanyard{background:var(--dahong);box-shadow:inset 2px 0 0 rgba(242,190,60,.7),inset -2px 0 0 rgba(242,190,60,.7)}
+.lanyard i{font:700 9px/26px var(--f-ui);letter-spacing:.14em;color:#FBEBC4;text-orientation:upright}
+.lanyard--big i{font-size:10px;line-height:34px}
+.idcard{background:var(--hb-hanji) 0 0/260px 260px,#F7F0E1;background-blend-mode:multiply;box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 3px var(--meok)}
+.idcard::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:10px 10px 0 0;background:var(--hb-dancheong) 0 50%/auto 100% repeat-x}
+.idcard small{letter-spacing:.06em;color:#7A6A5C;font-weight:700}
+.idcard b{font:400 21px/1.15 var(--f-poster);text-transform:none;margin-top:6px}
+.idcard p i{letter-spacing:.02em;color:#7A6A5C}
+.idcard--sm b{font-size:9cqi}
+.idcard--sm small{font-size:4.2cqi}
+.idcard--sm p i{font-size:3.9cqi}
+.idcard--sm{padding-top:calc(4.1cqi + 5px)}
+.idcard--big b{font-size:26px}
+.idcard--big header small{font-size:10px}
+.idcard--big p i{font-size:9px}
+.idcard--big header svg{color:#F08CAB;--mg-in:#C8283A;--mg-dot:#F2BE3C;width:24px;height:24px}
+@container (max-width:300px){.idcard--big b{font-size:23px}}
+@container (max-width:280px){.idcard--big b{font-size:21px}}
+.idcard--big footer{letter-spacing:.1em;color:#7A6A5C;border-top-color:#CDBB9F}
+.idcard__hole{background:#1E3A86}
+
+/* 연말결산 카드: 자주 + 색동 + 치자 2026 */
+.retrocard{background:var(--hb-hanji) 0 0/260px 260px,linear-gradient(170deg,#8A2445,#7D1F3C 45%,#5E1630);background-blend-mode:soft-light,normal;color:var(--hj)}
+.retrocard::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--hb-saekdong)}
+.retrocard header{letter-spacing:.06em;color:var(--hj);font-weight:700;margin-top:4px}
+.retrocard h2{line-height:1}
+.retrocard h2 span{font:400 64px/1.08 var(--f-poster);font-size:min(72px,calc(100cqi/4.4));letter-spacing:0;color:var(--hj)}
+.retrocard h2 b{font:800 clamp(120px,40vw,188px)/.84 var(--f-num);font-stretch:62.5%;letter-spacing:-.01em;color:var(--chija);margin-top:4px}
+.retrocard__vinyl::before,.retrocard__vinyl img{background:var(--jaju)}
+.retrocard__vinyl img{border-color:var(--hj)}
+.retrocard__band{background:var(--meok)}
+.retrocard__band i{font:700 13px/1 var(--f-ui);letter-spacing:.06em;color:var(--hj)}
+.retrocard p{color:var(--hj);line-height:1.45}
+
+/* 전체 화면 메시지 */
+.lyr{background:var(--hb-hanji) 0 0/260px 260px,linear-gradient(160deg,#D23545,#A81C30);background-blend-mode:multiply,normal}
+.lyr header small{color:#FFDAD3}
+.lyr__lines p{font-size:27px}
+.lyr__lines p.is-past{color:rgba(251,246,236,.86)}
+.lyr__play{background:var(--hj);color:var(--dahong)}
+.lyr footer>span{background:rgba(251,246,236,.3)}
+.lyr footer>span i{background:var(--hj)}
+
+/* 클럽 시트: 쪽빛 밤 + 인주 도장 */
+.club{background:#0E1B3D}
+.club__scroll{background:radial-gradient(100% 420px at 50% 0,#2E50A8,#13265C 62%,#0E1B3D)}
+.club__scroll>header::before{background:radial-gradient(100% 420px at 50% 0,#2E50A8,#13265C 62%,#0E1B3D)}
+.club__h{font:400 32px/1.18 var(--f-poster);text-transform:none;color:var(--chija);letter-spacing:0}
+.club__p{color:#C9D3EE;line-height:1.6}
+.marcos li{gap:4px;background:rgba(245,237,221,.06);box-shadow:inset 0 0 0 1px rgba(245,237,221,.08)}
+.marcos .seal{grid-auto-flow:row;place-content:center;justify-items:center;line-height:1;color:var(--hj);font:inherit;box-shadow:0 0 0 3px #13265C,0 0 0 4.5px var(--c)}
+.marcos .seal b{font:800 20px/1 var(--f-num);font-stretch:75%}
+.marcos .seal i{font:700 9px/1 var(--f-ui);font-style:normal;margin-top:2px;opacity:.9}
+.marcos .seal--yr b{font-size:22px}
+.marcos small{font:700 12px/1.2 var(--f-ui);color:#ECE4D2}
+.marcos em{font:600 10.5px/1 var(--f-num);font-style:normal;color:rgba(245,237,221,.55);letter-spacing:.02em}
+.marcos .is-locked .seal{background:transparent;color:#8394C4;box-shadow:0 0 0 2px #13265C,0 0 0 3.5px #3B5299;border:1.5px dashed #3B5299}
+.marcos .is-locked small{color:#8EA0D0}
+.marcos .is-locked em{color:#8EA0D0}
+@media (max-width:345px){.marcos .seal b{font-size:17px}.marcos em{font-size:9.5px}}
+
+/* 알림 */
+.toast{background:var(--meok);color:var(--hj);box-shadow:0 10px 30px rgba(40,20,10,.35)}
+body.has-sheet .toast{background:var(--hj);color:var(--meok)}
+@media (hover:hover) and (pointer:fine){.ib--ac.is-on:hover{color:#FFD066}}
+
+@media (prefers-reduced-motion:reduce){
+  .pl__petals{display:none}
+  .pl__heart{animation:none}
+}
+
+/* =====================================================================
+   MOTION PASS (한국판) — 안무된 입장 · 스크롤 등장 · 은은한 반복 · 보상 순간 · 손끝 반응
+   transform / opacity (+ translate/scale/rotate 개별 속성)만 움직인다. 레이아웃 애니메이션 없음.
+   ===================================================================== */
+:root{
+  --hb-spring:linear(0,.062,.211,.4,.593,.766,.907,1.009,1.075,1.11,1.12,1.112,1.094,1.072,1.049,1.028,1.011,.999,.991,.987,.986,.987,.989,.991,.994,.997,.999,1,1);
+  --hb-spring-soft:linear(0,.088,.277,.488,.676,.822,.925,.989,1.023,1.037,1.038,1.032,1.024,1.017,1.01,1.005,1.002,1,.999,1);
+}
+/* 1 · 입장: 표지가 살짝 기울어 떠오르고, 무궁화가 피고, 처마 선이 가운데서 펼쳐진다 */
+@keyframes coverIn{0%{opacity:0;transform:translateY(30px) scale(.86) rotate(-3deg)}35%{opacity:1}100%{opacity:1;transform:none}}
+.pl__cover{animation:coverIn 1.15s var(--hb-spring-soft) backwards}
+.pl__heart{animation:mgIn 1s var(--hb-spring) .55s backwards,bloom 7s ease-in-out 1.55s infinite}
+@keyframes mgIn{from{opacity:0;transform:scale(0) rotate(-120deg)}}
+.pl__label{animation:hbFadeUp .7s var(--ease) .45s backwards}
+.app>.pl::after{transform-origin:50% 0;animation:eaveIn 1.1s var(--hb-spring-soft) .5s backwards}
+@keyframes eaveIn{from{opacity:0;transform:scaleX(.55)}}
+.pl__petals{animation:hbFade 1.6s ease-out .8s backwards}
+@keyframes hbFade{from{opacity:0}}
+@keyframes hbFadeUp{from{opacity:0;transform:translateY(12px)}}
+.pl__title span{animation-timing-function:var(--hb-spring-soft);animation-duration:.95s}
+.pl__together b{display:inline-block}
+.pl__together.is-pop b{animation:hbPop .55s var(--hb-spring)}
+@keyframes hbPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:none}}
+.pl__petals i:nth-child(7){--x:14%;--t:24s;--dl:-7s;--dx:30px;--pc:#F08CAB;width:8px;height:10px}
+.pl__petals i:nth-child(8){--x:35%;--t:20s;--dl:-15s;--dx:-35px}
+.pl__petals i:nth-child(9){--x:56%;--t:26s;--dl:-3s;--dx:40px;--pc:#F5EDDD;width:7px;height:9px}
+.pl__petals i:nth-child(10){--x:74%;--t:22s;--dl:-11s;--dx:-20px;--pc:#F08CAB}
+.pl__petals i:nth-child(11){--x:4%;--t:27s;--dl:-19s;--dx:55px;--pc:#F2BE3C;width:6px;height:8px}
+.pl__petals i:nth-child(12){--x:42%;--t:18s;--dl:-12s;--dx:-50px;width:9px;height:11px}
+.pl__petals i:nth-child(13){--x:61%;--t:25s;--dl:-21s;--dx:25px;--pc:#F5EDDD}
+.pl__petals i:nth-child(14){--x:88%;--t:20s;--dl:-6s;--dx:-40px;--pc:#F08CAB;width:8px;height:10px}
+
+/* 2 · 스크롤 등장: 트랙/발문/책 카드는 화면에 들어올 때 차례로 (IntersectionObserver가 .is-in + 지연을 준다) */
+.tracks li{opacity:0;animation:none}
+.tracks li.is-in{animation:rowIn .8s var(--hb-spring-soft) var(--rd,0s) forwards}
+@keyframes rowIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.tracks li.is-in .tr>img,.tracks li.is-in .tr__thumb{animation:thumbIn .8s var(--hb-spring) calc(var(--rd,0s) + .08s) backwards}
+@keyframes thumbIn{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.hb-rv{opacity:0;transform:translateY(20px)}
+.hb-rv.is-in{animation:rvIn .85s var(--hb-spring-soft) var(--rd,0s) forwards}
+@keyframes rvIn{to{opacity:1;transform:none}}
+@keyframes hbShine{0%{transform:translateX(-110%)}55%,100%{transform:translateX(320%)}}
+
+/* 시트 카드 안쪽도 차례로 */
+.about.is-in .count div{animation:cellIn .7s var(--hb-spring) backwards;animation-delay:calc(.25s + var(--ci,0) * 70ms)}
+.count div:nth-child(1){--ci:0}.count div:nth-child(2){--ci:1}.count div:nth-child(3){--ci:2}.count div:nth-child(4){--ci:3}.count div:nth-child(5){--ci:4}.count div:nth-child(6){--ci:5}
+@keyframes cellIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.about.is-in .about__dday{animation:hbStampIn .7s var(--hb-spring) .55s backwards}
+@keyframes hbStampIn{0%{opacity:0;transform:scale(1.8) rotate(-10deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+.about.is-in .about__first{animation:hbFadeUp .8s var(--ease) .75s backwards}
+.msg.is-in .msg__lines{animation:hbFadeUp .8s var(--ease) .2s backwards}
+.clubcard.is-in .clubcard__txt>*{animation:hbFadeUp .7s var(--hb-spring-soft) backwards}
+.clubcard.is-in .clubcard__txt>:nth-child(2){animation-delay:.08s}.clubcard.is-in .clubcard__txt>:nth-child(3){animation-delay:.16s}.clubcard.is-in .clubcard__txt>:nth-child(4){animation-delay:.24s}
+.clubcard.is-in .idcard--sm{animation:badgeDrop .9s var(--hb-spring) .25s backwards}
+@keyframes badgeDrop{from{opacity:0;transform:translateY(-40px) rotate(-12deg)}}
+.retrocard.is-in h2 span{animation:hbRise .9s var(--hb-spring-soft) .1s backwards}
+.retrocard.is-in h2 b{animation:hbRise 1s var(--hb-spring) .22s backwards}
+@keyframes hbRise{from{opacity:0;transform:translateY(40%) scale(.92)}}
+.retrocard.is-in .retrocard__vinyl{animation:vinylIn 1.2s var(--hb-spring-soft) .3s backwards,spin 9s linear 1.5s infinite}
+@keyframes vinylIn{from{opacity:0;transform:translateX(30%) rotate(-140deg)}}
+
+/* 3 · 은은한 반복: 매듭 흔들림, 연말결산 썸네일 색동 반짝임, 재생 버튼 빛 */
+.tr__thumb--club svg{transform-origin:50% 8%;animation:tassel 3.6s ease-in-out infinite}
+@keyframes tassel{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.tr__thumb--retro::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,240,210,.35),transparent);transform:translateX(-120%);animation:hbShine 4.8s ease-in-out 2.4s infinite}
+.retrocard::after{content:"";position:absolute;left:0;top:0;width:40%;height:7px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-110%);animation:hbShine 5s ease-in-out 1s infinite;pointer-events:none}
+.playbtn::before{content:"";position:absolute;inset:-10px;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(242,190,60,.45),transparent);opacity:.5;animation:glow 3.2s ease-in-out 1.4s infinite;pointer-events:none}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.8;transform:scale(1.08)}}
+
+/* 클럽 도장: 쾅 찍히고 인주 테두리가 번진다 */
+.club.is-open .marcos li{animation:hbStamp .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(.85s + var(--i) * 70ms)}
+@keyframes hbStamp{0%{opacity:0;transform:scale(1.6) rotate(-6deg)}50%{opacity:1;transform:scale(.93)}75%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+.marcos .seal{position:relative}
+.marcos .seal::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
+.club.is-open .marcos li:not(.is-locked) .seal::after{animation:hbRing .8s ease-out forwards;animation-delay:calc(1.15s + var(--i) * 70ms)}
+@keyframes hbRing{0%{opacity:.85;transform:scale(.85)}100%{opacity:0;transform:scale(1.55)}}
+
+/* 4 · 손끝 반응: 잉크 물결 (JS가 .hb-ripple을 넣는다) */
+.tr,.pill,.mini__open,.tabs>*,.plfoot__book,.msg__exp{position:relative;overflow:hidden;isolation:isolate}
+.ib,.mini__btn{position:relative;isolation:isolate}
+.hb-ripple--round{inset:0;width:auto!important;height:auto!important;left:0!important;top:0!important}
+.tabs>*{border-radius:14px}
+.hb-ripple{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:currentColor;opacity:0;transform:scale(0)}
+.hb-burst{position:fixed;z-index:2147483000;left:0;top:0;width:0;height:0;pointer-events:none}
+.hb-burst i{position:absolute;left:-4px;top:-7px;width:8px;height:14px;border-radius:2px}
+.hb-burst i.pt{border-radius:80% 0 80% 0;width:10px;height:12px}
+
+/* 은은한 반복은 stories가 열려 있거나 탭이 숨겨지면 멈춘다 */
+html.lcs-lock :is(.pl__petals i,.pl__heart,.plfoot__band i,.tr__thumb--club svg,.tr__thumb--retro,.retrocard,.retrocard__vinyl,.retrocard__band i,.clubcard__badge,.playbtn,.eq i,.pl__together svg),
+html.lcs-lock :is(.tr__thumb--retro,.retrocard,.playbtn)::after,html.lcs-lock .playbtn::before,
+html.hb-hidden :is(.pl__petals i,.pl__heart,.plfoot__band i,.tr__thumb--club svg,.retrocard__vinyl,.retrocard__band i,.clubcard__badge,.eq i,.pl__together svg),
+html.hb-hidden :is(.tr__thumb--retro,.retrocard,.playbtn)::after,html.hb-hidden .playbtn::before{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){
+  .tracks li,.hb-rv{opacity:1!important;transform:none!important;animation:none!important}
+  .plfoot__band i,.tr__thumb--retro::after,.retrocard::after,.playbtn::before{display:none}
+  .club.is-open .marcos li{animation:none!important;opacity:1;transform:none}
+  .marcos .seal::after{display:none}
+}

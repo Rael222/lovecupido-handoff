@@ -1,0 +1,230 @@
+/* Love Cupido · stories · s29 "찰떡 커플 클럽"
+   Medidas da referência a 390 x 844 (1u = 1cqw): cordão de 71u preso acima do palco, pivô em 60.8u,
+   carteirinha 76 x 47.5u (320:200) 2u abaixo do pivô, selo 33 % da largura (right -12 %, top -37 %, -10deg),
+   dica em 117.3u; bloco de texto ancorado embaixo (6.7fs), gap 2.56fs.
+   A .c29-rig contém cordão + carteirinha + dica em unidades u e é escalada (--rs) / subida (--ry) pelo JS
+   para caber acima do texto em telas baixas. */
+.st-29 {
+  --fs: var(--k-fs);
+  --plum: var(--st-bg, var(--c-plum));
+  --cream: var(--st-ink, var(--c-cream));
+  --gold: var(--c-gold);
+  --card-ink: color-mix(in srgb, var(--c-ink) 70%, var(--c-night));
+  --paper: color-mix(in srgb, var(--c-cream) 55%, white);
+}
+.st-29 .c29 { --bg: var(--plum); --ink: var(--cream); background: var(--plum); color: var(--cream); }
+.c29-probe { position: absolute; left: 0; top: 0; width: 0; height: var(--lcs-top, 57px); visibility: hidden; pointer-events: none; }
+
+/* soft light from above, where the lanyard comes from */
+.c29-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(70cqw 60cqw at 50% 34%, color-mix(in srgb, var(--plum) 74%, var(--c-pink)) 0%, transparent 70%),
+    radial-gradient(120cqw 80cqw at 50% 120%, color-mix(in srgb, var(--plum) 70%, black) 0%, transparent 70%);
+  opacity: .85;
+}
+
+/* ---------------------------------------------------------------- rig (u space) */
+.c29-rig {
+  position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; z-index: 2;
+  transform-origin: 50% 0; transform: translateY(var(--ry, 0cqw)) scale(var(--rs, 1));
+  pointer-events: none;
+}
+.c29-rope { position: absolute; left: 0; top: -40cqw; width: 100cqw; height: 280cqw; overflow: visible; }
+.c29-rope path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* 다홍 비단 끈 + 금박 글씨 (매듭 끈 느낌: 가장자리 금사 두 줄) */
+.c29-rope__out { stroke: var(--card-ink); stroke-width: 7.2; }
+.c29-rope__gold { stroke: var(--c-red); stroke-width: 5.9; }
+.c29-rope__txt {
+  fill: var(--kr-butter); font-family: var(--f-ui); font-weight: 800;
+  font-size: 2.55px; letter-spacing: .12px;
+}
+.c29-knot { position: absolute; left: -4.6cqw; top: -7.4cqw; width: 9.2cqw; z-index: 4; --kn: var(--c-red);
+  filter: drop-shadow(0 .5cqw .6cqw rgba(14, 6, 20, .45)); pointer-events: none; }
+.c29-knot svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.c29-hanger { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; perspective: 160cqw; }
+.c29-dip { position: absolute; left: 0; top: 0; }
+.st-29.is-sealed .c29-dip { animation: c29-dip .42s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes c29-dip { 0% { transform: translateY(0); } 22% { transform: translateY(.85cqw); } 100% { transform: translateY(0); } }
+
+.c29-clip { position: absolute; left: -5.4cqw; top: -1.6cqw; width: 10.8cqw; height: auto; z-index: 3; overflow: visible; }
+
+.c29-tilt {
+  position: absolute; left: -37.95cqw; top: 5.3cqw; width: 75.9cqw; height: 47.95cqw;
+  transform-origin: 50% 0; transform-style: preserve-3d;
+  pointer-events: auto; touch-action: none; cursor: grab; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-29.is-holding .c29-tilt { cursor: grabbing; }
+.c29-tilt:focus-visible .c29-card { box-shadow: 0 0 0 .64cqw var(--card-ink), 2.3cqw 2.8cqw 0 0 var(--card-ink), 0 0 0 1.6cqw var(--gold); }
+
+/* ---------------------------------------------------------------- card */
+.c29-card {
+  --holo: 50%;
+  position: absolute; inset: 0; overflow: hidden; border-radius: 5cqw;
+  background-color: var(--paper); background-image: var(--k-hanji); background-size: 220px 220px; background-blend-mode: multiply;
+  color: var(--card-ink);
+  box-shadow: 0 0 0 .64cqw var(--card-ink), 2.3cqw 2.8cqw 0 0 var(--card-ink);
+}
+.c29-gui { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c29-gui path { fill: none; stroke: var(--kr-jade); stroke-width: .7; opacity: .2; }
+.c29-wm { position: absolute; right: -7cqw; bottom: -9cqw; width: 30cqw; aspect-ratio: 1; opacity: .16; rotate: 12deg; pointer-events: none;
+  --mg-p: #E58FA9; --mg-e: #B3174A; --mg-h: #B3174A; --mg-s: #D9A93F; }
+.c29-wm svg { display: block; width: 100%; height: 100%; }
+/* 단청 머리띠: 녹청 바탕 + 단청 띠 */
+.c29-band {
+  position: absolute; left: 0; right: 0; top: 0; height: 11.5cqw;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--kr-jade) 88%, white), var(--kr-noerok)); color: var(--c-paper, #FBF6EC);
+}
+.c29-band::after { /* 단청 띠 under the band */
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 2.4cqw;
+  background: var(--k-dancheong) 0 50% / auto 100% repeat-x;
+  box-shadow: 0 .3cqw 0 rgba(14, 12, 19, .12);
+}
+.c29-slot {
+  position: absolute; left: 50%; top: 1.79cqw; width: 7.18cqw; height: 1.79cqw; margin-left: -3.59cqw;
+  border-radius: 99px; background: var(--card-ink); opacity: .72;
+}
+.c29-band__k {
+  position: absolute; left: 30.51cqw; top: 4.6cqw;
+  font-family: var(--f-ui); font-weight: 700; font-size: 2.75cqw; line-height: 1.4;
+  letter-spacing: .01em; white-space: nowrap;
+}
+.c29-band__k b { font-weight: 900; color: var(--kr-butter); margin-left: .25em; }
+.c29-photo {
+  position: absolute; left: 4.1cqw; top: 6.15cqw; width: 22.82cqw; height: 30.51cqw; box-sizing: border-box;
+  padding: .51cqw; border-radius: 1.9cqw; overflow: hidden; background: var(--paper);
+  box-shadow: 0 0 0 .51cqw var(--card-ink);
+}
+.c29-photo img { display: block; width: 100%; height: 100%; border-radius: 1.4cqw; object-fit: cover; pointer-events: none; user-select: none; }
+.c29-photo::after { /* print sheen */
+  content: ''; position: absolute; inset: .51cqw; border-radius: 1.4cqw;
+  background: linear-gradient(160deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.08));
+}
+.c29-body { position: absolute; left: 30.51cqw; right: 3.2cqw; top: 15.2cqw; bottom: 3cqw; display: flex; flex-direction: column; }
+.c29-name {
+  margin: 0; font-family: var(--f-poster); font-weight: 400; font-synthesis: none;
+  font-size: 7.4cqw; line-height: 1.06; letter-spacing: 0; white-space: nowrap; color: var(--card-ink);
+}
+.c29-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3cqw; row-gap: 1.5cqw; margin-top: 1.7cqw; }
+.c29-fields > div { min-width: 0; }
+.c29-lab {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: 2.1cqw; line-height: 1.3;
+  letter-spacing: .02em; opacity: .58; white-space: nowrap;
+}
+.c29-val { margin: .3cqw 0 0; font-family: var(--f-ui); font-weight: 800; font-size: 3.5cqw; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c29-val--k { font-family: var(--f-soft); font-weight: 400; font-size: 3.9cqw; line-height: 1.05; letter-spacing: 0; color: var(--kr-noerok); }
+.c29-val--red { color: var(--c-red); }
+.c29-holo {
+  position: absolute; left: 4.1cqw; bottom: 3.34cqw; width: 22.82cqw; height: 3.33cqw; border-radius: .9cqw;
+  --h1: color-mix(in srgb, var(--c-pink) 32%, white); --h2: color-mix(in srgb, var(--c-mint) 45%, white);
+  --h3: color-mix(in srgb, var(--c-yellow) 40%, white); --h4: color-mix(in srgb, var(--c-lilac) 50%, white);
+  background: linear-gradient(100deg, var(--h1), var(--h2) 18%, var(--h3) 34%, var(--h4) 50%, var(--h1) 66%, var(--h2) 82%, var(--h3));
+  background-size: 300% 100%; background-position: var(--holo) 50%;
+  box-shadow: inset 0 0 0 .38cqw rgba(14, 12, 19, .35);
+}
+.c29-holo::before { /* tiny embossed hearts on the foil */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: .35;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M10 9.6C7.2 7.6 5.6 6.2 5.6 4.5 5.6 3.3 6.5 2.4 7.6 2.4c.9 0 1.7.5 2.4 1.3.7-.8 1.5-1.3 2.4-1.3 1.1 0 2 .9 2 2.1 0 1.7-1.6 3.1-4.4 5.1z' fill='%23fff'/%3E%3C/svg%3E") 0 50% / 4.4cqw 100% repeat-x;
+}
+.c29-shine { /* light sweeping with the swing (holo position) */
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%);
+  background-size: 260% 100%; background-position: var(--holo) 0;
+}
+
+/* ---------------------------------------------------------------- seal */
+.c29-seal { position: absolute; width: 33%; right: -12%; top: -37%; rotate: -10deg; pointer-events: none; z-index: 4; }
+.c29-seal svg { display: block; width: 100%; height: auto; overflow: visible; }
+.c29-seal__disc { fill: var(--gold); stroke: var(--plum); stroke-width: 3; }
+.c29-seal__dots { stroke: var(--plum); stroke-width: 1.4; stroke-dasharray: 1.5 4; }
+.c29-seal__txt { fill: var(--plum); font-family: var(--f-ui); font-weight: 900; font-size: 16.5px; }
+.c29-seal__core { fill: var(--paper); stroke: var(--plum); stroke-width: 3; }
+.c29-seal__ring { stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 3 3.4; opacity: .9; }
+.c29-seal__mg { --mg-p: #F6B9CB; --mg-e: #D6345A; --mg-h: #B3174A; --mg-s: #F2BE3C; }
+.c29-seal__tag { fill: var(--c-red); stroke: var(--plum); stroke-width: 2.4; }
+.c29-seal__chal { fill: #FBF6EC; font-family: var(--f-poster); font-weight: 400; font-size: 15.5px; }
+.c29-seal__in { transform-origin: 50% 50%; }
+/* slam: scale 2.4 / +14deg -> .79 / -13.3deg (+180) -> 1.01 (+360) -> 1 / -10deg (measured, 480 ms) */
+.st-29:not(.is-in):not(.is-old) .c29-seal__in { opacity: 0; }
+.st-29.is-in .c29-seal__in { animation: c29-slam .48s linear 1730ms both; }  /* = T.seal; o impacto (31 %) cai em PHYS.sealAt */
+@keyframes c29-slam {
+  0%    { opacity: 0;   scale: 2.4;  rotate: 24deg; }
+  2.5%  { opacity: .11; scale: 2.31; rotate: 23.5deg; }
+  6%    { opacity: .31; scale: 2.19; rotate: 21deg; }
+  9.6%  { opacity: .5;  scale: 1.99; rotate: 17.2deg; }
+  13%   { opacity: .66; scale: 1.76; rotate: 13.1deg; }
+  20%   { opacity: .74; scale: 1.33; rotate: 5.5deg; }
+  27.5% { opacity: .8;  scale: .94;  rotate: -.7deg; }
+  31%   { opacity: 1;   scale: .85;  rotate: -2.2deg; }
+  37%   { scale: .79;  rotate: -3.3deg; }
+  47.7% { scale: .85;  rotate: -2.3deg; }
+  58%   { scale: .95;  rotate: -.6deg; }
+  68.5% { scale: 1;    rotate: .3deg; }
+  75.6% { scale: 1.01; rotate: .2deg; }
+  85%   { scale: 1.004; rotate: 0deg; }
+  100%  { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+/* ---------------------------------------------------------------- hint under the card */
+.c29-hint {
+  position: absolute; left: 0; right: 0; top: 117.3cqw; margin: 0;
+  display: flex; align-items: center; justify-content: center; gap: 1.2cqw;
+  font-family: var(--f-ui); font-weight: 800; font-size: 3.33cqw; line-height: 1.5; color: var(--cream);
+  opacity: 0;
+}
+.c29-hint svg { width: 3.85cqw; height: 3.85cqw; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-29.is-in .c29-hint { animation: c29-hint .5s ease-out 3200ms both; }
+.st-29.is-in .c29-hint svg { animation: c29-tug 1.8s cubic-bezier(.45, 0, .55, 1) 3800ms infinite; }
+.st-29 .c29-hint.is-gone { animation: c29-hint-out .3s ease-out both; }
+@keyframes c29-hint { from { opacity: 0; translate: 0 1.5cqw; } to { opacity: 1; translate: 0 0; } }
+@keyframes c29-hint-out { from { opacity: 1; } to { opacity: 0; translate: 0 -1cqw; } }
+@keyframes c29-tug { 0%, 60%, 100% { transform: translateY(0); } 25% { transform: translateY(.9cqw); } }
+
+/* ---------------------------------------------------------------- text stack (bottom) */
+.c29-stack {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); z-index: 3;
+  bottom: calc(var(--lcs-bottom, 0px) + 6.7 * var(--fs));
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(2.56 * var(--fs));
+  pointer-events: none;
+}
+.c29-kick { --k-dy: calc(2 * var(--fs)); }
+.c29-head { font-size: calc(6.4 * var(--fs)); line-height: 1.04; }
+.c29-display { --k-dy: calc(6.2 * var(--fs)); color: var(--gold); }
+.c29-text { --k-dy: calc(2.6 * var(--fs)); max-width: calc(87 * var(--fs)); }
+.c29-foot { --k-dy: calc(2.6 * var(--fs)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(3.1 * var(--fs)); }
+.c29-chip {
+  display: inline-flex; align-items: center; height: calc(9.6 * var(--fs)); padding: 0 calc(4.4 * var(--fs));
+  border-radius: 99px; background: var(--cream); color: var(--plum);
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(3.33 * var(--fs)); line-height: 1; white-space: nowrap;
+}
+.c29-tap { font-family: var(--f-ui); font-weight: 700; font-size: calc(3.08 * var(--fs)); line-height: 1.5; opacity: .7; }
+
+/* ---------------------------------------------------------------- reduced motion */
+.st-29.k-reduced .c29-seal__in { animation: k-fade .24s ease-out 560ms both; }
+.st-29.k-reduced .c29-hint { animation: c29-fadein .24s ease-out 1100ms both; }
+@keyframes c29-fadein { from { opacity: 0; } to { opacity: 1; } }   /* a dica nasce com opacity 0: precisa de um 'to' */
+.st-29.k-reduced .c29-hint.is-gone { animation: c29-hint-out .2s ease-out both; }
+.st-29.k-reduced .c29-hint svg, .st-29.k-reduced .c29-dip { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-29.is-in .c29-seal__in { animation: k-fade .24s ease-out 560ms both; }
+  .st-29.is-in .c29-hint svg, .st-29 .c29-dip { animation: none; }
+}
+
+/* ---------------------------------------------------------------- MOTION PASS */
+/* gold-foil gloss sweeping over the 회원증 every few seconds (after the seal) */
+.c29-card.k-shimmer { position: absolute; overflow: hidden; --sh-dur: 4.2s; --sh-delay: 2.6s; }
+.c29-card.k-shimmer::after { z-index: 6; }
+/* seal payoff: gold ink ring expanding as it slams (impact at 31 % of the 480 ms slam) */
+.c29-ring { inset: -4%; color: var(--gold); border-width: 1.1cqw; --d: 1660ms; z-index: -1; }
+/* the chip breathes softly once everything has settled */
+.c29-chip.k-glowpulse { animation-duration: 2.8s; --k-phase: 3.2s; }
+.st-29.is-in .c29-chip.k-glowpulse { animation: k-glowpulse-soft 2.8s var(--k-ease-sway) 3.4s infinite alternate; }
+@keyframes k-glowpulse-soft { from { scale: 1; } to { scale: 1.035; } }
+.st-29 .k-petals { z-index: 1; opacity: .7; }
+.st-29.k-reduced .c29-chip.k-glowpulse, .st-29.k-reduced .c29-ring { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-29 .c29-chip.k-glowpulse { animation: none !important; } }
+
+/* kit's k-hit-ring uses fill 'both', which shows the ring at .7 opacity during its delay: keep it hidden until it fires */
+.st-29.is-in .c29-ring.k-hit-ring { animation-fill-mode: forwards; }

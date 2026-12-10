@@ -1,0 +1,233 @@
+/* Love Cupido · stories · s29 「離れられないふたり倶楽部」 — 茄子紺, gold 会員証 on a 組紐 cord
+   Medidas da referência a 390 x 844 (1u = 1cqw): cordão de 71u preso acima do palco, pivô em 60.8u,
+   carteirinha 76 x 47.5u (320:200) 2u abaixo do pivô, selo 33 % da largura (right -12 %, top -37 %, -10deg),
+   dica em 117.3u; bloco de texto ancorado embaixo (6.7fs), gap 2.56fs.
+   A .c29-rig contém cordão + carteirinha + dica em unidades u e é escalada (--rs) / subida (--ry) pelo JS
+   para caber acima do texto em telas baixas. */
+.st-29 {
+  --fs: var(--k-fs);
+  --plum: var(--st-bg, var(--c-plum));
+  --cream: var(--st-ink, var(--c-cream));
+  --gold: var(--wa-kin, #C9A24A);
+  --gold-hi: #F3DE9A;
+  --card-ink: #231521;
+  --paper: var(--wa-shironeri, #FBF8F1);
+  --seal-red: var(--wa-hanko, #C8321E);
+}
+.st-29 .c29 { --bg: var(--plum); --ink: var(--cream); background: var(--plum); color: var(--cream); }
+.c29-probe { position: absolute; left: 0; top: 0; width: 0; height: var(--lcs-top, 57px); visibility: hidden; pointer-events: none; }
+
+/* soft light from above, where the lanyard comes from */
+.c29-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(70cqw 60cqw at 50% 34%, color-mix(in srgb, var(--plum) 78%, var(--wa-fuji, #B3A9D8)) 0%, transparent 70%),
+    radial-gradient(120cqw 80cqw at 50% 120%, color-mix(in srgb, var(--plum) 70%, black) 0%, transparent 70%);
+  opacity: .85;
+}
+.c29-glow__in { position: absolute; left: 10%; right: 10%; top: 8%; height: 46%; border-radius: 50%;          /* breathing light above the card */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 22%, transparent), transparent); }
+
+/* 麻の葉 in gold, very faint, behind everything (fades toward the text) */
+.c29-asa { position: absolute; inset: 0 0 35% 0; color: var(--gold); opacity: .07; --wa-pat-s: 13cqw; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent), var(--wa-asanoha); mask-image: linear-gradient(#000 30%, transparent), var(--wa-asanoha);
+  -webkit-mask-size: 100% 100%, var(--wa-pat-s) auto; mask-size: 100% 100%, var(--wa-pat-s) auto; -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* ---------------------------------------------------------------- rig (u space) */
+.c29-rig {
+  position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; z-index: 2;
+  transform-origin: 50% 0; transform: translateY(var(--ry, 0cqw)) scale(var(--rs, 1));
+  pointer-events: none;
+}
+.c29-rope { position: absolute; left: 0; top: -40cqw; width: 100cqw; height: 280cqw; overflow: visible; }
+.c29-rope path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c29-rope__out { stroke: var(--card-ink); stroke-width: 7.2; }
+.c29-rope__gold { stroke: var(--gold); stroke-width: 5.9; }
+.c29-rope__twist { stroke: rgba(110, 82, 22, .35); stroke-width: 5.9; stroke-dasharray: .6 1.6; }   /* 組紐 braid ticks */
+.c29-rope__txt {
+  fill: var(--plum); font-family: var(--f-poster); font-weight: 700;
+  font-size: 2.85px; letter-spacing: .3px;
+}
+
+.c29-hanger { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; perspective: 160cqw; }
+.c29-dip { position: absolute; left: 0; top: 0; }
+.st-29.is-sealed .c29-dip { animation: c29-dip .42s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes c29-dip { 0% { transform: translateY(0); } 22% { transform: translateY(.85cqw); } 100% { transform: translateY(0); } }
+
+.c29-clip { position: absolute; left: -5.4cqw; top: -1.6cqw; width: 10.8cqw; height: auto; z-index: 3; overflow: visible; }
+
+.c29-tilt {
+  position: absolute; left: -37.95cqw; top: 5.3cqw; width: 75.9cqw; height: 47.95cqw;
+  transform-origin: 50% 0; transform-style: preserve-3d;
+  pointer-events: auto; touch-action: none; cursor: grab; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-29.is-holding .c29-tilt { cursor: grabbing; }
+.c29-card { transition: scale .5s cubic-bezier(.3, 1.4, .5, 1); }
+.c29-card.is-press { scale: .965; transition-duration: .14s; transition-timing-function: cubic-bezier(.3, 0, .3, 1); }
+.c29-ripple { position: absolute; width: 22cqw; aspect-ratio: 1; margin: -11cqw 0 0 -11cqw; border-radius: 50%; pointer-events: none; z-index: 3;
+  border: .5cqw solid var(--gold); opacity: 0; animation: c29-ripple .7s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes c29-ripple { from { opacity: .7; transform: scale(.2); } to { opacity: 0; transform: scale(1.4); } }
+/* gold 'ink' spreading from under the 縁 medallion when it lands */
+.c29-seal__burst { position: absolute; inset: -12%; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, transparent 58%, color-mix(in srgb, var(--gold) 70%, transparent) 64%, transparent 80%); }
+.st-29.is-in .c29-seal__burst { animation: c29-burst 900ms cubic-bezier(.2, .7, .3, 1) 1880ms both; }
+@keyframes c29-burst { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.45); } }
+.c29-tilt:focus-visible .c29-card { box-shadow: 0 0 0 .64cqw var(--card-ink), 2.3cqw 2.8cqw 0 0 var(--card-ink), 0 0 0 1.6cqw var(--gold); }
+
+/* ---------------------------------------------------------------- card */
+.c29-card {
+  --holo: 50%;
+  position: absolute; inset: 0; overflow: hidden; border-radius: 5cqw;
+  background: var(--paper); color: var(--card-ink);
+  box-shadow: 0 0 0 .64cqw var(--card-ink), 2.3cqw 2.8cqw 0 0 var(--card-ink);
+}
+.c29-gui { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--plum); opacity: .075; --wa-pat-s: 8cqw; }
+.c29-card > .wa-washi { --wa-washi-o: .45; }
+.c29-band {
+  position: absolute; left: 0; right: 0; top: 0; height: 11.5cqw;
+  background: var(--plum); color: var(--cream);
+}
+.c29-band::after { /* thin gold rule under the band */
+  content: ''; position: absolute; left: 0; right: 0; bottom: -.4cqw; height: .4cqw;
+  background: linear-gradient(90deg, var(--gold), var(--gold-hi) 50%, var(--gold)); opacity: .95;
+}
+.c29-slot {
+  position: absolute; left: 50%; top: 1.79cqw; width: 7.18cqw; height: 1.79cqw; margin-left: -3.59cqw;
+  border-radius: 99px; background: var(--card-ink); opacity: .72;
+}
+.c29-band__k {
+  position: absolute; left: 30.51cqw; top: 3.7cqw;
+  font-family: var(--f-poster); font-weight: 800; font-size: 2.9cqw; line-height: 1.3; letter-spacing: .5em; white-space: nowrap; color: var(--gold-hi);
+}
+.c29-band__en {
+  position: absolute; left: 44.6cqw; top: 4.75cqw; padding-left: 1.6cqw; border-left: .2cqw solid color-mix(in srgb, var(--gold) 60%, transparent);
+  font-family: var(--f-mono); font-weight: 500; font-size: 1.6cqw; line-height: 1.3; letter-spacing: .24em; white-space: nowrap; color: var(--gold); opacity: .85;
+}
+.c29-photo {
+  position: absolute; left: 4.1cqw; top: 6.15cqw; width: 22.82cqw; height: 30.51cqw; box-sizing: border-box;
+  padding: .51cqw; border-radius: 1.9cqw; overflow: hidden; background: var(--paper);
+  box-shadow: 0 0 0 .51cqw var(--card-ink);
+}
+.c29-photo img { display: block; width: 100%; height: 100%; border-radius: 1.4cqw; object-fit: cover; pointer-events: none; user-select: none; }
+.c29-photo::after { /* print sheen */
+  content: ''; position: absolute; inset: .51cqw; border-radius: 1.4cqw;
+  background: linear-gradient(160deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.08));
+}
+.c29-body { position: absolute; left: 30.51cqw; right: 3.2cqw; top: 13.6cqw; bottom: 2.6cqw; display: flex; flex-direction: column; }
+.c29-name {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: 6.1cqw; line-height: 1.15; letter-spacing: .04em; white-space: nowrap; font-feature-settings: "palt";
+}
+.c29-name i { font-style: normal; font-weight: 500; font-size: .62em; margin: 0 .35em; color: var(--gold); vertical-align: .14em; }
+.c29-kana { margin: .2cqw 0 0; font-family: var(--f-ui); font-weight: 500; font-size: 2cqw; line-height: 1.3; letter-spacing: .3em; opacity: .6; white-space: nowrap; }
+.c29-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; row-gap: 1.3cqw; margin-top: 1.9cqw;
+  padding-top: 1.6cqw; border-top: .25cqw solid color-mix(in srgb, var(--gold) 70%, transparent); }
+.c29-fields > div { min-width: 0; }
+.c29-lab {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: 1.85cqw; line-height: 1.3;
+  letter-spacing: .2em; opacity: .55; white-space: nowrap;
+}
+.c29-val { margin: .2cqw 0 0; font-family: var(--f-poster); font-weight: 800; font-size: 3.1cqw; line-height: 1.25; letter-spacing: .06em; white-space: nowrap; }
+.c29-val--mono { font-family: var(--f-mono); font-weight: 500; font-size: 2.75cqw; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+/* 結陽 hanko, pressed when the gold seal lands */
+.c29-card .c29-hanko { position: absolute; right: 1.6cqw; bottom: 1.5cqw; z-index: 2; mix-blend-mode: multiply; opacity: .92; }
+.c29-holo {
+  position: absolute; left: 4.1cqw; bottom: 3.34cqw; width: 22.82cqw; height: 3.33cqw; border-radius: .9cqw;
+  --h1: #B08A38; --h2: #F6E6AE; --h3: #C9A24A; --h4: #E9D18A;   /* 金箔 gold-leaf foil */
+  background: linear-gradient(100deg, var(--h1), var(--h2) 18%, var(--h3) 34%, var(--h4) 50%, var(--h1) 66%, var(--h2) 82%, var(--h3));
+  background-size: 300% 100%; background-position: var(--holo) 50%;
+  box-shadow: inset 0 0 0 .3cqw rgba(110, 82, 22, .45);
+}
+.c29-holo::before { /* 麻の葉 embossed on the foil */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: .3; background: #6E5216;
+  -webkit-mask: var(--wa-asanoha) 0 0 / 3.4cqw auto repeat; mask: var(--wa-asanoha) 0 0 / 3.4cqw auto repeat;
+}
+.c29-shine { /* light sweeping with the swing (holo position) */
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%);
+  background-size: 260% 100%; background-position: var(--holo) 0;
+}
+
+/* ---------------------------------------------------------------- seal */
+.c29-seal { position: absolute; width: 33%; right: -12%; top: -37%; rotate: -10deg; pointer-events: none; z-index: 4; }
+.c29-seal svg { display: block; width: 100%; height: auto; overflow: visible; }
+.c29-seal__disc { stroke: var(--plum); stroke-width: 3; }
+.c29-seal__dots { stroke: var(--plum); stroke-width: 1.4; stroke-dasharray: 1.5 4; }
+.c29-seal__txt { fill: var(--plum); font-family: var(--f-poster); font-weight: 800; font-size: 14px; }
+.c29-seal__core { fill: var(--plum); stroke: rgba(110, 82, 22, .8); stroke-width: 3; }
+.c29-seal__ring2 { stroke: var(--gold); stroke-width: 1.4; opacity: .8; }
+.c29-seal__kanji { fill: var(--gold-hi); font-family: var(--f-brush); font-size: 84px; }
+.c29-seal__in { transform-origin: 50% 50%; }
+/* slam: scale 2.4 / +14deg -> .79 / -13.3deg (+180) -> 1.01 (+360) -> 1 / -10deg (measured, 480 ms) */
+.st-29:not(.is-in):not(.is-old) .c29-seal__in { opacity: 0; }
+.st-29.is-in .c29-seal__in { animation: c29-slam .48s linear 1730ms both; }  /* = T.seal; o impacto (31 %) cai em PHYS.sealAt */
+@keyframes c29-slam {
+  0%    { opacity: 0;   scale: 2.4;  rotate: 24deg; }
+  2.5%  { opacity: .11; scale: 2.31; rotate: 23.5deg; }
+  6%    { opacity: .31; scale: 2.19; rotate: 21deg; }
+  9.6%  { opacity: .5;  scale: 1.99; rotate: 17.2deg; }
+  13%   { opacity: .66; scale: 1.76; rotate: 13.1deg; }
+  20%   { opacity: .74; scale: 1.33; rotate: 5.5deg; }
+  27.5% { opacity: .8;  scale: .94;  rotate: -.7deg; }
+  31%   { opacity: 1;   scale: .85;  rotate: -2.2deg; }
+  37%   { scale: .79;  rotate: -3.3deg; }
+  47.7% { scale: .85;  rotate: -2.3deg; }
+  58%   { scale: .95;  rotate: -.6deg; }
+  68.5% { scale: 1;    rotate: .3deg; }
+  75.6% { scale: 1.01; rotate: .2deg; }
+  85%   { scale: 1.004; rotate: 0deg; }
+  100%  { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+/* ---------------------------------------------------------------- hint under the card */
+.c29-hint {
+  position: absolute; left: 0; right: 0; top: 117.3cqw; margin: 0;
+  display: flex; align-items: center; justify-content: center; gap: 1.2cqw;
+  font-family: var(--f-ui); font-weight: 700; font-size: 3.3cqw; line-height: 1.5; letter-spacing: .08em; color: var(--cream);
+  opacity: 0;
+}
+.c29-hint svg { width: 3.85cqw; height: 3.85cqw; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-29.is-in .c29-hint { animation: c29-hint .5s ease-out 3200ms both; }
+.st-29.is-in .c29-hint svg { animation: c29-tug 1.8s cubic-bezier(.45, 0, .55, 1) 3800ms infinite; }
+.st-29 .c29-hint.is-gone { animation: c29-hint-out .3s ease-out both; }
+@keyframes c29-hint { from { opacity: 0; translate: 0 1.5cqw; } to { opacity: 1; translate: 0 0; } }
+@keyframes c29-hint-out { from { opacity: 1; } to { opacity: 0; translate: 0 -1cqw; } }
+@keyframes c29-tug { 0%, 60%, 100% { transform: translateY(0); } 25% { transform: translateY(.9cqw); } }
+
+/* ---------------------------------------------------------------- text stack (bottom) */
+.c29-stack {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); z-index: 3;
+  bottom: calc(var(--lcs-bottom, 0px) + 6.7 * var(--fs));
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(2.56 * var(--fs));
+  pointer-events: none;
+}
+.c29-kick { --k-dy: calc(2 * var(--fs)); }
+.c29-head { font-size: calc(5.6 * var(--fs)); line-height: 1.4; font-family: var(--f-serif); font-weight: 700; letter-spacing: .04em; }
+.c29-display { --k-dy: calc(6.2 * var(--fs)); color: var(--gold); font-size: calc(11.2 * var(--fs)); line-height: 1.18; letter-spacing: .04em; font-weight: 800; }
+.c29-text { --k-dy: calc(2.6 * var(--fs)); max-width: calc(87 * var(--fs)); word-break: auto-phrase; }
+.c29-head { word-break: auto-phrase; }
+.c29-foot { --k-dy: calc(2.6 * var(--fs)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(3.1 * var(--fs)); }
+.c29-chip {
+  display: inline-flex; align-items: center; height: calc(9.6 * var(--fs)); padding: 0 calc(4.4 * var(--fs));
+  border-radius: 99px; background: var(--cream); color: var(--plum);
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.5 * var(--fs)); line-height: 1; letter-spacing: .1em; white-space: nowrap;
+}
+.c29-tap { font-family: var(--f-ui); font-weight: 500; font-size: calc(3.1 * var(--fs)); line-height: 1.5; letter-spacing: .06em; opacity: .7; }
+
+/* ---------------------------------------------------------------- reduced motion */
+.st-29.k-reduced .c29-seal__in { animation: k-fade .24s ease-out 560ms both; }
+.st-29.k-reduced .c29-hint { animation: c29-fadein .24s ease-out 1100ms both; }
+@keyframes c29-fadein { from { opacity: 0; } to { opacity: 1; } }   /* a dica nasce com opacity 0: precisa de um 'to' */
+.st-29.k-reduced .c29-hint.is-gone { animation: c29-hint-out .2s ease-out both; }
+.st-29.k-reduced .c29-hint svg, .st-29.k-reduced .c29-dip, .st-29.k-reduced .c29-seal__burst { animation: none; }
+.st-29.k-reduced .c29-card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-29.is-in .c29-seal__in { animation: k-fade .24s ease-out 560ms both; }
+  .st-29.is-in .c29-hint svg, .st-29 .c29-dip, .st-29.is-in .c29-seal__burst, .c29-ripple { animation: none; }
+  .c29-card { transition: none; }
+}
+
+/* buyer gifts: long names wrap on the card, long club names step the display down */
+.c29-name.is-long { white-space: normal; font-size: 5cqw; line-height: 1.05; overflow-wrap: anywhere; }
+.c29-display.is-long { font-size: calc(9 * var(--fs)); overflow-wrap: anywhere; }

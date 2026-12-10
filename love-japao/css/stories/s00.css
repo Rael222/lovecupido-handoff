@@ -1,0 +1,304 @@
+/* Love Cupido · s00 オープニング: a capa do LP japonês (pôster 紅 revelado pela íris de sakura do splash)
+   Planos (de trás pra frente): kanji a pincel 結 · 陽 · vinil + anéis · fitas cruzadas; o 帯 (obi), o kicker e
+   a frase ficam FORA da câmera (nunca dão zoom nem derivam). Todos os tempos = ms desde o início da tela,
+   somados a --lcs-splash (900 ms sob o splash, 0 sem ele). Medidas da referência a 390 x 844 (1cqw = 3.9 px). */
+
+.st-00 {
+  --u: var(--k-fs);                        /* = 1cqw em telas com proporção de celular; encolhe nas atarracadas */
+  --s0: var(--lcs-splash, 0ms);
+  --s0-red: var(--wa-kurenai, #C1272D);
+  --s0-cream: var(--wa-shironeri, #FBF8F1);
+  --s0-paper: var(--wa-kinari, #F3ECDF);
+  --s0-ink: var(--wa-sumi, #171412);
+  --s0-gold: var(--wa-kin, #C9A24A);
+  --s0-wine: var(--wa-enji, #5A1622);
+  --s0-shade: 52, 6, 14;                   /* tinta das sombras chapadas (臙脂 quase preto) */
+  --s0-obi-w: calc(15.4 * var(--u));
+}
+
+/* ------------------------------------------------------------------ 青海波 waves along the foot of the poster */
+.st-00 .s0-wave {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 30cqh; color: var(--s0-wine); opacity: .22; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+          mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+/* the pattern layer is one tile wider and drifts slowly sideways (ambient life) */
+.st-00 .s0-wave__p { position: absolute; inset: 0 -15cqw 0 0; --wa-pat-s: 15cqw; --wa-drift-t: 30s; }
+/* petals: the layer fades in once the cover has settled */
+.st-00 .s0-petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.st-00:not(.is-in) .s0-petals { opacity: 0; }
+.st-00.is-in .s0-petals { animation: s0-print 1800ms ease-out calc(var(--s0) + 3000ms) both; }
+.st-00.k-reduced .s0-petals { display: none; }
+@media (prefers-reduced-motion: reduce) { .st-00 .s0-petals { display: none; } }
+.st-00:not(.is-in) .s0-wave { opacity: 0; }
+.st-00.is-in .s0-wave { animation: s0-wave-in 1600ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 200ms) both; }
+@keyframes s0-wave-in { from { opacity: 0; transform: translateY(3cqh); } to { opacity: .22; transform: none; } }
+
+/* ------------------------------------------------------------------ camera rig */
+.st-00 .s0-world { position: absolute; inset: 0; overflow: hidden; }
+.st-00 .s0-cam, .st-00 .s0-thump, .st-00 .s0-plane { position: absolute; inset: 0; transform-origin: 50% 50%; }
+/* push-in starts with the needle drop and runs to the end of the story (1 -> 1.04, slow) */
+.st-00.is-in .s0-cam { animation: s0-push calc(5370ms - var(--s0)) linear calc(var(--s0) + 1480ms) both; }
+.st-00.is-in .s0-thump { animation: s0-thump 400ms linear calc(var(--s0) + 1480ms) both; }
+/* 3-plane orbit: the front moves 2.5x the back, in the opposite direction (follows a cosine target) */
+.st-00.is-in .s0-plane--back  { animation: s0-orbit-back 6850ms linear both; }
+.st-00.is-in .s0-plane--mid   { animation: s0-orbit-mid 6850ms linear both; }
+.st-00.is-in .s0-plane--front { animation: s0-orbit-front 6850ms linear both; }
+
+@keyframes s0-push { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes s0-thump {
+  0% { transform: scale(1); }       8% { transform: scale(1.0096); }  14.5% { transform: scale(1.019); }
+  18.5% { transform: scale(1.022); } 26.75% { transform: scale(1.025); } 43.5% { transform: scale(1.016); }
+  60.25% { transform: scale(1.0096); } 76.5% { transform: scale(1.004); } 100% { transform: scale(1); }
+}
+@keyframes s0-orbit-back {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  10%  { transform: translate(-1.03cqw, -.18cqw); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { transform: translate(1.08cqw, .38cqw); }
+}
+@keyframes s0-orbit-mid {
+  0%   { transform: perspective(230.8cqw) translate(0, 0) rotateY(0deg); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  10%  { transform: perspective(230.8cqw) translate(1.28cqw, .23cqw) rotateY(2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { transform: perspective(230.8cqw) translate(-1.33cqw, -.49cqw) rotateY(-2deg); }
+}
+@keyframes s0-orbit-front {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  10%  { transform: translate(2.2cqw, .4cqw); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { transform: translate(-2.2cqw, -.85cqw); }
+}
+
+/* ------------------------------------------------------------------ brush kanji 結 · 陽 (plane 0) */
+.st-00 .s0-ini {
+  position: absolute; display: block;
+  font-family: var(--f-brush); font-weight: 400;
+  font-size: calc(66 * var(--u)); line-height: 1.1; letter-spacing: 0;
+  white-space: nowrap; pointer-events: none;
+}
+.st-00 .s0-ini--a { left: calc(-3 * var(--u)); top: max(11cqh, calc(var(--lcs-top, 57px) + 6 * var(--u))); color: var(--s0-cream); --dd: calc(var(--s0) + 100ms); }
+.st-00 .s0-ini--b { right: calc(10 * var(--u)); bottom: 15cqh; color: var(--s0-ink); --dd: calc(var(--s0) + 250ms); }
+.st-00 .s0-ini--two { font-size: calc(40 * var(--u)); }   /* a 2-character seal (buyer config) still fits the cover */
+.st-00 .s0-g { display: block; transform-origin: 50% 60%; }
+.st-00 .s0-g--echo { position: absolute; inset: 0; opacity: 0; }
+.st-00:not(.is-in) .s0-g--solid { opacity: 0; }
+/* the brush lands: a short, settled descent; the echoes are ink spreading out from the stroke and fading */
+.st-00.is-in .s0-g--solid { animation: s0-land 1100ms cubic-bezier(.16, 1, .3, 1) var(--dd) both; }
+.st-00.is-in .s0-g--echo  { animation: s0-ink 1300ms cubic-bezier(.16, 1, .3, 1) calc(var(--dd) + var(--e) * 60ms) both; }
+@keyframes s0-land {
+  0%   { opacity: 0; transform: translateY(-7%) scale(1.06); }
+  35%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes s0-ink {
+  0%   { opacity: 0; transform: scale(1); }
+  12%  { opacity: calc(.32 - var(--e) * .07); }
+  100% { opacity: 0; transform: scale(calc(1 + var(--e) * .05)); }
+}
+@keyframes s0-show { from { opacity: 0; } to { opacity: 1; } }
+
+/* ------------------------------------------------------------------ the record (plane 1) */
+.st-00 .s0-slot {
+  position: absolute; left: 45%; top: 45cqh;
+  width: calc(64 * var(--u)); height: calc(64 * var(--u));
+  margin: calc(-32 * var(--u)) 0 0 calc(-32 * var(--u));
+}
+.st-00 .s0-pulse, .st-00 .s0-rollx, .st-00 .s0-rollr, .st-00 .s0-disc,
+.st-00 .s0-grooves, .st-00 .s0-sheen, .st-00 .s0-rim, .st-00 .s0-ring { position: absolute; inset: 0; border-radius: 50%; }
+/* the shadow and the light stay put while the disc turns: they live on the translating layer only */
+.st-00 .s0-rollx {
+  box-shadow: 0 calc(.77 * var(--u)) 0 rgba(var(--s0-shade), .35), 0 calc(5.6 * var(--u)) calc(9.7 * var(--u)) calc(-3.6 * var(--u)) rgba(var(--s0-shade), .6);
+}
+/* rolls in from the right edge, rotation locked to the travel (expo-out 1000 ms) */
+.st-00:not(.is-in) .s0-rollx { transform: translateX(135%); }
+.st-00:not(.is-in) .s0-rollr { transform: rotate(240deg); }
+.st-00.is-in .s0-rollx { animation: s0-rollx 1000ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 495ms) both; }
+.st-00.is-in .s0-rollr { animation: s0-rollr 1000ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 495ms) both; }
+@keyframes s0-rollx { from { transform: translateX(135%); } to { transform: none; } }
+@keyframes s0-rollr { from { transform: rotate(240deg); } to { transform: none; } }
+
+.st-00 .s0-disc { overflow: hidden; background: #141113; }
+.st-00.is-in .s0-disc { animation: s0-spin 6s linear infinite; }
+@keyframes s0-spin { to { transform: rotate(360deg); } }
+/* grooves are rotation-invariant, so they sit on the static layer (crisp, never resampled by the spin) */
+.st-00 .s0-grooves {
+  pointer-events: none;
+  background:
+    radial-gradient(circle closest-side, transparent 0 51.6%, rgba(0, 0, 0, .32) 52% 53%, transparent 53.4%),
+    radial-gradient(circle closest-side, transparent 0 63%, rgba(255, 255, 255, .1) 63.4% 64%, rgba(0, 0, 0, .25) 64.3% 64.9%, transparent 65.3%),
+    radial-gradient(circle closest-side, transparent 0 74%, rgba(255, 255, 255, .075) 74.4% 75%, transparent 75.5%),
+    radial-gradient(circle closest-side, transparent 0 84.2%, rgba(201, 162, 74, .16) 84.6% 85.2%, transparent 85.7%),
+    repeating-radial-gradient(circle closest-side, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) .7%, rgba(255, 255, 255, .07) 1.4%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 45%, #000 45.8% 95.4%, transparent 96.4%);
+          mask: radial-gradient(circle closest-side, transparent 0 45%, #000 45.8% 95.4%, transparent 96.4%);
+}
+/* paper label (42 % of the disc): the couple in a 紅 / 臙脂 duotone, gold ring */
+.st-00 .s0-label {
+  position: absolute; left: 29%; top: 29%; width: 42%; height: 42%; border-radius: 50%; overflow: hidden;
+  background: var(--wa-shu, #D9452B); isolation: isolate;
+  box-shadow: 0 0 0 calc(.7 * var(--u)) var(--s0-paper), 0 0 0 calc(1.05 * var(--u)) var(--s0-gold), 0 0 0 calc(1.5 * var(--u)) rgba(0, 0, 0, .35);
+}
+.st-00 .s0-photo {
+  position: absolute; left: -16%; top: -4%; width: 132%; height: 132%; max-width: none;
+  object-fit: cover; object-position: 50% 40%; mix-blend-mode: luminosity; filter: contrast(1.12) brightness(1.05);
+  -webkit-user-drag: none; user-select: none;
+}
+.st-00 .s0-tint { position: absolute; inset: 0; background: var(--s0-wine); mix-blend-mode: screen; opacity: .42; }
+.st-00 .s0-spindle {
+  position: absolute; left: 47%; top: 47%; width: 6%; height: 6%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF6DA, #D9B866 45%, #7A5F24);
+  box-shadow: 0 0 0 calc(.25 * var(--u)) rgba(0, 0, 0, .35);
+}
+.st-00 .s0-sheen {
+  background: conic-gradient(from 24deg, transparent 0 30deg, rgba(255, 255, 255, .1) 40deg, rgba(255, 255, 255, .24) 50deg, rgba(255, 255, 255, .1) 60deg, transparent 72deg 202deg, rgba(255, 255, 255, .14) 228deg, transparent 254deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 43.5%, #000 44.5%);
+          mask: radial-gradient(circle closest-side, transparent 0 43.5%, #000 44.5%);
+  pointer-events: none;
+}
+.st-00 .s0-rim { box-shadow: inset 0 calc(.4 * var(--u)) 0 rgba(255, 255, 255, .2), inset 0 calc(-.52 * var(--u)) 0 rgba(0, 0, 0, .5); pointer-events: none; }
+
+/* ripple rings behind the record, fired by the landing (gold, like leaf catching the light) */
+.st-00 .s0-ring { border: calc(.42 * var(--u)) solid var(--s0-gold); opacity: 0; }
+.st-00 .s0-ring--2 { border-color: var(--s0-paper); }
+.st-00.is-in .s0-ring {
+  animation: s0-ring-o 1300ms linear calc(var(--s0) + 1480ms) both, s0-ring-s 1300ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 1495ms) both;
+}
+.st-00.is-in .s0-ring--2 { animation-delay: calc(var(--s0) + 1680ms), calc(var(--s0) + 1695ms); }
+@keyframes s0-ring-o {
+  0% { opacity: 0; } 6% { opacity: .6; } 16% { opacity: .52; } 34% { opacity: .34; } 60% { opacity: .14; } 100% { opacity: 0; }
+}
+@keyframes s0-ring-s { from { transform: scale(1); } to { transform: scale(1.55); } }
+
+/* ------------------------------------------------------------------ crossing tapes (plane 2) */
+.st-00 .s0-tape { position: absolute; left: -15cqw; width: 130cqw; }
+.st-00 .s0-tape--a { top: 66cqh; height: calc(13 * var(--u)); rotate: -7deg; z-index: 1; }
+.st-00 .s0-tape--b { top: 74.2cqh; height: calc(7.6 * var(--u)); rotate: 4deg; z-index: 2; }
+.st-00 .s0-tape__body { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; }
+.st-00 .s0-tape--a .s0-tape__body {
+  background: var(--s0-paper); color: var(--s0-ink); transform-origin: 0 50%;
+  box-shadow: 0 calc(2.56 * var(--u)) 0 calc(-.52 * var(--u)) rgba(var(--s0-shade), .35),
+              inset 0 calc(.5 * var(--u)) 0 calc(-.2 * var(--u)) var(--s0-gold), inset 0 calc(-.5 * var(--u)) 0 calc(-.2 * var(--u)) var(--s0-gold);
+}
+.st-00 .s0-tape--b .s0-tape__body {
+  background: var(--s0-ink); color: var(--s0-paper); transform-origin: 100% 50%;
+  box-shadow: 0 calc(2.05 * var(--u)) 0 calc(-.52 * var(--u)) rgba(var(--s0-shade), .3);
+}
+/* tape unrolls from opposite ends, like a gift ribbon */
+.st-00:not(.is-in) .s0-tape__body { transform: scaleX(0); }
+.st-00.is-in .s0-tape--a .s0-tape__body { animation: s0-unroll 700ms cubic-bezier(.65, 0, .35, 1) calc(var(--s0) + 1515ms) both; }
+.st-00.is-in .s0-tape--b .s0-tape__body { animation: s0-unroll 700ms cubic-bezier(.65, 0, .35, 1) calc(var(--s0) + 1655ms) both; }
+@keyframes s0-unroll { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.st-00 .s0-mq { display: flex; flex: none; width: max-content; will-change: transform; }
+.st-00 .s0-seq { display: flex; flex: none; align-items: center; white-space: nowrap; }
+.st-00.is-in .s0-tape--a .s0-mq { animation: s0-mq-l var(--mq-dur, 15s) linear infinite; }
+.st-00.is-in .s0-tape--b .s0-mq { animation: s0-mq-r var(--mq-dur, 19s) linear infinite; }
+@keyframes s0-mq-l { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes s0-mq-r { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+.st-00 .s0-tape--a .s0-seq {
+  font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(7.6 * var(--u)); line-height: 1.2; letter-spacing: .06em; font-feature-settings: "palt";
+}
+.st-00 .s0-tape--b .s0-seq {
+  font-family: var(--f-ui); font-weight: 700;
+  font-size: max(calc(3.5 * var(--u)), 2.7cqw); line-height: 1.3; letter-spacing: .14em;
+}
+.st-00 .s0-sep { display: inline-flex; align-items: center; padding-inline: .5em; }
+.st-00 .s0-bl { display: block; width: .62em; height: .62em; overflow: visible; }
+.st-00 .s0-tape--a .s0-bl { fill: var(--s0-red); }
+.st-00 .s0-tape--a .s0-bl__c { fill: var(--s0-gold); }
+.st-00 .s0-tape--b .s0-sep { padding-inline: .8em; }
+.st-00 .s0-tape--b .s0-bl { fill: var(--wa-sakura, #F1BCC6); width: .9em; height: .9em; }
+.st-00 .s0-tape--b .s0-bl__c { fill: var(--s0-gold); }
+
+/* ------------------------------------------------------------------ 帯 obi (outside the camera) */
+.st-00 .s0-obi {
+  position: absolute; z-index: 3; right: 0; width: var(--s0-obi-w);
+  top: calc(var(--lcs-top, 57px) + 3 * var(--u)); bottom: calc(var(--lcs-bottom, 0px) + 5 * var(--u));
+}
+.st-00 .s0-obi__body {
+  position: absolute; inset: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(2.4 * var(--u)) 0 calc(15.6 * var(--u));
+  background: var(--s0-paper); color: var(--s0-ink);
+  border-left: calc(.35 * var(--u)) solid var(--s0-gold);
+  box-shadow: calc(-1.6 * var(--u)) 0 calc(3 * var(--u)) rgba(var(--s0-shade), .35), inset calc(.9 * var(--u)) 0 0 rgba(255, 255, 255, .5);
+  --wa-washi-o: .55;
+}
+/* the fold of the obi around the case edge: a soft crease on the right */
+.st-00 .s0-obi__body::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: calc(2.2 * var(--u));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(60, 30, 10, .12)); pointer-events: none;
+}
+.st-00 .s0-obi__body > * { position: relative; flex: none; }
+.st-00 .s0-obi__tag {
+  padding: calc(1.6 * var(--u)) calc(1.1 * var(--u));
+  background: var(--s0-red); color: var(--s0-cream);
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.1 * var(--u)); line-height: 1; letter-spacing: .24em;
+}
+.st-00 .s0-obi__title {
+  margin-top: calc(3.4 * var(--u));
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(8.2 * var(--u)); line-height: 1.1; letter-spacing: .08em;
+  font-feature-settings: "vpal"; color: var(--s0-ink);
+}
+.st-00 .s0-obi__rule {
+  display: block; margin: calc(2.6 * var(--u)) 0; width: calc(7 * var(--u)); height: calc(1 * var(--u));
+  border-top: calc(.3 * var(--u)) solid var(--s0-gold); border-bottom: calc(.15 * var(--u)) solid var(--s0-gold);
+}
+.st-00 .s0-obi__names {
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(4 * var(--u)); line-height: 1.2; letter-spacing: .18em; color: var(--s0-red);
+}
+.st-00 .s0-obi__meta {
+  margin-top: auto;
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(2.5 * var(--u)); line-height: 1; letter-spacing: .3em; color: rgba(23, 20, 18, .62);
+}
+.st-00 .s0-seal { position: absolute; left: 50%; bottom: calc(1.8 * var(--u)); margin-left: calc(-6.2 * var(--u)); --d: calc(var(--s0) + 4100ms); --k-dur: .7s; }
+
+/* the obi slides onto the case from the right edge, then its print appears like ink settling into paper */
+.st-00:not(.is-in) .s0-obi__body { transform: translateX(105%); }
+.st-00.is-in .s0-obi__body { animation: s0-obi 1100ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 2150ms) both; }
+@keyframes s0-obi { from { transform: translateX(105%); } to { transform: none; } }
+.st-00 .s0-obi__tag, .st-00 .s0-obi__rule, .st-00 .s0-obi__meta { opacity: 0; }
+.st-00.is-in .s0-obi__tag   { animation: s0-print 800ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 2700ms) both; }
+/* the vertical title and names are written top to bottom, like a brush going down the obi */
+.st-00 .s0-obi__title { --d: calc(var(--s0) + 2850ms); --k-dur: 1300ms; }
+.st-00 .s0-obi__names { --d: calc(var(--s0) + 3500ms); --k-dur: 800ms; }
+.st-00.is-in .s0-obi__rule  { animation: s0-print 800ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 3250ms) both; }
+.st-00.is-in .s0-obi__meta  { animation: s0-print 800ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 3650ms) both; }
+@keyframes s0-print { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s0-print-y { from { opacity: 0; transform: translateY(calc(-2.5 * var(--u))); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------ text layers (outside the camera) */
+.st-00 .s0-kick {
+  position: absolute; z-index: 4; margin: 0;
+  left: var(--k-pad, 5.6cqw); top: max(9.5cqh, calc(var(--lcs-top, 57px) + 2 * var(--u)));
+  font-family: var(--f-ui); font-weight: 700;
+  font-size: max(calc(3.2 * var(--u)), 2.8cqw); line-height: 1.5; letter-spacing: .2em;
+  color: var(--s0-cream); white-space: nowrap;
+}
+.st-00 .s0-ch { display: inline-block; }
+/* tracking-in: each character travels i x .3em while fading in */
+.st-00:not(.is-in) .s0-ch { opacity: 0; }
+.st-00.is-in .s0-ch { animation: s0-track 1200ms cubic-bezier(.16, 1, .3, 1) calc(var(--s0) + 810ms) both; }
+@keyframes s0-track { from { opacity: 0; transform: translateX(calc(var(--i) * .3em)); } to { opacity: 1; transform: none; } }
+.st-00 .s0-intro {
+  position: absolute; z-index: 4; margin: 0;
+  left: var(--k-pad, 5.6cqw); bottom: calc(var(--lcs-bottom, 0px) + 7 * var(--u));
+  max-width: calc(100cqw - var(--k-pad, 5.6cqw) - var(--s0-obi-w) - 3 * var(--u));
+  font-family: var(--f-poster); font-weight: 700; font-size: max(calc(4.5 * var(--u)), 3.9cqw); line-height: 1.6; letter-spacing: .04em;
+  font-feature-settings: "palt"; color: var(--s0-cream);
+  text-shadow: 0 0 calc(3 * var(--u)) rgba(var(--s0-shade), .55);
+  --wd: calc(var(--s0) + 2400ms); --ws: 90ms; --k-wdur: 900ms;
+}
+
+/* ------------------------------------------------------------------ reduced motion: the finished cover, softly */
+.st-00.k-reduced :is(.s0-cam, .s0-thump, .s0-plane, .s0-g, .s0-rollx, .s0-rollr, .s0-pulse, .s0-disc, .s0-ring, .s0-tape__body, .s0-mq, .s0-ch, .s0-wave, .s0-obi__body, .s0-obi__tag, .s0-obi__title, .s0-obi__rule, .s0-obi__names, .s0-obi__meta) { animation: none !important; }
+.st-00.k-reduced :is(.s0-g--solid, .s0-ch, .s0-obi__tag, .s0-obi__title, .s0-obi__rule, .s0-obi__names, .s0-obi__meta) { opacity: 1; }
+.st-00.k-reduced .s0-wave { opacity: .22; }
+.st-00.k-reduced :is(.s0-rollx, .s0-rollr, .s0-tape__body, .s0-obi__body) { transform: none; }
+.st-00.k-reduced.is-in .s0-world, .st-00.k-reduced.is-in .s0-kick, .st-00.k-reduced.is-in .s0-obi { animation: s0-show 240ms ease-out calc(var(--s0) * .35) both; }
+@media (prefers-reduced-motion: reduce) {
+  .st-00 :is(.s0-cam, .s0-thump, .s0-plane, .s0-g, .s0-rollx, .s0-rollr, .s0-pulse, .s0-disc, .s0-ring, .s0-tape__body, .s0-mq, .s0-ch, .s0-wave, .s0-obi__body, .s0-obi__tag, .s0-obi__title, .s0-obi__rule, .s0-obi__names, .s0-obi__meta) { animation: none !important; }
+  .st-00 :is(.s0-g--solid, .s0-ch, .s0-obi__tag, .s0-obi__title, .s0-obi__rule, .s0-obi__names, .s0-obi__meta) { opacity: 1 !important; }
+  .st-00 .s0-wave { opacity: .22 !important; }
+  .st-00 :is(.s0-rollx, .s0-rollr, .s0-tape__body, .s0-obi__body) { transform: none !important; }
+}

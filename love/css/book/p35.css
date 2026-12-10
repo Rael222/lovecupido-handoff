@@ -1,0 +1,85 @@
+/* p35 · Natal de bermuda (esq.) — a arvorezinha */
+.pg-p35,.pg-p35 *{font-variant-numeric:lining-nums!important}
+.pg-p35 .x35-head{top:6.8cqw;gap:1.2cqw}
+.pg-p35 .x35-head .k-title{font-size:7.8cqw;text-shadow:0 .3cqw 2cqw rgba(60,20,30,.6)}
+.pg-p35 .x35-head .k-eyebrow{color:#FFE7B8;text-shadow:0 .2cqw 1.2cqw rgba(60,20,30,.6)}
+.pg-p35 .x35-head .k-hint{color:#FFF0D8;text-shadow:0 .2cqw 1.2cqw rgba(60,20,30,.75)}
+
+/* luzinhas do varal */
+.x35-garland i,.x35-sea i{position:absolute;pointer-events:none}
+.x35-garland i{width:6.4cqw;height:6.4cqw;margin:-3.2cqw;border-radius:50%;z-index:2;background:radial-gradient(closest-side,rgba(255,236,180,.9),rgba(255,200,120,.35) 45%,rgba(255,190,110,0));mix-blend-mode:screen;opacity:.45}
+.pg-p35.is-rest .x35-garland i{animation:x35-fade .9s ease-out calc(var(--i) * 110ms) both,x35-tw 2.8s ease-in-out calc(1.2s + var(--i) * 370ms) infinite alternate}
+.pg-p35.is-shown .x35-garland i{opacity:.8}
+@keyframes x35-fade{from{opacity:0}to{opacity:.85}}
+@keyframes x35-tw{from{opacity:.85}to{opacity:.35}}
+.x35-sea i{width:1.6cqw;height:1.6cqw;margin:-.8cqw;z-index:2;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));opacity:0}
+.pg-p35.is-rest .x35-sea i{animation:x35-glint 3.2s ease-in-out infinite}
+.pg-p35.is-rest .x35-sea i:nth-child(2){animation-delay:-1.1s}
+.pg-p35.is-rest .x35-sea i:nth-child(3){animation-delay:-2.2s;animation-duration:4s}
+.pg-p35.is-rest .x35-sea i:nth-child(4){animation-delay:-.5s;animation-duration:2.6s}
+@keyframes x35-glint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
+.x35-motes i{position:absolute;width:.9cqw;height:.9cqw;border-radius:50%;background:rgba(255,226,160,.8);z-index:3;opacity:0;pointer-events:none}
+.x35-motes i:nth-child(1){left:30cqw;top:110cqw}
+.x35-motes i:nth-child(2){left:78cqw;top:96cqw}
+.x35-motes i:nth-child(3){left:48cqw;top:124cqw}
+.pg-p35.is-rest .x35-motes i{animation:x35-mote 10s ease-in-out infinite}
+.pg-p35.is-rest .x35-motes i:nth-child(2){animation-delay:-4s;animation-duration:12s}
+.pg-p35.is-rest .x35-motes i:nth-child(3){animation-delay:-7s;animation-duration:9s}
+@keyframes x35-mote{0%{opacity:0;transform:none}20%{opacity:.8}100%{opacity:0;transform:translate(4cqw,-22cqw)}}
+
+/* luzes da árvore */
+.x35-bulbs i{position:absolute;width:1.7cqw;height:1.7cqw;margin:-.85cqw;border-radius:50%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(60,40,40,.85) 60%);box-shadow:0 .2cqw .3cqw rgba(0,0,0,.4);transition:background .25s,box-shadow .25s}
+.pg-p35.x35-lit .x35-bulbs i{background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%);box-shadow:0 0 1.2cqw .25cqw var(--c),0 0 3cqw .2cqw var(--c);transition-delay:calc(var(--i) * 50ms)}
+.pg-p35.x35-lit-now .x35-bulbs i{transition:none}
+.pg-p35.is-rest.x35-lit .x35-bulbs i{animation:x35-bulb var(--tw) ease-in-out calc(1.6s + var(--i) * 90ms) infinite alternate}
+@keyframes x35-bulb{from{opacity:1}to{opacity:.55}}
+
+/* estrela */
+.pg .x35-star{position:absolute;left:52.6cqw;top:69.2cqw;width:10cqw;height:10cqw;z-index:6;border-radius:50%;display:grid;place-items:center}
+.x35-star svg{width:7.4cqw;height:7.4cqw;color:#C9B27A;opacity:.9;filter:drop-shadow(0 .3cqw .3cqw rgba(40,20,10,.5));transition:color .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pg-p35.x35-lit .x35-star svg{color:#FFE08A;filter:drop-shadow(0 0 1.4cqw rgba(255,220,130,.95));transform:scale(1.12);transition-delay:1.3s}
+.pg-p35.x35-lit-now .x35-star svg{transition-delay:0s}
+.x35-rays{position:absolute;inset:-60%;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,230,160,.5) 0 6deg,rgba(255,230,160,0) 6deg 30deg);
+  -webkit-mask:radial-gradient(closest-side,#000 20%,transparent 70%);mask:radial-gradient(closest-side,#000 20%,transparent 70%);transition:opacity .6s 1.3s}
+.pg-p35.x35-lit .x35-rays{opacity:.8}
+.pg-p35.x35-lit-now .x35-rays{transition-delay:0s}
+.pg-p35.is-rest.x35-lit .x35-rays{animation:x35-spin 24s linear infinite}
+@keyframes x35-spin{to{transform:rotate(360deg)}}
+.x35-star::after{content:'';position:absolute;inset:6%;border-radius:50%;border:.35cqw solid rgba(255,236,190,.9);opacity:0;pointer-events:none}
+.pg-p35.is-rest:not(.x35-lit) .x35-star::after{animation:x35-ring 2.6s ease-out 2.6s infinite}
+@keyframes x35-ring{0%{transform:scale(.6);opacity:0}20%{opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.x35-star.is-pulse svg{animation:x35-pulse .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes x35-pulse{0%{transform:scale(1.12)}40%{transform:scale(1.4) rotate(20deg)}100%{transform:scale(1.12)}}
+
+/* presente */
+.pg .x35-gift{position:absolute;left:68cqw;top:105cqw;width:18cqw;height:18cqw;z-index:6}
+.x35-box{position:absolute;left:0;right:0;bottom:0;height:68%;border-radius:.4cqw;
+  background:linear-gradient(90deg,transparent 43%,#E7C27A 43% 57%,transparent 57%),linear-gradient(180deg,#9E2E4E,#6A1531);box-shadow:inset 0 -1.2cqw 1.6cqw rgba(0,0,0,.3),.6cqw 1cqw 1.2cqw rgba(30,10,10,.45)}
+.x35-rv{position:absolute;left:0;right:0;top:0;height:100%;background:radial-gradient(60% 40% at 50% 0,rgba(255,230,170,.0),rgba(255,230,170,0))}
+.x35-gift.is-open .x35-rv{background:radial-gradient(70% 50% at 50% 0,rgba(255,230,170,.75),rgba(255,230,170,0))}
+.x35-lid{position:absolute;left:-6%;right:-6%;top:22%;height:17%;border-radius:.5cqw;z-index:2;
+  background:linear-gradient(90deg,transparent 43%,#F3DDA0 43% 57%,transparent 57%),linear-gradient(180deg,#B5304F,#8E2846);box-shadow:0 .5cqw .6cqw rgba(30,10,10,.35);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.x35-bow{position:absolute;left:50%;bottom:90%;width:9cqw;height:5cqw;margin-left:-4.5cqw}
+.x35-bow::before,.x35-bow::after{content:'';position:absolute;bottom:0;width:4.6cqw;height:4.2cqw;border:1cqw solid #E7C27A;border-radius:50% 50% 10% 50%}
+.x35-bow::before{left:0;transform:rotate(-20deg)}
+.x35-bow::after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.x35-gift.is-open .x35-lid{transform:translate(-8cqw,-10cqw) rotate(-32deg)}
+.x35-tag{position:absolute;left:-7cqw;top:44%;padding:.4cqw 1.4cqw;background:#FBF4E6;color:#8E2846;font-size:3.6cqw;border-radius:.4cqw 1.6cqw 1.6cqw .4cqw;transform:rotate(-10deg);box-shadow:0 .4cqw .6cqw rgba(30,10,10,.35)}
+.x35-gift::after{content:'';position:absolute;inset:-12%;border-radius:50%;border:.35cqw solid rgba(255,236,190,.9);opacity:0;pointer-events:none}
+.pg-p35.is-rest .x35-gift.is-hot::after{animation:x35-ring 2.4s ease-out infinite}
+.pg .x35-gift:active .x35-box{scale:.97}
+
+/* cartão do presente */
+.pg .x35-card{position:absolute;left:11cqw;right:13cqw;top:47cqw;height:52cqw;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8cqw;padding:4cqw 5cqw;text-align:center;color:#3A1E26;
+  background:linear-gradient(180deg,#FFFAF0,#F3E6D0);border-radius:1.2cqw;box-shadow:inset 0 0 0 .5cqw #FFFAF0,inset 0 0 0 .8cqw rgba(176,138,74,.6),0 1.2cqw 2cqw rgba(30,10,10,.35),0 5cqw 8cqw -3cqw rgba(30,10,10,.7);
+  opacity:0;visibility:hidden;transform-origin:85% 100%;transform:translate(10cqw,26cqw) scale(.2) rotate(8deg);transition:opacity .25s,transform .65s cubic-bezier(.3,1.25,.5,1),visibility 0s .65s}
+.pg .x35-card.is-on{opacity:1;visibility:visible;transform:rotate(-1.5deg);transition:opacity .25s,transform .65s cubic-bezier(.3,1.25,.5,1),visibility 0s}
+.x35-ck{font:600 2.8cqw/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#8E2846}
+.x35-cto{font-size:4.6cqw;color:#8E2846;transform:rotate(-2deg)}
+.x35-ct{font:italic 500 6.2cqw/1.05 var(--serif);text-wrap:balance}
+.x35-cn{font:italic 500 3.9cqw/1.25 var(--serif);color:#6B4450;text-wrap:balance}
+.x35-corn{width:34cqw;height:5.6cqw;color:#B08A4A}
+
+.pg-p35.x35-red *{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:150ms!important;transition-delay:0ms!important}
+@media (prefers-reduced-motion:reduce){.pg-p35 .x35-garland i,.pg-p35 .x35-sea i,.pg-p35 .x35-motes i,.pg-p35 .x35-bulbs i,.pg-p35 .x35-rays{animation:none!important}}

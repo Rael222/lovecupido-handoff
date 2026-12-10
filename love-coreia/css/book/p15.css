@@ -1,0 +1,90 @@
+/* p15 · Verbetes só nossos — dicionário com lupa. Prefixo .x15- */
+.pg-p15 .x15-head{top:9cqw;gap:1.2cqw}
+.pg-p15 .k-eyebrow{font-size:2.65cqw;letter-spacing:.28em;color:#8A6430}
+.pg-p15 .k-title{font-size:7.8cqw;color:#3A1E26}
+.pg-p15 .x15-hint,.pg-p15 .x15-all{position:absolute;left:10cqw;right:10cqw;top:26.4cqw;z-index:5;justify-content:center;text-align:center}
+.pg-p15 .x15-all{font-size:4.3cqw;color:#8E2846;opacity:0;top:25.8cqw}
+.pg-p15.x15-done .x15-hint{visibility:hidden}
+.pg-p15.x15-done .x15-all{opacity:1;animation:x15-up .6s cubic-bezier(.16,1,.3,1) both}
+
+/* a folha do dicionário (base clara + cópia ampliada sob a lente) */
+.x15-dict{position:absolute;inset:0;z-index:2;opacity:.55}
+.pg-p15.is-shown .x15-dict,.pg-p15.x15-rm .x15-dict{opacity:1}
+.pg-p15.is-rest .x15-dict{animation:x15-ink .6s ease-out both}
+@keyframes x15-ink{from{opacity:.55}to{opacity:1}}
+.x15-sheet{position:absolute;inset:0;color:rgba(58,30,38,.24)}
+.x15-guide{position:absolute;left:10cqw;right:10cqw;top:32.6cqw;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.9cqw;
+  border-bottom:.2cqw solid rgba(58,30,38,.32);font:600 2.65cqw/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:rgba(58,30,38,.55)}
+.x15-guide span:nth-child(2){font-style:italic;text-transform:none;letter-spacing:.06em;font-weight:500}
+.x15-col{position:absolute;top:38cqw;width:36cqw;height:89cqw;
+  --ln:rgba(58,30,38,.1);--pp:#EFD9B4;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 5.3cqw,var(--pp) 5.3cqw 6cqw,transparent 6cqw 13.1cqw,var(--pp) 13.1cqw 13.8cqw,transparent 13.8cqw 19.7cqw),
+    repeating-linear-gradient(90deg,transparent 0 8.9cqw,var(--pp) 8.9cqw 9.5cqw,transparent 9.5cqw 23.3cqw),
+    linear-gradient(180deg,rgba(58,30,38,.17) 0 .7cqw,transparent .7cqw) 0 0/6.4cqw 11cqw repeat-y,
+    repeating-linear-gradient(180deg,var(--ln) 0 .7cqw,transparent .7cqw 2.2cqw);}
+.x15-col--a{left:10cqw}
+.x15-col--b{left:52cqw}
+.x15-col--b{background-position:-3cqw 0,-5cqw 0,0 4.4cqw,0 0}
+.x15-e{position:absolute;left:var(--x);top:var(--y);width:35cqw;padding:.8cqw 1.2cqw 1cqw;background:#EFD9B4;box-shadow:0 0 1.6cqw 1cqw #EFD9B4;
+  font:500 2.8cqw/1.28 var(--serif);text-align:left;hyphens:auto}
+.x15-e b{position:relative;font:700 3.4cqw/1 var(--serif);letter-spacing:.01em}
+.x15-e i{font-style:italic;opacity:.85}
+.x15-e b::after{content:'';position:absolute;left:-.4cqw;right:-.6cqw;bottom:-.5cqw;height:.5cqw;border-radius:.3cqw;transform:scaleX(0) rotate(-1.2deg);transform-origin:0 50%;
+  background:repeating-linear-gradient(90deg,rgba(196,38,58,.95) 0 1.6cqw,rgba(196,38,58,.7) 1.6cqw 2cqw)}
+.x15-e.is-found{color:rgba(58,30,38,.9)}
+.x15-e.is-found b{color:#8E2846}
+.x15-e.is-found b::after{transform:scaleX(1) rotate(-1.2deg)}
+.x15-e.is-new b::after{animation:x15-pencil .5s cubic-bezier(.5,0,.3,1) both}
+@keyframes x15-pencil{from{transform:scaleX(0) rotate(-1.2deg)}to{transform:scaleX(1) rotate(-1.2deg)}}
+
+/* lente: a cópia ampliada é recortada por um círculo que segue --lx/--ly */
+.x15-magwrap{position:absolute;inset:0;clip-path:circle(14.4cqw at var(--lx,68cqw) var(--ly,104cqw));pointer-events:none}
+.x15-mag{background:#F4E4C6;color:#3A1E26;transform-origin:var(--lx,68cqw) var(--ly,104cqw);transform:scale(1.55)}
+.x15-mag .x15-col{--ln:rgba(58,30,38,.26);--pp:#F4E4C6}
+.x15-mag .x15-e{background:#F4E4C6;box-shadow:0 0 1cqw .8cqw #F4E4C6}
+.x15-mag .x15-e b{color:#8E2846}
+.x15-mag .x15-guide{color:#3A1E26}
+
+/* a lupa de latão */
+.x15-lensbox{position:absolute;left:0;top:0;width:0;height:0;z-index:8;transform:translate(var(--lx,68cqw),var(--ly,104cqw))}
+.x15-slide{position:absolute;left:0;top:0}
+.pg-p15.is-rest .x15-slide{animation:x15-slide .75s cubic-bezier(.16,1,.3,1) var(--d) both}
+@keyframes x15-slide{from{opacity:0;transform:translate(26cqw,30cqw) rotate(18deg)}to{opacity:1;transform:none}}
+.x15-lens{position:absolute;left:-16cqw;top:-16cqw;width:32cqw;height:32cqw;border-radius:50%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.pg-p15.x15-drag .x15-lens{cursor:grabbing}
+.x15-glass{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),rgba(255,255,255,0) 32%),radial-gradient(circle,rgba(200,220,235,0) 70%,rgba(120,90,50,.18) 100%);
+  box-shadow:inset 0 0 0 1.5cqw #B08A4A,inset 0 0 0 1.9cqw #7C5A26,inset .4cqw .5cqw 0 1.5cqw #E7C27A,0 1.4cqw 2.4cqw -.4cqw rgba(60,30,10,.45)}
+.x15-handle{position:absolute;left:50%;top:50%;width:5cqw;height:20cqw;margin-left:-2.5cqw;border-radius:1.4cqw 1.4cqw 2.4cqw 2.4cqw;transform-origin:50% 0;transform:rotate(-45deg) translateY(15cqw);
+  background:linear-gradient(90deg,#4A1F14,#8E5A3A 45%,#5B2A1E);box-shadow:0 1cqw 1.6cqw rgba(60,30,10,.4)}
+.x15-handle::before{content:'';position:absolute;left:-.4cqw;right:-.4cqw;top:-.6cqw;height:3.4cqw;border-radius:.8cqw;background:linear-gradient(90deg,#7C5A26,#F3DDA0 45%,#8C6A32)}
+.x15-glint{position:absolute;inset:1.6cqw;border-radius:50%;overflow:hidden;opacity:0}
+.x15-glint::before{content:'';position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:skewX(-20deg)}
+.pg-p15.is-rest .x15-glint{animation:x15-glint .9s ease-out 1.3s both}
+@keyframes x15-glint{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(220%)}}
+.x15-lens:focus-visible .x15-glass{outline:.4cqw solid #8E2846;outline-offset:.6cqw}
+
+.x15-count{position:absolute;right:11cqw;top:130cqw;z-index:5;font:italic 500 3.2cqw/1 var(--serif);color:#6B4450}
+.x15-count b{font-style:normal;font-weight:600;color:#8E2846;font-variant-numeric:tabular-nums}
+.x15-count.is-on{animation:x15-up .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes x15-up{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+.x15-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+
+.pg-p15.x15-rm .k-in{opacity:1!important;animation:none!important}
+.pg-p15.x15-rm .x15-slide,.pg-p15.x15-rm .x15-glint{animation:none!important;opacity:1}
+.pg-p15.x15-rm .x15-glint{opacity:0}
+@media (prefers-reduced-motion:reduce){.pg-p15 .x15-dict{opacity:1;animation:none!important}.pg-p15 .x15-slide{animation:none!important;opacity:1}.pg-p15 .x15-glint{animation:none!important}}
+
+/* marca de xícara de café no canto (detalhe feito à mão) */
+.x15-ring{position:absolute;left:3cqw;top:110cqw;width:22cqw;height:22cqw;border-radius:50%;z-index:1;pointer-events:none;opacity:.5;
+  background:radial-gradient(closest-side,transparent 82%,rgba(120,72,34,.32) 86%,rgba(120,72,34,.12) 92%,transparent 100%);transform:rotate(-8deg) scaleY(.94)}
+
+/* figura impressa no meio da coluna (gravura do dicionário) */
+.x15-fig{position:absolute;left:55cqw;top:64.6cqw;width:30cqw;padding:.8cqw 0 0;background:#EFD9B4;box-shadow:0 0 1.4cqw 1cqw #EFD9B4;text-align:center}
+.x15-fig__ph{width:16cqw;height:10.6cqw;margin:0 auto;border-radius:50%;background:none;box-shadow:0 0 0 .25cqw rgba(58,30,38,.35),0 0 0 .9cqw #EFD9B4,0 0 0 1.05cqw rgba(58,30,38,.25)}
+.x15-fig__ph img{mix-blend-mode:multiply;opacity:.38}
+.x15-fig figcaption{margin-top:1.4cqw;font:italic 500 2.65cqw/1 var(--serif);white-space:nowrap}
+.x15-mag .x15-fig{background:#F4E4C6;box-shadow:0 0 1.4cqw 1cqw #F4E4C6}
+.x15-mag .x15-fig__ph{box-shadow:0 0 0 .25cqw rgba(58,30,38,.6),0 0 0 .9cqw #F4E4C6,0 0 0 1.05cqw rgba(58,30,38,.45)}
+.x15-mag .x15-fig__ph img{opacity:.92}

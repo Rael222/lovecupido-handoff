@@ -1,0 +1,177 @@
+/* s20 · 제6장 · 작은 도전 (timeline in js/stories/s20.js) */
+.st-20 .s20 {
+  --tile: calc(11.6 * var(--k-fs));
+  --gap: calc(1.85 * var(--k-fs));
+  --line: calc(.51 * var(--k-fs));
+  --rad: calc(1.8 * var(--k-fs));
+  --persp: calc(107.7 * var(--k-fs));
+  /* game colours (shared with s21): 단청 jade = right place / 치자 yellow = elsewhere / 먹 grey = not in the word */
+  --g-hit: #2F8571;
+  --g-near: #EDB536;
+  --g-miss: #4D4743;
+  --g-paper: color-mix(in srgb, white 72%, var(--c-cream));
+  --g-slot: color-mix(in srgb, var(--ink) 16%, transparent);
+  --flip-ease: cubic-bezier(.58, .08, .4, .95);
+  /* head line: under the player chrome even when the chrome is taller than --k-top (phone on its side) */
+  --top: max(var(--k-top), calc(var(--lcs-top, 57px) + 2 * var(--k-fs)));
+  --dy: calc(var(--top) - var(--k-top));
+  --pop-ease: linear(0, .2, .42, .62, .78, .9, .965, 1.006, 1.015, 1.012, 1.006, 1.002, 1);
+}
+
+/* ---------------------------------------------------------------- head */
+.st-20 .s20-head { z-index: 2; top: var(--top); }
+.st-20 .s20-stack { max-width: 62cqw; }
+.st-20 .s20-kick { font-family: "Black Han Sans", var(--f-poster); font-weight: 400; font-size: calc(4.6 * var(--k-fs)); line-height: 1.1; letter-spacing: .04em; color: var(--c-red); }
+.st-20 .s20-sub { margin-top: calc(1.8 * var(--k-fs)); line-height: 1.45; }
+.st.is-in .s20-stack { animation: s20-up .7s var(--k-ease) 50ms both; }
+@keyframes s20-up { from { opacity: 0; translate: 0 calc(1.8 * var(--k-fs)); } }
+
+/* ---------------------------------------------------------------- chapter tile "06" */
+.st-20 .s20-badge {
+  position: absolute; z-index: 3; right: 2.7cqw;
+  /* QA: never under the chrome buttons (short, narrow column of a phone on its side) */
+  top: max(calc(20.1 * var(--k-fs) + var(--dy)), calc(var(--lcs-top, 57px) + 1.5 * var(--k-fs)));
+  width: calc(25.6 * var(--k-fs)); aspect-ratio: 1;
+}
+.st-20 .s20-badge__float, .st-20 .s20-badge__drop, .st-20 .s20-badge__flip { position: absolute; inset: 0; }
+.st-20 .s20-badge__float { translate: 1.2cqw .72cqw; animation: s20-float 9.6s ease-in-out infinite; }
+.st-20 .s20-badge__drop { rotate: 7deg; }
+/* 노리개 tassel hanging from the tile's lower edge: swings on its knot (transform only) */
+.st-20 .s20-norigae {
+  position: absolute; left: 58%; top: calc(100% - 2.2 * var(--k-fs)); width: calc(7.6 * var(--k-fs)); aspect-ratio: 40 / 124;
+  margin-left: calc(-3.8 * var(--k-fs)); rotate: -7deg; z-index: -1; transform-origin: 50% 0;
+  --ng-k: var(--c-red); --ng-j: var(--kr-jade); --ng-g: var(--kr-gold); --ng-t: var(--c-red);
+  filter: drop-shadow(0 calc(.6 * var(--k-fs)) calc(.8 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 18%, transparent));
+}
+.st-20 .s20-norigae__sway { width: 100%; height: 100%; transform-origin: 50% 3%; animation: s20-sway 3.2s var(--k-ease-sway) -1.1s infinite alternate; }
+.st-20 .s20-norigae svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes s20-sway { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+.st.is-in .s20-norigae { animation: s20-o 200ms linear 260ms both, s20-swing 1.3s cubic-bezier(.3, 1.5, .5, 1) 200ms both; }
+@keyframes s20-swing { from { transform: rotate(24deg); } to { transform: rotate(0deg); } }
+.st-20 .s20-badge__flip { transform-style: preserve-3d; transform: perspective(var(--persp)) rotateX(0deg); }
+.st-20 .s20-bface {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: calc(3.1 * var(--k-fs));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font-family: "Archivo", var(--f-poster); font-weight: 900; font-stretch: 72%; font-size: calc(14.26 * var(--k-fs));
+  line-height: 1; letter-spacing: -.02em; padding-top: .04em;
+  box-shadow: 0 calc(1.1 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(-.6 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+.st-20 .s20-bface--p { background: var(--g-paper); color: var(--ink); box-shadow: inset 0 0 0 var(--line) var(--ink), 0 calc(1.1 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(-.6 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.st-20 .s20-bface--b {
+  background: var(--g-hit); color: var(--c-paper); transform: rotateX(180deg);
+  box-shadow: inset 0 0 0 calc(.9 * var(--k-fs)) var(--g-hit), inset 0 0 0 calc(1.25 * var(--k-fs)) color-mix(in srgb, var(--kr-gold) 85%, white),
+    0 calc(1.1 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(-.6 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+
+.st.is-in .s20-badge__drop {
+  animation:
+    s20-drop-t 350ms linear(0, .157, .338, .495, .636, .747, .838, .914, .97, 1.012, 1.042, 1.06, 1.068, 1.069, 1.063, 1.054, 1.041, 1.028, 1.016, 1.006, 1.001, 1, 1) 90ms both,
+    s20-drop-s 310ms linear(0, .159, .328, .479, .598, .705, .785, .85, .902, .939, .968, .982, .993, .998, 1) 90ms both,
+    s20-drop-r 530ms linear(0, .174, .348, .492, .616, .718, .798, .863, .912, .947, .972, .987, .996, .999, 1, 1, 1) 90ms both,
+    s20-o 95ms linear 90ms both;
+}
+.st.is-in .s20-badge__flip { animation: s20-flip 392ms cubic-bezier(.57, .12, .41, .93) 775ms both; }
+@keyframes s20-drop-t { from { translate: 0 calc(-15.4 * var(--k-fs)); } }
+@keyframes s20-drop-s { from { scale: 1.25; } }
+@keyframes s20-drop-r { from { rotate: -5deg; } }
+@keyframes s20-o { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s20-flip {
+  from { transform: perspective(var(--persp)) rotateX(0deg); }
+  to { transform: perspective(var(--persp)) rotateX(180deg); }
+}
+@keyframes s20-float {
+  0%, 100% { translate: 1.2cqw .72cqw; }
+  25% { translate: 1.87cqw 1cqw; }
+  75% { translate: .5cqw .6cqw; }
+}
+
+/* ---------------------------------------------------------------- body: board + clue, centred under the head */
+.st-20 .s20-body {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(43.5 * var(--k-fs) + var(--dy)); bottom: var(--k-bottom);
+  display: flex; flex-direction: column; justify-content: center; gap: calc(4.4 * var(--k-fs));
+}
+.st-20 .s20-tilt {
+  align-self: center; transform-style: preserve-3d;
+  transform: perspective(calc(260 * var(--k-fs))) rotateX(-.9deg) rotateY(1deg) translate(.58cqw, .36cqw);
+  animation: s20-tilt 9.6s ease-in-out infinite;
+}
+@keyframes s20-tilt {
+  0%, 100% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-.9deg) rotateY(1deg) translate(.58cqw, .36cqw); }
+  25% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-1.2deg) rotateY(1.6deg) translate(.93cqw, .5cqw); }
+  75% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-.75deg) rotateY(.45deg) translate(.25cqw, .3cqw); }
+}
+.st-20 .s20-board {
+  display: grid; grid-template-columns: repeat(var(--n, 5), var(--tile)); grid-auto-rows: var(--tile); gap: var(--gap);
+}
+.st-20 .s20-slot {
+  position: relative; border-radius: var(--rad); box-shadow: inset 0 0 0 var(--line) var(--g-slot);
+}
+/* entrance: the empty board assembles slot by slot on a spring */
+.st.is-in .s20-slot { animation: s20-slot .62s var(--k-spring) var(--si, 0ms) both; }
+@keyframes s20-slot { from { opacity: 0; scale: .55; translate: 0 calc(2.4 * var(--k-fs)); } }
+/* gold-foil gloss sweeping over the jade chapter tile, and the ring when it turns */
+.st-20 .s20-gloss { position: absolute; inset: 0; border-radius: inherit; --sh-dur: 4.2s; --sh-delay: 1.4s; }
+.st-20 .s20-bring { color: var(--g-hit); border-radius: calc(5 * var(--k-fs)); inset: -6%; }
+.st-20 .s20-chip, .st-20 .s20-hop, .st-20 .s20-flip { position: absolute; inset: 0; }
+.st-20 .s20-flip { transform-style: preserve-3d; transform: perspective(var(--persp)) rotateX(0deg); }
+.st-20 .s20-face {
+  position: absolute; inset: 0; border-radius: var(--rad); display: grid; place-items: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.st-20 .s20-face--p { background: var(--g-paper); box-shadow: inset 0 0 0 var(--line) var(--ink); }
+.st-20 .s20-face--p b { width: calc(2 * var(--k-fs)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.st-20 .s20-face--b { transform: rotateX(180deg); }
+.st-20 .s20-face--b.is-hit { background: var(--g-hit); box-shadow: inset 0 calc(-.5 * var(--k-fs)) 0 rgb(0 0 0 / .14); }
+.st-20 .s20-face--b.is-near { background: var(--g-near); box-shadow: inset 0 calc(-.5 * var(--k-fs)) 0 rgb(120 70 0 / .16); }
+.st-20 .s20-face--b.is-miss { background: var(--g-miss); box-shadow: inset 0 calc(-.5 * var(--k-fs)) 0 rgb(0 0 0 / .2); }
+
+/* typed in (pop), then flipped, last row waves */
+.st.is-in .s20-chip {
+  animation:
+    s20-pop-t 268ms var(--pop-ease) var(--a) both,
+    s20-pop-s 268ms var(--pop-ease) var(--a) both,
+    s20-o 85ms linear var(--a) both;
+}
+.st.is-in .s20-flip { animation: s20-flip var(--fd) var(--flip-ease) var(--f) both; }
+.st.is-in .s20-hop.is-wave { animation: s20-wave 345ms linear var(--h) both; }
+@keyframes s20-pop-t { from { translate: 0 calc(-4.1 * var(--k-fs)); } }
+@keyframes s20-pop-s { from { scale: 1.17; } }
+@keyframes s20-wave {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.33, .9, .6, 1); }
+  46% { translate: 0 calc(-3.3 * var(--k-fs)); animation-timing-function: cubic-bezier(.4, 0, .67, .1); }
+  100% { translate: 0 0; }
+}
+
+/* ---------------------------------------------------------------- clue */
+.st-20 .s20-hint { position: relative; z-index: 2; }
+.st-20 .s20-title { margin: 0; font-weight: 400; }
+.st-20 .s20-clue {
+  margin: calc(2.6 * var(--k-fs)) 0 0; max-width: 84cqw;
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(4.1 * var(--k-fs)); line-height: 1.5; letter-spacing: -.02em; text-wrap: balance;
+}
+.st-20 .s20-chip-tag { margin-right: calc(1.8 * var(--k-fs)); vertical-align: calc(.35 * var(--k-fs)); background: var(--c-red); color: var(--c-paper); }
+.st-20 .s20-clue__t { opacity: .86; }
+.st.is-in .s20-clue { animation: s20-up .7s var(--k-ease) 1500ms both; }
+
+/* ---------------------------------------------------------------- hold = everything freezes (as on the reference) */
+.st-20.s20-held, .st-20.s20-held * { animation-play-state: paused !important; }
+
+/* ---------------------------------------------------------------- hidden before the story starts */
+.st-20:not(.is-in):not(.is-old):not(.is-out) :is(.s20-stack, .s20-badge__drop, .s20-chip, .s20-clue) { opacity: 0; }
+
+/* ---------------------------------------------------------------- reduced motion: the solved board, faded in */
+.st-20.k-reduced.is-in .s20-slot { animation: none; }
+.st-20.k-reduced .s20-badge__float, .st-20.k-reduced .s20-tilt, .st-20.k-reduced .s20-norigae__sway { animation: none; }
+.st-20.k-reduced.is-in .s20-norigae { animation: none; }
+.st-20.k-reduced.is-in :is(.s20-stack, .s20-badge__drop, .s20-clue) { animation: s20-o .24s ease-out both; }
+.st-20.k-reduced.is-in .s20-chip { animation: s20-o .24s ease-out calc(var(--a) * .35) both; }
+.st-20.k-reduced.is-in :is(.s20-flip, .s20-badge__flip) { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+.st-20.k-reduced.is-in .s20-hop.is-wave { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-20.is-in .s20-slot { animation: none; }
+  .st-20 .s20-badge__float, .st-20 .s20-tilt, .st-20 .s20-norigae__sway, .st-20.is-in .s20-norigae { animation: none; }
+  .st-20.is-in :is(.s20-stack, .s20-badge__drop, .s20-clue) { animation: s20-o .24s ease-out both; }
+  .st-20.is-in .s20-chip { animation: s20-o .24s ease-out calc(var(--a) * .35) both; }
+  .st-20.is-in :is(.s20-flip, .s20-badge__flip) { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+  .st-20.is-in .s20-hop.is-wave { animation: none; }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nosso livro — Bia &amp; Léo | Love Cupido</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140812">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/livro/cena-m.jpg" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="../assets/livro/cena.jpg" media="(min-aspect-ratio:1/1)">
+<link rel="stylesheet" href="../css/livro.css">
+<link rel="stylesheet" href="../css/book/kit.css">
+</head>
+<body>
+
+<!-- ABERTURA: o texto chega antes da arte; a cena entra no entardecer e escurece para a noite -->
+<div class="intro" id="intro">
+  <div class="scene" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="../assets/livro/cena-m.jpg"><img src="../assets/livro/cena.jpg" alt="" class="scene__img"></picture>
+    <div class="scene__dusk"><i></i><i></i><i></i></div>
+    <div class="stars"></div>
+    <div class="lights"></div>
+    <svg class="plane" viewBox="0 0 40 24"><path d="M2 12L38 2 26 22l-6-8z" fill="currentColor" opacity=".92"/><path d="M20 14L38 2" stroke="#C9A9A0" stroke-width=".8" fill="none"/></svg>
+    <div class="ffly"></div>
+    <div class="scene__vig"></div>
+  </div>
+  <div class="intro__copy">
+    <p>Para o Léo</p>
+    <h1>Guardei a gente em <em>papel e tinta.</em></h1>
+    <svg class="intro__orn" viewBox="0 0 170 28" aria-hidden="true"><use href="#k-flourish"/></svg>
+  </div>
+  <button class="ibook" data-open aria-label="Abrir o livro">
+    <span class="ibook__body"><span class="ibook__cover"></span><span class="ibook__side"></span><span class="ibook__sheen"></span></span>
+    <span class="ibook__refl" aria-hidden="true"></span>
+    <span class="ibook__shadow" aria-hidden="true"></span>
+  </button>
+  <div class="intro__cta">
+    <button class="glass" data-open><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Abrir o livro</button>
+    <p>44 páginas · <span data-photos>23</span> fotos · <span data-days>1.363</span> dias de nós</p>
+  </div>
+  <a class="intro__back" href="bia-e-leo.html" aria-label="Voltar ao presente"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+<!-- LEITOR: montado por js/livro.js -->
+<div class="reader" id="reader" hidden></div>
+
+<script src="../js/musicbox.js"></script>
+<script src="../js/stories/data.js"></script>
+<script src="../js/book/manifest.js"></script>
+<script src="../js/book/data.js"></script>
+<script src="../js/book/kit.js"></script>
+<script src="../js/book/audio.js"></script>
+<script src="../js/livro.js"></script>
+</body>
+</html>

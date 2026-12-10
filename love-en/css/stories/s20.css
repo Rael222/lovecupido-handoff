@@ -1,0 +1,145 @@
+/* s20 · Capítulo 06 · Um desafio (timeline in js/stories/s20.js) */
+.st-20 .s20 {
+  --tile: calc(11.1 * var(--k-fs));
+  --gap: calc(1.85 * var(--k-fs));
+  --line: calc(.51 * var(--k-fs));
+  --rad: calc(1.8 * var(--k-fs));
+  --persp: calc(107.7 * var(--k-fs));
+  /* game colours (shared with s21): right place / elsewhere / not in the word */
+  --g-hit: oklch(.6 .145 155);
+  --g-near: oklch(.77 .15 80);
+  --g-miss: oklch(.39 .016 340);
+  --g-paper: color-mix(in srgb, white 70%, var(--c-cream));
+  --g-slot: color-mix(in srgb, var(--ink) 16%, transparent);
+  --flip-ease: cubic-bezier(.58, .08, .4, .95);
+  /* head line: under the player chrome even when the chrome is taller than --k-top (phone on its side) */
+  --top: max(var(--k-top), calc(var(--lcs-top, 57px) + 2 * var(--k-fs)));
+  --dy: calc(var(--top) - var(--k-top));
+  --pop-ease: linear(0, .2, .42, .62, .78, .9, .965, 1.006, 1.015, 1.012, 1.006, 1.002, 1);
+}
+
+/* ---------------------------------------------------------------- head */
+.st-20 .s20-head { z-index: 2; top: var(--top); }
+.st-20 .s20-stack { max-width: 62cqw; }
+.st-20 .s20-sub { margin-top: calc(2.05 * var(--k-fs)); line-height: 1.45; }
+.st.is-in .s20-stack { animation: s20-up .7s var(--k-ease) 50ms both; }
+@keyframes s20-up { from { opacity: 0; translate: 0 calc(1.8 * var(--k-fs)); } }
+
+/* ---------------------------------------------------------------- chapter tile "06" */
+.st-20 .s20-badge {
+  position: absolute; z-index: 3; right: 2.7cqw;
+  /* QA: never under the chrome buttons (short, narrow column of a phone on its side) */
+  top: max(calc(20.1 * var(--k-fs) + var(--dy)), calc(var(--lcs-top, 57px) + 1.5 * var(--k-fs)));
+  width: calc(25.6 * var(--k-fs)); aspect-ratio: 1;
+}
+.st-20 .s20-badge__float, .st-20 .s20-badge__drop, .st-20 .s20-badge__flip { position: absolute; inset: 0; }
+.st-20 .s20-badge__float { translate: 1.2cqw .72cqw; animation: s20-float 9.6s ease-in-out infinite; }
+.st-20 .s20-badge__drop { rotate: 7deg; }
+.st-20 .s20-badge__flip { transform-style: preserve-3d; transform: perspective(var(--persp)) rotateX(0deg); }
+.st-20 .s20-bface {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: calc(3.1 * var(--k-fs));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 72%; font-size: calc(14.26 * var(--k-fs));
+  line-height: 1; letter-spacing: -.02em; padding-top: .04em;
+  box-shadow: 0 calc(1.1 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(-.6 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+.st-20 .s20-bface--p { background: var(--g-paper); color: var(--ink); box-shadow: inset 0 0 0 var(--line) var(--ink), 0 calc(1.1 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(-.6 * var(--k-fs)) color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.st-20 .s20-bface--b { background: var(--g-hit); color: var(--c-paper); transform: rotateX(180deg); }
+
+.st.is-in .s20-badge__drop {
+  animation:
+    s20-drop-t 350ms linear(0, .157, .338, .495, .636, .747, .838, .914, .97, 1.012, 1.042, 1.06, 1.068, 1.069, 1.063, 1.054, 1.041, 1.028, 1.016, 1.006, 1.001, 1, 1) 90ms both,
+    s20-drop-s 310ms linear(0, .159, .328, .479, .598, .705, .785, .85, .902, .939, .968, .982, .993, .998, 1) 90ms both,
+    s20-drop-r 530ms linear(0, .174, .348, .492, .616, .718, .798, .863, .912, .947, .972, .987, .996, .999, 1, 1, 1) 90ms both,
+    s20-o 95ms linear 90ms both;
+}
+.st.is-in .s20-badge__flip { animation: s20-flip 392ms cubic-bezier(.57, .12, .41, .93) 775ms both; }
+@keyframes s20-drop-t { from { translate: 0 calc(-15.4 * var(--k-fs)); } }
+@keyframes s20-drop-s { from { scale: 1.25; } }
+@keyframes s20-drop-r { from { rotate: -5deg; } }
+@keyframes s20-o { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s20-flip {
+  from { transform: perspective(var(--persp)) rotateX(0deg); }
+  to { transform: perspective(var(--persp)) rotateX(180deg); }
+}
+@keyframes s20-float {
+  0%, 100% { translate: 1.2cqw .72cqw; }
+  25% { translate: 1.87cqw 1cqw; }
+  75% { translate: .5cqw .6cqw; }
+}
+
+/* ---------------------------------------------------------------- body: board + clue, centred under the head */
+.st-20 .s20-body {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(43.5 * var(--k-fs) + var(--dy)); bottom: var(--k-bottom);
+  display: flex; flex-direction: column; justify-content: center; gap: calc(4.4 * var(--k-fs));
+}
+.st-20 .s20-tilt {
+  align-self: center; transform-style: preserve-3d;
+  transform: perspective(calc(260 * var(--k-fs))) rotateX(-.9deg) rotateY(1deg) translate(.58cqw, .36cqw);
+  animation: s20-tilt 9.6s ease-in-out infinite;
+}
+@keyframes s20-tilt {
+  0%, 100% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-.9deg) rotateY(1deg) translate(.58cqw, .36cqw); }
+  25% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-1.2deg) rotateY(1.6deg) translate(.93cqw, .5cqw); }
+  75% { transform: perspective(calc(260 * var(--k-fs))) rotateX(-.75deg) rotateY(.45deg) translate(.25cqw, .3cqw); }
+}
+.st-20 .s20-board {
+  display: grid; grid-template-columns: repeat(var(--n, 7), var(--tile)); grid-auto-rows: var(--tile); gap: var(--gap);   /* --n: letters of the word (4-8, set by js) */
+}
+.st-20 .s20-slot {
+  position: relative; border-radius: var(--rad); box-shadow: inset 0 0 0 var(--line) var(--g-slot);
+}
+.st-20 .s20-chip, .st-20 .s20-hop, .st-20 .s20-flip { position: absolute; inset: 0; }
+.st-20 .s20-flip { transform-style: preserve-3d; transform: perspective(var(--persp)) rotateX(0deg); }
+.st-20 .s20-face {
+  position: absolute; inset: 0; border-radius: var(--rad); display: grid; place-items: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.st-20 .s20-face--p { background: var(--g-paper); box-shadow: inset 0 0 0 var(--line) var(--ink); }
+.st-20 .s20-face--p b { width: calc(2 * var(--k-fs)); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.st-20 .s20-face--b { transform: rotateX(180deg); }
+.st-20 .s20-face--b.is-hit { background: var(--g-hit); }
+.st-20 .s20-face--b.is-near { background: var(--g-near); }
+.st-20 .s20-face--b.is-miss { background: var(--g-miss); }
+
+/* typed in (pop), then flipped, last row waves */
+.st.is-in .s20-chip {
+  animation:
+    s20-pop-t 268ms var(--pop-ease) var(--a) both,
+    s20-pop-s 268ms var(--pop-ease) var(--a) both,
+    s20-o 85ms linear var(--a) both;
+}
+.st.is-in .s20-flip { animation: s20-flip var(--fd) var(--flip-ease) var(--f) both; }
+.st.is-in .s20-hop.is-wave { animation: s20-wave 345ms linear var(--h) both; }
+@keyframes s20-pop-t { from { translate: 0 calc(-4.1 * var(--k-fs)); } }
+@keyframes s20-pop-s { from { scale: 1.17; } }
+@keyframes s20-wave {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.33, .9, .6, 1); }
+  46% { translate: 0 calc(-3.3 * var(--k-fs)); animation-timing-function: cubic-bezier(.4, 0, .67, .1); }
+  100% { translate: 0 0; }
+}
+
+/* ---------------------------------------------------------------- clue */
+.st-20 .s20-hint { position: relative; z-index: 2; }
+.st-20 .s20-title { margin-top: calc(2.6 * var(--k-fs)); }
+.st.is-in .s20-chip-tag { animation: s20-o .7s var(--k-ease) 1100ms both; }
+
+/* ---------------------------------------------------------------- hold = everything freezes (as on the reference) */
+.st-20.s20-held, .st-20.s20-held * { animation-play-state: paused !important; }
+
+/* ---------------------------------------------------------------- hidden before the story starts */
+.st-20:not(.is-in):not(.is-old):not(.is-out) :is(.s20-stack, .s20-badge__drop, .s20-chip, .s20-chip-tag) { opacity: 0; }
+
+/* ---------------------------------------------------------------- reduced motion: the solved board, faded in */
+.st-20.k-reduced .s20-badge__float, .st-20.k-reduced .s20-tilt { animation: none; }
+.st-20.k-reduced.is-in :is(.s20-stack, .s20-badge__drop, .s20-chip-tag) { animation: s20-o .24s ease-out both; }
+.st-20.k-reduced.is-in .s20-chip { animation: s20-o .24s ease-out calc(var(--a) * .35) both; }
+.st-20.k-reduced.is-in :is(.s20-flip, .s20-badge__flip) { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+.st-20.k-reduced.is-in .s20-hop.is-wave { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-20 .s20-badge__float, .st-20 .s20-tilt { animation: none; }
+  .st-20.is-in :is(.s20-stack, .s20-badge__drop, .s20-chip-tag) { animation: s20-o .24s ease-out both; }
+  .st-20.is-in .s20-chip { animation: s20-o .24s ease-out calc(var(--a) * .35) both; }
+  .st-20.is-in :is(.s20-flip, .s20-badge__flip) { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+  .st-20.is-in .s20-hop.is-wave { animation: none; }
+}

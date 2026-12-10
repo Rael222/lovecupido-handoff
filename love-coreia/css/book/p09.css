@@ -1,0 +1,73 @@
+/* p09 · Colcha de retalhos — colagem em kraft costurado, passarinhos de papel que refazem o arranjo */
+.pg-p09 .x9-head{top:8cqw;gap:1.2cqw;pointer-events:none}
+.pg-p09 .x9-head .k-title{font-size:7.6cqw}
+
+.pg-p09 .x9-board{position:absolute;left:7cqw;top:29cqw;width:86cqw;height:90cqw}
+.pg-p09 .x9-board::before{content:'';position:absolute;inset:-1cqw -1.4cqw;clip-path:var(--torn);
+  background:radial-gradient(120% 90% at 40% 35%,rgba(255,240,210,.18),rgba(80,40,10,.18)),
+    repeating-linear-gradient(97deg,rgba(255,255,255,0) 0 1.1cqw,rgba(120,80,40,.06) 1.1cqw 1.3cqw),
+    repeating-linear-gradient(8deg,rgba(255,255,255,0) 0 2.3cqw,rgba(255,240,210,.07) 2.3cqw 2.5cqw),#C29A6E;
+  box-shadow:0 1cqw 2cqw rgba(60,30,10,.25)}
+.pg-p09 .x9-board::after{content:'';position:absolute;inset:1.6cqw;border:.32cqw dashed rgba(255,244,226,.7);border-radius:.6cqw;pointer-events:none}
+.pg-p09 .x9-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pg-p09 .x9-thread path{fill:none;stroke:#A52A4C;stroke-width:.35;stroke-dasharray:1.4 1;opacity:.55;vector-effect:non-scaling-stroke}
+
+/* pedaços: posição por transform (arranjo = variáveis --x --y --r --s) */
+.pg-p09 .x9-pc{position:absolute;left:0;top:0;z-index:3;transform-origin:50% 50%;opacity:0;
+  transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));
+  transition:transform .65s cubic-bezier(.3,1.25,.5,1) calc(var(--k) * 70ms)}
+.pg-p09.is-shown .x9-pc,.pg-p09.is-rest .x9-pc{opacity:1}
+.pg-p09.is-rest:not(.x9-man) .x9-pc{animation:p09-in .75s cubic-bezier(.2,1.1,.4,1) calc(300ms + var(--k) * 220ms) both}
+@keyframes p09-in{from{opacity:0;transform:translate(calc(var(--x) + var(--ox)),calc(var(--y) + var(--oy))) rotate(calc(var(--r) * 4 + 30deg)) scale(var(--s))}
+  20%{opacity:1}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
+.pg-p09.x9-out .x9-pc{transform:translate(calc(var(--x) + var(--ox)),calc(var(--y) + var(--oy))) rotate(calc(var(--r) * 4)) scale(var(--s));
+  transition:transform .5s cubic-bezier(.5,0,.8,.4) calc(var(--k) * 40ms)}
+.pg-p09.x9-now .x9-pc{transition:none}
+
+.pg-p09 .x9-pola{width:27cqw;padding:1.4cqw 1.4cqw 0;background:#FBF7F0;box-shadow:0 .3cqw .6cqw rgba(40,20,20,.18),0 1.6cqw 3cqw -1cqw rgba(40,20,20,.4)}
+.pg-p09 .x9-ph{aspect-ratio:4/5}
+.pg-p09 .x9-ph img{filter:saturate(.92)}
+.pg-p09 .x9-ph::after{content:'';position:absolute;inset:0;background:rgba(244,231,211,.1);mix-blend-mode:multiply}
+.pg-p09 .x9-pola figcaption{padding:1.2cqw 0 1.6cqw;text-align:center;font:600 3.9cqw/1 var(--hand);color:#4A2A32;white-space:nowrap}
+.pg-p09 .x9-pola small{display:block;margin-top:.7cqw;font:600 2.65cqw/1 var(--serif);letter-spacing:.14em;color:#8A6A70}
+.pg-p09 .x9-tape{top:-1.8cqw;width:12cqw;height:3.6cqw}
+.pg-p09.is-rest:not(.x9-man) .x9-tape{animation:p09-tape .32s cubic-bezier(.3,1.6,.5,1) calc(420ms + var(--k) * 220ms) both}
+@keyframes p09-tape{from{opacity:0;transform:translateX(-50%) rotate(var(--r)) scale(1.7)}to{opacity:1;transform:translateX(-50%) rotate(var(--r))}}
+
+.pg-p09 .x9-tk{width:27cqw}
+.pg-p09 .x9-tk .k-ticket{display:flex;flex-direction:column;align-items:center;gap:.6cqw;padding:2cqw 4cqw;text-align:center;box-shadow:none;filter:drop-shadow(0 .8cqw .8cqw rgba(40,20,20,.3))}
+.pg-p09 .x9-tk b{font:600 2.9cqw/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#8E2846}
+.pg-p09 .x9-tk span{font:500 2.65cqw/1 var(--serif);color:#6B4450;white-space:nowrap}
+.pg-p09 .x9-tk em{font:600 3.4cqw/1 var(--hand);color:#5B2A4A}
+.pg-p09 .x9-fl{width:11cqw;height:15.4cqw}
+.pg-p09 .x9-fl svg{display:block;width:100%;height:100%;filter:drop-shadow(0 .4cqw .4cqw rgba(40,20,20,.25))}
+.pg-p09 .x9-nt{width:28cqw;padding:2cqw 2.4cqw;background:#F6EBC8;box-shadow:0 1cqw 1.6cqw -.6cqw rgba(40,20,20,.4)}
+.pg-p09 .x9-nt p{font-size:3.7cqw;line-height:1.1;color:#6E1A38}
+.pg-p09 .x9-nt s{text-decoration-thickness:.25cqw}
+
+/* passarinhos de papel nos cantos do quadro */
+.pg-p09 .x9-bird{position:absolute;top:83cqw;width:13cqw;height:8.7cqw;z-index:8}
+.pg-p09 .x9-bird--a{left:-2cqw}
+.pg-p09 .x9-bird--b{left:76cqw}
+.pg-p09 .x9-bird svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .6cqw .5cqw rgba(40,20,20,.3))}
+.pg-p09 .x9-bird--b svg{transform:scaleX(-1)}
+.pg-p09.is-rest .x9-bird--a{animation:p09-bob 3.2s ease-in-out infinite}
+.pg-p09.is-rest .x9-bird--b{animation:p09-bob 3.2s ease-in-out -1.5s infinite}
+@keyframes p09-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.8cqw) rotate(-3deg)}}
+.pg-p09 .x9-wf,.pg-p09 .x9-wb{transform-box:fill-box;transform-origin:0% 100%}
+.pg-p09.is-rest .x9-wf{animation:p09-flap 1.6s ease-in-out infinite}
+@keyframes p09-flap{0%,70%,100%{transform:none}80%{transform:rotate(-24deg)}90%{transform:rotate(6deg)}}
+.pg-p09 .x9-bird:active{scale:.94}
+.pg-p09 .x9-bird:focus-visible{outline:.35cqw solid #8E2846;outline-offset:.4cqw;border-radius:2cqw}
+.pg-p09.x9-fly .x9-bird--a{animation:p09-swa 1.9s cubic-bezier(.45,0,.4,1) both}
+.pg-p09.x9-fly .x9-bird--b{animation:p09-swb 1.9s cubic-bezier(.45,0,.4,1) both}
+.pg-p09.x9-fly .x9-wf{animation:p09-fast .28s ease-in-out infinite}
+@keyframes p09-fast{0%,100%{transform:none}50%{transform:rotate(-34deg)}}
+@keyframes p09-swa{0%{transform:none}30%{transform:translate(40cqw,-40cqw) rotate(-18deg)}60%{transform:translate(68cqw,-70cqw) rotate(-4deg)}80%{transform:translate(28cqw,-22cqw) rotate(14deg)}100%{transform:none}}
+@keyframes p09-swb{0%{transform:none}30%{transform:translate(-44cqw,-30cqw) rotate(18deg)}60%{transform:translate(-70cqw,-62cqw) rotate(4deg)}80%{transform:translate(-30cqw,-18cqw) rotate(-12deg)}100%{transform:none}}
+
+.pg-p09 .x9-foot{position:absolute;left:0;right:0;top:123cqw;z-index:6;display:flex;justify-content:center}
+.pg-p09 .x9-again{min-height:8.4cqw;font-size:2.9cqw}
+
+.pg-p09.x9-rm *{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.15s!important;transition-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.pg-p09 .x9-pc{animation:none!important;opacity:1;transition-duration:.15s}}

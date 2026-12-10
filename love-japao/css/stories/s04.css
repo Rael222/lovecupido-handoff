@@ -1,0 +1,127 @@
+/* Love Cupido · stories · s04 「数字で見る、ふたりの愛」 (edição japonesa: 大福帳 / livro-caixa em 和紙)
+   Título / faixa fantasma A (numerais kanji em contorno) / quatro linhas pautadas / faixa fantasma B / 印鑑 / nota à mão.
+   Tarjas de 印泥 (vermelhão com bordas gastas) no lugar das pretas; margem vermelha dupla à esquerda, pauta azul-tinta. */
+.st-04 { background: var(--wa-kinari, #F3ECDF); }
+.st-04 .s4 {
+  position: absolute; inset: 0; color: var(--wa-sumi, #171412);
+  --ink: var(--wa-sumi, #171412);
+  --acc: var(--wa-shu, #D9452B);
+  --s4-red: var(--wa-hanko, #C8321E);
+  --rule: color-mix(in srgb, var(--wa-sumi, #171412) 78%, transparent);
+  --s4-lt: calc(57cqh - 35.6 * var(--k-fs));        /* topo da lista (centro em 57 % H) */
+  --s4-ease-bar: cubic-bezier(.16, 1, .3, 1);
+}
+.st-04 .s4 > .wa-washi { --wa-washi-o: .55; }
+/* 罫線: faint ink-blue ruling over the whole page + the vermilion double margin of an account book */
+.st-04 .s4-ruled {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(90deg, transparent calc(var(--k-pad) - 2.6cqw), color-mix(in srgb, var(--s4-red) 55%, transparent) 0 calc(var(--k-pad) - 2.35cqw), transparent 0 calc(var(--k-pad) - 1.85cqw), color-mix(in srgb, var(--s4-red) 40%, transparent) 0 calc(var(--k-pad) - 1.7cqw), transparent 0),
+    repeating-linear-gradient(180deg, transparent 0 calc(8.9 * var(--k-fs) - .2cqw), color-mix(in srgb, var(--wa-ai, #1D4E7E) 13%, transparent) 0 calc(8.9 * var(--k-fs)));
+  background-position: 0 0, 0 calc(var(--s4-lt) - .1cqw);
+}
+.st-04.is-in .s4-ruled { animation: s4-paper 1.2s ease-out both; }
+@keyframes s4-paper { from { opacity: 0; } }
+
+.st-04 .s4-head { top: max(var(--k-top), calc(var(--lcs-top) + 2 * var(--k-fs))); z-index: 2; }
+.st-04 .s4-head .k-kicker { letter-spacing: .2em; }
+.st-04 .s4-head .k-head {
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(6.8 * var(--k-fs)); line-height: 1.4;
+  letter-spacing: .04em; font-feature-settings: "palt";
+}
+.st-04 .s4-head > .k-kicker + * { margin-top: calc(2.2 * var(--k-fs)); }
+.st-04 .s4-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- faixas fantasma: numerais kanji em contorno (marquee, bordas esmaecidas) ---------- */
+.st-04 .s4-band {
+  position: absolute; left: 0; right: 0; height: calc(28.5 * var(--k-fs)); z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.st-04 .s4-band--a { top: calc(var(--s4-lt) - 30.5 * var(--k-fs)); }
+.st-04 .s4-band--b { top: calc(var(--s4-lt) + 75.8 * var(--k-fs)); }
+.st-04 .s4-band .k-ghost {
+  height: 100%; font-family: var(--f-poster); font-weight: 800; font-size: calc(22 * var(--k-fs)); line-height: 1.25;
+  letter-spacing: .02em; -webkit-text-stroke: .3cqw var(--ink); opacity: .16;
+}
+.st-04 .s4-band .k-ghost small { font-size: .5em; margin-left: .06em; }
+
+/* ---------- lista pautada ---------- */
+.st-04 .s4-list {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s4-lt); z-index: 2;
+  margin: 0; padding: 0; list-style: none;
+}
+.st-04 .s4-row { position: relative; display: flex; align-items: center; gap: 3cqw; height: calc(17.8 * var(--k-fs)); }
+.st-04 .s4-end { position: relative; height: 0; }
+/* double ledger rule (thick + hairline) drawn left to right */
+.st-04 .s4-rule {
+  position: absolute; left: 0; right: 0; top: -.4cqw; height: .95cqw; box-sizing: border-box;
+  border-top: .4cqw solid var(--rule); border-bottom: .16cqw solid var(--rule);
+  transform-origin: 0 50%; scale: 0 1;
+}
+.st-04 .s4-chip {
+  position: relative; display: inline-block; flex: none; overflow: hidden; overflow: clip;
+  padding: .1em .24em .04em; transform-origin: 0 50%;
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(12.4 * var(--k-fs));
+  line-height: .96; letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; color: var(--wa-shironeri, #FBF8F1);
+}
+/* the 印泥 bar: vermilion pad with worn, pressed edges */
+.st-04 .s4-bar {
+  position: absolute; inset: 0; background: var(--s4-red); transform-origin: 0 50%; scale: 0 1; border-radius: .05em;
+  /* speckled only near the edges: worn texture  ∪  a solid core */
+  -webkit-mask: var(--wa-worn) 0 0 / 2.6em auto, linear-gradient(#000, #000) center / calc(100% - .34em) calc(100% - .26em) no-repeat;
+          mask: var(--wa-worn) 0 0 / 2.6em auto, linear-gradient(#000, #000) center / calc(100% - .34em) calc(100% - .26em) no-repeat;
+}
+.st-04 .s4-mask { position: relative; display: inline-grid; }
+.st-04 .s4-mask > * { grid-area: 1 / 1; white-space: nowrap; }
+.st-04 .s4-size { visibility: hidden; }
+.st-04 .s4-live { translate: 0 110%; }
+.st-04 .s4-lab {
+  display: flex; align-items: baseline;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(4.1 * var(--k-fs)); line-height: 1.3; letter-spacing: .03em;
+  font-feature-settings: "palt"; white-space: nowrap; min-width: 0;
+}
+.st-04 .s4-ctr { font-family: var(--f-poster); font-weight: 800; font-size: 1.7em; line-height: 1; margin-right: .08em; color: var(--s4-red); }
+.st-04 .s4-lab.k-left { --k-dx: 2.56cqw; --k-dur: .6s; }
+.st-04.is-in .s4-rule { animation: s4-scx .8s var(--k-ease) var(--t-rule) both; }
+.st-04.is-in .s4-bar  { animation: s4-scx .42s var(--s4-ease-bar) var(--t-bar) both; }
+.st-04.is-in .s4-live { animation: s4-rise .55s var(--s4-ease-bar) var(--t-rise) both; }
+.st-04.is-in .s4-chip { animation: s4-pop .36s linear var(--t-pop) both; }
+@keyframes s4-scx  { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes s4-rise { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes s4-pop {
+  0%   { scale: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  31%  { scale: 1.05; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  100% { scale: 1; }
+}
+
+/* ---------- 印鑑 結・陽: pressed onto the page at the end (no spin: a seal stays where it lands) ---------- */
+.st-04 .s4-sticker {
+  position: absolute; z-index: 3; left: 70cqw; top: calc(var(--s4-lt) + 80 * var(--k-fs));
+  width: min(calc(22 * var(--k-fs)), 11cqh); aspect-ratio: 1;
+}
+.st-04 .s4-seal { --k-dur: .7s; }
+
+/* ---------- nota à mão ---------- */
+.st-04 .s4-note {
+  position: absolute; z-index: 3; left: 5.5cqw; bottom: calc(5 * var(--k-fs) + var(--lcs-bottom));
+  white-space: nowrap; font-size: calc(4.6 * var(--k-fs)); letter-spacing: .04em; color: var(--acc);
+}
+/* the note is written in left to right (.wa-ink-in); the seal and the rows are the payoff before it */
+
+/* segurar a tela: a cena inteira congela (o relógio JS também para) */
+.st-04.is-hfz, .st-04.is-hfz *, .st-04.is-hfz *::before, .st-04.is-hfz *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: cada linha aparece pronta, num esmaecimento curto, na mesma ordem */
+.st-04.k-reduced .s4-rule, .st-04.k-reduced .s4-bar { scale: none; }
+.st-04.k-reduced .s4-live { translate: none; }
+.st-04.k-reduced.is-in :is(.s4-rule, .s4-bar, .s4-live, .s4-chip, .s4-ruled) { animation: none; }
+.st-04.k-reduced:not(.is-in) :is(.s4-row, .s4-end, .s4-sticker) { opacity: 0; }
+.st-04.k-reduced.is-in :is(.s4-row, .s4-end) { animation: k-fade .24s ease-out calc(var(--t-rule) * .35) both; }
+.st-04.k-reduced.is-in .s4-sticker { animation: k-fade .24s ease-out 980ms both; }
+.st-04.k-reduced.is-in .s4-note { animation: k-fade .24s ease-out 1040ms both; clip-path: none; }
+
+/* relógio da cena: animação infinita e invisível; o JS lê o currentTime dela a cada quadro */
+.st-04 .s4-clock { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.st-04.is-in .s4-clock { animation: s4-clk 3600s linear infinite; }
+@keyframes s4-clk { to { opacity: .01; } }

@@ -1,0 +1,298 @@
+/* s19 · 지도 위의 우리 여행 (gated section, black) — Korean edition: 무궁화 pin, 색동 tape + stripe, KTX / flight ticket
+   Geometry measured on the reference section at 390 x 844 (1fs = 1cqw there):
+   header 0-30.9% with a dark fade · kicker 21.6fs · title 10fs/.84 two lines · lede 3.85fs (.8)
+   camera focus (pin) at 38.5% x 51.3% · polaroid 30.3 x 54fs, tilted 4deg, upper right of the pin, red offset shadow
+   boarding pass 92.8cqw wide docked 5fs above the bottom: 9.3fs red band, poster title 10fs/.9, facts, hand note,
+   torn edge with two notches, 12.3fs pill button (+ round back button from the second stop on). */
+.st-19 .s19 {
+  --acc: #E8475A;                                   /* 다홍, lifted for the night map */
+  --pass-bg: var(--c-cream);
+  --pass-ink: var(--c-ink);
+  --pass-note: color-mix(in srgb, var(--acc) 38%, var(--c-wine) 62%);
+  --night: var(--c-night);
+  background-color: var(--c-night);
+}
+
+/* ---------- map ---------- */
+.st-19 .s19-mapwrap { position: absolute; inset: 0; z-index: 0; }
+.st-19 .s19-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-19:not(.is-in):not(.is-old) .s19-map { opacity: 0; }
+.st-19.is-in .s19-map { animation: s19-mapin 900ms cubic-bezier(.3, .2, .3, 1) 60ms both; }
+@keyframes s19-mapin { from { opacity: 0; } }
+
+/* markers live in stage pixels; JS moves them with transform only */
+.st-19 .s19-marks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.st-19 .s19-dot, .st-19 .s19-pin, .st-19 .s19-pol { position: absolute; left: 0; top: 0; will-change: transform; }
+.st-19 .s19-dot::before {
+  content: ""; position: absolute; left: calc(-1.8 * var(--k-fs)); top: calc(-1.8 * var(--k-fs));
+  width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); box-sizing: border-box; border-radius: 50%;
+  background: var(--c-cream); border: calc(.77 * var(--k-fs)) solid var(--acc);
+  box-shadow: 0 0 0 calc(.5 * var(--k-fs)) color-mix(in srgb, var(--night) 45%, transparent);
+}
+.st-19 .s19-dot.is-on { opacity: 0; }
+
+.st-19 .s19-pin { z-index: 3; }
+/* the pin is a 무궁화: pink petals, 다홍 단심, over a small cream disc so it reads on the dark map */
+.st-19 .s19-heart {
+  position: absolute; left: calc(-5.2 * var(--k-fs)); top: calc(-5.2 * var(--k-fs));
+  width: calc(10.4 * var(--k-fs)); height: calc(10.4 * var(--k-fs));
+  --mg-p: #F9C4D2; --mg-e: #F08CAB; --mg-h: var(--acc); --mg-s: #F6D46B;
+  filter: drop-shadow(0 calc(.5 * var(--k-fs)) calc(.8 * var(--k-fs)) color-mix(in srgb, var(--night) 80%, transparent));
+}
+.st-19 .s19-heart::before {
+  content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--c-cream);
+  box-shadow: 0 0 0 calc(.45 * var(--k-fs)) color-mix(in srgb, var(--acc) 70%, transparent);
+}
+.st-19 .s19-mg { position: absolute; inset: 0; display: block; }
+.st-19.is-in .s19-mg { animation: s19-sway 4.8s ease-in-out 1.4s infinite alternate; }
+@keyframes s19-sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.st-19 .s19-mg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-19 .s19-pulse {
+  position: absolute; left: calc(-6.9 * var(--k-fs)); top: calc(-6.9 * var(--k-fs));
+  width: calc(13.8 * var(--k-fs)); height: calc(13.8 * var(--k-fs)); border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 35%, transparent); opacity: 0;
+}
+.st-19.is-in .s19-pulse { animation: s19-pulse 1.8s cubic-bezier(0, 0, .2, 1) 900ms infinite; }
+@keyframes s19-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+.st-19.is-in .s19-heart { animation: s19-pinin 620ms var(--k-spring) 780ms both; }
+@keyframes s19-pinin { from { transform: translateY(calc(-3 * var(--k-fs))) scale(.4); opacity: 0; } 30% { opacity: 1; } }
+
+/* polaroid: 30.3 x ~54fs card, 1.8fs border, photo 26.7 x 33.3fs, hand caption + date; pops from the pin side.
+   The figure is a zero-size anchor at the pin; the card hangs up and to the right of it. */
+.st-19 .s19-pol { z-index: 4; margin: 0; width: 0; height: 0; --pw: calc(30.3 * var(--k-fs)); }
+.st-19 .s19-pol__ph {
+  width: 100%; aspect-ratio: 26.7 / 33.3; border-radius: calc(.5 * var(--k-fs)); overflow: hidden;
+  background: color-mix(in srgb, var(--c-cream) 78%, var(--c-ink) 22%);
+}
+.st-19 .s19-pol img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st-19 .s19-pol figcaption { display: block; text-align: center; padding: calc(1.6 * var(--k-fs)) calc(.4 * var(--k-fs)) 0; color: var(--pass-ink); }
+.st-19 .s19-pol b {
+  display: block; font-family: var(--f-hand); font-weight: 700; font-size: calc(4.6 * var(--k-fs)); line-height: 1.1; text-wrap: balance;
+}
+.st-19 .s19-pol i {
+  display: block; margin-top: calc(1 * var(--k-fs)); font-style: normal; font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%;
+  font-size: calc(2.31 * var(--k-fs)); letter-spacing: .12em; opacity: .55;
+}
+.st-19 .s19-pol .s19-card {
+  position: absolute; left: calc(9.3 * var(--k-fs)); bottom: calc(-4.6 * var(--k-fs)); width: var(--pw);
+  box-sizing: border-box; padding: calc(1.8 * var(--k-fs)) calc(1.8 * var(--k-fs)) calc(3.2 * var(--k-fs));
+  background: var(--c-cream); border-radius: calc(.8 * var(--k-fs));
+  box-shadow: calc(1.55 * var(--k-fs)) calc(1.8 * var(--k-fs)) 0 0 var(--acc), 0 calc(3 * var(--k-fs)) calc(6 * var(--k-fs)) color-mix(in srgb, var(--night) 55%, transparent);
+  rotate: 4deg; transform-origin: 0% 100%;
+  opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6);
+}
+.st-19 .s19-pol .s19-card::before {             /* a strip of 색동 tape holds the photo on the map */
+  content: ""; position: absolute; left: 50%; top: calc(-1.7 * var(--k-fs)); width: calc(13 * var(--k-fs)); height: calc(3.6 * var(--k-fs));
+  translate: -50% 0; rotate: -5deg; opacity: .92; border-radius: 1px;
+  background: var(--k-saekdong-v);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--night) 35%, transparent);
+}
+.st-19 .s19-pol.is-pop .s19-card { animation: s19-pop 500ms cubic-bezier(.34, 1.56, .64, 1) both; }
+.st-19 .s19-pol.is-gone .s19-card { animation: none; opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6); }
+@keyframes s19-pop {
+  0% { opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- top fade under the player chrome + header ---------- */
+.st-19 .s19-topfade {
+  position: absolute; left: 0; right: 0; top: 0; height: 8.5cqh; z-index: 6; pointer-events: none;
+  background: linear-gradient(var(--c-night) 62%, transparent);
+}
+.st-19 .s19-head {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 5; pointer-events: none;
+  padding: max(calc(var(--k-top) + 1.1 * var(--k-fs)), calc(var(--lcs-top) + 2 * var(--k-fs))) var(--k-pad) calc(10 * var(--k-fs));   /* kit --k-top sits under the chrome on squat stages */
+  background: linear-gradient(color-mix(in srgb, var(--c-night) 95%, transparent) 0%, color-mix(in srgb, var(--c-night) 70%, transparent) 55%, transparent 100%);
+}
+.st-19 .s19-kick { color: var(--acc); }
+.st-19 .s19-title { --k-rise: 126%; margin-top: calc(1.9 * var(--k-fs)); font-size: calc(9.4 * var(--k-fs)); line-height: 1.08; font-weight: 400; }
+.st-19 .s19-lede {
+  margin: calc(1.6 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.85 * var(--k-fs)); line-height: 1.45;
+  letter-spacing: -.01em; opacity: .8;
+}
+.st-19:not(.is-in):not(.is-old) :is(.s19-kick, .s19-lede) { opacity: 0; }
+.st-19.is-in .s19-kick { animation: s19-rise 650ms var(--k-ease) 330ms both; }
+.st-19.is-in .s19-lede { animation: s19-rise-soft 480ms var(--k-ease) 470ms both; }
+@keyframes s19-rise { from { opacity: 0; translate: 0 calc(1.92 * var(--k-fs)); } }
+@keyframes s19-rise-soft { from { opacity: 0; translate: 0 calc(2 * var(--k-fs)); } to { opacity: .8; } }
+
+/* ---------- boarding pass ---------- */
+.st-19 .s19-pass {
+  position: absolute; left: 3.6cqw; right: 3.6cqw; bottom: calc(5 * var(--k-fs)); z-index: 8;
+  background: var(--pass-bg); color: var(--pass-ink); border-radius: 4.6cqw;
+  box-shadow: 0 calc(2.56 * var(--k-fs)) 0 0 color-mix(in srgb, var(--acc) 90%, transparent),
+              0 calc(5 * var(--k-fs)) calc(12 * var(--k-fs)) calc(-1 * var(--k-fs)) color-mix(in srgb, var(--night) 80%, transparent);
+}
+.st-19:not(.is-in):not(.is-old) .s19-pass { transform: translateY(calc(41 * var(--k-fs) + 10cqh)); }
+.st-19.is-in .s19-pass { animation: s19-pass 840ms cubic-bezier(.7, 0, .3, 1) 20ms both; }
+@keyframes s19-pass { from { transform: translateY(calc(41 * var(--k-fs) + 10cqh)); } }
+
+.st-19 .s19-pass__top {
+  display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
+  height: calc(9.3 * var(--k-fs)); padding: 0 4.1cqw; border-radius: 4.6cqw 4.6cqw 0 0;
+  background: var(--acc); color: var(--c-cream);
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(3.05 * var(--k-fs));
+  letter-spacing: .04em; line-height: 1.4; white-space: nowrap;
+}
+.st-19 .s19-pass__brand { overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 1.6cqw; }
+.st-19 .s19-seal {                                  /* a tiny square 도장 with a heart */
+  flex: none; display: grid; place-items: center; width: calc(4.6 * var(--k-fs)); height: calc(4.6 * var(--k-fs));
+  border-radius: calc(.8 * var(--k-fs)); background: var(--c-cream); color: var(--acc); rotate: -6deg;
+}
+.st-19 .s19-seal svg { width: 66%; height: 66%; }
+/* 색동 stripe under the band */
+.st-19 .s19-pass__stripe {
+  height: calc(1.1 * var(--k-fs));
+  background: linear-gradient(90deg, #C8283A 0 16.6%, #F2BE3C 0 33.3%, #3E8E7E 0 50%, #F08CAB 0 66.6%, #23439A 0 83.3%, #5A3D8F 0);
+  opacity: .9;
+}
+.st-19 .s19-pass__state { display: inline-flex; }
+.st-19 .s19-lab { display: inline-flex; align-items: center; gap: 1.4cqw; }
+.st-19 .s19-lab svg { width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); }
+.st-19 .s19-pass__state.is-plane .s19-lab svg { rotate: 90deg; }
+.st-19 .s19-pass__state.is-out { animation: s19-lab-out 380ms cubic-bezier(.45, 0, .55, 1) both; }
+.st-19 .s19-pass__state.is-in { animation: s19-lab-in 300ms cubic-bezier(.2, .6, .35, 1) both; }
+.st-19 .s19-pass__state.is-route .s19-lab svg { animation: s19-plane 1.6s ease-in-out infinite alternate; }
+@keyframes s19-lab-out { to { opacity: 0; } }
+@keyframes s19-lab-in { from { opacity: 0; } }
+@keyframes s19-plane { from { translate: -.5cqw 0; } to { translate: .5cqw 0; } }
+
+.st-19 .s19-pass__body { padding: calc(2.6 * var(--k-fs)) 4.1cqw 0; overflow: hidden; }
+/* 출발 -> 도착 row, like a KTX ticket */
+.st-19 .s19-leg { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2.4cqw; }
+.st-19 .s19-st--to { text-align: right; }
+.st-19 .s19-sn { margin: calc(.2 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 400; font-size: calc(6.4 * var(--k-fs)); line-height: 1.08; white-space: nowrap; }
+.st-19 .s19-legline { display: flex; align-items: center; gap: 1.2cqw; width: 30cqw; padding-bottom: calc(1.5 * var(--k-fs)); color: var(--acc); }
+.st-19 .s19-legline i { flex: 1; height: 0; border-top: 2px dashed color-mix(in srgb, var(--pass-ink) 30%, transparent); }
+.st-19 .s19-legline svg { flex: none; width: calc(4.6 * var(--k-fs)); height: calc(4.6 * var(--k-fs)); }
+.st-19 .s19-legline--plane svg, .st-19 .s19-legline--car svg { rotate: 90deg; }
+.st-19 .s19-pass__body.is-in .s19-legline svg { animation: s19-ride 900ms var(--k-ease) 240ms both; }
+@keyframes s19-ride { from { translate: -7cqw 0; opacity: 0; } 40% { opacity: 1; } }
+.st-19 .s19-pt {
+  margin: calc(2.2 * var(--k-fs)) 0 0; padding-top: calc(2.2 * var(--k-fs)); border-top: 1px solid color-mix(in srgb, var(--pass-ink) 12%, transparent);
+  font-family: var(--f-poster); font-weight: 400; font-size: calc(8 * var(--k-fs)); line-height: 1.1; letter-spacing: 0; text-wrap: balance;
+}
+.st-19 .s19-facts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2cqw; margin-top: calc(2.4 * var(--k-fs)); }
+.st-19 .s19-fl {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(2.56 * var(--k-fs)); line-height: 1.5;
+  letter-spacing: .04em; opacity: .55;
+}
+.st-19 .s19-fv { margin: calc(.5 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 800; font-size: calc(3.5 * var(--k-fs)); line-height: 1.3; }
+.st-19 .s19-note {
+  margin: calc(2.4 * var(--k-fs)) 0 0; font-family: var(--f-hand); font-weight: 700; font-size: calc(5.4 * var(--k-fs)); line-height: 1.2;
+  color: var(--pass-note); text-wrap: balance;
+}
+.st-19 .s19-pass__body.is-out > * { animation: s19-txt-out 320ms var(--k-ease) both; }
+.st-19 .s19-pass__body.is-in > * { animation: s19-txt-in 380ms var(--k-ease) both; }
+@keyframes s19-txt-out { to { opacity: 0; translate: -6.15cqw 0; } }
+@keyframes s19-txt-in { from { opacity: 0; translate: 6.15cqw 0; } }
+
+/* torn edge: dashed rule + two punched notches */
+.st-19 .s19-pass__tear { position: relative; margin: calc(2.4 * var(--k-fs)) 4.1cqw 0; border-top: 2px dashed color-mix(in srgb, var(--pass-ink) 25%, transparent); }
+.st-19 .s19-pass__tear::before, .st-19 .s19-pass__tear::after {
+  content: ""; position: absolute; top: calc(-2.6 * var(--k-fs) - 1px); width: calc(5.2 * var(--k-fs)); height: calc(5.2 * var(--k-fs));
+  border-radius: 50%; background: var(--c-night);
+}
+.st-19 .s19-pass__tear::before { left: calc(-4.1cqw - 2.6 * var(--k-fs)); }
+.st-19 .s19-pass__tear::after { right: calc(-4.1cqw - 2.6 * var(--k-fs)); }
+
+.st-19 .s19-pass__act { display: flex; gap: 2.57cqw; padding: calc(2.8 * var(--k-fs)) 4.1cqw calc(3.8 * var(--k-fs)); }
+.st-19 .s19-pass__act button {
+  -webkit-appearance: none; appearance: none; margin: 0; border: 0; cursor: pointer; font: inherit; color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; height: calc(11.6 * var(--k-fs)); border-radius: 99px;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform 160ms var(--k-ease), background-color 200ms ease, box-shadow 200ms ease;
+}
+.st-19 .s19-pass__act button:active { transform: scale(.96); }
+.st-19 .s19-pass__act button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.st-19 .s19-next {
+  flex: 1; gap: 1.6cqw; background: var(--acc); color: var(--c-cream) !important;
+  font-family: var(--f-ui) !important; font-weight: 800 !important; font-size: calc(3.85 * var(--k-fs)) !important;
+  box-shadow: 0 calc(1 * var(--k-fs)) 0 0 color-mix(in srgb, var(--acc) 55%, var(--c-ink) 45%);
+}
+.st-19 .s19-next svg { width: calc(4.6 * var(--k-fs)); height: calc(4.6 * var(--k-fs)); transition: translate 220ms var(--k-ease); }
+.st-19 .s19-next:hover svg { translate: .8cqw 0; }
+.st-19 .s19-back {
+  flex: 0 0 14.9cqw; background: transparent; color: var(--pass-ink) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pass-ink) 18%, transparent);
+}
+.st-19 .s19-back[hidden] { display: none; }
+.st-19 .s19-back svg { width: calc(5 * var(--k-fs)); height: calc(5 * var(--k-fs)); }
+.st-19 .s19-back:not([hidden]) { animation: s19-backin 360ms var(--k-spring) both; }
+@keyframes s19-backin { from { transform: scale(.5); opacity: 0; } }
+.st-19 .s19-next span { white-space: nowrap; }
+
+/* squat stages: the pass gets tighter so the header and the pin keep their room */
+@container (max-aspect-ratio: 3/5) { .st-19 .s19 { --s19-squat: 0; } }
+@container (min-aspect-ratio: 13/20) {
+  .st-19 .s19-pt { font-size: calc(7 * var(--k-fs)); margin-top: calc(1.6 * var(--k-fs)); padding-top: calc(1.6 * var(--k-fs)); }
+  .st-19 .s19-sn { font-size: calc(5.6 * var(--k-fs)); }
+  .st-19 .s19-pol { --pw: calc(26 * var(--k-fs)); }
+  .st-19 .s19-note { font-size: calc(4.8 * var(--k-fs)); margin-top: calc(1.8 * var(--k-fs)); }
+  .st-19 .s19-facts { margin-top: calc(1.8 * var(--k-fs)); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .st-19.is-in .s19-pulse { animation: none; opacity: 0; }
+  .st-19.is-in .s19-mg, .st-19 .s19-pass__body.is-in .s19-legline svg { animation: none; }
+  .st-19.is-in .s19-pass, .st-19.is-in .s19-heart { animation: k-fade .24s ease-out both; }
+  .st-19 .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+  .st-19 .s19-pass__body.is-out > *, .st-19 .s19-pass__body.is-in > * { animation-duration: 1ms; }
+}
+.st-19.k-reduced.is-in .s19-pulse { animation: none; opacity: 0; }
+.st-19.k-reduced.is-in .s19-mg, .st-19.k-reduced .s19-pass__body.is-in .s19-legline svg { animation: none; }
+.st-19.k-reduced.is-in .s19-pass, .st-19.k-reduced.is-in .s19-heart { animation: k-fade .24s ease-out both; }
+.st-19.k-reduced .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+.st-19.k-reduced .s19-pass__body.is-out > *, .st-19.k-reduced .s19-pass__body.is-in > * { animation-duration: 1ms; }
+@keyframes s19-fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===================== motion pass ===================== */
+/* other stops' dots spring in one after another */
+.st-19 .s19-dot::before { transform-origin: 50% 50%; }
+.st-19.is-in .s19-dot::before { animation: s19-dotin 700ms var(--k-spring) calc(900ms + var(--i, 0) * 110ms) both; }
+@keyframes s19-dotin { from { scale: 0; opacity: 0; } 40% { opacity: 1; } }
+/* the pin leaves while the camera flies and drops back in on arrival */
+.st-19 .s19-heart, .st-19 .s19-pulse { transition: opacity 240ms ease; }
+.st-19 .s19-heart.is-away, .st-19 .s19-pin.is-away .s19-pulse { opacity: 0; }
+.st-19.is-in .s19-heart.is-drop { animation: s19-drop 720ms var(--k-spring) both; }
+@keyframes s19-drop { from { transform: translateY(calc(-6 * var(--k-fs))) scale(.3) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } }
+/* polaroid: pops, then floats gently on the map */
+.st-19 .s19-pol.is-pop .s19-card { animation: s19-pop 500ms cubic-bezier(.34, 1.56, .64, 1) both, s19-bob 4.6s var(--k-ease-sway) 700ms infinite alternate; pointer-events: auto; cursor: pointer; }
+@keyframes s19-bob { from { translate: 0 0; rotate: 4deg; } to { translate: 0 calc(-1.1 * var(--k-fs)); rotate: 2.4deg; } }
+/* the ticket's lines arrive one by one on a soft spring */
+.st-19 .s19-pass__body.is-in > * { animation: s19-txt-in 620ms var(--k-spring-soft) both; }
+.st-19 .s19-pass__body.is-in > :nth-child(2) { animation-delay: 70ms; }
+.st-19 .s19-pass__body.is-in > :nth-child(3) { animation-delay: 140ms; }
+.st-19 .s19-pass__body.is-in > :nth-child(4) { animation-delay: 210ms; }
+/* 색동 stripe shimmer */
+.st-19 .s19-pass__stripe.k-shimmer, .st-19 .s19-pass__stripe { position: relative; overflow: hidden; }
+.st-19 .s19-pass__stripe::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 250, 235, .75) 50%, transparent);
+  translate: -120% 0; animation: s19-sheen 4.2s cubic-bezier(.45, 0, .2, 1) 2.2s infinite;
+}
+@keyframes s19-sheen { 0% { translate: -120% 0; } 55%, 100% { translate: 330% 0; } }
+/* 도착 stamp: a round 다홍 seal hits the ticket on every arrival */
+.st-19 .s19-arrive {
+  position: absolute; right: 5cqw; top: calc(28 * var(--k-fs)); z-index: 3; pointer-events: none;
+  width: calc(15 * var(--k-fs)); height: calc(15 * var(--k-fs)); border-radius: 50%; box-sizing: border-box;
+  display: grid; place-content: center; text-align: center; color: var(--acc); rotate: -14deg;
+  border: calc(.7 * var(--k-fs)) solid currentColor; box-shadow: inset 0 0 0 calc(.5 * var(--k-fs)) var(--pass-bg), inset 0 0 0 calc(.85 * var(--k-fs)) currentColor;
+  mix-blend-mode: multiply; --k-dur: .6s;
+}
+.st-19 .s19-arrive b { font-family: var(--f-poster); font-weight: 400; font-size: calc(4.4 * var(--k-fs)); line-height: 1; }
+.st-19 .s19-arrive span { font-family: var(--f-heavy); font-weight: 700; font-size: calc(2.1 * var(--k-fs)); letter-spacing: .06em; margin-top: calc(.5 * var(--k-fs)); }
+.st-19 .s19-arrive .k-hit-ring { inset: -18%; border-width: calc(.5 * var(--k-fs)); }
+.st-19 .s19-arrive.is-off { transition: opacity 300ms ease; opacity: 0 !important; }
+@container (min-aspect-ratio: 13/20) { .st-19 .s19-arrive { top: calc(23 * var(--k-fs)); width: calc(13 * var(--k-fs)); height: calc(13 * var(--k-fs)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-19.is-in .s19-dot::before, .st-19.is-in .s19-heart.is-drop, .st-19 .s19-pass__stripe::after { animation: none; }
+  .st-19 .s19-pass__body.is-in > * { animation-duration: 1ms; }
+  .st-19 .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+}
+.st-19.k-reduced.is-in .s19-dot::before, .st-19.k-reduced.is-in .s19-heart.is-drop, .st-19.k-reduced .s19-pass__stripe::after { animation: none; }
+.st-19.k-reduced .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+.st-19.k-reduced .s19-pass__body.is-in > * { animation-duration: 1ms; }

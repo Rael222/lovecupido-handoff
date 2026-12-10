@@ -1,0 +1,75 @@
+/* p12 · Quatro poses, um flash — cabine de fotos. Prefixo .x12- */
+.pg-p12 .x12-head{top:8.5cqw;gap:1.2cqw}
+.pg-p12 .k-eyebrow{font-size:2.65cqw;letter-spacing:.28em;color:#F3DDA0}
+.pg-p12 .k-title{font-size:7.4cqw;white-space:nowrap}
+.pg-p12 .x12-hint{position:absolute;left:10cqw;right:10cqw;top:24.6cqw;z-index:5;justify-content:center}
+
+/* luminária da parede: chama que tremula */
+.x12-lamp{position:absolute;left:78cqw;top:18cqw;width:34cqw;height:34cqw;border-radius:50%;z-index:1;pointer-events:none;opacity:.7;
+  background:radial-gradient(closest-side,rgba(255,210,140,.5),rgba(255,190,120,.14) 50%,rgba(255,190,120,0))}
+.pg-p12.is-rest .x12-lamp{animation:x12-flick 3.2s steps(1,end) infinite}
+@keyframes x12-flick{0%,100%{opacity:.7}12%{opacity:.55}14%{opacity:.75}52%{opacity:.62}55%{opacity:.78}80%{opacity:.66}}
+
+/* letreiro em branco da pintura: FOTOS em vinho, acende duas vezes e um brilho atravessa */
+.x12-sign{position:absolute;left:17.5cqw;top:41cqw;width:66cqw;height:12.4cqw;z-index:3;overflow:hidden;border-radius:3cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;pointer-events:none}
+.x12-sign b{position:relative;font:600 6.2cqw/1 var(--serif);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:#8E2846;text-shadow:0 .15cqw 0 rgba(255,255,255,.5)}
+.x12-sign small{position:relative;font:italic 500 2.8cqw/1 var(--serif);color:#6B4450;letter-spacing:.04em}
+.x12-glow{position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(255,236,190,.85),rgba(255,236,190,0));opacity:0}
+.pg-p12.is-rest .x12-glow{animation:x12-blink 1.2s steps(1,end) .5s both}
+@keyframes x12-blink{0%{opacity:0}15%{opacity:1}35%{opacity:0}55%{opacity:1}75%,100%{opacity:.35}}
+.pg-p12.is-shown .x12-glow,.pg-p12.x12-rm .x12-glow{opacity:.35}
+.x12-gloss{position:absolute;top:-30%;bottom:-30%;left:-30%;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);opacity:0}
+.pg-p12.is-rest .x12-gloss{animation:x12-gloss 6.5s ease-in-out 2.2s infinite}
+@keyframes x12-gloss{0%{opacity:0;transform:translateX(0) skewX(-20deg)}6%{opacity:1}30%{opacity:1;transform:translateX(620%) skewX(-20deg)}31%,100%{opacity:0;transform:translateX(620%) skewX(-20deg)}}
+
+/* visor */
+.x12-disp{position:absolute;left:18.8cqw;top:68.8cqw;width:13cqw;height:9cqw;z-index:3;display:grid;place-items:center;border-radius:.8cqw;
+  background:radial-gradient(120% 100% at 50% 40%,rgba(60,14,20,.85),rgba(20,6,10,.92));box-shadow:inset 0 0 1.4cqw rgba(0,0,0,.8)}
+.x12-num{display:block;font:600 5.4cqw/1 var(--serif);color:#FFC77A;text-shadow:0 0 1.2cqw rgba(255,170,80,.9);font-variant-numeric:tabular-nums;white-space:nowrap}
+.x12-num svg{display:block;width:3.8cqw;height:3.8cqw;color:#FF9E8A;filter:drop-shadow(0 0 .8cqw rgba(255,120,100,.8))}
+.pg-p12.is-rest .x12-num svg{animation:x12-beat 1.6s ease-in-out infinite}
+@keyframes x12-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}}
+.x12-num.is-tick{animation:x12-tick .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes x12-tick{from{transform:scale(1.5);opacity:.2}to{transform:none;opacity:1}}
+
+/* moeda caindo no cofre */
+.x12-coin{position:absolute;left:22.6cqw;top:78cqw;width:4cqw;height:4cqw;border-radius:50%;z-index:4;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 35% 30%,#FBEBC0,#C9A25E 55%,#7C5A26);box-shadow:0 .3cqw .5cqw rgba(0,0,0,.4)}
+.x12-coin.is-in{animation:x12-coin .6s cubic-bezier(.5,0,.8,.4) both}
+@keyframes x12-coin{0%{opacity:0;transform:translateY(-8cqw) rotate(0)}25%{opacity:1}75%{opacity:1;transform:translateY(3cqw) rotateY(80deg) scaleX(.25)}100%{opacity:0;transform:translateY(4cqw) rotateY(90deg) scaleX(.1)}}
+
+/* a tira: pendurada na frente da cortina, sai da fresta embaixo do letreiro */
+.x12-slot{position:absolute;left:50cqw;top:57.6cqw;width:21cqw;height:73cqw;z-index:4;overflow:hidden;pointer-events:none}
+.x12-mouth{position:absolute;left:49.5cqw;top:56.4cqw;width:22cqw;height:1.6cqw;z-index:5;border-radius:1cqw;pointer-events:none;
+  background:linear-gradient(180deg,#2A1010,#120606 60%,#6B4A22);box-shadow:0 .2cqw 0 rgba(231,194,122,.6),inset 0 .3cqw .4cqw rgba(0,0,0,.8)}
+.x12-strip{position:relative;width:16.6cqw;margin:0 auto;padding:1.3cqw;display:flex;flex-direction:column;gap:1.2cqw;background:#FBF7F0;transform-origin:50% 0;
+  box-shadow:0 .4cqw .8cqw rgba(30,10,10,.3),0 1.6cqw 2.4cqw -1cqw rgba(30,10,10,.45);transition:transform .55s cubic-bezier(.55,0,.75,.2)}
+.pg-p12.is-rest .x12-strip{animation:x12-sway 5s ease-in-out 2s infinite}
+@keyframes x12-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+.pg-p12.is-rest .x12-strip.is-out,.x12-strip.is-out{animation:none;transform:translateY(-103%)}
+.pg-p12.is-rest .x12-strip.is-print{animation:none;transition:transform 1.5s cubic-bezier(.45,.05,.3,1)}
+.x12-fr{position:relative;display:block;aspect-ratio:1/1.04;overflow:hidden;background:#E8DCC6}
+.x12-ph{position:absolute;inset:0}
+.x12-dev{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 80% at 50% 45%,#EFE3CC,#DCC6A2);box-shadow:inset 0 0 2cqw rgba(120,80,40,.25)}
+.x12-strip.is-blank .x12-dev{opacity:1;transition:none}
+.x12-strip.is-blank.is-dev .x12-dev{opacity:0;transition:opacity 1.6s ease var(--dd)}
+.x12-lab{display:block;text-align:center;font-size:2.9cqw;color:#6B4450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:.2cqw}
+
+/* bilhete depois da rodada */
+.x12-note{position:absolute;left:10.5cqw;top:117cqw;width:38cqw;z-index:5;font-size:4.2cqw;line-height:1.05;color:#FFF3E4;text-shadow:0 .2cqw 1cqw rgba(20,6,14,.8);transform:rotate(-4deg);opacity:0}
+.x12-note.is-on{animation:x12-note .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes x12-note{from{opacity:0;transform:rotate(-4deg) translateY(1.6cqw)}to{opacity:1;transform:rotate(-4deg)}}
+
+.pg-p12 .x12-btn{background:linear-gradient(180deg,#8E2846,#5C0E24);color:#FFF3E4;position:absolute;left:0;right:0;bottom:5.2cqw;margin:0 auto;width:max-content;z-index:6;min-height:8.6cqw;padding:0 4.4cqw;font-size:2.9cqw;letter-spacing:.14em;
+  box-shadow:inset 0 0 0 .25cqw rgba(231,194,122,.55),inset 0 .2cqw 0 rgba(255,255,255,.18),0 1.2cqw 2.4cqw -1cqw rgba(0,0,0,.6)}
+.pg-p12 .x12-btn[aria-disabled]{opacity:.6;pointer-events:none}
+
+.x12-flash{position:absolute;inset:0;z-index:25;background:#FFFDF6;opacity:0;pointer-events:none}
+.x12-flash.is-on{animation:x12-flash .28s ease-out both}
+@keyframes x12-flash{0%{opacity:0}15%{opacity:.88}100%{opacity:0}}
+
+.pg-p12.x12-rm .k-in{opacity:1!important;animation:none!important}
+.pg-p12.x12-rm .x12-lamp,.pg-p12.x12-rm .x12-gloss,.pg-p12.x12-rm .x12-glow,.pg-p12.x12-rm .x12-strip,.pg-p12.x12-rm .x12-num svg{animation:none!important}
+.pg-p12.x12-rm .x12-strip{transition-duration:.2s!important}
+@media (prefers-reduced-motion:reduce){.pg-p12 .x12-lamp,.pg-p12 .x12-gloss,.pg-p12 .x12-glow,.pg-p12 .x12-strip,.pg-p12 .x12-num svg{animation:none!important}.pg-p12 .x12-glow{opacity:.35}}

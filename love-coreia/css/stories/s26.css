@@ -1,0 +1,131 @@
+/* Love Cupido · stories · s26 · 태양을 돈 횟수 (edição coreana; timeline in js/stories/s26.js) */
+.st-26 { --s26-y: var(--c-yellow); --s26-ink: #FBF1E6; color: var(--s26-ink); background: #070A18; }
+.st-26 .s26-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-26.is-in .s26-cam { animation: s26-cam 1140ms var(--k-ease) both; }
+.st-26:not(.is-in):not(.is-old) .s26-cam { scale: 1.045; }
+
+/* ---------------------------------------------------------------- sky */
+.st-26 .s26-sky { position: absolute; inset: -15%; transform-origin: var(--s26-ox, 50%) var(--s26-oy, 52%); pointer-events: none; }
+.st-26 .s26-stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-26 .s26-sky--far { opacity: 0; }
+.st-26.is-in .s26-sky--near { animation: s26-near 1390ms cubic-bezier(.6, 0, .35, 1) 4769ms both; }
+.st-26.is-in .s26-sky--far { animation: s26-far 1700ms cubic-bezier(.2, .7, .3, 1) 5150ms both; }
+.st-26 .s26-tw { position: absolute; width: .7cqw; height: .7cqw; margin: -.35cqw; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 1.2cqw .35cqw rgba(220, 230, 255, .55), 0 0 3cqw .6cqw rgba(200, 215, 255, .18); }
+.st-26.is-in .s26-tw { animation: s26-tw 3.4s ease-in-out var(--k-phase, 0s) infinite; }
+
+/* ---------------------------------------------------------------- canvases */
+.st-26 .s26-orb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.st-26 .s26-gal { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 50%; opacity: 0; will-change: transform, opacity; pointer-events: none; }
+
+/* ---------------------------------------------------------------- orbit tags (positioned by JS) */
+.st-26 .s26-tags { position: absolute; inset: 0; pointer-events: none; }
+.st-26 .s26-tag { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; will-change: transform, opacity;
+  font-family: var(--f-heavy); font-size: calc(2.9 * var(--k-fs)); line-height: 1.3; letter-spacing: .04em; }
+.st-26 .s26-tag b { display: block; font-weight: 800; }
+.st-26 .s26-tag span { display: block; font-weight: 600; opacity: .66; }
+.st-26 .s26-tag--day1 { opacity: 1; }
+.st-26 .s26-tag--yr { font-size: calc(2.45 * var(--k-fs)); font-weight: 700; opacity: 0; color: rgba(251, 241, 230, .85); }
+.st-26 .s26-tag--earth .s26-pill { display: block; opacity: 1; background: var(--s26-ink); color: #070A18; font-weight: 800; font-stretch: 112%;
+  padding: .3em .6em .26em; border-radius: 99px; letter-spacing: .04em; }
+.st-26 .s26-tag--mem { color: var(--s26-y); font-size: calc(2.7 * var(--k-fs)); font-stretch: 112%; }
+.st-26 .s26-tag--mem span { color: var(--s26-ink); opacity: .72; }
+.st-26 .s26-tag--sun { opacity: 1; }
+.st-26 .s26-sunin { display: block; opacity: 0; color: var(--s26-y); font-stretch: 112%; }
+.st-26 .s26-sunin b { font-size: calc(2.95 * var(--k-fs)); }
+.st-26 .s26-sunin span { color: var(--s26-ink); opacity: .72; font-size: calc(2.82 * var(--k-fs)); }
+.st-26.is-in .s26-sunin { animation: s26-suntag 520ms var(--k-ease) 6887ms both; }
+
+/* ---------------------------------------------------------------- head block */
+.st-26 .s26-drift { position: absolute; inset: 0; pointer-events: none; }
+.st-26.is-in .s26-drift { animation: s26-drift 9.4s linear both; }
+.st-26.is-in .s26-drift--foot { animation-name: s26-drift-f; }
+.st-26 .s26-head { position: absolute; left: 5.5cqw; right: 5.5cqw; top: max(calc(20.3 * var(--k-fs)), calc(var(--lcs-top, 57px) + 1.2 * var(--k-fs))); }
+.st-26.is-in .s26-head { animation: s26-headout 750ms cubic-bezier(.45, 0, .55, 1) 4869ms both; }
+.st-26 .s26-kick { margin: 0; color: var(--s26-ink); font-size: calc(3.5 * var(--k-fs)); letter-spacing: .03em; }
+.st-26 .s26-lap { display: flex; align-items: flex-end; gap: 3.4cqw; margin-top: calc(1.5 * var(--k-fs)); }
+.st-26 .s26-num { display: block; font-family: var(--f-poster); font-weight: 900; font-stretch: 66%; font-size: calc(41.1 * var(--k-fs));
+  line-height: .8; color: var(--s26-y); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.st-26 .s26-num__d { display: inline-block; transform-origin: 50% 100%; }
+.st-26 .s26-num__d.pop-a { animation: s26-pop-a 420ms var(--k-ease) both; }
+.st-26 .s26-num__d.pop-b { animation: s26-pop-b 420ms var(--k-ease) both; }
+.st-26 .s26-unit { display: block; padding-bottom: calc(.6 * var(--k-fs)); font-family: var(--f-heavy); font-weight: 800; font-stretch: 116%;
+  font-size: calc(5.2 * var(--k-fs)); line-height: 1.3; letter-spacing: -.02em; }
+.st-26.is-in .s26-unit { animation: s26-unit 600ms var(--k-ease) 274ms both; }
+.st-26 .s26-km { margin: calc(2.2 * var(--k-fs)) 0 0; font-family: var(--f-heavy); font-weight: 700; font-stretch: 112%; font-size: calc(3.1 * var(--k-fs));
+  letter-spacing: .02em; opacity: .78; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-26 .s26-km__n { color: var(--s26-y); font-weight: 800; }
+
+/* ---------------------------------------------------------------- foot lines */
+.st-26 .s26-foot { position: absolute; left: 5.8cqw; right: 5.8cqw; bottom: calc(var(--k-bottom) + var(--lcs-bottom, 0px)); height: calc(21.6 * var(--k-fs)); }
+.st-26 .s26-say { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(5.6 * var(--k-fs));
+  line-height: 1.45; letter-spacing: -.03em; --k-rise: 170%; }
+.st-26 .s26-say em { font-style: normal; color: var(--s26-y); }
+.st-26.is-in .s26-say--1 { animation: s26-sayout 450ms cubic-bezier(.3, 0, .2, 1) 6469ms both; }
+
+/* ---------------------------------------------------------------- hold freezes the scene */
+.st-26.is-held, .st-26.is-held *, .st-26.is-held *::before, .st-26.is-held *::after { animation-play-state: paused !important; }
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes s26-cam { from { scale: 1.045; } }
+@keyframes s26-near { to { transform: scale(.45); opacity: .04; } }
+@keyframes s26-far { from { transform: scale(1.75); opacity: 0; } to { transform: none; opacity: .9; } }
+@keyframes s26-tw { 0%, 100% { opacity: .95; scale: 1; } 50% { opacity: .35; scale: .7; } }
+@keyframes s26-unit { from { opacity: 0; translate: -2.6cqw 0; } }
+@keyframes s26-pop-a { from { opacity: .4; translate: 0 calc(5.9 * var(--k-fs)); scale: .92; } }
+@keyframes s26-pop-b { from { opacity: .4; translate: 0 calc(5.9 * var(--k-fs)); scale: .92; } }
+@keyframes s26-headout { to { opacity: 0; translate: 0 calc(-6.2 * var(--k-fs)); } }
+@keyframes s26-sayout { to { opacity: 0; translate: 0 calc(-3.6 * var(--k-fs)); } }
+@keyframes s26-suntag { from { opacity: 0; translate: 0 calc(1.6 * var(--k-fs)); } to { opacity: 1; translate: 0 0; } }
+@keyframes s26-drift { from { translate: -.45cqw -.25cqw; } to { translate: .48cqw .4cqw; } }
+@keyframes s26-drift-f { from { translate: .38cqw .2cqw; } to { translate: -.4cqw -.33cqw; } }
+
+/* ---------------------------------------------------------------- reduced motion: fades only */
+.st-26.k-reduced .s26-cam, .st-26.k-reduced .s26-drift, .st-26.k-reduced .s26-sky--near, .st-26.k-reduced .s26-tw { animation: none !important; scale: none; translate: none; }
+.st-26.k-reduced.is-in .s26-unit { animation: k-fade .24s ease-out both; }
+.st-26.k-reduced.is-in .s26-head { animation: s26-fadeout 400ms ease 4800ms both; }
+.st-26.k-reduced.is-in .s26-sky--far { animation: s26-fadein 600ms ease 5000ms both; }
+.st-26.k-reduced.is-in .s26-say--1 { animation: s26-fadeout 400ms ease 4800ms both; }
+.st-26.k-reduced.is-in .s26-say--2 .k-wi { animation: k-fade .4s ease-out 5200ms both; }
+.st-26.k-reduced.is-in .s26-sunin { animation: s26-fadein 500ms ease 5300ms both; }
+@keyframes s26-fadeout { to { opacity: 0; } }
+@keyframes s26-fadein { from { opacity: 0; } to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-26 .s26-cam, .st-26 .s26-drift, .st-26 .s26-sky--near, .st-26 .s26-tw { animation: none !important; scale: none; translate: none; }
+}
+
+/* ================= MOTION PASS ================= */
+/* entrance: kicker springs in before the numeral */
+.st-26.is-in .s26-kick { animation: k-spring-in .9s var(--k-spring) 120ms both; --k-dy: 2.4cqw; }
+.st-26.is-in .s26-km { animation: s26-kmin .7s var(--k-ease) 520ms both; }
+@keyframes s26-kmin { from { opacity: 0; translate: 0 1.6cqw; } }
+/* living middle: gold 반짝이 glints breathing at different phases on a slow parallax layer */
+.st-26 .s26-glints { position: absolute; inset: 0; pointer-events: none; }
+.st-26 .s26-glint { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); color: #F8DE9A; opacity: 0; }
+.st-26 .s26-glint svg { display: block; width: 100%; height: 100%; }
+.st-26.is-in .s26-glint { animation: s26-glint 2.8s var(--k-ease-sway) calc(900ms + var(--k-phase) * -1) infinite alternate; }
+@keyframes s26-glint { from { opacity: .15; scale: .55; rotate: 0deg; } to { opacity: .9; scale: 1; rotate: 45deg; } }
+/* Korean ambient: 견우 · 직녀, the two lover stars of 칠월칠석, joined by a dotted 오작교 once the galaxy lands */
+.st-26 .s26-legend { position: absolute; left: 50cqw; top: calc(var(--lcs-top, 57px) + 9 * var(--k-fs)); width: 42cqw; height: 22cqw; pointer-events: none; }
+.st-26 .s26-bridge { position: absolute; left: 0; top: 0; width: 100%; height: 75%; overflow: visible; clip-path: inset(0 100% 0 0); }
+.st-26 .s26-lstar { position: absolute; top: 58%; display: flex; flex-direction: column; align-items: center; gap: 1cqw; opacity: 0; translate: -50% -50%; }
+.st-26 .s26-lstar--a { left: 6%; } .st-26 .s26-lstar--b { left: 94%; }
+.st-26 .s26-lstar i { display: block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #FFF6D8;
+  box-shadow: 0 0 1.6cqw .5cqw rgba(248, 222, 154, .6), 0 0 4.5cqw 1cqw rgba(248, 222, 154, .2); }
+.st-26 .s26-lstar b { font-family: var(--f-myeong); font-weight: 700; font-size: calc(2.9 * var(--k-fs)); color: #F8DE9A; letter-spacing: .04em; }
+.st-26 .s26-lcap { position: absolute; left: 0; right: 0; top: 100%; text-align: center; font-family: var(--f-myeong); font-size: calc(2.7 * var(--k-fs)); color: rgba(243, 240, 230, .72); opacity: 0; white-space: nowrap; }
+.st-26.is-in .s26-lstar--a { animation: s26-lstar .9s var(--k-spring) 5900ms both, s26-ltw 2.6s var(--k-ease-sway) 6900ms infinite alternate; }
+.st-26.is-in .s26-lstar--b { animation: s26-lstar .9s var(--k-spring) 6050ms both, s26-ltw 2.6s var(--k-ease-sway) 7300ms infinite alternate; }
+.st-26.is-in .s26-bridge { animation: s26-bridge 1.1s cubic-bezier(.6, 0, .3, 1) 6250ms both; }
+.st-26.is-in .s26-lcap { animation: s26-lcap .7s var(--k-ease) 7000ms both; }
+@keyframes s26-lstar { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+@keyframes s26-ltw { from { opacity: 1; } to { opacity: .6; } }
+@keyframes s26-bridge { to { clip-path: inset(0 0 0 0); } }
+@keyframes s26-lcap { from { opacity: 0; translate: 0 1cqw; } to { opacity: 1; translate: 0 0; } }
+/* reduced: legend shown statically with the galaxy, no glint loops */
+.st-26.k-reduced :is(.s26-glint, .s26-glints, .s26-kick, .s26-km) { animation: none !important; }
+.st-26.k-reduced .s26-glint { opacity: .6; }
+.st-26.k-reduced.is-in :is(.s26-lstar, .s26-lcap) { animation: s26-fadein .5s ease 5300ms both !important; }
+.st-26.k-reduced.is-in .s26-bridge { animation: none; clip-path: none; opacity: 0; }
+.st-26.k-reduced.is-in .s26-legend { animation: s26-fadein .5s ease 5300ms both; }
+@media (prefers-reduced-motion: reduce) { .st-26 :is(.s26-glint, .s26-glints) { animation: none !important; } .st-26 .s26-glint { opacity: .6; } }

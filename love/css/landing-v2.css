@@ -1,0 +1,160 @@
+/* Love Cupido · landing v2 (BR, KR, JP)
+   Paleta branca e vermelha. Carregado por último, só afeta a landing (body.lp). */
+
+.lp {
+  --bg: #FFFFFF;
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #3F3F46;
+  --ink-3: #62626B;
+  --rose: #E11D48;
+  --rose-d: #B3122E;
+  --wine: #D71E3B;
+  --wine-d: #A5122C;
+  --blush: #F5F5F5;
+  --blush-2: #FAFAFA;
+  --gold: #E11D48;
+  --gold-l: #FCA5A5;
+  --line: #E7E7EA;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow: 0 12px 32px -14px rgba(0, 0, 0, .18);
+  --shadow-lg: 0 30px 60px -24px rgba(179, 18, 46, .35);
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+/* fundo e seções: branco, com a cor vermelha só nos acentos e botões */
+.lp .hero,
+.lp .section--tint,
+.lp .footer,
+.lp .topbar__msgs { background: transparent; }
+.lp .footer { background: #FFFFFF; border-top: 1px solid var(--line); }
+.lp .hero::before,
+.lp .hero::after { opacity: .35; }
+.lp .topbar { background: var(--rose); color: #FFFFFF; }
+.lp .header { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); }
+
+/* botões: vermelho sólido com texto branco, alto contraste */
+.lp .btn--primary { background: var(--rose); color: #FFFFFF; box-shadow: 0 10px 24px -10px rgba(225, 29, 72, .6); }
+.lp .btn--primary:hover { background: var(--rose-d); }
+.lp .btn--ghost, .lp .btn--outline { color: var(--rose); border-color: var(--rose); background: #FFFFFF; }
+.lp .btn--ghost:hover, .lp .btn--outline:hover { background: var(--rose); color: #FFFFFF; }
+
+/* títulos e destaques em vermelho forte, nada de rosa claro */
+.lp h1 em, .lp h2 em, .lp .hero em, .lp .logo__word em { color: var(--rose); }
+.lp .eyebrow, .lp .eyebrow-pill { color: var(--rose); background: #FFFFFF; border: 1px solid var(--rose); }
+
+/* seção de provas reais (substitui as animações de mockup) */
+.lp .real { padding: 72px 0; background: #FFFFFF; }
+.lp .real-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.lp .real-head .kicker { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); }
+.lp .real-head h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; margin: 10px 0 12px; color: var(--ink); }
+.lp .real-head p { color: var(--ink-2); font-size: 17px; margin: 0; }
+.lp .real-group + .real-group { margin-top: 34px; }
+.lp .real-group h3 { font-size: 15px; font-weight: 800; letter-spacing: .04em; color: var(--ink); margin: 0 0 12px; }
+.lp .real-track {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 18px; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.lp .real-shot {
+  flex: 0 0 min(240px, 66vw); margin: 0; scroll-snap-align: start;
+  border-radius: 20px; overflow: hidden; background: #FFFFFF;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.lp .real-shot img { display: block; width: 100%; height: auto; }
+.lp .real-shot figcaption { padding: 10px 12px 12px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.lp .real-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+
+/* cartões de exemplo (abrem a página real em outra aba) */
+.lp .real-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lp .real-ex {
+  display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: center;
+  padding: 14px; border-radius: 22px; background: #FFFFFF; border: 1px solid var(--line);
+  box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+}
+.lp .real-ex img { width: 118px; border-radius: 14px; border: 1px solid var(--line); }
+.lp .real-ex b { display: block; font-size: 19px; line-height: 1.2; margin-bottom: 6px; }
+.lp .real-ex small { display: block; color: var(--ink-2); font-size: 14.5px; margin-bottom: 12px; }
+.lp .real-ex span.go { font-weight: 800; color: var(--rose); font-size: 15px; }
+.lp .real-ex:hover { border-color: var(--rose); }
+
+/* seção final e rodapé */
+.lp .final { background: var(--rose); color: #FFFFFF; }
+.lp .final h2, .lp .final p { color: #FFFFFF; }
+.lp .final .btn--primary { background: #FFFFFF; color: var(--rose); box-shadow: none; }
+.lp .final .btn--primary:hover { background: #FFF1F2; }
+.lp .final em { color: #FFFFFF; text-decoration: underline; text-decoration-thickness: 3px; }
+
+/* contraste mínimo de texto pequeno */
+.lp small, .lp .muted { color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .lp .real { padding: 52px 0; }
+  .lp .real-examples { grid-template-columns: 1fr; }
+  .lp .real-ex { grid-template-columns: 96px 1fr; }
+  .lp .real-ex img { width: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .real-track { scroll-behavior: auto; }
+}
+
+/* real product screens (no drawn mock-ups) */
+.real-phone{margin:0;width:min(82%,300px);aspect-ratio:560/1126;border-radius:28px;overflow:hidden;box-shadow:0 28px 56px -22px rgba(17,17,17,.38);background:#111}
+.real-phone img{display:block;width:100%;height:100%;object-fit:cover}
+.inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;text-align:left}
+.inside-col{background:#fff;border:1px solid #E7E7EA;border-radius:18px;padding:28px 28px 24px}
+.inside-col .kicker{color:#E11D48;margin:0 0 14px}
+.inside-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#111;font-weight:600}
+.inside-list li{position:relative;padding-left:22px;line-height:1.35}
+.inside-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#E11D48}
+.inside-list--num{list-style:decimal;padding-left:22px}
+.inside-list--num li{padding-left:4px}
+.inside-list--num li::before{content:none}
+@media (max-width:760px){.inside-grid{grid-template-columns:1fr}}
+
+/* hero: real screens cycle like the stories, full frame, no crop */
+.hero .real-phone, .hs .real-phone{width:min(78%,300px);height:auto;aspect-ratio:560/1126;position:relative;border-radius:28px;overflow:hidden;background:#111;margin:0 auto}
+.real-cycle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.real-cycle img.is-on{opacity:1}
+
+/* live stories strip (real retrospective screens, auto-play) */
+.real-cycle{position:relative}
+.stories-live__inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stories-live__phone{width:min(74vw,290px);margin-top:24px}
+.stories-live__phone img{border-radius:28px}
+
+.lp #steps .steps__body {
+  grid-template-columns: 1fr;
+  max-width: 700px;
+  min-height: 11rem;
+  margin-inline: auto;
+}
+
+.capture-mark { position: relative; display: block; }
+.capture-mark::after {
+  content: "© Love Cupido · Lei 9.610/98";
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: 8px;
+  z-index: 1;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin-inline: auto;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(17, 17, 17, .86);
+  color: #fff;
+  font: 600 10px/1.35 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.lp .footer__legal a { color: inherit; text-decoration: underline; }
+
+/* proportion + clean-edge fixes (desktop and mobile) */
+.lp .hero__cupid,.lp .final__cupid{mix-blend-mode:normal}
+.lp .ask__head img{object-fit:contain;padding:3px}
+@media (prefers-reduced-motion:reduce){
+  .lp .hero__cupid,.lp .final__cupid{animation:none}
+}
+@media (max-width:760px){ .lcsw-suggest{display:none !important} }

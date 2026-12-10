@@ -1,0 +1,185 @@
+/* Love Cupido · Retrospectiva · tela 02 · ふたりの時間 (edição japonesa: tambores ao vivo, 「196万3443分」)
+   生成り + 和紙, número em Shippori Mincho 800 (紅), faixa vertical 縦書き 「一分一秒、ふたりで」 à direita,
+   selo = 円相 + anel de texto girando + sakura que enche a cada minuto real, e a nota com a próxima data redonda. */
+
+.st-02 {
+  --y0: max(0cqw, calc(var(--lcs-top, 57px) + 1.6 * var(--k-fs) - 21.6 * var(--k-fs)));
+  --m-red: var(--wa-kurenai, #C1272D);
+  --m-ink: var(--wa-sumi, #171412);
+  --m-paper: var(--wa-kinari, #F3ECDF);
+  --m-band-w: 14cqw;
+  --nfs: min(24cqw, 11.6cqh);                /* number size: 4 Mincho digits + 「分」 fit the column */
+  --ch: .94em;                                  /* reel cell height (Mincho digits need a little more than the condensed face) */
+  --m-badge: linear(0, .1, .33, .58, .78, .92, 1.01, 1.03, 1.025, 1.012, 1, .997, .998, 1);
+  --m-tick: linear(0, .32, .62, .82, .93, .985, 1.012, 1.02, 1.018, 1.012, 1.006, 1.002, 1, .999, 1);
+  background: var(--m-paper); color: var(--m-ink);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-02 { --m-badge: cubic-bezier(.3, 1.2, .5, 1); --m-tick: cubic-bezier(.2, 1.1, .4, 1); }
+}
+
+/* camera: content settles from 104.5 % (+1.9 % down) while the wave uncovers it */
+.st-02 .m-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-02.is-in .m-cam { animation: s02-cam 1200ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes s02-cam { from { scale: 1.045; translate: 0 1.9%; } }
+.st-02 .m-cam > .wa-washi { --wa-washi-o: .5; }
+
+/* ---------- vertical marquee band (right edge): 縦書き in 紅, mincho ---------- */
+.st-02 .m-band {
+  position: absolute; top: var(--lcs-top, 57px); bottom: 0; right: 0; width: var(--m-band-w); z-index: 1; overflow: hidden;
+  background: var(--m-red); color: var(--wa-shironeri, #FBF8F1); transform-origin: 50% 0;
+  box-shadow: inset .5cqw 0 0 rgba(0, 0, 0, .08); border-top: .9cqw solid #3A1B13;   /* the band hangs below the chrome like a 掛軸 from its rod */
+}
+/* two hairlines in gold down the band, like the border of a noren */
+.st-02 .m-band::before, .st-02 .m-band::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 0; border-left: .26cqw solid color-mix(in srgb, var(--wa-kin, #C9A24A) 70%, transparent); z-index: 1;
+}
+.st-02 .m-band::before { left: 1.4cqw; }
+.st-02 .m-band::after { right: 1.4cqw; }
+.st-02.is-in .m-band { animation: s02-band 800ms cubic-bezier(.65, 0, .35, 1) 250ms both; }
+@keyframes s02-band { from { scale: 1 0; } }
+.st-02 .m-band__in { position: absolute; inset: 0; display: flex; justify-content: center; }
+.st-02 .m-band .k-mq__track { width: 100%; align-items: center; }
+.st-02 .m-band .k-mq__seq { align-items: center; }
+.st-02 .m-band__t {
+  writing-mode: vertical-rl; white-space: nowrap; padding-block: .3em;
+  font-family: var(--f-poster); font-weight: 800; font-size: 7.6cqw; line-height: 1;
+  letter-spacing: .14em;
+}
+.st-02 .m-band__h { display: inline-block; font-style: normal; padding-block: .5em .36em; }
+.st-02 .m-band__h svg { display: block; width: .62em; height: .62em; fill: var(--wa-sakura, #F1BCC6); }
+
+/* ---------- frame (flex column like the reference) ---------- */
+.st-02 .m-frame {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  padding: calc(var(--y0) + 21.6 * var(--k-fs)) calc(var(--m-band-w) + 4.6cqw) calc(8.2 * var(--k-fs) + var(--lcs-bottom, 0px)) 5.6cqw;
+}
+.st-02 .m-kick { font-size: max(calc(3 * var(--k-fs)), 2.8cqw); letter-spacing: .18em; color: var(--m-red); }
+.st-02 .m-lead {
+  margin-top: calc(2.6 * var(--k-fs)); font-family: var(--f-poster); font-weight: 700;
+  font-size: calc(5.9 * var(--k-fs)); line-height: 1.5; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--m-ink);
+}
+.st-02 .m-mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+
+/* ---------- the number: lines > reels > drum (stretch) > detent > strip ---------- */
+.st-02 .m-num {
+  margin: 0; font-family: var(--f-poster); font-weight: 800; font-size: var(--nfs);
+  line-height: var(--ch); letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; color: var(--m-red);
+  white-space: nowrap;
+}
+.st-02 .m-line { display: block; height: var(--ch); transform-origin: 0 100%; }
+.st-02 .m-line + .m-line { margin-top: .02em; }
+.st-02 .m-thud { display: block; transform-origin: 0 100%; }
+.st-02 .m-reel { display: inline-block; vertical-align: top; height: var(--ch); }
+.st-02 .m-drum { display: block; height: var(--ch); overflow: hidden; overflow: clip; transform-origin: 50% 50%; }
+.st-02 .m-det { display: block; }
+.st-02 .m-strip { display: block; translate: 0 calc(var(--n) * -1 * var(--ch)); }
+.st-02 .m-strip > span { display: block; height: var(--ch); text-align: center; }
+/* 「万」「分」: the counters sit on the baseline at a smaller size, in sumi */
+.st-02 .m-sep { display: inline-block; vertical-align: top; position: relative; height: var(--ch); width: .5em; margin-left: .04em; }
+.st-02 .m-sep > span {
+  position: absolute; left: 0; bottom: .1em; font-size: .44em; line-height: 1; color: var(--m-ink);
+}
+
+.st-02:not(.is-in) .m-line { opacity: 0; }
+.st-02.is-in .m-line {
+  animation: s02-lfade 180ms ease-out var(--ld) both, s02-lscale 320ms cubic-bezier(0, 0, .58, 1) var(--ld) both,
+             s02-ldrop 650ms cubic-bezier(.22, 1.15, .4, 1) var(--ld) both;
+}
+@keyframes s02-lfade { from { opacity: 0; } }
+@keyframes s02-lscale { from { scale: 1 2.3; } }
+@keyframes s02-ldrop { from { translate: 0 -38%; } }
+.st-02.is-in .m-strip { animation: s02-spin var(--rt) cubic-bezier(.4, 0, .12, 1) var(--rd) both; }
+@keyframes s02-spin { from { translate: 0 0; } to { translate: 0 calc(var(--n) * -1 * var(--ch)); } }
+.st-02.is-in .m-drum { animation: s02-drum var(--rt) linear var(--rd) both; }
+@keyframes s02-drum {
+  0% { scale: 1 1; } 10% { scale: 1 var(--s1); } 20% { scale: 1 var(--s2); } 27% { scale: 1 var(--s3); }
+  40% { scale: 1 var(--s4); } 50% { scale: 1 var(--s5); } 60% { scale: 1 var(--s6); } 80% { scale: 1 var(--s7); } 100% { scale: 1 1; }
+}
+.st-02.is-in .m-det { animation: s02-detent 230ms ease-out var(--dt) both; }
+@keyframes s02-detent { 0% { translate: 0 0; } 35% { translate: 0 .06em; } 70% { translate: 0 -.015em; } 100% { translate: 0 0; } }
+.st-02.is-in .m-thud { animation: s02-thud 360ms var(--td) both; }
+@keyframes s02-thud {
+  0% { scale: 1 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  30% { scale: 1 .93; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  65% { scale: 1 1.02; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1 1; }
+}
+/* live minute: the changed reel rolls one cell */
+.st-02 .m-strip.is-tick { translate: 0 calc(-1 * var(--ch)); animation: s02-tick 1290ms var(--m-tick) both; }
+@keyframes s02-tick { from { translate: 0 0; } to { translate: 0 calc(-1 * var(--ch)); } }
+.st-02 .m-reel.is-ticked .m-drum { animation: none; }
+.st-02 .m-reel.is-ticked .m-det { animation: none; }
+
+/* ---------- unit (caption under the number) ---------- */
+.st-02 .m-unit {
+  margin: calc(2.4 * var(--k-fs)) 0 0; overflow: hidden; overflow: clip; padding: .2em 0 .2em;
+  font-family: var(--f-poster); font-weight: 700; font-size: max(calc(4.6 * var(--k-fs)), 4cqw);
+  line-height: 1.3; letter-spacing: .08em; font-feature-settings: "palt"; color: var(--m-ink); white-space: nowrap;
+  border-top: .26cqw solid color-mix(in srgb, var(--m-ink) 70%, transparent);
+  box-shadow: inset 0 .6cqw 0 var(--m-paper), inset 0 .74cqw 0 color-mix(in srgb, var(--m-ink) 50%, transparent);
+  padding-top: calc(2.2 * var(--k-fs));
+}
+.st-02 .m-unit__in { display: inline-block; }
+.st-02:not(.is-in) .m-unit__in { translate: 0 135%; }
+.st-02.is-in .m-unit__in { animation: s02-unit 800ms var(--k-ease) 2490ms both; }
+@keyframes s02-unit { from { translate: 0 135%; } }
+.st-02:not(.is-in) .m-unit { border-color: transparent; }
+.st-02.is-in .m-unit { animation: s02-rule 900ms cubic-bezier(.65, 0, .35, 1) 2300ms both; }
+@keyframes s02-rule { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- foot: the seal (ensō + rotating ring + filling sakura) + the note ---------- */
+.st-02 .m-foot { position: relative; display: flex; align-items: center; gap: 4cqw; min-height: calc(26.9 * var(--k-fs)); }
+.st-02 .m-badge { position: relative; flex: none; width: calc(28 * var(--k-fs)); aspect-ratio: 1; color: var(--m-ink); }
+.st-02:not(.is-in) .m-badge { opacity: 0; }
+.st-02.is-in .m-badge { animation: s02-badge 900ms var(--m-badge) 2523ms both, s02-fadein 300ms ease-out 2523ms both; }
+@keyframes s02-badge { from { scale: .8; rotate: -12deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes s02-fadein { from { opacity: 0; } }
+.st-02 .m-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: k-spin 24s linear infinite; }
+.st-02 .m-ring text { font-family: var(--f-ui); font-weight: 700; fill: currentColor; }
+.st-02 .m-enso-w { display: block; position: absolute; left: 17%; top: 17%; width: 66%; height: 66%; color: var(--m-ink); opacity: .9; }
+.st-02 .m-enso-w .wa-enso { width: 100%; height: 100%; }
+.st-02 .m-heart { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; overflow: visible; }
+.st-02 .m-heart__back { fill: color-mix(in srgb, var(--m-red) 14%, transparent); }
+.st-02 .m-heart__lvl { translate: 0 22.4px; transition: translate 1s linear; }
+.st-02 .m-heart__lvl.is-snap { transition: none; }
+.st-02 .m-heart__wave { fill: var(--m-red); animation: s02-wave 2.6s linear infinite; }
+.st-02 .m-heart__c { fill: var(--wa-kin, #C9A24A); }
+@keyframes s02-wave { to { transform: translateX(12px); } }
+
+.st-02 .m-say {
+  flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--f-ui); font-weight: 500; font-size: max(calc(3.5 * var(--k-fs)), 3.1cqw);
+  line-height: 1.75; letter-spacing: .02em; color: var(--m-ink); font-feature-settings: "palt"; line-break: strict;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.st-02 .m-say b { font-weight: 700; color: var(--m-red); white-space: nowrap; }
+.st-02:not(.is-in) .m-say { opacity: 0; }
+.st-02.is-in .m-say { animation: s02-say 800ms var(--k-ease) 2724ms both; }
+@keyframes s02-say { from { opacity: 0; translate: 0 calc(3.08 * var(--k-fs)); } }
+
+.st-02 .m-plus {
+  position: absolute; left: 0; bottom: 100%; margin-bottom: calc(1.4 * var(--k-fs)); pointer-events: none; white-space: nowrap;
+  font-family: var(--f-poster); font-weight: 800; font-size: max(calc(3.4 * var(--k-fs)), 3cqw);
+  letter-spacing: .06em; color: var(--m-red); transform-origin: 0 100%;
+  animation: s02-plus 2000ms var(--k-ease) both;
+}
+@keyframes s02-plus {
+  0% { opacity: 0; translate: 0 calc(1.5 * var(--k-fs)); scale: .9; }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; translate: 0 calc(-8.7 * var(--k-fs)); scale: 1; }
+}
+
+/* ---------- reduced motion: final number, no roll / drop / loops ---------- */
+.st-02.k-reduced.is-in :is(.m-cam, .m-band, .m-strip, .m-drum, .m-det, .m-thud, .m-ring, .m-heart__wave, .m-unit) { animation: none; }
+.st-02.k-reduced.is-in .m-line { animation: k-fade .24s ease-out both; }
+.st-02.k-reduced.is-in .m-unit__in { animation: k-fade .24s ease-out 300ms both; }
+.st-02.k-reduced.is-in .m-badge, .st-02.k-reduced.is-in .m-say { animation: k-fade .24s ease-out 400ms both; }
+.st-02.k-reduced .m-strip.is-tick { animation: none; }
+.st-02.k-reduced .m-plus { animation: k-fade .3s ease-out both; }
+.st-02.k-reduced .m-heart__lvl { transition: none; }
+
+/* 麻の葉 blooming out behind the counter (kit .wa-reveal), faint 紅 */
+.st-02 .m-mid { position: relative; }
+.st-02 .m-pat { position: absolute; left: -8cqw; right: -6cqw; top: -10%; bottom: -10%; color: var(--m-red, #C1272D); opacity: .09; z-index: 0; pointer-events: none; --wa-pat-s: 9cqw; }
+.st-02 .m-num, .st-02 .m-unit { position: relative; z-index: 1; }

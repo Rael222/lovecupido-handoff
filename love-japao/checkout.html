@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ご注文手続き｜Love Cupido</title>
+<meta name="description" content="ギフトの公開期間とお支払い方法を選んで、ご注文を完了します。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F1E6">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/gift/criar.css">
+<link rel="stylesheet" href="css/gift/checkout.css">
+<link rel="stylesheet" href="css/lang-switch.css">
+</head>
+<!-- MODO DEMONSTRAÇÃO: nenhum provedor de pagamento ligado, nenhuma chamada de rede, nenhum dado de cartão guardado. -->
+<body class="cr co wa">
+<header class="cr-top">
+  <div class="cr-top__bar">
+    <a class="cr-iconbtn" id="co-back" href="criar.html" aria-label="エディターに戻る"><svg class="ic"><use href="#i-back"/></svg></a>
+    <a href="index.html" class="logo cr-logo" aria-label="Love Cupido トップページ"><svg class="logo__mark"><use href="#i-logo"/></svg><span class="logo__word">Love<em>Cupido</em></span></a>
+    <span class="co-demo" title="このページでは実際のお支払いは発生しません"><svg class="ic"><use href="#i-bolt"/></svg> デモモード</span>
+  </div>
+</header>
+<main class="co-main" id="main"><p class="pv-loading" role="status">ご注文内容を読み込んでいます…</p></main>
+<footer class="cr-cta co-cta" id="co-cta" hidden>
+  <div class="cr-cta__in">
+    <p class="cr-cta__hint" id="co-hint" aria-live="polite"></p>
+    <div class="cr-cta__row"><button class="btn btn--primary btn--lg cr-cta__go" id="co-pay" type="button"><svg class="ic"><use href="#i-lock"/></svg><span>お支払いへ進む</span></button></div>
+  </div>
+</footer>
+<script src="js/gift/config.js"></script>
+<script src="js/gift/store.js"></script>
+<script src="js/gift/ui.js"></script>
+<script src="js/gift/qr.js"></script>
+<script src="js/gift/db.js"></script>
+<script src="js/gift/plans.js"></script>
+<script src="js/gift/pay.js"></script>
+<script src="js/gift/checkout.js?v=20261209"></script>
+<script src="js/lang-switch.js" defer></script>
+</body>
+</html>

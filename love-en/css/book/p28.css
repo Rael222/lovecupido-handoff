@@ -1,0 +1,51 @@
+/* p28 · O que o escuro guarda (dir.) — câmera instantânea */
+.pg-p28 .x28-head{gap:1.4cqw;z-index:7}
+.pg-p28 .x28-head .k-title{font-size:7.6cqw;color:#FFF3E4;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.6)}
+
+.x28-dark{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse 30cqw 26cqw at 52% 34%,rgba(10,8,30,.5),rgba(8,5,18,.9) 100%),linear-gradient(180deg,rgba(8,5,18,.2),rgba(8,5,18,.35))}
+.pg-p28.is-rest .x28-dark{animation:p28-dark .6s ease-in both}
+.pg-p28.is-shown .x28-dark{opacity:1}
+@keyframes p28-dark{from{opacity:.5}to{opacity:1}}
+.pg-p28.x28-lit .x28-dark{animation:none;opacity:0;transition:opacity .08s}
+.pg-p28.is-rest:not(.x28-lit) .x28-dark{transition:opacity .7s ease-in}
+
+/* câmera em cima da cômoda */
+.pg-p28 .x28-cam{position:absolute;left:30cqw;top:76cqw;width:40cqw;height:28cqw;z-index:4;filter:brightness(.62) saturate(.8);transition:filter .5s}
+.x28-cam svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1.2cqw 1.2cqw rgba(0,0,0,.5))}
+.pg-p28.x28-lit .x28-cam{filter:none;transition:filter .08s}
+.x28-cam.is-press svg{animation:p28-press .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes p28-press{0%{transform:none}35%{transform:translateY(.6cqw) scale(.97)}100%{transform:none}}
+.x28-lensglint{position:absolute;left:44%;top:43%;width:8%;height:11%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);opacity:.25;pointer-events:none}
+.pg-p28.is-rest .x28-lensglint{animation:p28-glint 4.5s ease-in-out 2s infinite}
+@keyframes p28-glint{0%,70%,100%{opacity:.2;transform:scale(.8)}82%{opacity:.9;transform:scale(1.2)}}
+.pg-p28.is-rest .x28-cam::after{content:'';position:absolute;left:14%;top:17.9%;width:9%;height:12.9%;margin:-6% 0 0 -4.5%;border-radius:50%;border:.35cqw solid rgba(255,190,200,.9);animation:k-ring 2.6s ease-out 2.2s infinite;opacity:0;pointer-events:none}
+.pg-p28.x28-took .x28-cam::after{display:none}
+.x28-cam:focus-visible{outline:.4cqw solid rgba(243,221,168,.85);outline-offset:.8cqw;border-radius:2cqw}
+
+/* fotos que saem da fenda e se revelam */
+.x28-pola{position:absolute;width:25cqw;padding:1.4cqw 1.4cqw 0;background:#FBF7F0;z-index:5;opacity:0;transform:rotate(var(--r,0deg));pointer-events:none;
+  box-shadow:0 .4cqw .8cqw rgba(0,0,0,.3),0 1.8cqw 3cqw -1cqw rgba(0,0,0,.55)}
+.x28-ph{position:relative;aspect-ratio:1;overflow:hidden;background:#2E2A30}
+.x28-ph img{width:100%;height:100%;object-fit:cover}
+.x28-dev{position:absolute;inset:0;background:linear-gradient(160deg,#3E3840,#2A2430);opacity:1}
+.x28-pola figcaption{font:600 3.8cqw/1 var(--hand);color:#4A2A32;text-align:center;padding:1.4cqw 0 2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x28-pola.is-out{opacity:1}
+.pg-p28 .x28-pola.is-out:not(.is-dry){animation:p28-eject .95s cubic-bezier(.3,.7,.3,1) both}
+.pg-p28 .x28-pola.is-out:not(.is-dry) .x28-dev{animation:p28-dev 2.2s ease-in .5s both}
+.x28-pola.is-dry .x28-dev{opacity:0}
+@keyframes p28-eject{0%{transform:translate(var(--sx),var(--sy)) scale(.92);clip-path:inset(0 0 100% 0)}35%{transform:translate(var(--sx),calc(var(--sy) + 6cqw)) scale(.95);clip-path:inset(0 0 0 0)}100%{transform:rotate(var(--r,0deg));clip-path:inset(0 0 0 0)}}
+@keyframes p28-dev{0%{opacity:1}35%{opacity:.85;background:linear-gradient(160deg,#6B5A50,#4A3A3A)}100%{opacity:0;background:linear-gradient(160deg,#C9A88A,#8A6A5A)}}
+
+.pg-p28 .x28-line{position:absolute;left:12cqw;right:10cqw;top:66cqw;z-index:6;text-align:center;font-size:4.6cqw;color:#F3DDA8;text-shadow:0 .2cqw 1.4cqw rgba(0,0,0,.9);transform:rotate(-2deg)}
+.x28-line.is-new{animation:p28-note .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes p28-note{from{opacity:0;transform:rotate(-2deg) translateY(2cqw)}to{opacity:1;transform:rotate(-2deg)}}
+
+.x28-flash{position:absolute;inset:0;z-index:25;background:#FFFDF8;opacity:0;pointer-events:none}
+.x28-flash.is-on{animation:p28-flash .62s ease-out both}
+@keyframes p28-flash{0%{opacity:0}5%{opacity:1}26%{opacity:1}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p28.is-rest .x28-dark,.pg-p28 .x28-pola.is-out:not(.is-dry),.pg-p28.is-rest .x28-lensglint,.x28-cam.is-press svg{animation:none!important}
+  .pg-p28 .x28-pola .x28-dev{animation:none!important;opacity:0}
+}

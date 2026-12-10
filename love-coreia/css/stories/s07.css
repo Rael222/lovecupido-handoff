@@ -1,0 +1,211 @@
+/* Love Cupido · stories · s07 "그날 밤의 달" (A lua daquela noite) — 달무리 (gold halo) + 운문 clouds drifting in
+   Composição medida na referência (390 x 844, 1fs = 1cqw = 3.9px): kicker 9.5 %, lua 20.4-62 % (89.8fs,
+   centro 49.6 %), bloco de informação ancorado embaixo (cabeça 66fs acima do fundo), faixa de 8 fases. */
+.st-07 {
+  --fs: var(--k-fs);
+  --kt: max(calc(20.5 * var(--fs)), calc(var(--lcs-top, 57px) + 4 * var(--fs)));      /* kicker top */
+  --mt: calc(var(--kt) + 23.65 * var(--fs));                                           /* moon top */
+  --ib: calc(var(--lcs-bottom, 0px) + 66 * var(--fs));                                 /* info block (from the bottom) */
+  --md: min(calc(89.8 * var(--fs)), calc(100cqh - var(--mt) - var(--ib) - 3.5 * var(--fs))); /* moon diameter */
+  --night: var(--st-bg, var(--c-navy));
+  --glow: color-mix(in srgb, var(--night) 74%, var(--c-blue));
+  --ghost7: color-mix(in srgb, var(--night) 89%, var(--c-blue));
+  background: var(--night);
+  color: var(--ink);
+}
+.st07-sky {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 70% at 50% -10%, var(--glow) 0%, var(--night) 62%);
+}
+.st07-in { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* ---------------------------------------------------------------- ghost rows (the answer, as texture) */
+.st07-ghost {
+  position: absolute; left: 0; right: 0; z-index: 1;
+  top: calc(var(--kt) + 4.6 * var(--fs)); bottom: var(--ib);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+          mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+  pointer-events: none;
+  --d: 3046ms; --k-dur: 1.1s;
+}
+.st07-row {
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400;
+  font-size: calc(15 * var(--fs)); line-height: 1.12; height: 1.12em; letter-spacing: 0;
+  white-space: nowrap; color: var(--ghost7);
+  margin-left: var(--o, 0);
+}
+.st07-rt { display: inline-flex; will-change: transform; animation: st07-drift var(--dur, 34s) linear infinite; }
+.st07-rt > span { white-space: pre; flex: none; }
+.st07-row.is-rev .st07-rt { animation-direction: reverse; }
+@keyframes st07-drift { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------------------------------------------------------------- kicker */
+.st07-k {
+  position: absolute; z-index: 3; left: var(--k-pad); right: var(--k-pad); top: var(--kt); margin: 0;
+  color: var(--kick);
+  --d: 100ms; --k-dur: .5s; --k-dy: 2.05cqw;
+}
+
+/* ---------------------------------------------------------------- moon */
+.st07-moon {
+  position: absolute; z-index: 2;
+  left: calc(49.6cqw - var(--md) / 2); top: var(--mt);
+  width: var(--md); height: var(--md);
+}
+.st07-tilt, .st07-riseY, .st07-riseS, .st07-thump { position: absolute; inset: 0; }
+.st07-tilt { will-change: transform; }
+.st07-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 50%; }
+
+/* 달무리: warm hanji-gold halo + one fine gold ring, appear with the answer */
+.st07-halo {
+  position: absolute; inset: -17%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(248, 222, 154, .2) 58%, rgba(248, 222, 154, .08) 76%, transparent 100%);
+}
+.st07-halo::after {
+  content: ""; position: absolute; inset: 9.5%; border-radius: 50%;
+  border: max(1px, .26cqw) solid rgba(232, 196, 120, .42);
+}
+.st-07.is-in .st07-halo { animation: st07-halo 1.6s cubic-bezier(.22, 1, .36, 1) 3046ms both; }
+@keyframes st07-halo { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+
+/* 운문 (cloud wisps): navy body, hanji-gold line; glide in from the sides, then drift slowly */
+.st07-cloud {
+  position: absolute; z-index: 3; width: 42%; pointer-events: none; opacity: 0;
+  --cl-f: color-mix(in srgb, var(--night) 82%, var(--c-blue)); --cl-l: #E3BE6E;
+  filter: drop-shadow(0 1.2cqw 2.4cqw rgba(3, 6, 20, .45));
+}
+.st07-cloud svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st07-cloud--a { left: -14%; bottom: 3%; }
+.st07-cloud--b { right: -12%; top: 6%; width: 32%; }
+.st07-cloud--b svg { transform: scaleX(-1); }
+.st07-cdrift { animation: st07-cdrift 9s var(--k-ease-sway) infinite alternate; }
+.st07-cloud--b .st07-cdrift { animation-duration: 11s; animation-direction: alternate-reverse; }
+@keyframes st07-cdrift { from { transform: translate3d(-2.5cqw, 0, 0); } to { transform: translate3d(2.5cqw, -.6cqw, 0); } }
+.st-07.is-in .st07-cloud--a { animation: st07-cin-a 2.2s cubic-bezier(.22, 1, .36, 1) 2700ms both; }
+.st-07.is-in .st07-cloud--b { animation: st07-cin-b 2.4s cubic-bezier(.22, 1, .36, 1) 2950ms both; }
+@keyframes st07-cin-a { from { opacity: 0; translate: -18cqw 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes st07-cin-b { from { opacity: 0; translate: 18cqw 0; } to { opacity: .92; translate: 0 0; } }
+
+.st-07.is-in .st07-in     { animation: st07-settle .88s cubic-bezier(.22, 1, .36, 1) 64ms both; }
+.st-07.is-in .st07-riseY  { animation: st07-riseY 1.86s cubic-bezier(.22, 1, .36, 1) both; }
+.st-07.is-in .st07-riseS  { animation: st07-riseS 1.2s cubic-bezier(.33, 1, .68, 1) both; }
+.st-07.is-in .st07-thump  { animation: st07-thump .505s linear 3056ms both; }
+@keyframes st07-settle { from { scale: 1.045; } }
+@keyframes st07-riseY  { from { translate: 0 95%; } }
+@keyframes st07-riseS  { from { scale: .9; } }
+@keyframes st07-thump  {
+  0%    { scale: 1; animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+  23.8% { scale: 1.008; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100%  { scale: 1; }
+}
+
+/* ---------------------------------------------------------------- info block */
+.st07-info {
+  position: absolute; z-index: 3; left: var(--k-pad); right: var(--k-pad);
+  bottom: var(--lcs-bottom, 0px); height: calc(66 * var(--fs));
+}
+.st07-info > * { position: absolute; left: 0; margin: 0; }
+.st07-head  { top: 0; right: 0; --d: 3046ms; --k-dur: .45s; --k-dy: 1.54cqw; }
+.st07-title {
+  top: calc(5.4 * var(--fs)); white-space: nowrap;
+  font-size: calc(14 * var(--fs)); font-weight: 400; line-height: 1.08; letter-spacing: -.01em; color: var(--ink);
+  --wd: 3106ms; --ws: 35ms; --k-wdur: 550ms;
+}
+.st07-facts {
+  top: calc(23.8 * var(--fs)); right: 0;
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(4.3 * var(--fs)); line-height: 1.4; letter-spacing: -.02em;
+  --d: 3126ms; --k-dur: .45s; --k-dy: 2.05cqw;
+}
+.st07-facts b { font-weight: 800; }
+.st07-facts span { opacity: .62; }
+.st07-date {
+  top: calc(30.95 * var(--fs));
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(3.7 * var(--fs)); line-height: 1.3; letter-spacing: -.005em;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  font-variant-numeric: tabular-nums;
+  --d: 744ms; --k-dur: .4s; --k-dy: 1.54cqw;
+}
+.st07-since {
+  top: calc(37.4 * var(--fs)); right: 0;
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(3.9 * var(--fs)); line-height: 1.45; letter-spacing: -.02em;
+  opacity: .78;
+  --d: 3416ms; --k-dur: .45s; --k-dy: 2.05cqw;
+}
+
+/* ---------------------------------------------------------------- phase strip (8 slots of 11.2cqw, centres 11 % .. 89.4 %) */
+.st07-strip { top: calc(46.1 * var(--fs)); right: 0; height: calc(10.2 * var(--fs)); }
+.st07-icons, .st07-lane { position: absolute; left: -.2cqw; width: 89.6cqw; }
+.st07-icons { top: 0; height: 100%; }
+.st07-ic {
+  position: absolute; top: calc(5 * var(--fs) - 2.95 * var(--fs));
+  left: calc((var(--i) + .5) * 11.2cqw - 2.95 * var(--fs));
+  width: calc(5.9 * var(--fs)); height: calc(5.9 * var(--fs)); border-radius: 50%;
+  background: color-mix(in srgb, var(--night) 70%, var(--c-blue)) center / cover no-repeat;
+}
+.st07-hl {
+  position: absolute; top: calc(5 * var(--fs)); height: max(1px, .26cqw); margin-top: max(-.5px, -.13cqw);
+  left: calc((var(--i) + 1) * 11.2cqw - 1.3cqw); width: 2.6cqw;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  text-decoration: none;
+}
+.st07-lane { top: calc(-.25 * var(--fs)); height: calc(1.4 * var(--fs)); overflow: hidden; overflow: clip; }
+.st07-cur {
+  position: absolute; top: 0; left: calc(5.6cqw - .9 * var(--fs));
+  width: calc(1.8 * var(--fs)); height: calc(1.3 * var(--fs));
+  background: var(--acc);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  will-change: transform;
+}
+.st07-ring {
+  position: absolute; top: calc(.25 * var(--fs));
+  left: calc(-.2cqw + (var(--a) + .5) * 11.2cqw - 4.75 * var(--fs));
+  width: calc(9.5 * var(--fs)); height: calc(9.5 * var(--fs)); box-sizing: border-box;
+  border: max(1px, .38cqw) solid var(--acc); border-radius: 50%;
+}
+.st07-lbl {
+  top: calc(10 * var(--fs)); left: calc(-.2cqw + (var(--a) + .5) * 11.2cqw); transform: translateX(-50%);
+  font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%; font-size: calc(2.82 * var(--fs));
+  line-height: 1.2; letter-spacing: .08em; white-space: nowrap; color: var(--acc);
+  --d: 3046ms; --k-dur: .35s; --k-dy: 1.03cqw;
+}
+.st07-strip > * { position: absolute; }
+
+.st-07.is-in .st07-ic   { animation: st07-fade .25s cubic-bezier(0, 0, .58, 1) calc(690ms + var(--i) * 75ms) both; }
+.st-07.is-in .st07-hl   { animation: st07-fade .25s cubic-bezier(0, 0, .58, 1) calc(727ms + var(--i) * 75ms) both; }
+.st-07.is-in .st07-cur  { animation: st07-fade .2s cubic-bezier(0, 0, .58, 1) 1000ms both; }
+.st-07.is-in .st07-ring { animation: st07-ring .22s cubic-bezier(.33, 1, .68, 1) 3046ms both; }
+@keyframes st07-fade { from { opacity: 0; } }
+@keyframes st07-ring { from { opacity: 0; scale: 1.3; } }
+
+/* before .is-in (preview card / first paint): the t = 0 frame */
+.st-07:not(.is-in):not(.is-old):not(.is-out) :is(.st07-ic, .st07-hl, .st07-cur, .st07-ring, .st07-halo, .st07-cloud) { opacity: 0; }
+.st-07:not(.is-in):not(.is-old):not(.is-out) .st07-riseY { translate: 0 95%; }
+.st-07:not(.is-in):not(.is-old):not(.is-out) .st07-riseS { scale: .9; }
+.st-07:not(.is-in):not(.is-old):not(.is-out) .st07-in { scale: 1.045; }
+
+/* hold = the whole scene freezes with the local clock (reference); the pointer tilt is JS and keeps going */
+.st-07.is-held, .st-07.is-held *, .st-07.is-held *::before, .st-07.is-held *::after { animation-play-state: paused !important; }
+
+/* reduced motion: no rise / settle / thump / drift; data UI fades at the kit's reduced pace */
+.st-07.k-reduced .st07-in, .st-07.k-reduced .st07-riseY, .st-07.k-reduced .st07-riseS, .st-07.k-reduced .st07-thump { animation: none !important; translate: none; scale: none; }
+.st-07.k-reduced.is-in :is(.st07-ic, .st07-hl, .st07-cur) { animation: st07-fade .24s ease-out 240ms both; }
+.st-07.k-reduced.is-in .st07-ring { animation: st07-fade .24s ease-out 1066ms both; }
+.st-07.k-reduced .st07-rt { animation: none; }
+.st-07.k-reduced .st07-cdrift { animation: none; }
+.st-07.k-reduced.is-in .st07-halo { animation: st07-fade .24s ease-out 1066ms both; opacity: 1; }
+.st-07.k-reduced.is-in .st07-cloud--a { animation: st07-fade .24s ease-out 1066ms both; opacity: 1; }
+.st-07.k-reduced.is-in .st07-cloud--b { animation: st07-fade .24s ease-out 1066ms both; opacity: .92; }
+@media (prefers-reduced-motion: reduce) { .st-07 .st07-cdrift { animation: none; } }
+
+/* motion pass: twinkling stars (sparkle motif) appear with the answer, halo glows softly after the reveal */
+.st07-stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.st07-stars i { position: absolute; width: var(--s); color: #F8DE9A; opacity: 0; translate: -50% -50%; }
+.st07-stars svg { display: block; width: 100%; height: auto; }
+.st-07.is-in .st07-stars i { animation: st07-star-in .9s var(--k-spring) calc(3150ms + var(--k-phase) * -120ms) both, st07-twinkle 2.6s var(--k-ease-sway) calc(4100ms + var(--k-phase)) infinite alternate; }
+@keyframes st07-star-in { from { opacity: 0; scale: 0; rotate: -90deg; } to { opacity: .9; scale: 1; rotate: 0deg; } }
+@keyframes st07-twinkle { from { opacity: .9; scale: 1; } to { opacity: .35; scale: .6; } }
+.st-07.is-in .st07-halo::after { animation: st07-halopulse 4s var(--k-ease-sway) 4.6s infinite alternate; }
+@keyframes st07-halopulse { from { opacity: 1; scale: 1; } to { opacity: .45; scale: 1.035; } }
+.st-07.k-reduced .st07-stars i, .st-07.k-reduced .st07-halo::after { animation: none !important; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .st-07 .st07-stars i, .st-07 .st07-halo::after { animation: none !important; opacity: .8; } }

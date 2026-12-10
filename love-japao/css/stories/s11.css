@@ -1,0 +1,230 @@
+/* Love Cupido · stories · s11 「ふたりの道のり」 (vertical scroll-snap pager, one scene per screen), 和 edition
+   紅白: screens alternate 紅 (kurenai) and 生成り (kinari) washi paper. At 390 px (1fs = 1cqw = 3.9 px):
+   cover: pile of 4 prints 47.9 x 59 between 70.4 and 22 from the bottom, sakura petals · scene: kicker + month/day
+   in Shippori Mincho at top, ghost year behind, polaroid (4:5 photo, Klee One note) between top + 26 and 30.2
+   from the bottom, Mincho title at 8.7 from the bottom · closing: day count, ruler, title, button. */
+
+.st-11 {
+  --s11-top: max(var(--k-top), calc(var(--lcs-top) + 2.5 * var(--k-fs)));
+  --s11-dy: calc(var(--s11-top) - var(--k-top));
+  --s11-paper: var(--wa-shironeri);
+  --s11-red: var(--wa-kurenai);
+  --s11-ink: #1A1513;
+}
+.st-11 .s11 { --kick: var(--s11-red); --acc: var(--s11-red); }
+
+/* ------------------------------------------------------------------ scroll-snap pager */
+.st-11 .s11-sc {
+  position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto;
+  scroll-snap-type: y mandatory; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none;
+}
+.st-11 .s11-sc::-webkit-scrollbar { display: none; }
+.st-11 .s11-p {
+  position: relative; height: 100%; overflow: hidden; isolation: isolate;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  background-color: var(--bg); color: var(--ink);
+}
+.st-11 .s11-p > .wa-washi { --wa-washi-o: .4; z-index: 0; }
+.st-11 .s11-p--red > .wa-washi { mix-blend-mode: soft-light; --wa-washi-o: .35; }
+/* soft shadow on top of each screen, seen at the foot of the previous one while scrolling */
+.st-11 .s11-p + .s11-p {
+  box-shadow: 0 calc(-6.2 * var(--k-fs)) calc(12.3 * var(--k-fs)) calc(-7.2 * var(--k-fs)) rgba(26, 21, 19, .45);
+}
+.st-11 .s11-cover { --bg: var(--wa-kinari); --ink: var(--s11-ink); --kick: var(--s11-red); --acc: var(--s11-red); }
+.st-11 .s11-p--red {
+  --bg: var(--s11-red); --ink: var(--wa-shironeri); --kick: var(--wa-shironeri); --acc: var(--wa-sakura);
+  --ghost: color-mix(in srgb, var(--s11-red) 84%, #5A0F14); --shadow: #5A1018; --chip-bg: var(--wa-shironeri); --chip-ink: var(--s11-red);
+}
+.st-11 .s11-p--cream {
+  --bg: var(--wa-kinari); --ink: var(--s11-ink); --kick: var(--s11-red); --acc: var(--s11-red);
+  --ghost: color-mix(in srgb, var(--wa-kinari) 88%, #8A6A4A); --shadow: var(--s11-red); --chip-bg: var(--s11-red); --chip-ink: var(--wa-shironeri);
+}
+
+/* ------------------------------------------------------------------ cover */
+.st-11 .s11-head { top: var(--s11-top); z-index: 2; }
+.st-11 .s11-head .k-title { font-family: var(--f-poster); font-weight: 800; font-size: calc(10.4 * var(--k-fs)); line-height: 1.24; letter-spacing: .05em; font-feature-settings: "palt"; }
+.st-11 .s11-head .k-kicker { color: var(--s11-red); letter-spacing: .2em; }
+.st-11 .s11-deck { position: absolute; left: 0; right: 0; top: calc(68 * var(--k-fs) + var(--s11-dy)); bottom: calc(22 * var(--k-fs)); z-index: 2; }
+.st-11 .s11-dk {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(47.9 * var(--k-fs)); height: calc(59 * var(--k-fs));
+  margin: calc(-29.5 * var(--k-fs)) 0 0 calc(-23.95 * var(--k-fs));
+  translate: calc(var(--x) * var(--k-fs)) calc(var(--y) * var(--k-fs)); rotate: var(--r);
+}
+.st-11 .s11-pr {
+  position: absolute; inset: 0; display: block; padding: calc(2.05 * var(--k-fs));
+  border-radius: .5cqw; background: var(--s11-paper);
+  box-shadow: calc(1.6 * var(--k-fs)) calc(2 * var(--k-fs)) 0 var(--s11-red), 0 calc(3 * var(--k-fs)) calc(6 * var(--k-fs)) rgba(60, 30, 20, .18);
+}
+.st-11 .s11-dk.is-ink .s11-pr { box-shadow: calc(1.6 * var(--k-fs)) calc(2 * var(--k-fs)) 0 var(--s11-ink), 0 calc(3 * var(--k-fs)) calc(6 * var(--k-fs)) rgba(60, 30, 20, .18); }
+.st-11 .s11-pr img, .st-11 .s11-pol__ph img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: .25cqw;
+  user-select: none; -webkit-user-drag: none;
+}
+.st-11 .s11-hint {
+  position: absolute; left: 0; right: 0; bottom: calc(8.7 * var(--k-fs)); width: max-content; margin: 0 auto; z-index: 3;
+  padding: calc(1.6 * var(--k-fs)) calc(4 * var(--k-fs)); border: 0; background: none; color: var(--ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-11 .s11-hint:focus-visible, .st-11 .s11-pol:focus-visible, .st-11 .s11-lb__x:focus-visible { outline: .6cqw solid var(--acc); outline-offset: .8cqw; }
+
+/* ------------------------------------------------------------------ scene */
+.st-11 .s11-ghost {
+  position: absolute; left: -30cqw; right: -30cqw; top: calc(var(--s11-top) + 50 * var(--k-fs)); z-index: 0; margin: 0;
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(52 * var(--k-fs));
+  line-height: 1; letter-spacing: .02em; text-align: center; color: var(--ghost); pointer-events: none; user-select: none;
+}
+.st-11 .s11-mhead { position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s11-top); z-index: 2; }
+.st-11 .s11-krow { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; min-height: calc(6 * var(--k-fs)); }
+.st-11 .s11-r--kick { color: var(--kick); letter-spacing: .2em; display: flex; align-items: baseline; gap: calc(2.4 * var(--k-fs)); }
+.st-11 .s11-of { font-family: var(--f-poster); font-weight: 600; letter-spacing: .08em; opacity: .7; }
+.st-11 .s11-chip {
+  margin: 0; padding: calc(1.4 * var(--k-fs)) calc(3 * var(--k-fs)); border-radius: 99cqw;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(2.9 * var(--k-fs)); line-height: 1.2;
+  letter-spacing: .1em; white-space: nowrap;
+  background: var(--chip-bg); color: var(--chip-ink);
+}
+.st-11 .s11-date {
+  margin: calc(2.2 * var(--k-fs)) 0 0; display: flex; align-items: baseline; flex-wrap: nowrap;
+  font-family: var(--f-poster); font-weight: 800; line-height: 1.1; white-space: nowrap; color: var(--ink);
+  font-feature-settings: "palt"; font-variant-numeric: lining-nums;
+}
+.st-11 .s11-date b { font-weight: 800; font-size: calc(14 * var(--k-fs)); letter-spacing: -.01em; }
+.st-11 .s11-date small { font-size: calc(6.4 * var(--k-fs)); font-weight: 700; margin: 0 calc(1.2 * var(--k-fs)) 0 calc(.6 * var(--k-fs)); }
+.st-11 .s11-date span { margin-left: auto; align-self: center; font-size: calc(4.4 * var(--k-fs)); font-weight: 600; letter-spacing: .14em; color: var(--acc); }
+.st-11 .s11-stage {
+  position: absolute; left: 0; right: 0; z-index: 1;
+  top: calc(var(--s11-top) + 26 * var(--k-fs)); bottom: calc(30.2 * var(--k-fs));
+  display: flex; align-items: center; justify-content: center;
+}
+/* polaroid: 71fs, never taller than the free space (4:5 photo + a two-line note) */
+.st-11 .s11-pol {
+  flex: none; display: flex; flex-direction: column; margin: 0; border: 0; cursor: zoom-in; position: relative;
+  width: min(calc(71 * var(--k-fs)), 88cqw, calc((100cqh - var(--s11-top) - 74 * var(--k-fs)) / 1.25 + 4.1 * var(--k-fs)));
+  padding: calc(2.05 * var(--k-fs)) calc(2.05 * var(--k-fs)) 0; border-radius: .5cqw;
+  background: var(--s11-paper); color: var(--s11-ink); font: inherit; text-align: center;
+  box-shadow: calc(1.6 * var(--k-fs)) calc(2 * var(--k-fs)) 0 var(--shadow), 0 calc(3 * var(--k-fs)) calc(7 * var(--k-fs)) rgba(40, 10, 10, .22);
+  rotate: var(--tilt); -webkit-tap-highlight-color: transparent;
+}
+.st-11 .s11-pol__ph { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .25cqw; background: var(--s11-ink); }
+.st-11 .s11-pol__ph img { position: absolute; inset: 0; }
+.st-11 .s11-pol__note {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  padding: calc(1.8 * var(--k-fs)) calc(2.4 * var(--k-fs)) calc(2.4 * var(--k-fs));
+  font-family: var(--f-hand); font-weight: 600; font-size: calc(4.3 * var(--k-fs)); line-height: 1.5; letter-spacing: .02em;
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap: balance;
+}
+.st-11 .s11-ttl {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(8.7 * var(--k-fs)); z-index: 2; margin: 0;
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(8.6 * var(--k-fs));
+  line-height: 1.26; letter-spacing: .05em; font-feature-settings: "palt"; color: var(--ink);
+}
+.st-11 .s11-ttl.is-long { font-size: calc(7.2 * var(--k-fs)); }
+.st-11 .s11-ttl .k-w, .st-11 .s11-etitle .k-w { padding-top: .1em; margin-top: -.1em; padding-bottom: .12em; margin-bottom: -.12em; }
+
+/* ------------------------------------------------------------------ closing */
+.st-11 .s11-end { --pill-bg: var(--wa-shironeri); --pill-ink: var(--s11-red); }
+.st-11 .s11-ehead { position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s11-top); z-index: 2; }
+.st-11 .s11-end .k-kicker { color: var(--wa-shironeri); letter-spacing: .14em; }
+.st-11 .s11-stat { margin-top: calc(2.6 * var(--k-fs)); }
+.st-11 .s11-num {
+  margin: 0; display: flex; align-items: baseline; gap: calc(1.4 * var(--k-fs));
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(26 * var(--k-fs));
+  line-height: 1.08; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; color: var(--wa-shironeri);
+}
+.st-11 .s11-num__u { font-size: calc(10 * var(--k-fs)); letter-spacing: 0; }
+.st-11 .s11-unit { margin: calc(1.2 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(4.2 * var(--k-fs)); line-height: 1.5; letter-spacing: .06em; }
+.st-11 .s11-ruler { position: absolute; left: 0; right: 0; top: calc(112 * var(--k-fs) + var(--s11-dy)); height: 0; color: var(--s11-ink); z-index: 2; }
+.st-11 .s11-line {
+  position: absolute; left: 7.2cqw; right: 7.2cqw; top: calc(-.15 * var(--k-fs)); height: calc(.3 * var(--k-fs));
+  border-radius: 1cqw; background: color-mix(in srgb, var(--wa-shironeri) 55%, transparent); transform-origin: 0 50%;
+}
+.st-11 .s11-yr, .st-11 .s11-now b, .st-11 .s11-pt b {
+  position: absolute; left: 0; translate: -50% 0; white-space: nowrap;
+  font-family: var(--f-poster); font-weight: 700; font-size: calc(3 * var(--k-fs)); line-height: 1.2; letter-spacing: .08em;
+}
+.st-11 .s11-yr { left: calc(var(--x) * 1cqw); top: calc(3 * var(--k-fs)); color: var(--wa-shironeri); opacity: .75; }
+.st-11 .s11-pt, .st-11 .s11-now { position: absolute; left: calc(var(--x) * 1cqw); top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.st-11 .s11-pt i, .st-11 .s11-now i { position: absolute; left: calc(-1.4 * var(--k-fs)); top: calc(-1.4 * var(--k-fs)); width: calc(2.8 * var(--k-fs)); height: calc(2.8 * var(--k-fs)); border-radius: 50%; }
+.st-11 .s11-pt i { background: var(--wa-shironeri); box-shadow: 0 0 0 calc(.6 * var(--k-fs)) var(--s11-red), 0 0 0 calc(.9 * var(--k-fs)) color-mix(in srgb, var(--wa-shironeri) 50%, transparent); }
+.st-11 .s11-pt b { bottom: calc(2.6 * var(--k-fs)); color: var(--wa-shironeri); font-family: var(--f-brush); font-weight: 400; font-size: calc(3.8 * var(--k-fs)); }
+.st-11 .s11-pt.is-up b { bottom: calc(6.6 * var(--k-fs)); }
+.st-11 .s11-now i { left: calc(-1.8 * var(--k-fs)); top: calc(-1.8 * var(--k-fs)); width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); background: var(--wa-kin); box-shadow: inset 0 0 0 calc(.6 * var(--k-fs)) var(--wa-shironeri); }
+.st-11 .s11-now b { top: calc(3 * var(--k-fs)); color: var(--wa-kin); }
+.st-11 .s11-efoot { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(7.2 * var(--k-fs)); display: flex; flex-direction: column; gap: calc(5 * var(--k-fs)); z-index: 2; }
+.st-11 .s11-etitle {
+  margin: 0; font-family: var(--f-poster); font-weight: 800; font-size: calc(8.4 * var(--k-fs));
+  line-height: 1.3; letter-spacing: .05em; font-feature-settings: "palt"; color: var(--wa-shironeri);
+}
+.st-11 .s11-pill { height: calc(13.3 * var(--k-fs)); letter-spacing: .2em; }
+
+/* ------------------------------------------------------------------ foto grande */
+.st-11 .s11-lb {
+  position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, #1A1513 94%, transparent); cursor: zoom-out; touch-action: none;
+  opacity: 0; visibility: hidden; transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+.st-11 .s11-lb.is-open { opacity: 1; visibility: visible; transition: opacity 250ms ease, visibility 0s; }
+.st-11 .s11-lb__fig {
+  margin: 0; width: 92cqw; display: flex; flex-direction: column; align-items: center; gap: calc(3.4 * var(--k-fs));
+  scale: .94; transition: scale 260ms var(--k-ease);
+}
+.st-11 .s11-lb.is-open .s11-lb__fig { scale: 1; }
+.st-11 .s11-lb__img { display: block; max-width: 100%; max-height: calc(100cqh - var(--lcs-top) - 42 * var(--k-fs)); object-fit: contain; border-radius: 1cqw; user-select: none; -webkit-user-drag: none; }
+.st-11 .s11-lb__cap { max-width: 84cqw; font-family: var(--f-hand); font-weight: 600; font-size: calc(5 * var(--k-fs)); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; text-align: center; color: var(--wa-shironeri); text-wrap: balance; }
+.st-11 .s11-lb__x {
+  position: absolute; top: calc(var(--lcs-top) + 3 * var(--k-fs)); right: 4cqw; width: calc(10.5 * var(--k-fs)); height: calc(10.5 * var(--k-fs));
+  border: 0; border-radius: 50%; cursor: pointer; color: var(--s11-ink);
+  background: var(--wa-shironeri); -webkit-tap-highlight-color: transparent;
+}
+.st-11 .s11-lb__x::before {
+  content: ""; position: absolute; inset: 28%; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ------------------------------------------------------------------ motion: capa (a partir do início da onda) */
+.st-11.is-in .s11-dk { animation: s11-deal 1000ms var(--k-spring-soft) var(--d) both, k-fade 200ms ease-out var(--d) both; }
+.st-11.is-in .s11-hint { animation: k-fade 500ms ease-out 1700ms both; }
+.st-11:not(.is-in):not(.is-old) :is(.s11-dk, .s11-hint) { opacity: 0; }
+@keyframes s11-deal { from { translate: calc(var(--x) * var(--k-fs)) calc((var(--y) + 35) * var(--k-fs)); scale: 1.08; rotate: 0deg; } }
+
+/* ------------------------------------------------------------------ motion: revelação de cada tela (T0 = .is-on) */
+.st-11 .s11-scene { --wd: 450ms; --ws: 60ms; }
+.st-11 .s11-end { --wd: 480ms; --ws: 65ms; }
+.st-11 .s11-p:not(.is-on) :is(.s11-ghost, .s11-r, .s11-pol, .s11-line, .s11-yr, .s11-pt, .s11-now) { opacity: 0; }
+.st-11 .s11-p:not(.is-on) .s11-words .k-wi { translate: 0 130%; }
+.st-11 .s11-p.is-on .s11-ghost { animation: s11-ghost 1100ms var(--k-ease) both, s11-float 16s ease-in-out 1100ms infinite alternate; }
+.st-11 .s11-hanabi { --wa-hanabi-z: 1; }
+.st-11 .s11-p.is-on .s11-r--kick { --k-dy: calc(4.6 * var(--k-fs)); animation: k-up 700ms var(--k-ease) 50ms both; }
+.st-11 .s11-p.is-on .s11-r--date { --k-dy: calc(4.6 * var(--k-fs)); animation: k-up 700ms var(--k-ease) 120ms both; }
+.st-11 .s11-p.is-on .s11-r--chip { animation: k-fade 700ms var(--k-ease) 250ms both; }
+.st-11 .s11-p.is-on .s11-pol { animation: s11-drop 800ms var(--k-spring-soft) 190ms both, k-fade 250ms ease-out 190ms both; }
+.st-11 .s11-p.is-on .s11-words .k-wi { animation: k-rise 700ms var(--k-ease) calc(var(--wd) + var(--i, 0) * var(--ws)) both; }
+.st-11 .s11-p.is-on .s11-r--stat { --k-dy: calc(4.1 * var(--k-fs)); animation: k-up 700ms var(--k-ease) 150ms both; }
+.st-11 .s11-p.is-on .s11-line { animation: s11-line 900ms var(--k-ease) 480ms both; }
+.st-11 .s11-p.is-on .s11-yr { animation: k-fade 500ms ease-out var(--d) both; }
+.st-11 .s11-p.is-on .s11-pt { animation: s11-pt 750ms var(--k-spring) var(--d) both; }
+.st-11 .s11-p.is-on .s11-now { animation: k-fade 500ms ease-out 1400ms both; }
+.st-11 .s11-p.is-on .s11-r--pill { --k-dy: calc(4.1 * var(--k-fs)); animation: k-up 500ms var(--k-ease) 900ms both; }
+/* já vista (volta da tela seguinte): estado final, sem animar */
+.st-11 .s11-p.is-static *, .st-11 .s11-p.is-static *::before, .st-11 .s11-p.is-static *::after { animation: none !important; }
+
+@keyframes s11-ghost { from { opacity: 0; transform: translateX(12cqw); } }
+@keyframes s11-drop  { from { translate: 0 calc(-18 * var(--k-fs)); scale: 1.06; rotate: 0deg; } }
+@keyframes s11-line  { from { transform: scaleX(0); } }
+@keyframes s11-float { to { translate: -5cqw 0; } }   /* the ghost year drifts very slowly once settled */
+@keyframes s11-pt    { from { opacity: 0; scale: .2; } }
+
+/* movimento reduzido: tudo só aparece (fade curto), sem quedas nem deslizes */
+.st-11.k-reduced.is-in .s11-dk { animation: k-fade .24s ease-out calc(var(--d) * .35) both; }
+.st-11.k-reduced .s11-p.is-on :is(.s11-ghost, .s11-r, .s11-pol, .s11-line, .s11-yr, .s11-pt, .s11-now) { animation: k-fade .24s ease-out both; }
+.st-11.k-reduced .s11-p.is-on .s11-words .k-wi { animation: k-fade .24s ease-out both; }
+.st-11.k-reduced .s11-lb, .st-11.k-reduced .s11-lb__fig { transition-duration: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .st-11.is-in .s11-dk { animation: k-fade .24s ease-out calc(var(--d) * .35) both; }
+  .st-11 .s11-p.is-on :is(.s11-ghost, .s11-r, .s11-pol, .s11-line, .s11-yr, .s11-pt, .s11-now) { animation: k-fade .24s ease-out both; }
+  .st-11 .s11-p.is-on .s11-words .k-wi { animation: k-fade .24s ease-out both; }
+  .st-11 .s11-lb, .st-11 .s11-lb__fig { transition-duration: 0s; }
+}

@@ -1,0 +1,213 @@
+/* Love Cupido · stories · s08 "1일의 계절" (A estação do dia 1) — edição coreana
+   Janela redonda de hanok (월문) centrada em 39.2 % H com a paisagem da estação (산수화 + paleta 한복),
+   galho de 벚꽃 que floresce na trava, pétalas caindo. Bloco de informação ancorado embaixo
+   (cabeça 67.9fs acima do fundo), faixa das 4 estações (봄 여름 가을 겨울). 1fs = 3.9px a 390 x 844. */
+.st-08 {
+  --fs: var(--k-fs);
+  --kt: max(calc(20.5 * var(--fs)), calc(var(--lcs-top, 57px) + 4 * var(--fs)));
+  --ib: calc(var(--lcs-bottom, 0px) + 67.9 * var(--fs));
+  --wdia: min(72cqw, calc(100cqh - var(--kt) - var(--ib) - 15 * var(--fs)));   /* window diameter */
+  --wy: calc(var(--kt) + 7 * var(--fs) + (100cqh - var(--kt) - 7 * var(--fs) - var(--ib)) / 2);  /* window centre */
+  --ghost8: color-mix(in srgb, var(--c-coral) 93.5%, var(--c-burgundy));
+  background: var(--c-coral);
+  color: var(--ink);
+}
+.st08-in { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st08-in::before {   /* soft spring bloom behind the window */
+  content: ""; position: absolute; left: 50%; top: var(--wy); width: calc(var(--wdia) * 1.9); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 236, 226, .55), rgba(255, 220, 210, .18) 55%, transparent);
+}
+
+/* ---------------------------------------------------------------- ghost rows */
+.st08-ghost {
+  position: absolute; left: 0; right: 0; z-index: 1;
+  top: calc(var(--kt) + 4.6 * var(--fs)); bottom: var(--ib);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+          mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+  pointer-events: none;
+  --d: 2600ms; --k-dur: 1.4s;
+}
+.st08-row {
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400;
+  font-size: calc(19 * var(--fs)); line-height: 1.1; height: 1.1em; letter-spacing: .02em;
+  white-space: nowrap; color: var(--ghost8);
+  margin-left: var(--o, 0);
+}
+.st08-rt { display: inline-flex; will-change: transform; animation: st08-drift var(--dur, 34s) linear infinite; }
+.st08-rt > span { white-space: pre; flex: none; }
+.st08-row.is-rev .st08-rt { animation-direction: reverse; }
+@keyframes st08-drift { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------------------------------------------------------------- the window (one tilting layer) */
+.st08-tilt { position: absolute; z-index: 2; inset: 0; will-change: transform; }
+.st08-win {
+  position: absolute; width: var(--wdia); height: var(--wdia);
+  left: calc(50% - var(--wdia) / 2); top: calc(var(--wy) - var(--wdia) / 2);
+  filter: drop-shadow(1.4cqw 2.6cqw 3.4cqw color-mix(in srgb, var(--c-burgundy) 40%, transparent));
+}
+.st08-view {
+  position: absolute; inset: 4.4%; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: var(--kr-hanji);
+}
+.st08-frame { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+.st08-scn { position: absolute; inset: 0; opacity: 0; transition: opacity .32s ease; }
+.st08-scn.is-on { opacity: 1; }
+.st08-hills { position: absolute; left: -2%; right: -2%; bottom: 0; width: 104%; height: 46%; display: block; }
+.st08-scn--0 { background: linear-gradient(180deg, #FCE7EC 0%, #F8D3DC 46%, #F6CDB0 100%); color: #D99AA8; }
+.st08-scn--1 { background: linear-gradient(180deg, #CFE8F2 0%, #DCEFE4 52%, #CFE8D8 100%); color: #3E8E7E; }
+.st08-scn--2 { background: linear-gradient(180deg, #FBE3BF 0%, #F6C99A 50%, #EFA77B 100%); color: #B5432F; }
+.st08-scn--3 { background: linear-gradient(180deg, #E9EEF6 0%, #F4F6FA 60%, #FFFFFF 100%); color: #9DB0C9; }
+.st08-sun { position: absolute; left: 60%; top: 16%; width: 20%; aspect-ratio: 1; border-radius: 50%; background: #F8E3A3; box-shadow: 0 0 0 2.4cqw rgba(248, 227, 163, .35); }
+.st08-leaf {
+  position: absolute; left: var(--x); top: var(--y); width: 9%; aspect-ratio: 1; rotate: var(--r);
+  background: #D9502F; clip-path: polygon(50% 0, 60% 26%, 82% 14%, 76% 40%, 100% 40%, 80% 58%, 92% 72%, 62% 70%, 56% 100%, 44% 100%, 38% 70%, 8% 72%, 20% 58%, 0 40%, 24% 40%, 18% 14%, 40% 26%);
+}
+.st08-snow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, #fff 0 .5cqw, transparent .6cqw) 0 0 / 8cqw 8cqw, radial-gradient(circle, #fff 0 .35cqw, transparent .45cqw) 4cqw 3cqw / 7cqw 9cqw;
+  opacity: .9;
+}
+
+/* 벚꽃 branch: twigs draw in with the lock, blossoms open one after another */
+.st08-branch { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; z-index: 2; }
+.st08-twig { fill: none; stroke: #5B3A2E; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.st08-buds circle { fill: #E58FA9; }
+.st08-bl .st08-blin { transform-box: fill-box; transform-origin: 50% 50%; scale: 0; }
+.st08-pt path { fill: #FFF3F6; stroke: #E9A6B9; stroke-width: .7; }
+.st08-ctr { fill: #E0708C; }
+.st08-stm path { stroke: #C8283A; stroke-width: .7; stroke-linecap: round; opacity: .55; }
+.st08-branch { opacity: 0; }
+.st08-flash { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); opacity: 0; pointer-events: none; z-index: 3; }
+
+.st08-in.is-bloom .st08-branch { animation: st08-fade-in .5s ease both; }
+.st08-in.is-bloom .st08-bl .st08-blin { animation: st08-bloom .7s var(--k-spring) calc(120ms + var(--k) * 90ms) both; }
+.st08-in.is-bloom .st08-flash { animation: st08-flash .7s ease-out both; }
+@keyframes st08-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes st08-bloom { from { scale: 0; rotate: -50deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes st08-flash { 0% { opacity: 0; } 30% { opacity: .7; } 100% { opacity: 0; } }
+
+/* petals: present from the start (negative delays), visible only after the lock */
+.st08-petals { opacity: 0; transition: opacity 1.2s ease; }
+.st08-in.is-bloom .st08-petals { opacity: 1; }
+
+/* ---------------------------------------------------------------- kicker + info */
+.st08-k {
+  position: absolute; z-index: 5; left: var(--k-pad); right: var(--k-pad); top: var(--kt); margin: 0;
+  color: var(--kick);
+  --d: 100ms; --k-dur: .5s; --k-dy: 2.05cqw;
+}
+.st08-info {
+  position: absolute; z-index: 5; left: var(--k-pad); right: var(--k-pad);
+  bottom: var(--lcs-bottom, 0px); height: calc(67.9 * var(--fs));
+}
+.st08-info > * { position: absolute; left: 0; margin: 0; }
+.st08-head  { top: 0; right: 0; --d: 2579ms; --k-dur: .45s; --k-dy: 1.54cqw; }
+.st08-title {
+  top: calc(5.4 * var(--fs)); white-space: nowrap;
+  font-weight: 400; line-height: 1.08; letter-spacing: -.01em; color: var(--ink);
+  --wd: 2639ms; --ws: 60ms; --k-wdur: 600ms;
+}
+.st08-title.is-one { font-size: calc(16.5 * var(--fs)); line-height: 1.04; top: calc(4.6 * var(--fs)); }
+.st08-facts {
+  top: calc(23.75 * var(--fs)); right: 0;
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(4.3 * var(--fs)); line-height: 1.4; letter-spacing: -.02em;
+  --d: 2659ms; --k-dur: .45s; --k-dy: 2.05cqw;
+}
+.st08-facts b { font-weight: 800; }
+.st08-facts span { opacity: .66; }
+.st08-date {
+  top: calc(30.9 * var(--fs));
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(3.7 * var(--fs)); line-height: 1.4; letter-spacing: -.01em;
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
+  font-variant-numeric: tabular-nums;
+  --d: 743ms; --k-dur: .4s; --k-dy: 1.54cqw;
+}
+.st08-since {
+  top: calc(37 * var(--fs)); right: 0;
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(3.9 * var(--fs)); line-height: 1.45; letter-spacing: -.02em;
+  opacity: .8;
+  --d: 2924ms; --k-dur: .5s; --k-dy: 2.05cqw;
+}
+
+/* ---------------------------------------------------------------- season strip (centres 21.7 / 40.5 / 59.4 / 78.2 % W) */
+.st08-strip { top: calc(45.8 * var(--fs)); right: 0; height: calc(15.4 * var(--fs)); }
+.st08-strip > * { position: absolute; }
+.st08-slot { top: 0; height: 100%; left: calc(6.675cqw + var(--i) * 18.85cqw); width: 18.85cqw; }
+.st08-ic {
+  position: absolute; left: calc(50% - 3.5 * var(--fs)); top: calc(2.1 * var(--fs));
+  width: calc(7 * var(--fs)); height: calc(7 * var(--fs)); display: block;
+}
+.st08-ic svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.st08-nm {
+  position: absolute; left: 0; right: 0; top: calc(11.1 * var(--fs)); text-align: center;
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(3 * var(--fs));
+  line-height: 1.3; letter-spacing: .04em; white-space: nowrap;
+  color: var(--ink); opacity: .42; transition: opacity .25s ease, color .25s ease;
+}
+.st08-nm.is-on { opacity: 1; }
+.st08-tr {
+  top: calc(5.6 * var(--fs)); height: max(1px, .26cqw); margin-top: max(-.5px, -.13cqw);
+  left: calc(16.1cqw + (var(--i) + .5) * 18.85cqw - 3.6cqw); width: 7.2cqw;
+  background: color-mix(in srgb, var(--ink) 20%, transparent); text-decoration: none;
+}
+.st08-lane { left: 6.675cqw; width: 75.4cqw; top: calc(.25 * var(--fs)); height: calc(1.6 * var(--fs)); overflow: hidden; overflow: clip; }
+.st08-car {
+  position: absolute; top: 0; left: calc(-1 * var(--fs));
+  width: calc(2 * var(--fs)); height: calc(1.5 * var(--fs));
+  background: var(--acc); clip-path: polygon(0 0, 100% 0, 50% 100%); will-change: transform;
+}
+.st08-ring {
+  top: calc(.45 * var(--fs)); left: calc(16.1cqw + var(--a) * 18.85cqw - 5.15 * var(--fs));
+  width: calc(10.3 * var(--fs)); height: calc(10.3 * var(--fs)); box-sizing: border-box;
+  border: max(1px, .38cqw) solid var(--acc); border-radius: 50%;
+}
+
+.st-08.is-in .st08-in { animation: st08-settle 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+.st-08.is-in .st08-win { animation: st08-win 1.1s cubic-bezier(.16, 1, .3, 1) 60ms both; }
+.st-08.is-in :is(.st08-slot, .st08-tr) { animation: st08-fade .35s cubic-bezier(0, 0, .58, 1) 450ms both; }
+.st-08.is-in .st08-lane { animation: st08-fade .25s cubic-bezier(0, 0, .58, 1) 620ms both; }
+.st-08.is-in .st08-car  { animation: st08-out .2s ease-out 2562ms both; }
+.st-08.is-in .st08-ring { animation: st08-ring .2s cubic-bezier(.16, 1, .3, 1) 2560ms both; }
+.st-08.is-in .st08-slot.is-day .st08-nm { animation: st08-gold .25s ease 2562ms both; }
+@keyframes st08-settle { from { scale: 1.045; translate: 0 1.9cqh; } }
+@keyframes st08-win { from { scale: .84; opacity: 0; } }
+@keyframes st08-fade { from { opacity: 0; } }
+@keyframes st08-out  { to { opacity: 0; } }
+@keyframes st08-ring { from { opacity: 0; scale: .6; } }
+@keyframes st08-gold { to { color: var(--acc); opacity: 1; } }
+
+.st-08:not(.is-in):not(.is-old):not(.is-out) :is(.st08-slot, .st08-tr, .st08-lane, .st08-ring) { opacity: 0; }
+.st-08:not(.is-in):not(.is-old):not(.is-out) .st08-in { scale: 1.045; translate: 0 1.9cqh; }
+
+.st-08.is-held, .st-08.is-held *, .st-08.is-held *::before, .st-08.is-held *::after { animation-play-state: paused !important; }
+
+.st-08.k-reduced .st08-in, .st-08.k-reduced .st08-win { animation: none !important; translate: none; scale: none; }
+.st-08.k-reduced .st08-scn { transition: none; }
+.st-08.k-reduced .st08-in.is-bloom .st08-bl .st08-blin { animation: none; scale: 1; }
+.st-08.k-reduced .st08-in.is-bloom .st08-flash { animation: none; }
+.st-08.k-reduced.is-in :is(.st08-slot, .st08-tr) { animation: st08-fade .24s ease-out 160ms both; }
+.st-08.k-reduced.is-in .st08-lane { display: none; }
+.st-08.k-reduced.is-in .st08-ring { animation: st08-fade .24s ease-out 600ms both; }
+.st-08.k-reduced.is-in .st08-slot.is-day .st08-nm { animation: st08-gold .24s ease 600ms both; }
+.st-08.k-reduced .st08-rt { animation: none; }
+@media (prefers-reduced-motion: reduce) { .st-08 .st08-rt { animation: none; } }
+
+/* ---------------------------------------------------------------- motion pass
+   window floats gently (parallax against the ghost rows), squash-settles at the lock with an ink ring,
+   season icons spring in one by one, the day's icon hops when the caret locks; petals burst out (JS). */
+.st08-float { position: absolute; inset: 0; animation: st08-float 7s var(--k-ease-sway) 1.2s infinite alternate; }
+@keyframes st08-float { from { translate: 0 -.8cqw; } to { translate: 0 1cqw; } }
+.st08-hitring { position: absolute; inset: -4%; border-radius: 50%; border: .7cqw solid #FFF1C9; opacity: 0; pointer-events: none; }
+.st08-in.is-bloom .st08-hitring { animation: st08-ring2 .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes st08-ring2 { from { opacity: .85; scale: .92; } to { opacity: 0; scale: 1.32; } }
+.st08-in.is-bloom .st08-view { animation: st08-squash .6s linear both; }
+@keyframes st08-squash { 0% { scale: 1; } 30% { scale: 1.05 .95; } 60% { scale: .98 1.02; } 100% { scale: 1; } }
+.st-08.is-in .st08-ic { animation: st08-icin .7s var(--k-spring) calc(420ms + var(--i) * 90ms) both; }
+@keyframes st08-icin { from { opacity: 0; scale: .3; rotate: -30deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+.st-08.is-in .st08-slot.is-day .st08-ic { animation: st08-icin .7s var(--k-spring) calc(420ms + var(--i) * 90ms) both, st08-hop .6s var(--k-spring) 2562ms both; }
+@keyframes st08-hop { 0% { translate: 0 0; } 35% { translate: 0 -2.4cqw; scale: 1.15; } 100% { translate: 0 0; scale: 1; } }
+.st-08.k-reduced :is(.st08-float, .st08-ic, .st08-view, .st08-hitring) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-08 :is(.st08-float, .st08-ic, .st08-view, .st08-hitring) { animation: none !important; } }

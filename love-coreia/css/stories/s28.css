@@ -1,0 +1,175 @@
+/* Love Cupido · stories · s28 · 우리가 지나온 기념일 (timeline in js/stories/s28.js)
+   x in fs from a centred 100fs column (--c0); y from the top (--k-top) or the bottom (--k-bottom).
+   Palette: 자주 burgundy base, 한지 cream ink, 연분홍 / 치자 accents, 색동 ribbon, 다홍 도장. */
+.st-28 {
+  --c0: calc(50cqw - 50 * var(--k-fs));
+  --s28-bg: #6F1A35; --s28-ink: #F7F0E1; --s28-pink: #F4B6C6; --s28-gold: #F2BE3C; --s28-red: #C8283A; --s28-paper: #F5EDDD;
+  --s28-k: 1;                                   /* < 1 when the rows are short (squat stages, set by JS) */
+  --s28-ch: 24;                                 /* next card height (fs) */
+  background: var(--s28-bg); color: var(--s28-ink);
+}
+.st-28 .s28-cam.has-pre { --s28-ch: 29.5; }
+.st-28 .s28-cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 40%; }
+.st-28.is-in .s28-cam { animation: s28-cam 1100ms var(--k-ease) both; }
+
+/* ---------------------------------------------------------------- atmosphere */
+.st-28 .s28-glow { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(80cqw 60cqw at 88% 10%, rgba(244, 182, 198, .26), transparent 70%),
+    radial-gradient(90cqw 70cqw at 0% 100%, rgba(30, 4, 14, .45), transparent 70%); }
+.st-28 .s28-hanji { position: absolute; inset: 0; pointer-events: none; background: var(--k-hanji); background-size: 260px 260px; mix-blend-mode: soft-light; opacity: .55; }
+.st-28 .s28-wm { position: absolute; left: calc(var(--c0) - 24 * var(--k-fs)); top: 42%; width: calc(78 * var(--k-fs)); aspect-ratio: 1; opacity: .07; pointer-events: none;
+  --mg-p: #F7F0E1; --mg-e: #F4B6C6; --mg-h: #F4B6C6; --mg-s: #F7F0E1; }
+.st-28 .s28-wm svg { display: block; width: 100%; height: 100%; }
+.st-28.is-in .s28-wm { animation: s28-spin 10600ms linear both; }
+.st-28 .k-petals { opacity: .55; }
+
+/* ---------------------------------------------------------------- header: D+N */
+.st-28 .s28-head { position: absolute; left: calc(var(--c0) + 5.6 * var(--k-fs)); right: calc(var(--c0) + 22 * var(--k-fs)); top: var(--k-top); z-index: 3; }
+.st-28 .s28-kick { color: var(--s28-pink); white-space: nowrap; }
+.st-28 .s28-dday { display: flex; align-items: baseline; gap: calc(.8 * var(--k-fs)); margin-top: calc(.6 * var(--k-fs)); white-space: nowrap;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 66%; line-height: .9; font-synthesis: none; }
+.st-28 .s28-dday__d { font-size: calc(10 * var(--k-fs)); color: var(--s28-pink); letter-spacing: -.01em; }
+.st-28 .s28-dday__n { font-size: calc(22 * var(--k-fs)); color: var(--s28-ink); letter-spacing: -.015em; font-variant-numeric: tabular-nums;
+  text-shadow: 0 calc(.5 * var(--k-fs)) calc(2.4 * var(--k-fs)) rgba(30, 4, 14, .35); }
+.st-28 .s28-since { margin: calc(1.6 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.3 * var(--k-fs)); line-height: 1.45; opacity: .82; white-space: nowrap; }
+.st-28.is-in .s28-kick { animation: s28-up 600ms var(--k-ease) 150ms both; }
+.st-28.is-in .s28-dday { animation: s28-pop-in 1000ms var(--k-spring-soft) 260ms both; transform-origin: 0 80%; }
+.st-28.is-in .s28-since { animation: s28-up 700ms var(--k-ease) 700ms both; }
+
+/* 노리개 swaying on the right of the number */
+.st-28 .s28-ng { position: absolute; right: calc(var(--c0) + 7 * var(--k-fs)); top: calc(var(--k-top) - 1.5 * var(--k-fs)); width: calc(10.5 * var(--k-fs)); z-index: 3;
+  --ng-k: #C8283A; --ng-j: #5FB3A0; --ng-g: #F2BE3C; --ng-t: #E0475C; filter: drop-shadow(0 calc(1 * var(--k-fs)) calc(1.4 * var(--k-fs)) rgba(30, 4, 14, .4)); }
+.st-28 .s28-ng::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - .4 * var(--k-fs)); width: calc(.35 * var(--k-fs)); height: calc(30 * var(--k-fs)); margin-left: calc(-.175 * var(--k-fs));
+  background: linear-gradient(transparent, #C8283A 60%); }
+.st-28 .s28-ng__sw { transform-origin: 50% 0; }
+.st-28 .s28-ng svg { display: block; width: 100%; height: auto; }
+.st-28.is-in .s28-ng { animation: s28-ngdrop 1100ms var(--k-spring-soft) 450ms both; }
+
+/* ---------------------------------------------------------------- the list on the 색동 ribbon */
+.st-28 .s28-list { position: absolute; left: calc(var(--c0) + 5.6 * var(--k-fs)); right: calc(var(--c0) + 4.6 * var(--k-fs));
+  top: calc(var(--k-top) + 35 * var(--k-fs)); bottom: calc(var(--k-bottom) + (var(--s28-ch) + 4) * var(--k-fs));
+  display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; z-index: 2; }
+.st-28 .s28-mark { position: relative; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: calc(22.5 * var(--k-fs)) calc(10 * var(--k-fs)) minmax(0, 1fr); align-items: start; }
+.st-28 .s28-date { text-align: right; padding-top: calc(.6 * var(--k-fs) * var(--s28-k)); display: flex; flex-direction: column; }
+.st-28 .s28-date__y { font-family: var(--f-heavy); font-weight: 700; font-size: calc(2.3 * var(--k-fs) * var(--s28-k)); line-height: 1.25; letter-spacing: .02em; opacity: .6; white-space: nowrap; }
+.st-28 .s28-date__md { font-family: var(--f-ui); font-weight: 800; font-size: calc(3.4 * var(--k-fs) * var(--s28-k)); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+
+.st-28 .s28-node { justify-self: center; position: relative; z-index: 2; width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); margin-top: calc(1.2 * var(--k-fs) * var(--s28-k));
+  border-radius: 50%; background: radial-gradient(circle, var(--s28-red) 0 30%, var(--s28-paper) 33% 100%);
+  box-shadow: 0 0 0 calc(.55 * var(--k-fs)) var(--s28-bg), 0 calc(.4 * var(--k-fs)) calc(1 * var(--k-fs)) calc(.5 * var(--k-fs)) rgba(30, 4, 14, .35); }
+.st-28 .s28-node svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-28 .s28-node--mg { width: calc(7.4 * var(--k-fs)); height: calc(7.4 * var(--k-fs)); margin-top: calc(-.7 * var(--k-fs) * var(--s28-k)); background: none; box-shadow: none;
+  --mg-p: #F7C9D3; --mg-e: #E58FA9; --mg-h: #B3174A; --mg-s: #F6D46B; filter: drop-shadow(0 calc(.5 * var(--k-fs)) calc(.8 * var(--k-fs)) rgba(30, 4, 14, .45)); }
+.st-28 .s28-node--heart { width: calc(5.4 * var(--k-fs)); height: calc(5 * var(--k-fs)); margin-top: calc(.5 * var(--k-fs) * var(--s28-k)); border-radius: 0; background: none; box-shadow: none;
+  --ht-f: #F26D7D; filter: drop-shadow(0 calc(.4 * var(--k-fs)) calc(.6 * var(--k-fs)) rgba(30, 4, 14, .4)); }
+
+.st-28 .s28-txt { display: flex; flex-direction: column; min-width: 0; }
+.st-28 .s28-lab { display: block; overflow: hidden; padding-bottom: .06em; line-height: 1.08; white-space: nowrap;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 72%; font-synthesis: none; font-size: calc(5.6 * var(--k-fs) * var(--s28-k)); letter-spacing: -.005em; }
+.st-28 .s28-lab > span { display: inline-block; }
+.st-28 .s28-lab em { font-style: normal; font-family: var(--f-soft); font-size: .52em; vertical-align: .55em; margin-left: .3em; padding: .2em .55em .15em; border-radius: 99px; background: var(--s28-gold); color: var(--s28-bg); }
+.st-28 .s28-line { display: block; overflow: hidden; white-space: nowrap; font-family: var(--f-pen); font-size: calc(4.5 * var(--k-fs) * var(--s28-k)); line-height: 1.12; color: color-mix(in srgb, var(--s28-ink) 82%, var(--s28-pink)); }
+.st-28 .s28-mark.is-year .s28-lab { color: var(--s28-gold); }
+.st-28 .s28-mark.is-first .s28-lab { color: var(--s28-pink); }
+
+/* the ribbon: from the first knot to the last one, then a dotted cord down to the next card */
+.st-28 .s28-rib { position: absolute; z-index: 1; left: calc(27.5 * var(--k-fs) - 1.15 * var(--k-fs)); width: calc(2.3 * var(--k-fs));
+  top: calc(3 * var(--k-fs) * var(--s28-k)); bottom: calc(100% / var(--n) - 3 * var(--k-fs) * var(--s28-k)); overflow: hidden; border-radius: calc(1.2 * var(--k-fs)); }
+.st-28 .s28-rib__in { position: absolute; inset: 0; background: var(--k-saekdong-v); transform-origin: 50% 0; border-radius: inherit;
+  box-shadow: inset calc(-.35 * var(--k-fs)) 0 0 rgba(30, 4, 14, .25); }
+.st-28 .s28-rib__gloss { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(255, 255, 255, .7) 50%, transparent 62%); mix-blend-mode: soft-light; opacity: 0; }
+.st-28 .s28-cord { position: absolute; z-index: 0; left: calc(27.5 * var(--k-fs) - .3 * var(--k-fs)); width: calc(.6 * var(--k-fs));
+  top: calc(100% - 100% / var(--n) + 5.6 * var(--k-fs) * var(--s28-k)); bottom: calc(-4.6 * var(--k-fs));
+  background: radial-gradient(circle, var(--s28-ink) 0 42%, transparent 48%) 50% 0 / calc(.6 * var(--k-fs)) calc(1.5 * var(--k-fs)) repeat-y; opacity: .55; }
+.st-28.is-in .s28-rib__in { animation: s28-unroll calc(var(--rg) * (var(--n) - 1) + 200ms) cubic-bezier(.35, 0, .6, 1) calc(var(--r0) - 120ms) both; }
+.st-28.is-in .s28-rib__gloss { animation: s28-gloss 1500ms cubic-bezier(.45, 0, .55, 1) calc(var(--card) + 250ms) both; }
+.st-28.is-in .s28-cord { animation: s28-cord 600ms var(--k-ease) calc(var(--card) - 200ms) both; }
+
+/* each mark ties itself onto the ribbon */
+.st-28.is-in .s28-mark { --at: calc(var(--r0) + var(--i) * var(--rg)); }
+.st-28.is-in .s28-node { animation: s28-pop 560ms var(--k-spring) var(--at) both; }
+.st-28.is-in .s28-node--mg { animation: s28-bloom 900ms var(--k-spring) var(--at) both; }
+.st-28.is-in .s28-date { animation: s28-from-r 560ms var(--k-ease) calc(var(--at) + 40ms) both; }
+.st-28.is-in .s28-lab > span { animation: s28-rise 620ms var(--k-ease) calc(var(--at) + 60ms) both; }
+.st-28.is-in .s28-line { animation: s28-up-s 620ms var(--k-ease) calc(var(--at) + 180ms) both; }
+
+/* ---------------------------------------------------------------- next card (hanji diary page + 도장) */
+.st-28 .s28-card { position: absolute; z-index: 3; left: calc(var(--c0) + 5.6 * var(--k-fs)); right: calc(var(--c0) + 5.6 * var(--k-fs)); bottom: var(--k-bottom);
+  height: calc(var(--s28-ch) * var(--k-fs)); border-radius: calc(1.4 * var(--k-fs)); color: #2A1218;
+  background-color: var(--s28-paper); background-image: var(--k-hanji), linear-gradient(170deg, #FBF5EA, #EDE1CB); background-size: 260px 260px, auto; background-blend-mode: multiply;
+  box-shadow: 0 calc(1.6 * var(--k-fs)) calc(4 * var(--k-fs)) rgba(30, 4, 14, .45), inset 0 0 0 calc(.25 * var(--k-fs)) rgba(111, 26, 53, .08); }
+.st-28 .s28-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(2.1 * var(--k-fs)); border-radius: calc(1.4 * var(--k-fs)) calc(1.4 * var(--k-fs)) 0 0;
+  background: var(--k-saekdong); }
+.st-28 .s28-card__sd { position: absolute; left: calc(3.4 * var(--k-fs)); right: calc(3.4 * var(--k-fs)); top: calc(5.6 * var(--k-fs)); bottom: calc(2.6 * var(--k-fs)); pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 calc(4.6 * var(--k-fs) - 1px), rgba(111, 26, 53, .1) 0 calc(4.6 * var(--k-fs))); }
+.st-28 .s28-card__l { position: absolute; left: calc(5 * var(--k-fs)); right: calc(29 * var(--k-fs)); top: calc(4.2 * var(--k-fs)); }
+.st-28 .s28-card__k { margin: 0; font-family: var(--f-heavy); font-weight: 800; font-size: calc(2.8 * var(--k-fs)); line-height: 1.3; letter-spacing: .06em; color: var(--s28-red); white-space: nowrap; }
+.st-28 .s28-card__big { margin: calc(.4 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 900; font-stretch: 72%; font-synthesis: none; font-size: calc(9.6 * var(--k-fs));
+  line-height: 1.04; color: var(--s28-bg); white-space: nowrap; }
+.st-28 .s28-card__date { margin: calc(.5 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(3 * var(--k-fs)); line-height: 1.35; opacity: .72; white-space: nowrap; }
+.st-28 .s28-card__pre { position: absolute; left: calc(5 * var(--k-fs)); right: calc(4 * var(--k-fs)); bottom: calc(2.2 * var(--k-fs)); margin: 0;
+  font-family: var(--f-pen); font-size: calc(4.1 * var(--k-fs)); line-height: 1.1; color: var(--s28-bg); opacity: .85; white-space: nowrap; overflow: hidden; }
+.st-28 .s28-card.is-year .s28-card__big { color: var(--s28-red); }
+
+.st-28 .s28-stamp { position: absolute; right: calc(4 * var(--k-fs)); top: calc(3.6 * var(--k-fs)); width: calc(20 * var(--k-fs)); aspect-ratio: 1; color: var(--s28-red); }
+.st-28 .s28-stamp__in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; rotate: -12deg;
+  border: calc(.7 * var(--k-fs)) solid currentColor; box-shadow: inset 0 0 0 calc(.9 * var(--k-fs)) transparent, inset 0 0 0 calc(1.25 * var(--k-fs)) currentColor; opacity: .9; mix-blend-mode: multiply;
+  -webkit-mask: radial-gradient(circle at 30% 70%, #000 0 55%, rgba(0, 0, 0, .78) 75%, #000 100%); mask: radial-gradient(circle at 30% 70%, #000 0 55%, rgba(0, 0, 0, .78) 75%, #000 100%); }
+.st-28 .s28-stamp__d { font-family: var(--f-poster); font-weight: 900; font-stretch: 68%; font-size: calc(6.4 * var(--k-fs)); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.st-28 .s28-stamp__s { margin-top: calc(.6 * var(--k-fs)); font-family: var(--f-heavy); font-weight: 800; font-size: calc(2.5 * var(--k-fs)); line-height: 1; letter-spacing: .08em; }
+.st-28.is-in .s28-card { animation: s28-card 800ms var(--k-ease) var(--card) both; }
+.st-28.is-in .s28-stamp__in { animation: s28-stamp 520ms linear var(--stamp) both; }
+.st-28.is-in .s28-card__pre { animation: s28-up-s 700ms var(--k-ease) calc(var(--stamp) + 450ms) both; }
+
+/* ---------------------------------------------------------------- MOTION PASS: living middle + payoff */
+/* soft bloom breathing behind the header */
+.st-28 .s28-glow.k-glowpulse { --k-phase: 1.2s; animation-duration: 4.2s; }
+/* 색동 ribbon: a gloss runs down the silk, over and over, once it is fully tied */
+.st-28 .s28-rib.k-shimmer { position: absolute; overflow: hidden; }
+.st-28 .s28-rib.k-shimmer::after { inset: 0 -20% auto -20%; width: auto; height: 18%; translate: 0 -120%;
+  background: linear-gradient(180deg, transparent, rgba(255, 250, 235, .75) 50%, transparent); mix-blend-mode: soft-light;
+  animation: s28-shim 3.4s cubic-bezier(.45, 0, .2, 1) calc(var(--card) + 1800ms) infinite; }
+@keyframes s28-shim { 0% { translate: 0 -120%; } 60%, 100% { translate: 0 620%; } }
+/* the next card: a gloss sweeps over the 한지 after the stamp */
+.st-28 .s28-card__gl.k-shimmer { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 4; --sh-dur: 4.6s; --sh-delay: calc(var(--stamp) + 900ms); }
+/* 주년 무궁화 knots keep turning very slowly */
+.st-28 .s28-node--mg svg { animation: s28-mgturn 14s linear calc(var(--at, 0ms) + 900ms) infinite; }
+@keyframes s28-mgturn { to { rotate: 360deg; } }
+/* 도장 payoff: ink ring expanding from the seal */
+.st-28 .s28-ring { inset: -6%; border-width: calc(.5 * var(--k-fs)); color: var(--s28-red); --d: calc(var(--stamp) + 150ms); }
+/* the D+ number gets a tiny settle when the count lands */
+.st-28.is-in .s28-dday__n { display: inline-block; animation: s28-land 700ms var(--k-spring) 1750ms both; transform-origin: 0 90%; }
+@keyframes s28-land { 0% { scale: 1; } 30% { scale: 1.06 .95; } 100% { scale: 1; } }
+@keyframes s28-pop-in { from { opacity: 0; transform: translateY(calc(4 * var(--k-fs))) scale(.84); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- hold / reduced */
+.st-28.is-held, .st-28.is-held *, .st-28.is-held *::before, .st-28.is-held *::after { animation-play-state: paused !important; }
+.st-28.k-reduced *, .st-28.k-reduced *::before, .st-28.k-reduced *::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .st-28 *, .st-28 *::before, .st-28 *::after { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes s28-cam { from { transform: scale(1.04) translateY(-1.2%); } to { transform: none; } }
+@keyframes s28-spin { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+@keyframes s28-up { from { opacity: 0; transform: translateY(calc(3 * var(--k-fs))); } to { opacity: 1; transform: none; } }
+@keyframes s28-up-s { from { opacity: 0; transform: translateY(calc(1.2 * var(--k-fs))); } to { opacity: 1; transform: none; } }
+@keyframes s28-ngdrop { from { opacity: 0; transform: translateY(calc(-26 * var(--k-fs))) rotate(-14deg); } 20% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes s28-unroll { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes s28-gloss { 0% { opacity: 0; transform: translateY(-60%); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(60%); } }
+@keyframes s28-cord { from { opacity: 0; transform: scaleY(0); transform-origin: 50% 0; } to { opacity: .55; transform: scaleY(1); transform-origin: 50% 0; } }
+@keyframes s28-pop { from { transform: scale(0); } to { transform: none; } }
+@keyframes s28-bloom { from { transform: scale(0) rotate(-140deg); } to { transform: none; } }
+@keyframes s28-from-r { from { opacity: 0; transform: translateX(calc(3 * var(--k-fs))); } to { opacity: 1; transform: none; } }
+@keyframes s28-rise { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes s28-card { from { opacity: 0; transform: translateY(calc(7 * var(--k-fs))) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes s28-stamp {
+  0%   { opacity: 0; transform: scale(2.2); }
+  45%  { opacity: .2; transform: scale(1.5); }
+  70%  { opacity: .95; transform: scale(.92); }
+  84%  { transform: scale(1.03); }
+  100% { opacity: .9; transform: none; }
+}
+
+/* kit's k-hit-ring uses fill 'both', which shows the ring at .7 opacity during its delay: keep it hidden until it fires */
+.st-28.is-in .s28-ring.k-hit-ring { animation-fill-mode: forwards; }

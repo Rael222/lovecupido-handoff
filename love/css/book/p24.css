@@ -1,0 +1,41 @@
+/* p24 · Retrato a pinceladas (parede clara: tipografia em tinta escura) */
+.pg-p24 .x24-scrim{position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,240,228,.42),rgba(255,240,228,.18) 60%,rgba(255,240,228,0))}
+.pg-p24 .x24-head .k-eyebrow{color:#5E3A20;opacity:1}
+.pg-p24 .x24-head .k-title{color:#3A1E26;text-shadow:0 .2cqw 1.6cqw rgba(255,236,220,.6)}
+.pg-p24 .x24-head .k-orn{color:#9C7438}
+.pg-p24 .x24-head .k-hint{color:#5C0E24;text-shadow:0 .1cqw 1cqw rgba(255,236,220,.7)}
+
+/* luz da janela e da arandela, respirando */
+.x24-sun{position:absolute;left:62cqw;top:30cqw;width:46cqw;height:60cqw;z-index:1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,200,140,.32),rgba(255,180,120,0));mix-blend-mode:screen;opacity:.6}
+.x24-lamp{position:absolute;left:13.5cqw;top:55cqw;width:24cqw;height:24cqw;margin:-12cqw 0 0 -12cqw;z-index:1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,150,.5),rgba(255,190,120,0) 65%);mix-blend-mode:screen;opacity:.7}
+.pg-p24.is-rest .x24-sun{animation:p24-breathe 7s ease-in-out infinite alternate}
+.pg-p24.is-rest .x24-lamp{animation:p24-breathe 3.4s ease-in-out infinite alternate}
+@keyframes p24-breathe{from{opacity:.5;transform:scale(.97)}to{opacity:.8;transform:scale(1.03)}}
+
+/* a tela do cavalete (casada com a pintura: 27.8 / 52.2 / 38.7 × 47 cqw) */
+.x24-cv{position:absolute;left:27.8cqw;top:52.2cqw;width:38.7cqw;height:47cqw;z-index:4}
+.x24-sketch{position:absolute;inset:3% 4%;width:92%;height:94%;color:rgba(70,56,56,.5);transition:opacity .8s}
+.x24-paint{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x24-weave{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;
+  background:repeating-linear-gradient(0deg,rgba(120,90,60,.12) 0 .25cqw,transparent .25cqw .6cqw),repeating-linear-gradient(90deg,rgba(120,90,60,.1) 0 .25cqw,transparent .25cqw .6cqw)}
+.x24-pad{position:absolute;inset:0;touch-action:none;cursor:crosshair;z-index:3}
+.x24-brush{position:absolute;left:0;top:0;width:9cqw;height:9cqw;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s;filter:drop-shadow(0 .4cqw .4cqw rgba(40,10,10,.35))}
+.pg-p24.x24-painting .x24-brush{opacity:1}
+.x24-sig{position:absolute;right:3cqw;bottom:2cqw;z-index:2;font:700 5.6cqw/1 var(--hand);color:#8E2846;opacity:0;transform:rotate(-6deg) scale(.7);transform-origin:right bottom;transition:opacity .5s .5s,transform .6s cubic-bezier(.3,1.5,.5,1) .5s}
+.x24-sig small{font-size:3cqw;font-weight:600;color:#5C0E24}
+.pg-p24.x24-done .x24-sig{opacity:.92;transform:rotate(-6deg)}
+.pg-p24.x24-done .x24-sketch{opacity:0}
+
+/* botão e bilhete */
+.pg-p24 .x24-auto{position:absolute;left:50%;top:122cqw;transform:translateX(-50%);z-index:6;white-space:nowrap;letter-spacing:.12em;font-size:3cqw;padding:0 5.5cqw;color:#7A1E3C;border-color:#7A1E3C;
+  background:rgba(255,243,228,.82);box-shadow:0 .8cqw 2cqw -.8cqw rgba(60,10,20,.45)}
+.pg-p24 .x24-auto:active{transform:translateX(-50%) scale(.96)}
+.x24-note{position:absolute;left:12cqw;right:10cqw;top:113cqw;z-index:6;text-align:center;font-size:4.6cqw;color:#FFF3E4;text-shadow:0 .2cqw 1.2cqw rgba(40,10,20,.9);transform:rotate(-2deg);opacity:0;transition:opacity .5s}
+.x24-note:not(:empty){opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p24.is-rest .x24-sun,.pg-p24.is-rest .x24-lamp{animation:none!important}
+  .x24-sig,.x24-sketch{transition:opacity .2s!important}
+}

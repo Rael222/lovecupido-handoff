@@ -1,0 +1,151 @@
+/* Love Cupido · Retrospectiva · tela 02 · "Minutos de nós" (tambores de caça-níquel, ao vivo)
+   Medidas da referência a 390 x 844: kicker y 10 %, lead y 13,3 %, número em 3 linhas a 15,22 % da altura
+   (32,9 % da largura), legenda = 1/4 do número, faixa vertical de 17 % na direita, selo de 25 % + nota. */
+
+.st-02 {
+  --y0: max(0cqw, calc(var(--lcs-top, 57px) + 1.6 * var(--k-fs) - 21.6 * var(--k-fs)));
+  --nfs: min(44cqw, 15.22cqh);                  /* number size (height-bound on phones, as the reference) */
+  --m-badge: linear(0, .1, .33, .58, .78, .92, 1.03, 1.06, 1.05, 1.02, 1, .99, .992, 1);
+  --m-tick: linear(0, .32, .62, .82, .93, .985, 1.012, 1.02, 1.018, 1.012, 1.006, 1.002, 1, .999, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-02 { --m-badge: cubic-bezier(.3, 1.4, .5, 1); --m-tick: cubic-bezier(.2, 1.1, .4, 1); }
+}
+
+/* camera: content settles from 104.5 % (+1.9 % down) while the wave uncovers it */
+.st-02 .m-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-02.is-in .m-cam { animation: s02-cam 1025ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes s02-cam { from { scale: 1.045; translate: 0 1.9%; } }
+
+/* ---------- vertical marquee band (right edge) ---------- */
+.st-02 .m-band {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 17cqw; z-index: 1; overflow: hidden;
+  background: var(--acc); color: var(--bg); transform-origin: 50% 0;
+}
+.st-02.is-in .m-band { animation: s02-band 600ms cubic-bezier(.645, .045, .355, 1) 250ms both; }
+@keyframes s02-band { from { scale: 1 0; } }
+.st-02 .m-band__in { position: absolute; inset: 0; display: flex; justify-content: center; }
+.st-02 .m-band .k-mq__track { width: 100%; align-items: center; }
+.st-02 .m-band .k-mq__seq { align-items: center; }
+.st-02 .m-band__t {
+  writing-mode: vertical-rl; white-space: nowrap; padding-block: .14em;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: 12.5cqw; line-height: 1;
+  letter-spacing: -.01em; text-transform: uppercase;
+}
+.st-02 .m-band__h { display: inline-block; font-style: normal; padding-block: .22em .08em; font-size: .78em; }
+
+/* ---------- frame (flex column like the reference) ---------- */
+.st-02 .m-frame {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  padding: calc(var(--y0) + 21.6 * var(--k-fs)) 21.6cqw calc(8.2 * var(--k-fs) + var(--lcs-bottom, 0px)) 5.6cqw;
+}
+.st-02 .m-kick { font-size: max(calc(3.08 * var(--k-fs)), 2.9cqw); }
+.st-02.is-in .m-kick { animation: s02-kick 500ms var(--k-ease) 80ms both; }
+@keyframes s02-kick { from { opacity: 0; translate: 0 calc(2.05 * var(--k-fs)); } }
+.st-02 .m-lead { margin-top: calc(2.5 * var(--k-fs)); font-size: calc(7.8 * var(--k-fs)); color: var(--ink); }
+.st-02 .m-mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+
+/* ---------- the number: lines > reels > drum (stretch) > detent > strip ---------- */
+.st-02 .m-num {
+  margin: 0; font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: var(--nfs);
+  line-height: .86; letter-spacing: -.015em; font-variant-numeric: tabular-nums lining-nums; color: var(--acc);
+  white-space: nowrap;
+}
+.st-02 .m-line { display: block; height: .86em; transform-origin: 0 100%; }
+.st-02 .m-line + .m-line { margin-top: -.033em; }   /* the reference lines overlap by ~4 px */
+.st-02 .m-thud { display: block; transform-origin: 0 100%; }
+.st-02 .m-reel { display: inline-block; vertical-align: top; height: .86em; }
+.st-02 .m-drum { display: block; height: .86em; overflow: hidden; overflow: clip; transform-origin: 50% 50%; }
+.st-02 .m-det { display: block; }
+.st-02 .m-strip { display: block; translate: 0 calc(var(--n) * -.86em); }
+.st-02 .m-strip > span { display: block; height: .86em; text-align: center; }
+.st-02 .m-sep { display: inline-block; vertical-align: top; }
+
+.st-02:not(.is-in) .m-line { opacity: 0; }
+.st-02.is-in .m-line {
+  animation: s02-lfade 180ms ease-out var(--ld) both, s02-lscale 320ms cubic-bezier(0, 0, .58, 1) var(--ld) both,
+             s02-ldrop 600ms cubic-bezier(.34, 1.3, .64, 1) var(--ld) both;
+}
+@keyframes s02-lfade { from { opacity: 0; } }
+@keyframes s02-lscale { from { scale: 1 2.3; } }
+@keyframes s02-ldrop { from { translate: 0 -38%; } }
+.st-02.is-in .m-strip { animation: s02-spin var(--rt) cubic-bezier(.4, 0, .12, 1) var(--rd) both; }
+@keyframes s02-spin { from { translate: 0 0; } to { translate: 0 calc(var(--n) * -.86em); } }
+.st-02.is-in .m-drum { animation: s02-drum var(--rt) linear var(--rd) both; }
+@keyframes s02-drum {
+  0% { scale: 1 1; } 10% { scale: 1 var(--s1); } 20% { scale: 1 var(--s2); } 27% { scale: 1 var(--s3); }
+  40% { scale: 1 var(--s4); } 50% { scale: 1 var(--s5); } 60% { scale: 1 var(--s6); } 80% { scale: 1 var(--s7); } 100% { scale: 1 1; }
+}
+.st-02.is-in .m-det { animation: s02-detent 230ms ease-out var(--dt) both; }
+@keyframes s02-detent { 0% { translate: 0 0; } 35% { translate: 0 .069em; } 70% { translate: 0 -.017em; } 100% { translate: 0 0; } }
+.st-02.is-in .m-thud { animation: s02-thud 330ms var(--td) both; }
+@keyframes s02-thud {
+  0% { scale: 1 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  30% { scale: 1 .9; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  65% { scale: 1 1.035; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1 1; }
+}
+/* live minute: the changed reel rolls one cell */
+.st-02 .m-strip.is-tick { translate: 0 -.86em; animation: s02-tick 1290ms var(--m-tick) both; }
+@keyframes s02-tick { from { translate: 0 0; } to { translate: 0 -.86em; } }
+.st-02 .m-reel.is-ticked .m-drum { animation: none; }
+.st-02 .m-reel.is-ticked .m-det { animation: none; }
+
+/* ---------- unit ---------- */
+.st-02 .m-unit {
+  margin: -.2em 0 -.12em; overflow: hidden; overflow: clip; padding: .2em 0 .12em;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: calc(var(--nfs) / 4);
+  line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.st-02 .m-unit__in { display: inline-block; }
+.st-02:not(.is-in) .m-unit__in { translate: 0 135%; }
+.st-02.is-in .m-unit__in { animation: s02-unit 625ms var(--k-ease) 2490ms both; }
+@keyframes s02-unit { from { translate: 0 135%; } }
+
+/* ---------- foot: rotating stamp with the liquid heart + the note ---------- */
+.st-02 .m-foot { position: relative; display: flex; align-items: center; gap: 3.6cqw; min-height: calc(26.9 * var(--k-fs)); }
+.st-02 .m-badge { position: relative; flex: none; width: calc(28 * var(--k-fs)); aspect-ratio: 1; color: var(--ink); }
+.st-02:not(.is-in) .m-badge { opacity: 0; }
+.st-02.is-in .m-badge { animation: s02-badge 700ms var(--m-badge) 2523ms both, s02-fadein 260ms ease-out 2523ms both; }
+@keyframes s02-badge { from { scale: .6; rotate: -20deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes s02-fadein { from { opacity: 0; } }
+.st-02 .m-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: k-spin 14s linear infinite; }
+.st-02 .m-ring text { font-family: var(--f-heavy); font-weight: 800; font-stretch: 112%; text-transform: uppercase; fill: currentColor; }
+.st-02 .m-heart { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; overflow: visible; }
+.st-02 .m-heart__back { fill: color-mix(in srgb, var(--acc) 14%, transparent); }
+.st-02 .m-heart__line { fill: none; stroke: var(--acc); stroke-width: 1.6; stroke-linejoin: round; }
+.st-02 .m-heart__lvl { translate: 0 21.7px; transition: translate 1s linear; }
+.st-02 .m-heart__lvl.is-snap { transition: none; }
+.st-02 .m-heart__wave { fill: var(--acc); animation: s02-wave 2.6s linear infinite; }
+@keyframes s02-wave { to { transform: translateX(12px); } }
+
+.st-02 .m-say {
+  flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--f-ui); font-weight: 600; font-size: max(calc(4.2 * var(--k-fs)), 3.3cqw);
+  line-height: 1.28; letter-spacing: -.01em; color: var(--ink); text-wrap: pretty;
+}
+.st-02 .m-say b { font-weight: 800; color: var(--acc); }
+.st-02:not(.is-in) .m-say { opacity: 0; }
+.st-02.is-in .m-say { animation: s02-say 625ms var(--k-ease) 2724ms both; }
+@keyframes s02-say { from { opacity: 0; translate: 0 calc(3.08 * var(--k-fs)); } }
+
+.st-02 .m-plus {
+  position: absolute; left: 0; bottom: 100%; margin-bottom: calc(1.4 * var(--k-fs)); pointer-events: none; white-space: nowrap;
+  font-family: var(--f-heavy); font-weight: 800; font-stretch: 112%; font-size: max(calc(2.7 * var(--k-fs)), 2.5cqw);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--acc); transform-origin: 0 100%;
+  animation: s02-plus 2000ms var(--k-ease) both;
+}
+@keyframes s02-plus {
+  0% { opacity: 0; translate: 0 calc(1.5 * var(--k-fs)); scale: .8; }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; translate: 0 calc(-8.7 * var(--k-fs)); scale: 1; }
+}
+
+/* ---------- reduced motion: final number, no roll / drop / loops ---------- */
+.st-02.k-reduced.is-in :is(.m-cam, .m-band, .m-strip, .m-drum, .m-det, .m-thud, .m-ring, .m-heart__wave) { animation: none; }
+.st-02.k-reduced.is-in .m-line { animation: k-fade .24s ease-out both; }
+.st-02.k-reduced.is-in .m-unit__in { animation: k-fade .24s ease-out 300ms both; }
+.st-02.k-reduced.is-in .m-badge, .st-02.k-reduced.is-in .m-say { animation: k-fade .24s ease-out 400ms both; }
+.st-02.k-reduced .m-strip.is-tick { animation: none; }
+.st-02.k-reduced .m-plus { animation: k-fade .3s ease-out both; }
+.st-02.k-reduced .m-heart__lvl { transition: none; }

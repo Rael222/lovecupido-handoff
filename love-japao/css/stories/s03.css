@@ -1,0 +1,152 @@
+/* Love Cupido · stories · s03 "Entre 100 casais" (tone-blue: azul, creme, lima)
+   Coluna: rótulos em letreiro / grid de corações (no fundo do poço flexível) / bloco do contador / legenda.
+   Medidas da referência a 390 x 844: rótulo 9.48 % H, carimbo 11.66 % H, grid 88.7 % W com a base em 70.1 % H,
+   bloco do contador 71.3 % H (18.48 % H), legenda 91.47 % H. */
+.st-03 {
+  --s3-expo: cubic-bezier(.16, 1, .3, 1);            /* letreiros: long ease-out (間) */
+  --s3-in: cubic-bezier(.55, .055, .675, .19);       /* saída do bloco: acelera para fora */
+  --s3-ink: var(--wa-shironeri, #FBF8F1);
+  --s3-gold: var(--wa-yamabuki, #EDB12A);
+  background: var(--wa-ruri, #1F4FA0);
+}
+.st-03 .s3 {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: max(var(--k-top), calc(var(--lcs-top) + 2 * var(--k-fs))) var(--k-pad) calc(3.1cqh + var(--lcs-bottom));
+  color: var(--s3-ink);
+}
+.st-03 .s3 > .wa-washi { --wa-washi-o: .4; }
+.st-03 .s3-head, .st-03 .s3-well, .st-03 .s3-lk, .st-03 .s3-cap { position: relative; z-index: 1; }
+/* 青海波: calm waves rising from the bottom, very faint */
+.st-03 .s3-wave {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42cqh; pointer-events: none; color: var(--s3-ink); opacity: .09; overflow: hidden;
+  -webkit-mask: linear-gradient(to top, #000 15%, transparent); mask: linear-gradient(to top, #000 15%, transparent);
+}
+.st-03 .s3-wave__p { position: absolute; inset: 0 -15cqw 0 0; --wa-pat-s: 15cqw; --wa-drift-t: 28s; }
+.st-03 .s3-hanabi { --wa-hanabi-z: 0; }
+.st-03.is-in .s3-wave { animation: s3-wave 1.6s cubic-bezier(.16, 1, .3, 1) 200ms both; }
+@keyframes s3-wave { from { opacity: 0; translate: 0 4cqh; } to { opacity: .09; translate: 0 0; } }
+.st-03 .s3-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- letreiros (rótulo + carimbo) ---------- */
+.st-03 .s3-head { flex: none; }
+.st-03 .s3-head p { margin: 0; }
+.st-03 .s3-kick {
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.1 * var(--k-fs));
+  line-height: 1.3; letter-spacing: .24em; color: var(--s3-gold);
+}
+.st-03 .s3-stamp {
+  margin-top: calc(1 * var(--k-fs)) !important;
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(8.6 * var(--k-fs));
+  line-height: 1.2; letter-spacing: .04em; font-feature-settings: "palt"; white-space: nowrap;
+}
+/* flip box: os itens empilham na mesma célula; quem sai sobe, quem entra vem de baixo (referência: 110 %) */
+.st-03 .s3-fb {
+  display: inline-grid; vertical-align: top; overflow: hidden; overflow: clip;
+  padding: .1em 0 .16em; margin: -.1em 0 -.16em;
+}
+.st-03 .s3-fb > .s3-fi { grid-area: 1 / 1; white-space: nowrap; translate: 0 140%; }   /* 140 % (não 110): o acento de MÊS não espia por baixo */
+.st-03 .s3-fb > .s3-fi.is-first { translate: none; }
+.st-03.is-in .s3-fi[data-in] { animation: s3-fin .32s var(--s3-expo) var(--in) both; }
+.st-03.is-in .s3-fi[data-out] { animation: s3-fout .32s var(--s3-expo) var(--out) forwards; }
+.st-03.is-in .s3-fi[data-in][data-out] { animation: s3-fin .32s var(--s3-expo) var(--in) both, s3-fout .32s var(--s3-expo) var(--out) forwards; }
+@keyframes s3-fin  { from { translate: 0 140%; } to { translate: 0 0; } }
+@keyframes s3-fout { from { translate: 0 0; } to { translate: 0 -140%; } }
+
+/* ---------- grid de corações ---------- */
+.st-03 .s3-well {
+  flex: 1 1 0; min-height: 0; margin: 1.45cqh 0 1.15cqh;
+  container-type: size; display: flex; align-items: flex-end; justify-content: center;
+}
+.st-03 .s3-tilt { width: min(100cqw, 100cqh); aspect-ratio: 1; transform-style: preserve-3d; will-change: transform; }
+.st-03 .s3-grid { position: relative; width: 100%; height: 100%; }
+.st-03 .s3-grid > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-03 .s3-still use { fill: var(--s3-ink); }
+.st-03 .s3-still use.is-you { fill: var(--s3-gold); }
+.st-03 .s3-cv { opacity: 0; }
+.st-03.s3-live .s3-cv { opacity: 1; }
+.st-03.s3-live .s3-still { visibility: hidden; }
+
+/* ---------- bloco do contador: os três blocos ocupam o poço inteiro, conteúdo embaixo à esquerda ---------- */
+.st-03 .s3-lk {
+  flex: none; display: grid; min-height: 18.48cqh; overflow: hidden; overflow: clip;
+  margin-bottom: 1.7cqh;
+}
+.st-03 .s3-lock {
+  grid-area: 1 / 1; display: flex; align-items: flex-end; justify-content: flex-start; gap: .1em;
+  font-size: min(12.4cqh, 28.5cqw); line-height: .9;
+}
+.st-03 .s3-num {
+  font-family: var(--f-poster); font-weight: 800; line-height: .9; letter-spacing: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.st-03 .s3-unit {
+  display: flex; flex-direction: column; padding-bottom: .1em;
+  font-family: var(--f-ui); font-weight: 700; font-size: .158em; line-height: 1.4;
+  letter-spacing: .04em; font-feature-settings: "palt"; white-space: nowrap;
+}
+.st-03 .s3-unit > span:first-child { font-family: var(--f-poster); font-weight: 800; font-size: 1.12em; }
+.st-03 .s3-lock--n, .st-03 .s3-lock--top { translate: 0 105%; }
+.st-03 .s3-lock--top { font-size: min(17cqh, 37cqw); color: var(--s3-gold); gap: .12em; align-items: center; }
+.st-03 .s3-top {
+  writing-mode: vertical-rl; padding: .3em .2em; align-self: center;
+  font-family: var(--f-poster); font-weight: 800; font-size: .2em; line-height: 1;
+  letter-spacing: .16em; color: var(--wa-ruri, #1F4FA0); background: var(--s3-gold); border-radius: .08em;
+}
+.st-03 .s3-pct {
+  font-family: var(--f-poster); font-weight: 800; line-height: .9; letter-spacing: 0;
+  transform-origin: 0 100%; font-variant-numeric: tabular-nums lining-nums;
+}
+.st-03 .s3-pct small { font-size: .45em; margin-left: .04em; }
+.st-03.is-in .s3-lock--0 { animation: s3-lout .205s var(--s3-in) 998ms forwards; }
+.st-03.is-in .s3-lock--n { animation: s3-lin .45s var(--s3-expo) 1206ms both, s3-lout .2s var(--s3-in) 4201ms forwards; }
+.st-03.is-in .s3-lock--top { animation: s3-lin .45s var(--s3-expo) 4406ms both; }
+.st-03.is-in .s3-pct { animation: s3-squash .34s linear 4406ms both; }
+@keyframes s3-lin  { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes s3-lout { from { translate: 0 0; } to { translate: 0 -105%; } }
+@keyframes s3-squash {
+  0%   { scale: 1 1; animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+  44%  { scale: 1 .97; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1 1; }
+}
+
+/* ---------- legenda: três frases na mesma célula, palavras sobem das máscaras ---------- */
+.st-03 .s3-cap { flex: none; display: grid; max-width: 84.6cqw; }
+.st-03 .s3-capl {
+  grid-area: 1 / 1; margin: 0; align-self: start;
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(4.3 * var(--k-fs)); line-height: 1.7; letter-spacing: .03em;
+  font-feature-settings: "palt"; min-height: 3.4em;
+}
+.st-03 .s3-capl .k-w { padding-block: .1em .14em; margin-block: -.1em -.14em; }
+.st-03.is-in .s3-capl--1 { animation: s3-capout .25s var(--s3-expo) 1000ms forwards; }
+.st-03.is-in .s3-capl--2 { animation: s3-capout .25s var(--s3-expo) 4203ms forwards; }
+@keyframes s3-capout { to { translate: 0 -2.56cqw; opacity: 0; } }
+
+/* segurar a tela: a cena inteira congela (o relógio JS também para) */
+.st-03.is-hfz, .st-03.is-hfz *, .st-03.is-hfz *::before, .st-03.is-hfz *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: os saltos continuam (são a informação), mas trocam por esmaecimento, sem deslocar */
+.st-03.k-reduced.is-in .s3-fi[data-in] { animation: s3-rfin .2s ease-out var(--in) both; }
+.st-03.k-reduced.is-in .s3-fi[data-out] { animation: s3-rfout .2s ease-out var(--out) forwards; }
+.st-03.k-reduced.is-in .s3-fi[data-in][data-out] { animation: s3-rfin .2s ease-out var(--in) both, s3-rfout .2s ease-out var(--out) forwards; }
+.st-03.k-reduced .s3-fb > .s3-fi:not(.is-first) { translate: none; opacity: 0; }
+.st-03.k-reduced .s3-lock--n, .st-03.k-reduced .s3-lock--top { translate: none; opacity: 0; }
+.st-03.k-reduced.is-in .s3-lock--0 { animation: s3-rfout .2s ease-out 998ms forwards; }
+.st-03.k-reduced.is-in .s3-lock--n { animation: s3-rfin .2s ease-out 1206ms both, s3-rfout .2s ease-out 4201ms forwards; }
+.st-03.k-reduced.is-in .s3-lock--top { animation: s3-rfin .24s ease-out 4406ms both; }
+.st-03.k-reduced.is-in .s3-pct { animation: none; }
+.st-03.k-reduced.is-in .s3-wave { animation: k-fade .24s ease-out both; opacity: .09; }
+.st-03.k-reduced.is-in .s3-capl--1 { animation: s3-rfout .2s ease-out 1000ms forwards; }
+.st-03.k-reduced.is-in .s3-capl--2 { animation: s3-rfout .2s ease-out 4203ms forwards; }
+@keyframes s3-rfin  { from { opacity: 0; translate: none; } to { opacity: 1; translate: none; } }
+@keyframes s3-rfout { from { opacity: 1; translate: none; } to { opacity: 0; translate: none; } }
+/* legendas no modo reduzido: cada frase aparece inteira no seu tempo (sem a escala .35 dos atrasos do kit) */
+.st-03.k-reduced.is-in .s3-capl .k-wi { animation: k-fade .24s ease-out var(--wd, 0ms) both; }
+.st-03.k-reduced:not(.is-in) .s3-capl .k-wi { opacity: 0; }
+
+/* relógio da cena: animação infinita e invisível; o JS lê o currentTime dela a cada quadro */
+.st-03 .s3-clock { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.st-03.is-in .s3-clock { animation: s3-clk 3600s linear infinite; }
+@keyframes s3-clk { to { opacity: .01; } }
+
+/* 100%: three digits (day one = today, buyer gift) fit the width */
+.st-03 .s3-lock--top.s3-lock--3d { font-size: min(13.5cqh, 29cqw); }

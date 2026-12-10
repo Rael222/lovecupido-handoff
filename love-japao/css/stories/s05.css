@@ -1,0 +1,145 @@
+/* s05 · ふたりのサウンドトラック (和: 紅白 kumihimo cord, 水引 awaji knot, Mincho type) — was: A música de vocês — um fone dividido: close nos dois fones, a câmera abre, o cabo cai em
+   coração, o plugue encaixa no título, o sinal sobe pelo fio, os fones balançam e a música "começa".
+   Tempo t = 0 = início do wipe. Unidades: --fs (tipografia, ancorada embaixo) e --su (px por unidade
+   do mundo 390 x 844 da cena; = 1px em 390 x 844, encolhe em palcos baixos para nada colidir). */
+
+.st-05 .s5 {
+  --fs: var(--k-fs);
+  --s5-tt: 72.3;                                   /* title top, in --fs from the bottom */
+  --s5-ktop: max(calc(20.5 * var(--fs)), calc(var(--lcs-top) + 1.4 * var(--fs)));
+  --s5-titletop: calc(100cqh - var(--lcs-bottom) - var(--s5-tt) * var(--fs));
+  --su: min(calc(var(--fs) / 3.9), calc((100cqh - var(--lcs-bottom) - (var(--s5-tt) + 10.6) * var(--fs) - var(--s5-ktop)) / 386));
+  --s5-gap: 4;                                     /* jack tip -> title, in --fs */
+  --s5-top: calc(var(--s5-titletop) - var(--s5-gap) * var(--fs) - 546 * var(--su));
+  --s5-ghost: color-mix(in srgb, var(--ink) 7.5%, transparent);
+}
+.st-05 .s5.s5-one { --s5-tt: 66; --s5-gap: 4.6; }
+.st-05 .s5 > .wa-washi { --wa-washi-o: .42; z-index: 0; }
+
+.st-05 .s5 { transform-origin: 50% 46%; }
+.st-05.is-in .s5 { animation: s5-settle 1100ms cubic-bezier(.16, 1, .3, 1) 50ms both; }
+@keyframes s5-settle { from { transform: scale(1.045); } }
+
+/* ---------- kicker */
+.st-05 .s5-kick {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s5-ktop); margin: 0;
+  color: var(--ink); z-index: 4;
+}
+.st-05 .s5-kick { opacity: 0; }
+.st-05.is-in .s5-kick { animation: s5-kick 500ms cubic-bezier(.16, 1, .3, 1) 0ms both; }
+@keyframes s5-kick { from { opacity: 0; translate: calc(-2.56 * var(--fs)) 0; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- ghost marquee (behind the object) */
+.st-05 .s5-mq { position: absolute; left: 0; right: 0; height: calc(92 * var(--su)); overflow: visible; z-index: 1; pointer-events: none; opacity: 0; }
+.st-05 .s5-mq--1 { top: calc(var(--s5-top) + 143 * var(--su)); }
+.st-05 .s5-mq--2 { top: calc(var(--s5-top) + 374 * var(--su)); }
+.st-05 .s5-mq__track { display: flex; width: max-content; will-change: transform; }
+.st-05 .s5-mq__tile {
+  flex: none; white-space: nowrap; padding-right: .32em;
+  font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(84 * var(--su)); line-height: 1.12; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--s5-ghost);
+}
+.st-05 .s5-mq__tile i { font-style: normal; margin-left: .06em; }
+
+/* ---------- the object (one SVG, world 390 x 844) */
+.st-05 .s5-scene {
+  position: absolute; z-index: 2; overflow: visible; pointer-events: none;
+  left: calc(50% - 195 * var(--su)); top: var(--s5-top);
+  width: calc(390 * var(--su)); height: calc(844 * var(--su));
+}
+.st-05 .s5-tag { font-family: var(--f-ui); font-weight: 700; letter-spacing: .06em; }
+
+/* ---------- halo that wakes up behind the names when the signal arrives (then breathes) */
+.st-05 .s5-halo { position: absolute; z-index: 1; left: calc(50% - 30 * var(--fs)); width: calc(60 * var(--fs)); height: calc(60 * var(--fs));
+  top: calc(var(--s5-top) + 331 * var(--su) - 30 * var(--fs)); opacity: 0; pointer-events: none; }
+.st-05 .s5-halo > i { position: absolute; inset: 0; border-radius: 50%; --t: 3.6s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--wa-shironeri) 42%, transparent), transparent); }
+.st-05.is-in .s5-halo { animation: s5-halo 1400ms cubic-bezier(.16, 1, .3, 1) 3900ms both; }
+@keyframes s5-halo { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+.st-05.k-reduced .s5-halo { animation: none !important; opacity: 1; }
+/* ---------- names inside the heart */
+.st-05 .s5-names {
+  position: absolute; z-index: 3; left: 0; right: 0;
+  top: calc(var(--s5-top) + 331 * var(--su)); translate: 0 -50%;
+  display: flex; justify-content: center; align-items: baseline; gap: .22em;
+  font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(30 * var(--su)); line-height: 1.2; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--ink);
+  white-space: nowrap;
+}
+.st-05 .s5-m { display: inline-block; overflow: hidden; padding: .2em .06em .08em; margin: -.2em -.06em -.08em; vertical-align: bottom; }
+.st-05 .s5-m > span { display: inline-block; translate: 0 140%; }
+.st-05.is-in .s5-names .s5-m > span { animation: s5-rise 640ms cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+.st-05 .s5-amp { display: inline-block; font-family: var(--f-brush); font-weight: 400; font-size: 1.12em; color: var(--wa-shironeri); scale: 0; transform-origin: 50% 60%; }
+.st-05.is-in .s5-amp { animation: s5-amp 700ms linear 4085ms both; }
+@keyframes s5-rise { from { translate: 0 140%; } to { translate: 0 0; } }
+@keyframes s5-amp {
+  0% { scale: 0; rotate: -30deg; animation-timing-function: cubic-bezier(.3, .6, .5, 1); }
+  24% { scale: 1.23; rotate: 7deg; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48% { scale: .94; rotate: -1.7deg; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { scale: 1.012; rotate: .35deg; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1; rotate: 0deg; }
+}
+
+/* ---------- foot: song title, artist, lead, count (anchored to the bottom) */
+.st-05 .s5-line, .st-05 .s5-artist, .st-05 .s5-lead, .st-05 .s5-count {
+  position: absolute; left: var(--k-pad); margin: 0; z-index: 3; color: var(--ink); white-space: nowrap;
+}
+.st-05 .s5-line {
+  width: calc(88.8 * var(--fs)); overflow: hidden; padding-top: .14em; margin-top: -.14em;
+  font-family: var(--f-poster); font-weight: 800; font-feature-settings: "palt";
+  font-size: calc(17.4 * var(--fs)); line-height: 1.22; letter-spacing: .05em;
+}
+.st-05 .s5-line--1 { bottom: calc(var(--lcs-bottom) + 56.5 * var(--fs)); }
+.st-05 .s5-line--2 { bottom: calc(var(--lcs-bottom) + 40.5 * var(--fs)); }
+.st-05 .s5-one .s5-line--1 { bottom: calc(var(--lcs-bottom) + 40 * var(--fs)); }
+.st-05 .s5-line > span { display: inline-block; translate: 0 135%; }
+.st-05.is-in .s5-line > span { animation: s5-line 600ms cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+@keyframes s5-line { from { translate: 0 135%; } to { translate: 0 0; } }
+
+.st-05 .s5-artist {
+  bottom: calc(var(--lcs-bottom) + 33 * var(--fs));
+  display: flex; align-items: center; gap: .7em;
+  font-family: var(--f-ui); font-weight: 700;
+  font-size: calc(3.5 * var(--fs)); line-height: 1.4; letter-spacing: .16em;
+}
+/* tiny equaliser: three bars that keep time (transform only) */
+.st-05 .s5-eq { display: inline-flex; align-items: flex-end; gap: .16em; height: .9em; }
+.st-05 .s5-eq i { width: .2em; height: 100%; background: var(--wa-enji); border-radius: .1em; transform-origin: 50% 100%; transform: scaleY(.35); }
+.st-05.is-in .s5-eq i { animation: s5-eq 900ms cubic-bezier(.65, 0, .35, 1) calc(3400ms + var(--i, 0) * 140ms) infinite alternate; }
+.st-05 .s5-eq i:nth-child(2) { --i: 1; animation-duration: 700ms; }
+.st-05 .s5-eq i:nth-child(3) { --i: 2; animation-duration: 1100ms; }
+@keyframes s5-eq { 0% { transform: scaleY(.3); } 50% { transform: scaleY(1); } 100% { transform: scaleY(.55); } }
+.st-05 .s5-lead {
+  bottom: calc(var(--lcs-bottom) + 21.6 * var(--fs));
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(4.1 * var(--fs)); line-height: 1.5; letter-spacing: .04em;
+}
+.st-05 .s5-count {
+  bottom: calc(var(--lcs-bottom) + 7.4 * var(--fs));
+  display: flex; align-items: baseline; gap: .12em;
+  font-family: var(--f-poster); font-weight: 800;
+  font-size: min(calc(12.94 * var(--fs)), 9cqh); line-height: 1.1; letter-spacing: .01em;
+}
+.st-05 .s5-num { display: inline-grid; font-variant-numeric: tabular-nums; transform-origin: 50% 62%; }
+.st-05 .s5-num > span { grid-area: 1 / 1; }
+.st-05 .s5-num__sizer { visibility: hidden; }
+.st-05 .s5-unit { font-size: .46em; letter-spacing: 0; color: var(--wa-enji); }
+.st-05 .s5-fade { opacity: 0; }
+.st-05.is-in .s5-fade { animation: s5-fade var(--dur, 500ms) cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+@keyframes s5-fade { from { opacity: 0; translate: 0 var(--dy, calc(2 * var(--fs))); } to { opacity: 1; translate: 0 0; } }
+.st-05.is-in .s5-num { animation: s5-punch 520ms cubic-bezier(.16, 1, .3, 1) 5850ms both; }
+@keyframes s5-punch { 0% { scale: 1; } 30% { scale: 1.06; } 62% { scale: .99; } 100% { scale: 1; } }
+
+/* hold = everything freezes (as on the reference); the JS clock stops too */
+.st-05.s5-held, .st-05.s5-held * { animation-play-state: paused !important; }
+
+/* reduced motion: final frame, short fades */
+.st-05.k-reduced .s5, .st-05.k-reduced .s5-num { animation: none !important; }
+.st-05.k-reduced .s5-kick, .st-05.k-reduced .s5-fade, .st-05.k-reduced .s5-mq { animation: s5-rfade 240ms ease both !important; }
+.st-05.k-reduced .s5-line > span, .st-05.k-reduced .s5-m > span { animation: none !important; translate: 0 0; }
+.st-05.k-reduced .s5-amp { animation: none !important; scale: 1; }
+.st-05.k-reduced .s5-eq i { animation: none !important; transform: scaleY(.7); }
+@media (prefers-reduced-motion: reduce) { .st-05 .s5-eq i { animation: none !important; transform: scaleY(.7); } }
+@keyframes s5-rfade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 愛聴 seal (kit hanko + .wa-stamp) pressed at the right of the play count */
+.st-05 .s5-seal { position: absolute; right: var(--k-pad); bottom: calc(var(--lcs-bottom) + 8.6 * var(--fs)); z-index: 4; }

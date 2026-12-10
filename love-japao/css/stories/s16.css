@@ -1,0 +1,180 @@
+/* Love Cupido · stories · s16 · 第四章「星に書かれたふたり」 (和 edition)
+   Night chapter card on deep 藍-black: vertical chapter label, the star chart (washi rim with gold minute ticks and
+   北・東・南・西, canvas trails, settled svg sky in silver and gold ink), foot block with the rolling date, place line,
+   rule and the Mincho title. Timings: see the header of js/stories/s16.js. */
+
+.st-16 .s16 {
+  --s16-line: rgba(214, 220, 238, .10);
+  --s16-gold: #D9B866;
+  --s16-silver: #E4E2DA;
+  background: #0B0D16;
+}
+.st-16 .s16-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(52% 26% at 50% 38%, rgba(38, 62, 120, .22) 0%, rgba(38, 62, 120, 0) 100%),
+    radial-gradient(120% 80% at 50% 38%, #121A33 0%, #0B0D16 52%, #07080E 100%);
+}
+.st-16 .s16-washi { --wa-washi-o: .06; z-index: 0; mix-blend-mode: screen; }
+
+/* ---------------- chapter label (vertical, gold) ---------------- */
+.st-16 .s16 { --s16-top: max(var(--k-top), calc(var(--lcs-top, 57px) + 1.5 * var(--k-fs))); }
+.st-16 .s16-chap { top: var(--s16-top); color: var(--s16-gold); }
+.st-16 .s16-chap .wa-chapter__n { font-size: calc(8 * var(--k-fs)); }
+.st-16 .s16-chap::after { height: calc(6 * var(--k-fs)); }
+
+/* ---------------- chart ---------------- */
+.st-16 .s16-chart {
+  --sz: min(80cqw, calc(100cqh - var(--s16-top) - 100 * var(--k-fs)));
+  position: absolute; left: 50%; top: calc(var(--s16-top) + 24 * var(--k-fs));
+  width: var(--sz); height: var(--sz); margin-left: calc(var(--sz) / -2);
+}
+.st-16.is-in .s16-chart { animation: s16-settle 1s var(--k-ease) 60ms both; }
+.st-16 :is(.s16-grid, .s16-sky, .s16-fx) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-16 .s16-sky > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-16 .s16-cv { position: absolute; left: -.4%; top: -.4%; width: 100.8%; height: 100.8%; }
+.st-16 .s16-cv.is-done { visibility: hidden; }
+
+/* grid: washi band with gold minute ticks, rays, two altitude rings (30° / 60°), the zenith dot, rim */
+.st-16 .s16-band { fill: none; stroke: #E9E0CB; stroke-opacity: .075; stroke-width: 4.4; }
+.st-16 .s16-tick { stroke: var(--s16-gold); stroke-opacity: .42; stroke-width: .16; }
+.st-16 .s16-tick--b { stroke-opacity: .8; stroke-width: .26; }
+.st-16 .s16-ray { stroke: var(--s16-line); stroke-width: .1; stroke-dasharray: 1 1; }
+.st-16 .s16-ring { fill: none; stroke: var(--s16-line); stroke-width: .15; transform-box: view-box; transform-origin: 50% 50%; }
+.st-16 .s16-ring--3 { fill: var(--s16-gold); fill-opacity: .5; stroke: none; }
+.st-16 .s16-rim { fill: none; stroke: var(--s16-gold); stroke-opacity: .55; stroke-width: .24; stroke-dasharray: 1 1; }
+.st-16:not(.is-in) :is(.s16-ray, .s16-rim) { stroke-dashoffset: 1; }
+.st-16:not(.is-in) :is(.s16-ring, .s16-band, .s16-tick) { opacity: 0; }
+.st-16:not(.is-in) .s16-ring { scale: 0; }
+.st-16.is-in .s16-ray { animation: s16-draw .7s var(--k-ease) calc(120ms + var(--i) * 22ms) both; }
+.st-16.is-in .s16-ring { animation: s16-ring .7s var(--k-ease) both; }
+.st-16.is-in .s16-ring--1 { animation-delay: 263ms; }
+.st-16.is-in .s16-ring--2 { animation-delay: 352ms; }
+.st-16.is-in .s16-ring--3 { animation-delay: 437ms; }
+.st-16.is-in .s16-rim { animation: s16-draw .85s cubic-bezier(.65, 0, .35, 1) 60ms both; }
+.st-16.is-in :is(.s16-band, .s16-tick) { animation: s16-fade .9s ease-out 200ms both; }
+
+/* 北・東・南・西 on the band (east on the left, as on a 星座早見) */
+.st-16 .s16-dirs { position: absolute; inset: 0; pointer-events: none; }
+.st-16 .s16-dir {
+  position: absolute; transform: translate(-50%, -50%);
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(3 * var(--k-fs)); line-height: 1;
+  color: var(--s16-gold); opacity: .9;
+}
+.st-16:not(.is-in) .s16-dir { opacity: 0; }
+.st-16.is-in .s16-dir { animation: s16-fade .8s ease-out 520ms both; }
+
+/* the sky layer (canvas while it spins, svg once it has settled) */
+.st-16.is-in .s16-sky { animation: s16-skyin .6s ease-out both, s16-drift 1385s linear 3400ms infinite; }
+.st-16 .s16-stars { opacity: 0; }
+.st-16 .s16-chart.is-settled .s16-stars { opacity: 1; }
+.st-16 .s16-chart.is-live .s16-stars0,
+.st-16 .s16-chart.is-settled .s16-stars0 { visibility: hidden; }
+.st-16 .s16-tw { animation: s16-tw var(--tw, 3s) ease-in-out var(--td, 0s) infinite alternate; }
+
+/* constellations: gold-ink line drawn while the stars pop one after the other */
+.st-16 .s16-cl { fill: none; stroke: var(--s16-gold); stroke-opacity: .85; stroke-width: .22; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.st-16 .s16-cs { fill: #FFF6DE; transform-box: fill-box; transform-origin: 50% 50%; scale: 0; }
+.st-16.is-in .s16-cl { animation: s16-draw .63s cubic-bezier(.42, 0, .58, 1) calc(3265ms + var(--ci) * 150ms) both; }
+.st-16.is-in .s16-cs { animation: s16-pop .8s var(--k-ease) calc(3265ms + var(--ci) * 150ms + 630ms * var(--k) / (var(--n) - 1)) both; }
+/* 冬の大三角: faint dotted silver */
+.st-16 .s16-tri { fill: none; stroke: var(--s16-silver); stroke-opacity: .32; stroke-width: .14; stroke-dasharray: .006 .012; opacity: 0; }
+.st-16.is-in .s16-tri { animation: s16-fade 1.2s ease-out 3900ms both; }
+
+/* glints on the five brightest stars */
+.st-16 .s16-sp { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; }
+.st-16.is-in .s16-sp { animation: s16-glint .7s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+.st-16 .s16-spk { fill: #FFF4D8; opacity: .85; transform-box: fill-box; transform-origin: 50% 50%; animation: s16-breathe 2.6s ease-in-out var(--sd, 0s) infinite alternate; }
+.st-16 .s16-halo { fill: url(#s16-hg); }
+
+/* landing pulses (not rotating) */
+.st-16 .s16-flash { fill: none; stroke: rgba(233, 214, 160, .55); stroke-width: .2; opacity: 0; }
+.st-16.is-in .s16-flash { animation: s16-flash .7s linear var(--d) both; }
+.st-16 .s16-shock { fill: none; stroke: #F3E2B4; stroke-width: .35; opacity: 0; transform-box: view-box; transform-origin: 50% 50%; }
+.st-16.is-in .s16-shock { animation: s16-shock .95s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+
+/* star names (upright, beside their star) */
+.st-16 .s16-name {
+  position: absolute; white-space: nowrap; pointer-events: none;
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(2.9 * var(--k-fs));
+  line-height: 1.4; letter-spacing: .12em; color: rgba(238, 234, 246, .8);
+  transform: translate(2.2cqw, -50%); opacity: 0;
+}
+.st-16 .s16-name--l { transform: translate(calc(-100% - 2.2cqw), -50%); }
+.st-16.is-in .s16-name { animation: s16-name-r .6s var(--k-ease) var(--d) both; }
+.st-16.is-in .s16-name--l { animation-name: s16-name-l; }
+
+/* ---------------- foot block ---------------- */
+.st-16 .s16-dblock { --k-dy: 2.56cqw; }
+.st-16 .s16-kick {
+  display: grid; font-family: var(--f-poster); font-weight: 600; font-size: calc(3.3 * var(--k-fs));
+  letter-spacing: .24em; line-height: 1.5; color: var(--s16-gold);
+}
+.st-16 .s16-k { grid-area: 1 / 1; opacity: 0; }
+.st-16 .s16-k1 { opacity: .9; }
+.st-16.is-in .s16-k1 { animation: s16-kout .16s ease-in 930ms forwards; }
+.st-16.is-in .s16-k2 { animation: s16-kin .35s var(--k-ease) 1100ms both, s16-kout .16s ease-in 3115ms forwards; }
+.st-16.is-in .s16-k3 { animation: s16-kin .35s var(--k-ease) 3290ms both; }
+.st-16 .s16-date {
+  margin-top: calc(1 * var(--k-fs)); font-family: var(--f-poster); font-weight: 700;
+  font-size: calc(9.6 * var(--k-fs)); line-height: 1.2; letter-spacing: .02em;
+  --k-tick-y: var(--s16-silver); --k-blur: .04em;
+}
+.st-16 .s16-date .k-tick__p + .k-tick__p { margin-inline-start: .04em; }
+.st-16 .s16-date .k-tick__y { opacity: .78; }
+.st-16 .s16-place {
+  --k-dy: 2.05cqw;
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(3 * var(--k-fs)); row-gap: calc(.6 * var(--k-fs));
+  margin: calc(2.2 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500;
+  font-size: calc(3.2 * var(--k-fs)); line-height: 1.5; letter-spacing: .12em; opacity: .82;
+}
+.st-16 .s16-place__a { min-width: 0; overflow-wrap: anywhere; }
+.st-16 .s16-place__t { color: var(--s16-gold); }
+.st-16 .s16-place__c { flex-basis: 100%; font-family: var(--f-mono); font-size: calc(2.7 * var(--k-fs)); letter-spacing: .08em; opacity: .62; }
+.st-16 .s16-rule { display: block; height: max(1px, .26cqw); margin-top: calc(2.6 * var(--k-fs)); background: linear-gradient(90deg, var(--s16-gold), rgba(217, 184, 102, 0)); opacity: .6; transform-origin: 0 50%; scale: 0 1; }
+.st-16.is-in .s16-rule { animation: s16-rule .75s var(--k-ease) 3557ms both; }
+.st-16 .s16-title { margin-top: calc(3 * var(--k-fs)); font-size: calc(11.2 * var(--k-fs)); line-height: 1.2; letter-spacing: .06em; }
+
+/* ---------------- keyframes ---------------- */
+@keyframes s16-settle { from { scale: 1.045; } to { scale: 1; } }
+@keyframes s16-draw   { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s16-ring   { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes s16-fade   { from { opacity: 0; } }
+@keyframes s16-skyin  { from { opacity: .45; } to { opacity: 1; } }
+@keyframes s16-drift  { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes s16-tw     { from { opacity: var(--a, 1); } to { opacity: calc(var(--a, 1) * .4); } }
+@keyframes s16-pop    { from { scale: 0; } to { scale: 1; } }
+@keyframes s16-glint  { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes s16-breathe { from { scale: 1; } to { scale: .7; } }
+@keyframes s16-flash  { 0% { opacity: 0; animation-timing-function: cubic-bezier(.3, 0, .6, 1); } 22% { opacity: var(--pk, .8); animation-timing-function: cubic-bezier(.3, 0, .5, 1); } 100% { opacity: 0; } }
+@keyframes s16-shock  { from { scale: .04; opacity: var(--o, .7); } to { scale: 1.06; opacity: 0; } }
+@keyframes s16-name-r { from { opacity: 0; translate: -1.54cqw 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes s16-name-l { from { opacity: 0; translate: 1.54cqw 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes s16-kout   { from { opacity: .9; translate: 0 0; } to { opacity: 0; translate: 0 -3.6cqw; } }
+@keyframes s16-kin    { from { opacity: 0; translate: 0 3.6cqw; } to { opacity: .9; translate: 0 0; } }
+@keyframes s16-rule   { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ---------------- reduced motion: the settled card, short fades ---------------- */
+.st-16.k-reduced .s16-chart,
+.st-16.k-reduced .s16-sky,
+.st-16.k-reduced :is(.s16-ray, .s16-rim, .s16-cl) { animation: none; stroke-dashoffset: 0; }
+.st-16.k-reduced :is(.s16-ring, .s16-band, .s16-tick, .s16-dir) { animation: none; opacity: 1; scale: 1; }
+.st-16.k-reduced .s16-ring { opacity: 1; }
+.st-16.k-reduced .s16-cv { visibility: hidden; }
+.st-16.k-reduced :is(.s16-flash, .s16-shock) { animation: none; opacity: 0; }
+.st-16.k-reduced .s16-cs { animation: none; scale: 1; }
+.st-16.k-reduced .s16-tri { animation: k-fade .24s ease-out both; opacity: 1; }
+.st-16.k-reduced :is(.s16-sp, .s16-name, .s16-rule) { animation: k-fade .24s ease-out both; opacity: 1; scale: 1; }
+.st-16.k-reduced :is(.s16-spk, .s16-tw) { animation: none; }
+.st-16.k-reduced :is(.s16-k1, .s16-k2) { animation: none; opacity: 0; }
+.st-16.k-reduced .s16-k3 { animation: k-fade .24s ease-out both; opacity: .9; }
+
+/* ---------------- motion pass: ambient haze ----------------
+   Two very faint bands of night mist drift slowly behind the chart (outside the sky disc, so the sky itself stays
+   identical to s17's). Kit .wa-mist animates transform; reduced motion freezes it (kit). */
+.st-16 .s16-mistw { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.st-16:not(.is-in):not(.is-old) .s16-mistw { opacity: 0; }
+.st-16.is-in .s16-mistw { animation: s16-fade 2.4s ease-out 600ms both; }
+.st-16 .s16-mist { --h: 26cqh; --a: .05; --t: 24s; top: 14%; }
+.st-16 .s16-mist--2 { --h: 22cqh; --a: .04; --t: 31s; --k-phase: -9s; top: 58%; }
+.st-16.k-reduced .s16-mistw { animation: none; opacity: 1; }

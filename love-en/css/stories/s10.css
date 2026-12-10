@@ -1,0 +1,114 @@
+/* Love Cupido · stories · s10 "Capítulo 1 · A nossa jornada" (cartão de capítulo com tira de filme)
+   Medidas da referência a 390 px (1cqw = 3,9 px): kicker 20,5 · numeral 52cqw em right 3,6 / top 28,1 ·
+   tira 100cqw x 54,4 girada -5 graus, centro em y 95,7 · quadros 34 x 42,5 a cada 36,6 · título 17 em baixo. */
+
+.st-10 {
+  /* abaixa o topo quando o cromo do player é mais alto que o nosso topo (celular deitado) */
+  --s10-dy: max(0px, calc(var(--lcs-top) + 2.5 * var(--k-fs) - var(--k-top)));
+}
+.st-10 .s10-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-10 .s10-head { top: calc(var(--k-top) + var(--s10-dy)); }
+
+/* numeral vazado (kit .k-num-outline), atrás da tira */
+.st-10 .s10-num { position: absolute; right: 3.6cqw; top: calc(28.1 * var(--k-fs) + var(--s10-dy)); z-index: 1; }
+
+/* tira de filme: o pai gira, o filho desliza ao longo do próprio eixo */
+.st-10 .s10-strip {
+  position: absolute; left: 0; width: 100cqw; z-index: 2;
+  top: calc(68.45 * var(--k-fs) + var(--s10-dy)); height: calc(54.4 * var(--k-fs));
+  rotate: -5deg; transform-origin: 50% 50%;
+}
+.st-10 .s10-film {
+  position: absolute; inset: 0; overflow: hidden; background: var(--c-black);
+  box-shadow: 0 calc(4.6 * var(--k-fs)) calc(7.7 * var(--k-fs)) calc(-4.1 * var(--k-fs)) color-mix(in srgb, var(--c-wine) 82%, transparent);
+}
+.st-10 .s10-reel { position: absolute; top: 0; bottom: 0; left: 0; display: flex; width: max-content; will-change: transform; }
+
+/* um quadro: perfuração em cima, borda impressa (data + número), foto, perfuração em baixo.
+   A perfuração anda com o filme (8 furos por quadro, passo 4,58). */
+.st-10 .s10-fr {
+  position: relative; flex: none; width: calc(36.64 * var(--k-fs)); height: 100%;
+  display: flex; flex-direction: column; padding-top: calc(3.6 * var(--k-fs));
+}
+.st-10 .s10-fr::before, .st-10 .s10-fr::after {
+  content: ""; position: absolute; left: 0; right: 0; height: calc(1.5 * var(--k-fs)); background: var(--c-cream);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 15' preserveAspectRatio='none'%3E%3Crect x='12' y='0' width='22' height='15' rx='4' fill='%23000'/%3E%3C/svg%3E") 0 0 / calc(4.58 * var(--k-fs)) 100% repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 15' preserveAspectRatio='none'%3E%3Crect x='12' y='0' width='22' height='15' rx='4' fill='%23000'/%3E%3C/svg%3E") 0 0 / calc(4.58 * var(--k-fs)) 100% repeat-x;
+}
+.st-10 .s10-fr::before { top: calc(1.05 * var(--k-fs)); }
+.st-10 .s10-fr::after { bottom: calc(.8 * var(--k-fs)); }
+.st-10 .s10-edge {
+  display: flex; align-items: center; justify-content: space-between; height: calc(5.2 * var(--k-fs));
+  padding: 0 calc(4.3 * var(--k-fs)) 0 calc(1.7 * var(--k-fs));
+  font-family: var(--f-heavy); font-weight: 800; font-stretch: 100%; font-size: calc(2.82 * var(--k-fs)); line-height: 1;
+  letter-spacing: .04em; color: var(--acc-2); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+/* foto em duotone: vermelho de base + luminância da foto + vinho em tela (sombras viram vinho) */
+.st-10 .s10-ph {
+  position: relative; flex: none; width: calc(34 * var(--k-fs)); height: calc(42.5 * var(--k-fs)); margin: 0 calc(1.32 * var(--k-fs));
+  border-radius: .8cqw; overflow: hidden; isolation: isolate; background: var(--c-red);
+}
+.st-10 .s10-ph img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  mix-blend-mode: luminosity; filter: contrast(1.24) brightness(.97); user-select: none; -webkit-user-drag: none;
+}
+.st-10 .s10-ph::after { content: ""; position: absolute; inset: 0; background: var(--c-wine); mix-blend-mode: screen; }
+
+.st-10 .s10-foot { z-index: 3; }
+
+/* ------------------------------------------------------------------ motion */
+.st-10.is-in .s10-cam  { animation: s10-cam 1140ms var(--k-ease) both; }
+.st-10.is-in .s10-num  { animation: s10-num 800ms var(--k-ease) both; }
+.st-10.is-in .s10-film { animation: s10-film 1090ms var(--k-ease) both; }
+.st-10.is-in .s10-reel { animation: s10-reel 19.2s linear infinite; }
+/* quadro t = 0 antes de .is-in (cartão de prévia do arrasto) */
+.st-10:not(.is-in):not(.is-old) .s10-cam  { transform: translateY(1.9%) scale(1.045); }
+.st-10:not(.is-in):not(.is-old) .s10-num  { translate: 7cqw 0; }
+.st-10:not(.is-in):not(.is-old) .s10-film { translate: 33% 0; }
+
+@keyframes s10-cam  { from { transform: translateY(1.9%) scale(1.045); } }
+@keyframes s10-num  { from { translate: 7cqw 0; } }
+@keyframes s10-film { from { translate: 33% 0; } }
+@keyframes s10-reel { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* segurar congela a cena */
+.st-10.is-held, .st-10.is-held *, .st-10.is-held *::before, .st-10.is-held *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: sem câmera, sem deslizes; o filme fica parado */
+.st-10.k-reduced .s10-cam, .st-10.k-reduced .s10-num, .st-10.k-reduced .s10-film, .st-10.k-reduced .s10-reel { animation: none !important; transform: none; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-10 .s10-cam, .st-10 .s10-num, .st-10 .s10-film, .st-10 .s10-reel { animation: none !important; transform: none; translate: none; }
+}
+
+/* ------------------------------------------------------------------ polish: "rebobina" = rewind
+   The six scenes rewind to the first one: once the strip has slid in, the reel winds back two frames fast and
+   clicks to a stop (then keeps its slow forward run), the numeral's last digit rolls 6 -> 1 with it, and a warm
+   projector flare crosses the film as it stops. Transform / opacity only; held, paused and reduced like the rest. */
+.st-10 .s10-dg { display: inline-flex; flex-direction: column; height: 1.3em; line-height: 1.3em; margin: -.26em 0; vertical-align: baseline; clip-path: inset(0 -.12em);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); }
+.st-10 .s10-dg__c { display: block; flex: none; transform: translateY(-6.5em); }
+.st-10 .s10-dg__c > span { display: block; height: 1.3em; }
+.st-10.is-in .s10-dg__c { animation: s10-roll 1500ms cubic-bezier(.62, 0, .18, 1) 520ms both; }
+.st-10:not(.is-in):not(.is-old) .s10-dg__c { transform: none; }
+@keyframes s10-roll { from { transform: none; } 88% { transform: translateY(-6.62em); } to { transform: translateY(-6.5em); } }
+
+.st-10.is-in .s10-reel { animation: s10-rew 1350ms cubic-bezier(.5, 0, .14, 1) 820ms both, s10-reel 19.2s linear infinite; }
+.st-10:not(.is-in):not(.is-old) .s10-reel { translate: calc(-73.28 * var(--k-fs)) 0; }
+@keyframes s10-rew { from { translate: calc(-73.28 * var(--k-fs)) 0; } }
+
+.st-10 .s10-film::after {
+  content: ""; position: absolute; inset: -10% 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(104deg, transparent 34%, rgb(255 238 204 / .1) 42%, rgb(255 240 210 / .34) 50%, rgb(255 238 204 / .1) 58%, transparent 66%);
+  transform: translateX(-100%);
+}
+.st-10.is-in .s10-film::after { animation: s10-flare 1100ms cubic-bezier(.4, 0, .2, 1) 1780ms both; }
+@keyframes s10-flare { 0% { opacity: 0; transform: translateX(-90%); } 18% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(95%); } }
+
+.st-10.k-reduced .s10-dg__c, .st-10.k-reduced .s10-film::after { animation: none !important; }
+.st-10.k-reduced .s10-dg__c { transform: translateY(-6.5em); }
+.st-10.k-reduced .s10-reel { translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-10 .s10-dg__c { animation: none !important; transform: translateY(-6.5em); }
+  .st-10 .s10-film::after { animation: none !important; }
+  .st-10 .s10-reel { translate: none; }
+}

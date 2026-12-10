@@ -1,0 +1,192 @@
+/* Love Cupido · Retrospectiva · tela 32 · "手紙" (縦書きの便箋 · karaokê vertical)
+   和 · edição japonesa: fundo 蘇芳 com washi, um 便箋 de 和紙 com pautas verticais 蘇芳, texto em Klee One (mão),
+   tinta 墨 que desce frase por frase sobre o rascunho claro. Medidas a 390 x 844 (1cqw = 3,9 px), tudo em --k-fs.
+   Ver js/stories/s32.js. */
+.st-32 .s32 {
+  --f: var(--k-fs);
+  --cream: var(--wa-shironeri);
+  --paper: var(--wa-washi-c);
+  --sumi: var(--wa-sumi);
+  --draft: rgba(23, 20, 18, .24);                 /* lines still to come: pale pencil on the washi */
+  --rule: rgba(126, 38, 53, .26);                 /* 縦罫 in 蘇芳 */
+  --px: var(--k-pad);
+  --fz: calc(5.6 * var(--f));                     /* letter size */
+  --pitch: calc(10.6 * var(--f));                 /* column pitch = one ruled column */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  color: var(--cream);
+}
+.st-32 .s32 > .wa-washi { --wa-washi-o: .4; }
+.st-32 .s32-petals { --wa-petals-z: 0; }
+.st-32 .s32-frame { z-index: 1; }
+.st-32 .s32-frame {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: max(calc(20.5 * var(--f)), calc(var(--lcs-top, 0px) + 1.5 * var(--f))) var(--px) calc(6.67 * var(--f));
+}
+
+/* ---------------------------------------------------------------- head: 和封筒 with 〆 + titles */
+.st-32 .s32-head { position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: calc(3.4 * var(--f)); padding-bottom: calc(3.2 * var(--f)); }
+.st-32 .s32-art { position: relative; flex: none; width: calc(8.4 * var(--f)); }
+.st-32.is-in .s32-art { animation: s32-art .8s var(--ease-out) 120ms both; }
+@keyframes s32-art { from { opacity: 0; transform: translateY(-2.4cqw) rotate(-4deg); } }
+.st-32 .s32-env { display: block; width: 100%; height: auto; overflow: visible; rotate: -3deg; filter: drop-shadow(0 .5cqw .8cqw rgba(30, 6, 12, .45)); }
+.st-32 .s32-env-b { fill: var(--paper); }
+.st-32 .s32-env-f { fill: none; stroke: rgba(126, 38, 53, .45); stroke-width: .7; }
+.st-32 .s32-env-m { font-family: "Yuji Syuku", var(--f-brush); font-size: 15px; fill: var(--sumi); }
+
+.st-32 .s32-titles { min-width: 0; flex: 1; }
+.st-32.is-in .s32-titles { animation: s32-up .7s var(--ease-out) 220ms both; --dy: 2cqw; }
+@keyframes s32-up { from { opacity: 0; transform: translateY(var(--dy, 2.4cqw)); } }
+.st-32 .s32-title {
+  margin: 0; font-family: var(--f-poster); font-weight: 800; font-size: calc(5.2 * var(--f)); line-height: 1.3; letter-spacing: .08em;
+  font-feature-settings: "palt";
+}
+.st-32 .s32-sub {
+  display: flex; align-items: flex-end; gap: calc(1.8 * var(--f)); margin: calc(.9 * var(--f)) 0 0;
+  font-family: var(--f-ui); font-weight: 500; font-size: calc(3.2 * var(--f)); line-height: 1.3; letter-spacing: .14em; opacity: .76;
+}
+.st-32 .s32-eq { display: inline-flex; align-items: flex-end; gap: calc(.4 * var(--f)); height: calc(2.6 * var(--f)); margin-bottom: calc(.35 * var(--f)); opacity: .55; }
+.st-32.is-in .s32-eq { animation: s32-eq-in .45s ease-out both; }
+@keyframes s32-eq-in { from { opacity: 0; } }
+.st-32 .s32-eq i { display: block; width: calc(.5 * var(--f)); height: 100%; border-radius: .2cqw; background: var(--wa-sakura); transform-origin: 50% 100%; transform: scaleY(.3); }
+.st-32 .s32-eq.is-play { opacity: 1; animation: none; }
+.st-32 .s32-eq.is-play i { animation: s32-eq 1.3s var(--k-ease-sway) infinite; }
+.st-32 .s32-eq.is-play i:nth-child(2) { animation-duration: .94s; animation-delay: -.3s; }
+.st-32 .s32-eq.is-play i:nth-child(3) { animation-duration: 1.12s; animation-delay: -.6s; }
+.st-32 .s32-eq.is-play i:nth-child(4) { animation-duration: .86s; animation-delay: -.2s; }
+@keyframes s32-eq { 0%, 100% { transform: scaleY(.28); } 22% { transform: scaleY(.9); } 41% { transform: scaleY(.46); } 63% { transform: scaleY(1); } 82% { transform: scaleY(.38); } }
+
+/* ---------------------------------------------------------------- the 便箋 sheet */
+.st-32 .s32-stage { position: relative; flex: 1 1 auto; min-height: 0; }
+.st-32 .s32-paper {
+  position: absolute; inset: 0; border-radius: calc(.8 * var(--f)); overflow: hidden;
+  background: var(--paper); color: var(--sumi);
+  box-shadow: 0 .4cqw 0 rgba(40, 8, 16, .25), 0 calc(3 * var(--f)) calc(6 * var(--f)) calc(-2 * var(--f)) rgba(30, 5, 12, .6);
+}
+.st-32.is-in .s32-paper { animation: s32-paper .9s var(--ease-out) 260ms both; }
+@keyframes s32-paper { from { opacity: 0; transform: translateY(4cqw); } }
+/* 天地: the thin double frame of a letter sheet (top and bottom) */
+.st-32 .s32-paper::before, .st-32 .s32-paper::after {
+  content: ""; position: absolute; left: calc(3 * var(--f)); right: calc(3 * var(--f)); z-index: 1; pointer-events: none;
+  height: 0; border-top: .26cqw solid var(--rule); padding-top: .5cqw; border-bottom: 1px solid var(--rule);
+}
+.st-32 .s32-paper::before { top: calc(4.2 * var(--f)); }
+.st-32 .s32-paper::after { bottom: calc(4.2 * var(--f)); }
+.st-32 .s32-paper > .wa-washi { --wa-washi-o: .7; z-index: 2; }
+.st-32 .s32-lyrics {
+  position: absolute; inset: calc(5.6 * var(--f)) 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(5 * var(--f)), #000 calc(100% - 4 * var(--f)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 calc(5 * var(--f)), #000 calc(100% - 4 * var(--f)), transparent 100%);
+}
+.st-32 .s32-list {
+  position: absolute; top: 0; bottom: 0; right: calc(5 * var(--f));
+  writing-mode: vertical-rl; display: flex; flex-direction: column; align-items: stretch;
+  padding-left: 140cqw;                           /* blank ruled sheet beyond the last column */
+  border-right: 1px solid var(--rule);
+  background: repeating-linear-gradient(to left, transparent 0 calc(var(--pitch) - 1px), var(--rule) calc(var(--pitch) - 1px) var(--pitch));
+  will-change: transform;
+}
+.st-32 .s32-lw { flex: none; box-sizing: border-box; min-width: var(--pitch); padding: calc(2 * var(--f)) 0; }
+.st-32.is-in .s32-lw { animation: s32-lw .9s var(--ease-out) calc(420ms + var(--i, 0) * 70ms) both; }
+@keyframes s32-lw { from { opacity: 0; transform: translateY(-2.4cqw); } }
+.st-32 .s32-line {
+  margin: 0; cursor: pointer;
+  font-family: var(--f-hand); font-weight: 600; font-size: var(--fz); line-height: var(--pitch); letter-spacing: .06em; line-break: strict;
+  color: var(--sumi); -webkit-tap-highlight-color: transparent;
+}
+.st-32 .s32-line.is-future, .st-32 .s32-line.is-current { color: var(--draft); }
+.st-32 .s32-word { position: relative; display: inline-block; }
+/* the sweep window (vertical): hard-ish brush edge, soft over .3em */
+.st-32 .s32-sweep {
+  position: absolute; top: 0; left: -.25em; right: -.25em; height: calc(100% + .3em); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - .3em), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - .3em), transparent);
+  transform: translateY(-100%);
+}
+.st-32 .s32-sin {
+  position: absolute; top: 0; bottom: 0; left: .25em; right: .25em; white-space: nowrap; color: var(--sumi); transform: translateY(100%);
+}
+.st-32 .s32-line.is-past .s32-sweep, .st-32 .s32-line.is-done .s32-sweep { visibility: hidden; }
+
+/* ---------------------------------------------------------------- signature: ゆい + 結 seal, then だいすきだよ、はると */
+.st-32 .s32-sigslot { flex: none; display: flex; flex-direction: column; }
+.st-32 .s32-name {
+  box-sizing: border-box; width: calc(var(--pitch) * 1); display: flex; align-items: center; justify-content: flex-end;
+  gap: calc(1.6 * var(--f)); padding: calc(2 * var(--f)) 0;
+}
+.st-32 .s32-name-t {
+  font-family: var(--f-brush); font-size: calc(6.6 * var(--f)); line-height: 1; letter-spacing: .1em; color: var(--sumi);
+  opacity: 0;
+}
+.st-32 .s32-seal { --wa-hanko-c: var(--wa-hanko); writing-mode: horizontal-tb; opacity: 0; }
+.st-32 .s32-sign {
+  position: relative; box-sizing: border-box; width: calc(var(--pitch) * 1.5); padding: calc(5 * var(--f)) 0 calc(2 * var(--f));
+  display: flex; align-items: center;
+}
+.st-32 .s32-sig-ghost, .st-32 .s32-sig-txt {
+  font-family: var(--f-hand); font-weight: 600; font-size: calc(7.6 * var(--f)); line-height: 1.1; letter-spacing: .08em; white-space: nowrap;
+}
+.st-32 .s32-sig-ghost { color: transparent; }
+.st-32 .s32-sig-win {
+  position: absolute; left: 0; right: 0; top: calc(5 * var(--f) - .2em); bottom: calc(2 * var(--f) - .6em); overflow: hidden;
+  display: flex; align-items: center;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - .6em), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - .6em), transparent);
+  transform: translateY(-100%);
+}
+.st-32 .s32-sig-txt { box-sizing: border-box; height: 100%; padding-top: .2em; color: var(--wa-suou); transform: translateY(100%); }
+.st-32 .s32.is-sig .s32-name-t { animation: s32-tate 1s cubic-bezier(.65, 0, .25, 1) 150ms both; }
+@keyframes s32-tate { from { opacity: 1; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.st-32 .s32.is-sig .s32-seal { animation: s32-seal .55s cubic-bezier(.3, 0, .1, 1) 900ms both; }
+.st-32 .s32.is-sig .s32-sig-win, .st-32 .s32.is-sig .s32-sig-txt { animation: s32-write 1.6s cubic-bezier(.65, 0, .35, 1) 1.3s both; }
+@keyframes s32-ink { from { opacity: 0; transform: translateY(-1.6cqw); } to { opacity: 1; transform: none; } }
+@keyframes s32-seal { 0% { opacity: 0; transform: scale(1.6); } 52% { opacity: 1; transform: scale(.9, .96); } 72% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+.st-32 .s32-seal .wa-hanko__ink { opacity: 0; }
+.st-32 .s32.is-sig .s32-seal .wa-hanko__ink { animation: s32-inkring .9s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
+@keyframes s32-inkring { 0% { opacity: .55; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.5); } }
+.st-32 .s32-line { transition: transform .3s cubic-bezier(.3, 1.25, .5, 1); }
+.st-32 .s32-line:active { transform: translateY(.4cqw); }
+@keyframes s32-write { from { transform: translateY(var(--from, -100%)); } to { transform: none; } }
+.st-32 .s32-sig-txt { --from: 100%; }
+
+/* ---------------------------------------------------------------- transport */
+.st-32 .s32-transport { position: relative; z-index: 2; flex: none; padding-top: calc(4 * var(--f)); }
+.st-32.is-in .s32-transport { animation: s32-up .7s var(--ease-out) 320ms both; }
+.st-32 .s32-track { position: relative; height: max(2px, calc(.8 * var(--f))); border-radius: 1cqw; background: rgba(251, 248, 241, .24); }
+.st-32 .s32-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--wa-sakura); transform-origin: 0 50%; transform: scaleX(0); }
+.st-32 .s32-rail { position: absolute; inset: 0; transform: translateX(0); pointer-events: none; }
+.st-32 .s32-knob {
+  position: absolute; left: calc(-1.4 * var(--f)); top: 50%; width: calc(2.8 * var(--f)); height: calc(2.8 * var(--f)); margin-top: calc(-1.4 * var(--f));
+  border-radius: 50%; background: var(--cream); box-shadow: 0 .26cqw .77cqw rgba(10, 0, 3, .45);
+}
+.st-32 .s32-times {
+  position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: calc(2.3 * var(--f));
+  font-family: var(--f-mono); font-weight: 500; font-size: calc(2.9 * var(--f)); line-height: 1.5;
+}
+.st-32 .s32-time { opacity: .72; font-variant-numeric: tabular-nums; }
+.st-32 .s32-next {
+  position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: calc(1.5 * var(--f));
+  margin: 0; padding: calc(2 * var(--f)) calc(1 * var(--f)); border: 0; background: none; color: var(--cream); cursor: pointer;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.5 * var(--f)); line-height: 1.5; letter-spacing: .1em; white-space: nowrap;
+  transform: translate(-50%, -50%); opacity: 0; visibility: hidden; -webkit-tap-highlight-color: transparent;
+}
+.st-32 .s32-next svg { width: calc(3.6 * var(--f)); height: calc(3.6 * var(--f)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-32 .s32.is-sig .s32-next { visibility: visible; animation: s32-next .7s var(--ease-out) 3s both; }
+@keyframes s32-next { from { opacity: 0; transform: translate(-50%, calc(-50% + 2cqw)); visibility: visible; } to { opacity: 1; transform: translate(-50%, -50%); visibility: visible; } }
+.st-32 .s32-next:focus-visible { outline: .5cqw solid var(--cream); outline-offset: .3cqw; border-radius: 1cqw; }
+
+/* ---------------------------------------------------------------- reduced motion */
+.st-32.k-reduced .s32-eq i { animation: none !important; }
+.st-32.k-reduced .s32.is-sig .s32-seal .wa-hanko__ink { animation: none; }
+.st-32.k-reduced.is-in :is(.s32-art, .s32-titles, .s32-transport, .s32-lw, .s32-paper) { animation: k-fade .24s ease-out both; }
+.st-32.k-reduced .s32.is-sig :is(.s32-sig-win, .s32-sig-txt) { animation: none; transform: none; }
+.st-32.k-reduced .s32.is-sig :is(.s32-name-t, .s32-seal) { animation: none; opacity: 1; }
+.st-32.k-reduced .s32.is-sig .s32-next { animation: k-fade .24s ease-out both; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .st-32 .s32-eq i { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- hold = the whole scene freezes (JS clock stops too) */
+.st-32.is-held, .st-32.is-held * { animation-play-state: paused !important; }
+
+/* 折り鶴 (kit LCKit.tsuru) at the right of the header: unfolds in gold when the letter has been fully written */
+.st-32 .s32-crane { margin-left: auto; flex: none; width: calc(19 * var(--f)); align-self: center; }

@@ -1,0 +1,117 @@
+/* Love Cupido · stories · s09 「一日ずつ、毎日を」 (dot calendar that becomes 年輪 tree rings), 和 edition on 江戸紫
+   At 390 x 844 (1fs = 1cqw = 3.9 px): kicker at the top K (20.5) · number row at K + 6.2, Shippori Mincho 800
+   27fs (year in 白練, total in 金) · drawing frame 4.1cqw from the edges, K + 36.2 to 41.3 from the bottom ·
+   Mincho title 7fs + legend 3.7fs at 6.4 from the bottom · bottom line 4.2fs. Washi cards 56cqw. */
+
+.st-09 {
+  --s09-k0: max(calc(20.5 * var(--k-fs)), calc(var(--lcs-top) + 2.4 * var(--k-fs)));
+  --s09-odo: cubic-bezier(.33, 1, .68, 1);
+}
+.st-09 .s09-cam, .st-09 .s09-text, .st-09 .s09-plane { position: absolute; inset: 0; }
+.st-09 .s09 > .wa-washi { --wa-washi-o: .3; }
+/* payoff: one gold hanabi behind the total as it rises (5300 ms), under the text */
+.st-09 .s09-hanabi { --wa-hanabi-z: 0; }
+.st-09 .s09-cam { z-index: 1; }
+.st-09 .s09-card__in .wa-washi { --wa-washi-o: .5; }
+.st-09 .s09-cam { transform-origin: 50% 50%; }
+
+/* ------------------------------------------------------------------ plano do desenho */
+.st-09 .s09-plane { left: 4.1cqw; right: 4.1cqw; top: calc(var(--s09-k0) + 36.2 * var(--k-fs)); bottom: calc(41.3 * var(--k-fs)); }
+.st-09 .s09-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 50% 52%; }
+
+/* cartões (dia 1 / último aniversário) */
+.st-09 .s09-card { position: absolute; left: 50%; top: 50%; width: 60cqw; translate: -50% -50%; z-index: 2; pointer-events: none; }
+.st-09 .s09-card__in {
+  padding: calc(2.5 * var(--k-fs)) calc(3.4 * var(--k-fs)) calc(2.7 * var(--k-fs)); border-radius: .8cqw;
+  position: relative; overflow: hidden; background: var(--wa-washi-c); color: var(--wa-sumi); border-top: .8cqw solid var(--wa-kin);
+  box-shadow: 0 calc(1.8 * var(--k-fs)) calc(3.6 * var(--k-fs)) calc(-2 * var(--k-fs)) rgba(20, 10, 40, .7);
+}
+.st-09 .s09-card p { margin: 0; }
+.st-09 .s09-card__d { font-family: var(--f-ui); font-weight: 700; font-size: calc(2.7 * var(--k-fs)); line-height: 1.4; letter-spacing: .1em; color: var(--wa-murasaki); }
+.st-09 .s09-card__t { margin-top: calc(.6 * var(--k-fs)) !important; font-family: var(--f-poster); font-weight: 700; font-size: calc(4.1 * var(--k-fs)); line-height: 1.35; letter-spacing: .02em; font-feature-settings: "palt"; word-break: keep-all; overflow-wrap: anywhere; }
+.st-09 .s09-card__s { margin-top: calc(.4 * var(--k-fs)) !important; font-family: var(--f-hand); font-weight: 600; font-size: calc(3.3 * var(--k-fs)); line-height: 1.45; opacity: .75; }
+.st-09 .s09-card__s { overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ texto */
+.st-09 .s09-kick { position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s09-k0); margin: 0; }
+.st-09 .s09-row {
+  position: absolute; left: var(--k-pad); right: 0; top: calc(var(--s09-k0) + 6.2 * var(--k-fs));
+  height: calc(27 * 1.08 * var(--k-fs)); overflow-x: visible; overflow-y: clip;
+  font-family: var(--f-poster); font-weight: 800; font-size: calc(27 * var(--k-fs)); line-height: 1.08; letter-spacing: 0;
+  font-variant-numeric: tabular-nums lining-nums; white-space: nowrap;
+}
+.st-09 .s09-row p { margin: 0; }
+.st-09 .s09-year { position: absolute; left: 0; top: 0; color: var(--wa-shironeri); }
+.st-09 .s09-dg { position: relative; display: inline-block; }
+.st-09 .s09-dg__z { visibility: hidden; }
+.st-09 .s09-dv { position: absolute; left: 0; top: 0; }
+.st-09 .s09-tot { position: absolute; left: 0; top: 0; display: flex; align-items: baseline; color: var(--wa-kin); }
+.st-09 .s09-tn { position: relative; transform-origin: 0 50%; }
+.st-09 .s09-tw { display: none; }   /* (the old wide copy: no width axis in the Japanese faces) */
+.st-09 .s09-unit {
+  margin: 0 0 0 calc(1.2 * var(--k-fs)); font-size: calc(11 * var(--k-fs)); line-height: 1; font-weight: 700; letter-spacing: 0;
+}
+.st-09 .s09-cap { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(6.6 * var(--k-fs)); opacity: .8; font-size: calc(4.2 * var(--k-fs)); }
+.st-09 .s09-foot { bottom: calc(6.4 * var(--k-fs)); }
+.st-09 .s09-head { margin: 0; font-family: var(--f-poster); font-weight: 800; font-size: calc(7 * var(--k-fs)); line-height: 1.3; letter-spacing: .05em; font-feature-settings: "palt"; }
+.st-09 .s09-head .k-w { padding-top: .1em; margin-top: -.1em; padding-bottom: .12em; margin-bottom: -.12em; }
+.st-09 .s09-leg { margin: calc(1.6 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.7 * var(--k-fs)); line-height: 1.65; letter-spacing: .03em; opacity: .8; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ motion (t = 0 = início da onda) */
+.st-09.is-in .s09-cam { animation: s09-cam 1140ms var(--k-ease) both; }
+.st-09:not(.is-in):not(.is-old) .s09-cam { transform: translateY(-1.9%) scale(1.045); }
+/* deriva em contra: o desenho para um lado, o texto para o outro (21 s) */
+.st-09.is-in .s09-plane { animation: s09-drift 21s ease-in-out infinite; }
+.st-09.is-in .s09-text { animation: s09-drift-t 21s ease-in-out infinite; }
+/* the rings breathe after landing */
+.st-09.is-in .s09-cv { animation: s09-breathe 3450ms ease-in-out 6770ms infinite; }
+/* odômetro do ano */
+.st-09.is-in .s09-dv.has-in { animation: s09-din 250ms var(--s09-odo) var(--tin) both; }
+.st-09.is-in .s09-dv.has-out { animation: s09-dout 250ms var(--s09-odo) var(--tout) both; }
+.st-09.is-in .s09-dv.has-in.has-out { animation: s09-din 250ms var(--s09-odo) var(--tin) both, s09-dout 250ms var(--s09-odo) var(--tout) both; }
+.st-09.is-in .s09-year { animation: s09-yout 460ms var(--k-ease) 5060ms both; }
+/* total rises, 「日」 settles */
+.st-09.is-in .s09-tot { animation: s09-tin 740ms var(--k-ease) 5060ms both; }
+/* (the total simply rises now; the old wide/condensed swap is gone) */
+.st-09.is-in .s09-unit { animation: s09-unit 600ms var(--k-ease) 5382ms both; }
+.st-09:not(.is-in):not(.is-old) .s09-tot { opacity: 0; }
+/* frase de baixo sai quando o título entra */
+.st-09.is-in .s09-cap { animation: s09-capout 300ms ease-out 6357ms both; }
+/* cartões: entra (escala .9 + fade) / sai (escala .94 + fade) */
+.st-09.is-in .s09-card--1 { animation: s09-cout 170ms ease-out 7960ms both; }
+.st-09.is-in .s09-card--1 .s09-card__in { animation: s09-cin 330ms var(--k-ease) 6457ms both; }
+.st-09.is-in .s09-card--2 { animation: s09-cout 170ms ease-out 9620ms both; }
+.st-09.is-in .s09-card--2 .s09-card__in { animation: s09-cin 330ms var(--k-ease) 8103ms both; }
+.st-09:not(.is-in):not(.is-old) .s09-card { opacity: 0; }
+
+@keyframes s09-cam     { from { transform: translateY(-1.9%) scale(1.045); } }
+@keyframes s09-drift   { 0%, 100% { translate: 0 0; } 25% { translate: 1.44cqw .5cqw; } 75% { translate: -1.44cqw -.5cqw; } }
+@keyframes s09-drift-t { 0%, 100% { translate: 0 0; } 25% { translate: -.87cqw -.3cqw; } 75% { translate: .87cqw .3cqw; } }
+@keyframes s09-breathe { 0%, 100% { scale: 1; } 25% { scale: 1.011; } 75% { scale: .989; } }
+@keyframes s09-din     { from { translate: 0 100%; } }
+@keyframes s09-dout    { to { transform: translateY(-100%); } }
+@keyframes s09-yout    { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes s09-tin     { from { transform: translateY(96%); } }
+@keyframes s09-tw      { to { transform: scaleX(var(--s09-k, .53)); } }
+@keyframes s09-tn      { from { transform: scaleX(calc(1 / var(--s09-k, .53))); } }
+@keyframes s09-off     { to { opacity: 0; } }
+@keyframes s09-unit    { from { opacity: 0; translate: 0 60%; } }
+@keyframes s09-capout  { to { opacity: 0; translate: 0 calc(-2 * var(--k-fs)); } }
+@keyframes s09-cin     { from { opacity: 0; scale: .9; } }
+@keyframes s09-cout    { to { opacity: 0; scale: .94; } }
+
+/* segurar congela a cena (o desenho para junto, pelo relógio local) */
+.st-09.is-held, .st-09.is-held *, .st-09.is-held *::before, .st-09.is-held *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: coração final parado, total e título já no lugar, sem cartões */
+.st-09.k-reduced :is(.s09-cam, .s09-plane, .s09-text, .s09-cv, .s09-dv, .s09-tot, .s09-tn, .s09-unit) { animation: none !important; transform: none; translate: none; scale: none; }
+.st-09.k-reduced .s09-year, .st-09.k-reduced .s09-tw, .st-09.k-reduced .s09-cap, .st-09.k-reduced .s09-card { animation: none !important; opacity: 0; }
+.st-09.k-reduced .s09-tot { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .st-09 :is(.s09-cam, .s09-plane, .s09-text, .s09-cv, .s09-dv, .s09-tot, .s09-tn, .s09-unit) { animation: none !important; transform: none; translate: none; scale: none; }
+  .st-09 .s09-year, .st-09 .s09-tw, .st-09 .s09-cap, .st-09 .s09-card { animation: none !important; opacity: 0; }
+  .st-09 .s09-tot { opacity: 1; }
+}
+
+/* 毎日 seal (kit hanko + .wa-stamp) beside the day count */
+.st-09 .s09-seal { position: absolute; right: var(--k-pad); top: calc(var(--s09-k0) + 37.6 * var(--k-fs)); z-index: 4; }

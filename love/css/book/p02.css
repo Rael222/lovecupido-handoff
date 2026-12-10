@@ -1,0 +1,19 @@
+/* p02 · Nossos capítulos */
+.x2-card{position:absolute;left:6.5cqw;right:6.5cqw;top:6cqw;bottom:9cqw;border-radius:1.2cqw;background:
+  radial-gradient(120% 70% at 50% 0%,rgba(255,250,240,.65),rgba(255,250,240,0) 60%),#FBF3E4;
+  box-shadow:inset 0 0 0 .3cqw rgba(176,138,74,.45),inset 0 0 0 1.3cqw #FBF3E4,inset 0 0 0 1.45cqw rgba(176,138,74,.3),0 .6cqw 1.2cqw rgba(70,40,20,.12),0 3cqw 5cqw -3cqw rgba(70,40,20,.35)}
+.x2-ribbon{position:absolute;right:9cqw;top:-6.2cqw;width:5.2cqw;height:26cqw;background:linear-gradient(90deg,#7A1733,#9E2B4A 50%,#7A1733);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);
+  box-shadow:0 1cqw 1.5cqw rgba(0,0,0,.2);z-index:2}
+.x2-head.k-head{top:5.4cqw;left:7cqw;right:7cqw;gap:1.1cqw}
+.x2-head .k-title{font-size:7.6cqw}
+.x2-list{position:absolute;left:4.4cqw;right:4.4cqw;top:33.5cqw;display:grid;grid-template-columns:1fr 1fr;gap:0 3.4cqw}
+.x2-col{list-style:none;margin:0;padding:0}
+.x2-col li{display:block}
+.x2-col button{display:grid;grid-template-columns:5.6cqw minmax(0,auto) 1fr auto;align-items:baseline;gap:.8cqw;width:100%;padding:.78cqw .3cqw;border-radius:.6cqw;text-align:left;
+  font:500 2.85cqw/1.15 var(--serif);color:#3A1E26;transition:background-color .2s,color .2s}
+.x2-col em{font:600 1.95cqw/1 var(--serif);white-space:nowrap;font-style:normal;letter-spacing:.04em;color:#B08A4A;text-align:right}
+.x2-col span{min-width:0;max-width:24.5cqw;line-height:1.08}
+.x2-col i{align-self:end;border-bottom:.22cqw dotted rgba(107,68,80,.45);transform:translateY(-.6cqw);min-width:1.2cqw}
+.x2-col b{align-self:end;font:600 2.5cqw/1 var(--serif);font-variant-numeric:tabular-nums;color:#6B4450}
+.x2-col button:hover,.x2-col button.is-on{background:rgba(142,40,70,.08);color:#8E2846}
+.x2-foot{position:absolute;left:0;right:0;bottom:5cqw;text-align:center;font:italic 500 3cqw/1 var(--serif);color:#6B4450}

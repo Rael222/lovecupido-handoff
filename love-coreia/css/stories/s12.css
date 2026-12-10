@@ -1,0 +1,165 @@
+/* Love Cupido · stories · s12 · 제2장 "남겨진 순간들"
+   The chapter card already IS the 네컷 deck scene of s13 (same head, badge, deck, same place): s13 takes over
+   with no wipe and only swaps the chapter block at the bottom for the deck controls.
+   Every print is a 4x6 photo-booth frame: 2x2 cuts, die-cut stickers, a handwritten caption (Gaegu) and the
+   booth's brand / date line at the bottom. Frame colours follow the classic booth frames (white, pink, sky,
+   black + 흑백, butter, mint).
+   Units: --k-fs (type / vertical rhythm, kit) and --cu (deck unit: = --k-fs on reference-shaped stages, smaller
+   when the stage is squat so the deck always fits between the head and the bottom block). */
+
+.st-12 {
+  --top12: max(calc(21.6 * var(--k-fs)), calc(var(--lcs-top) + 1.6 * var(--k-fs)));
+  --cu: min(var(--k-fs), calc((100cqh - var(--top12) - 66.8 * var(--k-fs) - var(--lcs-bottom)) / 128));
+  --deck-top: calc(var(--top12) + 30.1 * var(--k-fs));
+}
+.st-12 .s12-scene { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* ---------- soft studio light + 한지 grain (identical in s13) ---------- */
+.st-12 .s12-tex { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 38% at 50% 52%, rgb(255 214 222 / .14), transparent 72%),
+              radial-gradient(90% 50% at 50% 0%, rgb(255 236 214 / .08), transparent 70%); }
+.st-12 .s12-tex::after { content: ""; position: absolute; inset: 0; background: var(--k-hanji); background-size: 260px 260px;
+  mix-blend-mode: soft-light; opacity: .16; }
+
+/* ---------- head (identical in s13) ---------- */
+.st-12 .s12-head { position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--top12); z-index: 5; }
+.st-12 .s12-kick { color: var(--kr-pink); }
+.st-12 .s12-title { margin-top: calc(1.4 * var(--k-fs)); color: var(--c-cream); font-weight: 400; }
+
+/* ---------- deck ---------- */
+.st-12 .s12-deck { position: absolute; left: 0; right: 0; top: var(--deck-top); height: calc(128 * var(--cu)); z-index: 2; }
+.st-12 .s12-starw { position: absolute; left: 50%; top: 50%; width: calc(128 * var(--cu)); height: calc(128 * var(--cu));
+  margin: calc(-64 * var(--cu)) 0 0 calc(-64 * var(--cu)); }
+.st-12 .s12-star { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-12 .s12-cards { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+/* ---- one 네컷 print (79 x 120 cu, identical in s13) ---- */
+.st-12 .dk-card {
+  position: absolute; left: 50%; top: calc(4.1 * var(--cu));
+  width: calc(79 * var(--cu)); height: calc(120 * var(--cu)); margin-left: calc(-39.5 * var(--cu));
+  transform-origin: 50% 50%; will-change: transform, opacity;
+}
+.st-12 .dk-paper {
+  position: absolute; inset: 0; border-radius: calc(1.6 * var(--cu)); background: var(--fr); overflow: hidden; color: var(--fr-ink);
+  box-shadow: 0 calc(.26 * var(--cu)) 0 rgb(0 0 0 / .25), 0 calc(5.1 * var(--cu)) calc(9.2 * var(--cu)) calc(-3.6 * var(--cu)) rgb(0 0 0 / .7);
+}
+/* glossy print sheen */
+.st-12 .dk-paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(160deg, rgb(255 255 255 / .16), transparent 34%, transparent 70%, rgb(0 0 0 / .05)); }
+.st-12 .dk-grid {
+  position: absolute; left: calc(3.4 * var(--cu)); right: calc(3.4 * var(--cu)); top: calc(3.4 * var(--cu)); height: calc(90.2 * var(--cu));
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: calc(2.2 * var(--cu));
+}
+.st-12 .dk-cell { position: relative; overflow: hidden; border-radius: calc(.5 * var(--cu)); background: #2A2430; }
+.st-12 .dk-cell img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; pointer-events: none;
+  filter: var(--ph-f, saturate(1.06) contrast(1.02)); }
+.st-12 .dk-cell::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 calc(.22 * var(--cu)) rgb(0 0 0 / .12); background: linear-gradient(170deg, rgb(255 236 230 / .12), transparent 45%); }
+
+/* stickers (kit .k-stk), sized in deck units */
+.st-12 .dk-paper .k-stk { position: absolute; z-index: 3; }
+.st-12 .dk-heart { --s: calc(10.5 * var(--cu)); --r: 14deg; --ht-f: var(--st-acc); right: calc(1.2 * var(--cu)); top: calc(39 * var(--cu)); }
+.st-12 .dk-spark { --s: calc(8.2 * var(--cu)); --r: -10deg; color: var(--kr-butter); left: calc(1.4 * var(--cu)); top: calc(83 * var(--cu)); }
+.st-12 .dk-spark svg path { stroke: #fff; stroke-width: 3.4; stroke-linejoin: round; paint-order: stroke; }
+.st-12 .dk-day {
+  --r: -7deg; left: calc(1.8 * var(--cu)); top: calc(1.6 * var(--cu)); padding: calc(1.25 * var(--cu)) calc(2.5 * var(--cu)) calc(1.05 * var(--cu));
+  font-size: calc(3.9 * var(--cu)); box-shadow: 0 0 0 calc(.75 * var(--cu)) #fff; --stk-bg: var(--st-acc); --stk-ink: var(--st-ink2);
+  font-variant-numeric: tabular-nums;
+}
+.st-12 .lay-1 .dk-heart { right: auto; left: calc(30 * var(--cu)); top: calc(41.5 * var(--cu)); --r: -12deg; }
+.st-12 .lay-1 .dk-spark { left: auto; right: calc(1.6 * var(--cu)); top: calc(4 * var(--cu)); --r: 12deg; }
+.st-12 .lay-1 .dk-day { left: calc(1.8 * var(--cu)); top: auto; bottom: calc(28.5 * var(--cu)); --r: 5deg; }
+.st-12 .lay-2 .dk-heart { right: calc(2 * var(--cu)); top: auto; bottom: calc(27 * var(--cu)); --r: 10deg; }
+.st-12 .lay-2 .dk-spark { left: calc(33 * var(--cu)); top: calc(1.4 * var(--cu)); --r: 0deg; }
+.st-12 .lay-2 .dk-day { left: auto; right: calc(1.8 * var(--cu)); top: calc(2 * var(--cu)); --r: 7deg; }
+
+/* handwritten caption + booth line */
+.st-12 .dk-words { position: absolute; left: calc(4.4 * var(--cu)); right: calc(4.4 * var(--cu)); top: calc(95.2 * var(--cu)); text-align: center; }
+.st-12 .dk-t {
+  display: block; margin: 0; font-family: var(--f-hand); font-weight: 700; font-size: calc(5.3 * var(--cu)); line-height: 1.05;
+  letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.st-12 .dk-n {
+  display: block; margin: calc(.5 * var(--cu)) 0 0; font-family: var(--f-hand); font-weight: 400; font-size: calc(3.9 * var(--cu));
+  line-height: 1.08; color: var(--fr-sub); text-wrap: balance;
+}
+.st-12 .dk-brand {
+  position: absolute; left: calc(4.4 * var(--cu)); right: calc(4.4 * var(--cu)); bottom: calc(2.1 * var(--cu));
+  display: flex; justify-content: space-between; align-items: baseline; gap: calc(2 * var(--cu));
+  border-top: calc(.2 * var(--cu)) solid color-mix(in srgb, var(--fr-ink) 18%, transparent); padding-top: calc(1 * var(--cu));
+  font-size: calc(2.45 * var(--cu)); line-height: 1; color: var(--fr-sub);
+}
+.st-12 .dk-brand b { font-family: var(--f-soft); font-weight: 400; letter-spacing: .02em; color: var(--fr-ink); }
+.st-12 .dk-brand b::before { content: "♥"; margin-right: calc(.8 * var(--cu)); color: var(--st-acc); }
+.st-12 .dk-brand i { font-family: var(--f-mono); font-style: normal; letter-spacing: .1em; }
+.st-12 .dk-flash { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+.st-12 .dk-shade { position: absolute; inset: 0; border-radius: calc(1.6 * var(--cu)); background: #0E0C13; opacity: 0; pointer-events: none; }
+
+/* the six booth frames: frame, ink, muted ink, accent (badge, heart sticker, day label) + ink on the accent */
+.st-12 .sc-1 { --fr: #FBF7F0; --fr-ink: #2A1A1F; --fr-sub: #7A5A62; --st-acc: #E0364A; --st-ink2: #FFF6EA; }
+.st-12 .sc-2 { --fr: #F7CFD9; --fr-ink: #4A1830; --fr-sub: #8A4A62; --st-acc: #F28FAE; --st-ink2: #3A0E22; }
+.st-12 .sc-3 { --fr: #CFE0F0; --fr-ink: #15284F; --fr-sub: #4A6290; --st-acc: #6F9BE0; --st-ink2: #0E1B3D; }
+.st-12 .sc-4 { --fr: #18151B; --fr-ink: #F5EDDD; --fr-sub: #B8AE9C; --st-acc: #F2BE3C; --st-ink2: #22170A; --ph-f: grayscale(1) contrast(1.12) brightness(1.03); }
+.st-12 .sc-5 { --fr: #F8E7AE; --fr-ink: #3A2A08; --fr-sub: #7D6630; --st-acc: #F29A3C; --st-ink2: #2A1606; }
+.st-12 .sc-6 { --fr: #D3EADC; --fr-ink: #163A2E; --fr-sub: #4D7565; --st-acc: #3E8E7E; --st-ink2: #F2FBF6; }
+
+/* ---------- chapter block (s13 replaces it with the arrows + counter) ---------- */
+.st-12 .s12-foot {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(3.2 * var(--k-fs) + var(--lcs-bottom)); z-index: 6;
+  display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--c-cream);
+}
+.st-12 .s12-fk { margin: 0; font-family: var(--f-heavy); font-weight: 800; font-size: calc(3.4 * var(--k-fs));
+  line-height: 1.5; letter-spacing: .08em; color: var(--kr-pink); }
+.st-12 .s12-ft { margin: calc(.6 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 400;
+  font-size: calc(11.4 * var(--k-fs)); line-height: 1.12; letter-spacing: -.01em; white-space: nowrap; }
+.st-12 .s12-ft .k-w { padding-top: .14em; margin-top: -.14em; }
+.st-12 .s12-fb { margin: calc(3.4 * var(--k-fs)) 0 0; max-width: calc(82 * var(--k-fs)); font-family: var(--f-ui); font-weight: 500;
+  font-size: calc(3.7 * var(--k-fs)); line-height: 1.5; letter-spacing: -.02em; text-wrap: balance; }
+
+/* camera flash at the shutter */
+.st-12 .s12-flash { position: absolute; inset: 0; z-index: 8; background: #FFF8F0; opacity: 0; pointer-events: none; }
+
+/* ---------- entrance (t = 0 = start of the entry wipe) ---------- */
+.st-12:not(.is-in):not(.is-old) :is(.s12-head, .s12-fk, .s12-fb) { opacity: 0; }
+.st-12:not(.is-in):not(.is-old) .s12-ft .k-wi { translate: 0 112%; rotate: 4deg; }
+.st-12:not(.is-in):not(.is-old) .s12-starw { scale: 0; }
+.st-12:not(.is-in):not(.is-old) .dk-card { opacity: 0; }
+
+.st-12.is-in .s12-scene { animation: s12-zoom 1020ms var(--k-ease) 84ms both; }
+.st-12.is-in .s12-head  { animation: s12-rise 600ms var(--k-ease) 250ms both; --rise: calc(3 * var(--k-fs)); }
+.st-12.is-in .s12-starw { animation: s12-star 510ms cubic-bezier(.34, 1.56, .64, 1) 1204ms both; }
+.st-12.is-in .s12-flash { animation: s12-flash 620ms cubic-bezier(.2, .7, .3, 1) 1190ms both; }
+/* slow turn: exactly one lobe of the 14-lobe badge (25.714deg) between 1150 ms and 5000 ms, so the hand-over
+   to s13 (whose badge rests at 0deg) is seamless */
+.st-12.is-in .s12-star  { animation: s12-spin 53900ms linear 1150ms infinite; }
+.st-12.is-in .s12-cards { animation: s12-bump 300ms cubic-bezier(.37, 0, .63, 1) 2454ms both; }
+.st-12.is-in .s12-fk    { animation: s12-rise 500ms var(--k-ease) 1500ms both; --rise: calc(2.6 * var(--k-fs)); }
+.st-12.is-in .s12-ft .k-wi { animation: s12-word 760ms var(--s12-spring) calc(1602ms + var(--i, 0) * 101ms) both; }
+.st-12.is-in .s12-fb    { animation: s12-rise 500ms var(--k-ease) 1950ms both; --rise: calc(2.6 * var(--k-fs)); }
+.st-12 { --s12-spring: linear(0, .045, .16, .31, .47, .62, .75, .855, .935, .99, 1.025, 1.045, 1.052, 1.05, 1.043, 1.033, 1.023, 1.014, 1.007, 1.002, .999, .998, .998, .999, 1); }
+
+@keyframes s12-zoom { from { transform: scale(1.041); } }
+@keyframes s12-rise { from { opacity: 0; translate: 0 var(--rise, 3cqw); } }
+@keyframes s12-star { from { scale: 0; rotate: -140deg; } }
+@keyframes s12-spin { to { transform: rotate(360deg); } }
+@keyframes s12-bump { 50% { transform: scale(1.035); } }
+@keyframes s12-word { from { translate: 0 112%; rotate: 4deg; } }
+@keyframes s12-flash { 0% { opacity: 0; } 12% { opacity: .78; } 100% { opacity: 0; } }
+
+/* reduced motion: final composition, short fades only, no flash */
+.st-12.k-reduced.is-in :is(.s12-scene, .s12-cards, .s12-star, .s12-flash) { animation: none; }
+.st-12.k-reduced.is-in :is(.s12-head, .s12-fk, .s12-fb, .s12-starw) { animation: k-fade .24s ease-out both; }
+.st-12.k-reduced.is-in .s12-ft .k-wi { animation: k-fade .24s ease-out .2s both; }
+@media (prefers-reduced-motion: reduce) {
+  .st-12.is-in :is(.s12-scene, .s12-cards, .s12-star, .s12-flash) { animation: none; }
+  .st-12.is-in :is(.s12-head, .s12-fk, .s12-fb, .s12-starw) { animation: k-fade .24s ease-out both; }
+  .st-12.is-in .s12-ft .k-wi { animation: k-fade .24s ease-out .2s both; }
+}
+
+/* ---------- motion pass: the booth stickers are pressed on once the deck has gathered (spring pop) ---------- */
+.st-12:not(.is-in):not(.is-old) .dk-paper .k-stk { scale: 0; }
+.st-12.is-in .dk-paper .k-stk { animation: s12-stk .62s var(--k-spring) calc(2480ms + var(--si, 0) * 90ms) both; }
+.st-12 .dk-heart { --si: 0; } .st-12 .dk-spark { --si: 1; } .st-12 .dk-day { --si: 2; }
+@keyframes s12-stk { from { scale: 0; opacity: 0; } 30% { opacity: 1; } }
+.st-12.k-reduced.is-in .dk-paper .k-stk { animation: k-fade .24s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .st-12.is-in .dk-paper .k-stk { animation: k-fade .24s ease-out both; } }

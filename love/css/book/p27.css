@@ -1,0 +1,46 @@
+/* p27 · O que o escuro guarda (esq.) */
+.pg-p27 .x27-head{gap:1.4cqw;z-index:7}
+.pg-p27 .x27-head .k-title{font-size:7.4cqw;color:#FFF3E4;text-shadow:0 .3cqw 2cqw rgba(0,0,0,.6)}
+
+/* escuridão com um furo redondo onde a lanterna aponta */
+.x27-dark{position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(7,4,14,.96);opacity:.5;
+  -webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent calc(var(--r) * .45),rgba(0,0,0,.5) calc(var(--r) * .78),#000 var(--r));
+  mask:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent calc(var(--r) * .45),rgba(0,0,0,.5) calc(var(--r) * .78),#000 var(--r))}
+.pg-p27.is-rest .x27-dark{animation:p27-dark .6s ease-in both;opacity:1}
+.pg-p27.is-shown .x27-dark{opacity:1}
+@keyframes p27-dark{from{opacity:.5}to{opacity:1}}
+.pg-p27.x27-all .x27-dark{opacity:.62;transition:opacity 1.6s ease}
+.pg-p27.is-rest.x27-all .x27-dark{animation:none}
+.pg-p27.x27-flash .x27-dark{opacity:0!important;animation:none;transition:opacity .08s}
+.pg-p27.x27-flash:not(.x27-flashing) .x27-dark{transition:opacity .08s}
+/* tom quente do facho */
+.x27-glow{position:absolute;left:-18cqw;top:-18cqw;width:36cqw;height:36cqw;border-radius:50%;z-index:4;pointer-events:none;mix-blend-mode:screen;opacity:.0;
+  background:radial-gradient(circle,rgba(255,214,150,.42) 0,rgba(255,190,120,.16) 45%,rgba(255,180,110,0) 70%)}
+.pg-p27.is-rest .x27-glow,.pg-p27.is-shown .x27-glow{opacity:1}
+.pg-p27.is-rest .x27-glow{animation:p27-on .4s steps(2) .7s both}
+@keyframes p27-on{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+
+/* bilhetinhos */
+.pg-p27 .x27-note{position:absolute;z-index:5;padding:1.8cqw 1.4cqw 1.4cqw;background:linear-gradient(175deg,#FFF9EC,#F1E3C8);border-radius:.3cqw;
+  font:600 3.25cqw/1.06 var(--hand);color:#3A1E26;transform:rotate(var(--r,0deg));box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.45);pointer-events:none;transition:box-shadow .4s}
+.x27-note .k-tape{z-index:1}
+.pg-p27:not(.is-rest):not(.is-shown) .x27-note:not(.is-found){visibility:hidden}
+.x27-note.is-found{box-shadow:0 0 0 .3cqw rgba(243,221,168,.55),0 0 3cqw rgba(255,214,150,.45),0 .5cqw 1.2cqw rgba(0,0,0,.45)}
+.x27-note.is-found::after{content:'';position:absolute;right:-1.4cqw;top:-1.4cqw;width:3.4cqw;height:3.4cqw;background:#E7C27A;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l1.9 7.1L21 12l-7.1 1.9L12 22l-1.9-8.1L3 12l7.1-2.9z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l1.9 7.1L21 12l-7.1 1.9L12 22l-1.9-8.1L3 12l7.1-2.9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pg-p27.x27-flash .x27-note,.pg-p27.x27-all .x27-note{opacity:1!important;transition:opacity .2s}
+
+.x27-pad{position:absolute;left:0;right:0;top:26cqw;bottom:10cqw;z-index:6;touch-action:none;cursor:grab}
+.x27-pad:active{cursor:grabbing}
+.x27-pad:focus-visible{outline:.4cqw dashed rgba(243,221,168,.6);outline-offset:-1.4cqw}
+
+.pg-p27 .x27-count{position:absolute;right:10cqw;bottom:5.4cqw;z-index:7;font:600 2.8cqw/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#E7C27A;text-shadow:0 0 1.2cqw rgba(0,0,0,.8)}
+.pg-p27 .x27-end{position:absolute;left:0;right:0;bottom:-.8cqw;text-align:center;font-size:5cqw;color:#F3DDA8;opacity:0;transform:translateY(1.5cqw) rotate(-2deg);transition:opacity .6s .4s,transform .6s .4s}
+.pg-p27.x27-all .x27-end{opacity:1;transform:rotate(-2deg)}
+.pg-p27 .x27-head .k-hint{transition:opacity .4s}
+.pg-p27.x27-all .x27-head .k-hint{opacity:0!important;animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p27.is-rest .x27-dark,.pg-p27.is-rest .x27-glow{animation:none!important}
+}

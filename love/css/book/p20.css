@@ -1,0 +1,60 @@
+/* p20 · Mesa de luz (dupla, direita). Todo seletor começa com .pg-p20 */
+.pg-p20 .x20-head{left:10cqw;right:44cqw;top:8.5cqw;gap:1.4cqw}
+.pg-p20 .x20-count{font-size:5.6cqw;color:#FFF3E4;text-shadow:0 .3cqw 1.6cqw rgba(20,6,14,.85)}
+.pg-p20 .x20-count.is-new{animation:p20-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes p20-pop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-2deg)}100%{transform:none}}
+.pg-p20 .x20-head .k-eyebrow{text-shadow:0 .2cqw 1.2cqw rgba(20,6,14,.9)}
+.pg-p20 .x20-hint{position:absolute;left:10cqw;top:31cqw;z-index:5;font-size:3.4cqw}
+
+/* caixa de luz: moldura de nogueira em três lados (o quarto lado continua na p20) */
+.pg-p20 .x20-box{position:absolute;left:0;right:7cqw;top:42cqw;height:64cqw;z-index:2;border:2.4cqw solid #4A2A1C;border-left:0;border-radius:0 1.4cqw 1.4cqw 0;
+  background:radial-gradient(120% 90% at 30% 50%,#FFFCF3,#F7EDD9 60%,#EBDCBD);box-shadow:inset 0 0 0 .35cqw rgba(201,162,94,.65),inset 0 0 3cqw rgba(160,120,60,.35),0 1.6cqw 3cqw -1cqw rgba(10,4,2,.7)}
+.pg-p20 .x20-box::before{content:'';position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(150,120,80,.18) 0 .12cqw,transparent .12cqw 6cqw),repeating-linear-gradient(0deg,rgba(150,120,80,.18) 0 .12cqw,transparent .12cqw 6cqw)}
+.pg-p20 .x20-box::after{content:'';position:absolute;inset:0;background:rgba(74,42,24,.58);pointer-events:none}
+.pg-p20 .x20-glow{position:absolute;inset:-2.4cqw;left:0;border-radius:0 1.4cqw 1.4cqw 0;box-shadow:0 0 9cqw 1.5cqw rgba(255,228,170,.45);opacity:0;pointer-events:none}
+.pg-p20.is-rest .x20-box::after{animation:p20-on .5s steps(1,end) both}
+.pg-p20.is-rest .x20-glow{animation:p20-glow .5s steps(1,end) both}
+.pg-p20.is-shown .x20-box::after{opacity:0}
+.pg-p20.is-shown .x20-glow{opacity:1}
+@keyframes p20-on{0%{opacity:1}24%{opacity:.15}36%{opacity:.8}52%{opacity:0}100%{opacity:0}}
+@keyframes p20-glow{0%{opacity:0}24%{opacity:.8}36%{opacity:.1}52%{opacity:1}100%{opacity:1}}
+
+/* slides em moldura de papelão */
+.pg-p20 .x20-slides{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pg-p20 .x20-s{position:absolute;left:var(--x);top:var(--y);width:24cqw;height:26cqw;transform:rotate(var(--r));pointer-events:auto;z-index:1}
+.pg-p20 .x20-s.is-up{z-index:5}
+.pg-p20 .x20-m{position:absolute;inset:0;display:block;border-radius:1.2cqw;background:linear-gradient(160deg,#FBF5E8,#EFE4CE);
+  box-shadow:inset 0 0 0 .2cqw rgba(255,255,255,.7),0 .4cqw .8cqw rgba(60,30,10,.25);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,opacity .3s}
+.pg-p20 .x20-s:active .x20-m{transform:scale(.96)}
+.pg-p20 .x20-w{position:absolute;left:3.4cqw;right:3.4cqw;top:2.4cqw;bottom:5.6cqw;border-radius:.4cqw;box-shadow:inset 0 0 0 .3cqw rgba(80,50,20,.25)}
+.pg-p20 .x20-w::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,250,232,.5),rgba(255,250,232,0) 70%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+.pg-p20 .x20-m b{position:absolute;left:0;right:0;bottom:1.1cqw;text-align:center;font:600 3.4cqw/1 var(--hand);color:#5B2A4A}
+.pg-p20 .x20-s.is-up .x20-m{transform:translate(var(--tx),var(--ty)) scale(1.6) rotate(calc(var(--r) * -1));
+  box-shadow:inset 0 0 0 .2cqw rgba(255,255,255,.8),0 0 6cqw 1cqw rgba(255,236,190,.55),0 4cqw 6cqw -2cqw rgba(20,8,4,.75)}
+.pg-p20 .x20-s.is-up .x20-w::after{opacity:1}
+.pg-p20.x20-lifted .x20-s:not(.is-up) .x20-m{opacity:.5}
+
+/* legenda numa tira de papel */
+.pg-p20 .x20-cap{position:absolute;left:10cqw;right:11cqw;top:109cqw;z-index:6;display:flex;flex-direction:column;gap:.9cqw;padding:2.2cqw 3.4cqw 2.4cqw;text-align:center;
+  background:#FBF4E6;border-radius:.4cqw;transform:rotate(-1deg) translateY(2cqw);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 1cqw 2cqw -.8cqw rgba(10,4,2,.7)}
+.pg-p20 .x20-cap::before{content:'';position:absolute;left:50%;top:-1.8cqw;width:14cqw;height:3.6cqw;transform:translateX(-50%) rotate(2deg);background:rgba(222,190,120,.78)}
+.pg-p20 .x20-cap.is-on{opacity:1;transform:rotate(-1deg);pointer-events:auto}
+.pg-p20 .x20-cap span{font-size:4.2cqw;line-height:1.08;color:#3A1E26;text-wrap:balance}
+.pg-p20 .x20-cap small{font:600 2.65cqw/1.1 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#8E6A3A}
+
+.pg-p20 .x20-steam{position:absolute;left:66cqw;top:5cqw;width:10cqw;height:15cqw;z-index:3;pointer-events:none;overflow:visible;opacity:.0}
+.pg-p20 .x20-steam path{opacity:0}
+.pg-p20.is-rest .x20-steam{opacity:.55}
+.pg-p20.is-rest .x20-steam path{animation:p20-steam 3.6s ease-in-out infinite}
+.pg-p20.is-rest .x20-steam path:nth-child(2){animation-delay:-1.2s}
+.pg-p20.is-rest .x20-steam path:nth-child(3){animation-delay:-2.4s}
+@keyframes p20-steam{0%{opacity:0;transform:translateY(3cqw) scaleY(.7)}30%{opacity:.9}100%{opacity:0;transform:translateY(-3cqw) scaleY(1.1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-p20.is-rest .x20-box::after{animation:none;opacity:0}
+  .pg-p20.is-rest .x20-glow{animation:none;opacity:1}
+  .pg-p20.is-rest .x20-steam path{animation:none;opacity:.5}
+  .pg-p20 .x20-m,.pg-p20 .x20-cap{transition-duration:.2s}
+}

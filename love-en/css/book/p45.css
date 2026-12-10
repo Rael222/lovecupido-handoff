@@ -1,0 +1,23 @@
+/* p45 · Contracapa (reaproveita .c0-cloth e .c0-frame da capa, que carrega antes) */
+.pg-p45{background:#4E0C22;color:#EBCB8A;text-align:center}
+.pg-p45 .c0-cloth::after{background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 4.5%,rgba(255,255,255,.06) 6%,rgba(255,255,255,0) 9%)}
+.x45-heart{position:absolute;left:50%;top:30cqw;width:8cqw;height:8cqw;margin-left:-4cqw;color:#D9B26A}
+.x45-line{position:absolute;left:16cqw;right:16cqw;top:44cqw;font:italic 500 6.4cqw/1.2 var(--serif);color:#F3DDA8;text-wrap:balance}
+.x45-orn{position:absolute;left:50%;top:76cqw;width:34cqw;height:5.6cqw;margin-left:-17cqw;color:#D9B26A}
+.x45-names{position:absolute;left:0;right:0;top:85cqw;font:600 6.4cqw/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#E2BD78}
+.x45-names i{font-style:italic;font-weight:500;text-transform:none;letter-spacing:0}
+.x45-date{position:absolute;left:0;right:0;top:94cqw;font:600 2.7cqw/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:rgba(226,189,120,.8)}
+.x45-brand{position:absolute;left:0;right:0;bottom:12cqw;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;font:500 2.3cqw/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,221,168,.7)}
+.x45-brand svg{width:6.5cqw;height:6.5cqw;color:#D9B26A}
+.pg-p45 .x45-brand svg{--x:0}
+
+/* vida no fim: o coração bate de leve, um brilho passa pelos nomes */
+.pg-p45.is-rest .x45-heart{animation:k-pop .6s cubic-bezier(.3,1.5,.5,1) 200ms both,p45-beat 3.6s ease-in-out 1.8s infinite}
+@keyframes p45-beat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}24%{transform:scale(1.09)}}
+.x45-names{background-image:linear-gradient(100deg,rgba(255,250,235,0) 38%,rgba(255,250,235,.95) 50%,rgba(255,250,235,0) 62%),linear-gradient(#E2BD78,#E2BD78);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:130% 0,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.x45-names i{-webkit-text-fill-color:transparent}
+.pg-p45.is-rest .x45-names{animation:k-up .7s cubic-bezier(.16,1,.3,1) 700ms both,p45-shine 9s cubic-bezier(.45,0,.4,1) 1.9s infinite}
+@keyframes p45-shine{0%{background-position:130% 0,0 0}26%,100%{background-position:-30% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.pg-p45.is-rest .x45-heart,.pg-p45.is-rest .x45-names,.pg-p45.is-rest .c0-sheen::after{animation:none}}
+.lc-reduced .pg-p45.is-rest .x45-heart,.lc-reduced .pg-p45.is-rest .x45-names,.lc-reduced .pg-p45.is-rest .c0-sheen::after{animation:none}

@@ -1,0 +1,183 @@
+/* ---------- shared roulette scene (identical in s22.css and s23.css) — 오방색 / 단청 wheel with fine gold lines ----------
+   Geometry measured on the reference at 390 x 844 (1fs = var(--k-fs) = 1cqw there): wheel centre 123.6fs from
+   the top, slices r 43.6fs, rings r 60.5 / 81.3 / 103.6fs, pointer box 56.4-83.8fs, header 21.6 / 28.1fs. */
+:is(.st-22, .st-23) {
+  --lcr-red: var(--kr-jeok, #C8283A);
+  --lcr-wine: var(--c-burgundy);
+  --lcr-pink: #EE8FAE;
+  --lcr-cream: var(--c-paper);
+  --lcr-jade: var(--kr-jade, #3E8E7E);
+  --lcr-yellow: var(--kr-hwang, #F2BE3C);
+  --lcr-blue: var(--kr-cheong, #23439A);
+  --lcr-gold: #DDB25A;
+  --lcr-dark: var(--c-black);
+  --lcr-kick: #E8C77A;
+  --lcr-ring: #DDB25A;
+  --lcr-hot: var(--kr-hwang, #F2BE3C);
+  /* short stages (phone landscape): the type scale follows the height, so the kicker would slide under the
+     player chrome row; drop the whole scene just enough (0 on portrait phones / desktop; the foot keeps its
+     bottom anchor) */
+  --lcr-dy: max(0cqh, calc(var(--lcs-top) - 20.1 * var(--k-fs)));
+  --lcr-cy: calc(123.6 * var(--k-fs) + var(--lcr-dy));
+}
+:is(.st-22, .st-23) .lcr-scene { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--ink); }
+
+/* header */
+:is(.st-22, .st-23) .lcr-kick {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(21.6 * var(--k-fs) + var(--lcr-dy)); z-index: 4;
+  color: var(--lcr-kick);
+}
+:is(.st-22, .st-23) .lcr-title {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(28.1 * var(--k-fs) + var(--lcr-dy)); z-index: 4; margin: 0;
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400;
+  font-size: calc(10.4 * var(--k-fs)); line-height: 1.1; letter-spacing: -.01em;
+  color: var(--ink); white-space: pre-line;
+}
+:is(.st-22, .st-23) .lcr-ch { position: relative; display: inline-block; }
+
+/* rings of words: three svgs centred on the wheel, rotated by JS (transform only) */
+:is(.st-22, .st-23) .lcr-rings { position: absolute; left: 50%; top: var(--lcr-cy); width: 0; height: 0; z-index: 1; }
+:is(.st-22, .st-23) .lcr-ring {
+  position: absolute; width: calc(var(--rs) * var(--k-fs)); height: calc(var(--rs) * var(--k-fs));
+  left: calc(var(--rs) * var(--k-fs) / -2); top: calc(var(--rs) * var(--k-fs) / -2);
+  overflow: visible; will-change: transform; transform-origin: 50% 50%;
+}
+:is(.st-22, .st-23) .lcr-rw {
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400; font-size: 8.4px; letter-spacing: .04em;
+}
+:is(.st-22, .st-23) .lcr-ring__opt .lcr-rw { fill: none; stroke: var(--lcr-ring); stroke-opacity: .34; stroke-width: .28; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ring__opt .lcr-rh { fill: none; stroke: var(--lcr-ring); stroke-opacity: .34; stroke-width: .22; }
+:is(.st-22, .st-23) .lcr-ring__win { opacity: 0; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rw.is-fill { fill: var(--lcr-hot); fill-opacity: .78; stroke: none; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rw.is-line { fill: none; stroke: var(--lcr-hot); stroke-opacity: .9; stroke-width: .3; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rh { fill: var(--lcr-red); stroke: none; }
+
+/* wheel */
+:is(.st-22, .st-23) .lcr-wheel {
+  position: absolute; left: 50%; top: var(--lcr-cy); width: calc(96.4 * var(--k-fs)); height: calc(96.4 * var(--k-fs));
+  translate: -50% -50%; z-index: 2; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+:is(.st-22, .st-23) .lcr-wheel-in { position: absolute; inset: 0; }
+:is(.st-22, .st-23) .lcr-wheel-in > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+:is(.st-22, .st-23) .lcr-wheel__rot { will-change: transform; transform-origin: 50% 50%; }
+:is(.st-22, .st-23) .lcr-outline { fill: none; stroke: var(--lcr-gold); stroke-opacity: .55; stroke-width: .25; }
+:is(.st-22, .st-23) .lcr-sl--pink { fill: var(--lcr-pink); }
+:is(.st-22, .st-23) .lcr-sl--red { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-sl--cream { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-sl--wine { fill: var(--lcr-wine); }
+:is(.st-22, .st-23) .lcr-sl--jade { fill: var(--lcr-jade); }
+:is(.st-22, .st-23) .lcr-sl--yellow { fill: var(--lcr-yellow); }
+:is(.st-22, .st-23) .lcr-sl--blue { fill: var(--lcr-blue); }
+:is(.st-22, .st-23) .lcr-lab { font-family: "Black Han Sans", var(--f-poster); font-weight: 400; letter-spacing: .03em; }
+:is(.st-22, .st-23) .lcr-lab--cream { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-lab--red { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-lab--wine { fill: var(--lcr-wine); }
+:is(.st-22, .st-23) .lcr-lab--ink { fill: var(--c-ink); }
+:is(.st-22, .st-23) .lcr-dim { opacity: 0; }
+:is(.st-22, .st-23) .lcr-dim path { fill: var(--lcr-dark); opacity: .62; }
+:is(.st-22, .st-23) .lcr-dim path.is-win { opacity: 0; }
+:is(.st-22, .st-23) .lcr-seps line { stroke: var(--lcr-gold); stroke-width: .42; stroke-linecap: round; }
+:is(.st-22, .st-23) .lcr-rim { fill: none; stroke: var(--lcr-dark); stroke-width: 2.4; }
+:is(.st-22, .st-23) .lcr-gold { fill: none; stroke: var(--lcr-gold); stroke-width: .3; }
+:is(.st-22, .st-23) .lcr-pegs circle { fill: var(--lcr-gold); }
+:is(.st-22, .st-23) .lcr-hub-o { fill: var(--lcr-dark); }
+:is(.st-22, .st-23) .lcr-hub-i { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-hub-g { fill: none; stroke: var(--lcr-gold); stroke-width: .3; }
+/* 복주머니 hub: red silk pouch, gold band and cord, gold 복 */
+:is(.st-22, .st-23) .lcr-pouch__b { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-pouch__f { fill: color-mix(in oklab, var(--lcr-red) 80%, var(--lcr-wine)); stroke: var(--lcr-red); stroke-width: .2; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-pouch__t { fill: var(--lcr-gold); }
+:is(.st-22, .st-23) .lcr-pouch__k { fill: none; stroke: var(--lcr-gold); stroke-width: .38; stroke-linecap: round; opacity: .9; }
+:is(.st-22, .st-23) .lcr-pouch__w { font-family: "Black Han Sans", var(--f-poster); fill: var(--lcr-yellow); }
+:is(.st-22, .st-23) .lcr-ptr .lcr-hl { fill: var(--lcr-cream); opacity: .75; }
+
+/* pointer (cupid arrow), rotated by JS around the nock */
+:is(.st-22, .st-23) .lcr-ptr {
+  position: absolute; left: calc(50% - 6 * var(--k-fs)); top: calc(56.4 * var(--k-fs) + var(--lcr-dy));
+  width: calc(12 * var(--k-fs)); height: calc(27.4 * var(--k-fs)); z-index: 3;
+  transform-origin: 50% 19%; will-change: transform; pointer-events: none;
+  filter: drop-shadow(0 calc(.5 * var(--k-fs)) calc(.6 * var(--k-fs)) rgb(0 0 0 / .35));
+}
+:is(.st-22, .st-23) .lcr-ptr svg { display: block; width: 100%; height: 100%; overflow: visible; }
+:is(.st-22, .st-23) .lcr-ptr__shaft { fill: var(--lcr-cream); stroke: var(--lcr-dark); stroke-width: .42; }
+:is(.st-22, .st-23) .lcr-ptr__fl { fill: var(--lcr-red); stroke: var(--lcr-dark); stroke-width: .42; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ptr__fr { fill: var(--lcr-blue); stroke: var(--lcr-dark); stroke-width: .42; stroke-linejoin: round; }  /* 태극 red + blue */
+:is(.st-22, .st-23) .lcr-ptr__st { fill: none; stroke: var(--lcr-gold); stroke-width: .32; stroke-linecap: round; opacity: .9; }
+:is(.st-22, .st-23) .lcr-ptr__h { fill: var(--lcr-red); stroke: var(--lcr-dark); stroke-width: .16; }
+
+/* golden halo breathing behind the wheel (opacity + scale, .k-glowpulse) */
+:is(.st-22, .st-23) .lcr-halo {
+  position: absolute; inset: -9%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(242 190 60 / .0) 74%, rgb(242 190 60 / .22) 86%, rgb(242 190 60 / 0) 100%);
+  --k-phase: -1.2s;
+}
+/* 연등 lanterns, top-right */
+:is(.st-22, .st-23) .lcr-lanterns { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+:is(.st-22, .st-23) .lcr-ln { position: absolute; --ln-p: #D9374B; --ln-p2: #F6B5BF; --ln-t: #A3122F; --ln-g: #E2B657; --ln-glow: #FFD98A; }
+:is(.st-22, .st-23) .lcr-ln svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 calc(2 * var(--k-fs)) rgb(255 200 120 / .35)); }
+:is(.st-22, .st-23) .lcr-ln--a { right: calc(16 * var(--k-fs)); top: calc(17.5 * var(--k-fs) + var(--lcr-dy)); width: calc(9.6 * var(--k-fs)); }
+:is(.st-22, .st-23) .lcr-ln--b { right: calc(4.6 * var(--k-fs)); top: calc(24 * var(--k-fs) + var(--lcr-dy)); width: calc(12.4 * var(--k-fs)); }
+
+/* reduced motion: nothing moves by itself */
+:is(.st-22, .st-23).k-reduced .lcr-ring, :is(.st-22, .st-23).k-reduced .lcr-wheel__rot { will-change: auto; }
+
+/* ---------- s22 only: entrance (kicker, typed question, wheel growth, chapter foot) ---------- */
+.st-22 .lcr-wheel-in { transform-origin: 50% 50%; }
+.st-22.is-in .lcr-wheel-in { animation: s22-grow 910ms cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes s22-grow { from { scale: .902; } }
+
+.st-22 .s22-kick { opacity: 0; }
+.st-22.is-in .s22-kick { animation: s22-rise 700ms var(--k-ease) 100ms both; --dy: calc(2.05 * var(--k-fs)); }
+@keyframes s22-rise { from { opacity: 0; translate: 0 var(--dy); } to { opacity: 1; translate: 0 0; } }
+
+/* typed question: every letter is in place from the start (layout never moves), it appears at 390 + 33.3 i ms (i counts spaces too);
+   the caret bar sits after the newest letter, then blinks (1 / .15) and leaves at ~2350 ms */
+.st-22 .lcr-ch { opacity: 0; }
+.st-22.is-in .lcr-ch { animation: s22-type 1ms linear calc(390ms + var(--i) * 33.3ms) both; }
+@keyframes s22-type { to { opacity: 1; } }
+.st-22 .lcr-ch::after {
+  content: ""; position: absolute; left: calc(100% + .045em); top: .02em; height: .74em; width: .075em;
+  background: currentColor; opacity: 0; pointer-events: none;
+}
+.st-22.is-in .lcr-ch::after { animation: s22-caret calc(var(--c, 1) * 33.3ms) linear calc(390ms + var(--i) * 33.3ms) forwards; }
+.st-22.is-in .lcr-ch[data-end]::after { animation: s22-caret-end 1040ms linear calc(390ms + var(--last) * 33.3ms) forwards; }
+@keyframes s22-caret { 0%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes s22-caret-end { 0%, 48% { opacity: 1; } 48.1%, 97% { opacity: .15; } 97.1%, 100% { opacity: 0; } }
+
+/* landing ring around the wheel (kit .k-hit-ring) and lanterns swinging in */
+.st-22 .s22-ring { inset: 1%; color: #E2B657; border-width: calc(.5 * var(--k-fs)); }
+.st-22.is-in .lcr-ln { animation: s22-ln 1.4s var(--k-spring-soft) both; transform-origin: 50% 0; }
+.st-22.is-in .lcr-ln--a { animation-delay: 300ms; } .st-22.is-in .lcr-ln--b { animation-delay: 450ms; }
+@keyframes s22-ln { from { opacity: 0; translate: 0 calc(-14 * var(--k-fs)); rotate: 10deg; } 25% { opacity: 1; } }
+
+/* chapter foot (where s23's hint will be) */
+.st-22 .s22-foot { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(6.3 * var(--k-fs)); z-index: 4; }
+.st-22 .s22-foot__k { display: flex; align-items: center; gap: calc(2 * var(--k-fs)); font-size: calc(3.08 * var(--k-fs)); color: var(--lcr-kick); }
+/* 오방색 strip: 청 · 적 · 황 · 백 · 흑 */
+.st-22 .s22-foot__dot {
+  flex: none; width: calc(9 * var(--k-fs)); height: calc(1.1 * var(--k-fs)); border-radius: calc(.3 * var(--k-fs));
+  background: linear-gradient(90deg, var(--kr-cheong) 0 20%, var(--kr-jeok) 0 40%, var(--kr-hwang) 0 60%, var(--kr-baek) 0 80%, #4A4650 0);
+  box-shadow: 0 0 0 calc(.25 * var(--k-fs)) color-mix(in srgb, var(--lcr-gold) 70%, transparent);
+}
+.st-22 .s22-foot__b {
+  margin: calc(2.4 * var(--k-fs)) 0 0; max-width: 85cqw; font-family: var(--f-ui); font-weight: 600;
+  font-size: calc(4.1 * var(--k-fs)); line-height: 1.5; letter-spacing: -.02em; color: var(--ink); opacity: .82; text-wrap: balance;
+}
+.st-22 .s22-foot__k, .st-22 .s22-foot__b { translate: 0 0; }
+.st-22:not(.is-in) .s22-foot > * { opacity: 0; }
+.st-22.is-in .s22-foot__k { animation: s22-rise-f 700ms var(--k-ease) 3700ms both; --dy: calc(2.56 * var(--k-fs)); }
+.st-22.is-in .s22-foot__b { animation: s22-rise-fb 700ms var(--k-ease) 3950ms both; --dy: calc(2.56 * var(--k-fs)); }
+@keyframes s22-rise-f { from { opacity: 0; translate: 0 var(--dy); } to { opacity: 1; translate: 0 0; } }
+@keyframes s22-rise-fb { from { opacity: 0; translate: 0 var(--dy); } to { opacity: .82; translate: 0 0; } }
+
+/* reduced motion: the card is simply there, text fades */
+.st-22.k-reduced .lcr-ln, .st-22.k-reduced .lcr-wheel-in, .st-22.k-reduced .lcr-ch, .st-22.k-reduced .lcr-ch::after { animation: none !important; }
+.st-22.k-reduced .lcr-ch { opacity: 1; }
+.st-22.k-reduced .s22-kick, .st-22.k-reduced .s22-foot__k, .st-22.k-reduced .s22-foot__b { animation-duration: 240ms !important; --dy: 0cqh; }
+.st-22.k-reduced .s22-foot__k { animation-delay: 1300ms !important; }
+.st-22.k-reduced .s22-foot__b { animation-delay: 1380ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .st-22 .lcr-ln, .st-22 .lcr-wheel-in, .st-22 .lcr-ch, .st-22 .lcr-ch::after { animation: none !important; }
+  .st-22 .lcr-ch { opacity: 1; }
+}

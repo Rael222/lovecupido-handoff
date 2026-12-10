@@ -1,0 +1,175 @@
+/* Love Cupido · s24 · 第八章 · あなたの名前の贈りもの (紅 washi wrapping, 水引 band, あわじ結び, 短冊 tag)
+   --du = composition unit: 1cqw on reference-shaped stages (h >= 2.164 w); shrinks on short stages so the tag
+   never touches the title. */
+.st-24 {
+  --du: min(1cqw, calc(100cqh / 216.4));
+  --knot-x: 58cqw;
+  --knot-y: 40cqh;
+  --cord: calc(1.15 * var(--du));        /* one 水引 cord */
+  --s24-gold: var(--wa-kin, #C9A24A);
+  --s24-white: var(--wa-shironeri, #FBF8F1);
+  /* knot: spring (zeta .363, wn 17.9 rad/s) */
+  --s24-bow: linear(0, 0.0887, 0.306, 0.5797, 0.8482, 1.0677, 1.215, 1.2852, 1.288, 1.2416, 1.1675, 1.0857, 1.0122, 0.9571, 0.9244, 0.9136, 0.9202, 0.9385, 0.962, 0.9854, 1.0047, 1.0179, 1.0245, 1.0251, 1.0213, 1.015, 1.0079, 1.0014, 0.9966, 0.9936, 0.9925, 0.993, 0.9945, 0.9966, 0.9986, 1.0003, 1.0015, 1.0021, 1.0022, 1.0019, 1);
+  /* tag: softer spring (zeta .404, wn 7.42 rad/s) */
+  --s24-swing: linear(0, 0.0163, 0.0617, 0.1307, 0.2178, 0.3177, 0.4254, 0.5364, 0.6468, 0.753, 0.8524, 0.9426, 1.022, 1.0898, 1.1452, 1.1883, 1.2194, 1.2391, 1.2485, 1.2487, 1.2409, 1.2266, 1.207, 1.1835, 1.1575, 1.13, 1.1023, 1.0751, 1.0494, 1.0256, 1.0043, 0.9859, 0.9705, 0.9581, 0.9488, 0.9425, 0.9388, 0.9376, 0.9386, 0.9414, 0.9457, 0.9511, 0.9573, 0.964, 0.9709, 0.9778, 0.9844, 0.9906, 0.9963, 1.0012, 1.0055, 1.009, 1.0117, 1.0136, 1.0149, 1.0155, 1.0155, 1.015, 1.0142, 1.0129, 1.0115, 1.0099, 1.0082, 1.0064, 1.0047, 1.0031, 1.0016, 1.0003, 0.9992, 0.9982, 0.9974, 0.9968, 0.9964, 0.9962, 0.9961, 0.9962, 0.9963, 0.9966, 0.9969, 0.9973, 0.9977, 0.9982, 0.9986, 0.999, 0.9994, 0.9998, 1.0001, 1.0003, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-24 { --s24-bow: cubic-bezier(.3, 1.9, .5, 1); --s24-swing: cubic-bezier(.3, 1.45, .45, 1); }
+}
+
+/* ---------- camera: the whole gift settles as the brush wipe lands ---------- */
+.st-24 .s24-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-24.is-in .s24-cam { animation: s24-settle 1s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes s24-settle { from { scale: 1.039; translate: 0 -1.65cqh; } }
+
+/* ---------- 紅 washi wrapping: 七宝 printed tone-on-tone, a few flecks of gold leaf ---------- */
+.st-24 .s24-paper {
+  position: absolute; inset: -2%;
+  background:
+    radial-gradient(110% 65% at 25% 12%, rgb(255 150 130 / .16), transparent 62%),
+    radial-gradient(90% 60% at 85% 98%, rgb(60 0 12 / .32), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='300' viewBox='0 0 220 300'%3E%3Cg fill='%23D9B65E'%3E%3Cpath d='M31 42l3.2-1.1 1.4 2.6-2.9 1.6z' opacity='.75'/%3E%3Cpath d='M164 27l2.1.4-.6 2.3-2.4-.9z' opacity='.6'/%3E%3Cpath d='M118 121l4-1.4 1.1 3.3-3.4 1.2z' opacity='.7'/%3E%3Cpath d='M197 168l2.6-.3.2 2.4-2.9.4z' opacity='.55'/%3E%3Cpath d='M58 214l2.8 1-1 2.6-2.6-.9z' opacity='.65'/%3E%3Cpath d='M141 262l3.4-.6.6 2.9-3.3.6z' opacity='.6'/%3E%3Cpath d='M12 151l1.8.2-.3 1.9-1.8-.4z' opacity='.5'/%3E%3Cpath d='M88 78l1.6-.5.5 1.6-1.6.4z' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / calc(56 * var(--du)) calc(76 * var(--du)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%237E1420' stroke-opacity='.3' stroke-width='.7'%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='24' cy='0' r='12'/%3E%3Ccircle cx='0' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/g%3E%3C/svg%3E") 0 0 / calc(12 * var(--du)) calc(12 * var(--du)),
+    var(--bg);
+}
+.st-24 .s24-paper .wa-washi { --wa-washi-o: .42; }
+.st-24.is-in .s24-paper { animation: s24-paper .8s ease-out both; }
+@keyframes s24-paper { from { opacity: .65; } }
+
+/* ---------- the chapter numeral 「八」, brushed large and printed tone-on-tone ---------- */
+.st-24 .s24-num {
+  position: absolute; z-index: 1; left: calc(var(--k-pad) - 2cqw); top: calc(var(--lcs-top, 57px) + 4 * var(--du)); margin: 0;
+  font-family: var(--f-brush); font-size: calc(56 * var(--du)); line-height: 1; color: var(--wa-enji, #5A1622); opacity: .5; pointer-events: none;
+}
+.st-24:not(.is-in):not(.is-old):not(.is-out) .s24-num { clip-path: inset(0 0 100% 0); }
+/* the brush numeral is written top to bottom, like a stroke */
+.st-24.is-in .s24-num { animation: s24-num 1.2s cubic-bezier(.65, 0, .25, 1) 140ms both; }
+@keyframes s24-num { from { clip-path: inset(-6% -6% 100% -6%); translate: 0 -1.2cqw; } to { clip-path: inset(-6% -6% -6% -6%); translate: 0 0; } }
+
+/* ---------- 水引 band: five cords (金 / 白 / 金 / 白 / 金) drawn across from the left ---------- */
+.st-24 .s24-band {
+  position: absolute; z-index: 2; left: -2%; right: -2%; top: calc(var(--knot-y) - var(--cord) * 2.5); height: calc(var(--cord) * 5);
+  background:
+    repeating-linear-gradient(180deg, rgb(70 10 15 / .45) 0, rgb(70 10 15 / 0) calc(var(--cord) * .3), rgb(255 255 255 / .5) calc(var(--cord) * .45), rgb(70 10 15 / 0) calc(var(--cord) * .7), rgb(70 10 15 / .45) var(--cord)),
+    linear-gradient(180deg, var(--s24-gold) 0 20%, var(--s24-white) 20% 40%, var(--s24-gold) 40% 60%, var(--s24-white) 60% 80%, var(--s24-gold) 80%);
+  box-shadow: 0 calc(.8 * var(--du)) calc(1.4 * var(--du)) rgb(60 0 10 / .35);
+  overflow: hidden;
+}
+.st-24.is-in .s24-band { animation: s24-band 760ms cubic-bezier(.65, 0, .35, 1) 20ms both; }
+@keyframes s24-band { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* gold catches the light once the knot has popped */
+.st-24 .s24-band__sheen {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 30%; opacity: 0;
+  background: linear-gradient(90deg, rgb(255 246 214 / 0), rgb(255 246 214 / .75) 50%, rgb(255 246 214 / 0));
+  transform: translateX(-110%);
+}
+/* first pass right after the knot pops, then the gold catches the light again every few seconds */
+.st-24.is-in .s24-band__sheen { animation: s24-sheen 4.6s cubic-bezier(.45, 0, .3, 1) 860ms infinite; }
+@keyframes s24-sheen { 0% { opacity: 0; transform: translateX(-60%); } 4%, 22% { opacity: 1; } 28%, 100% { opacity: 0; transform: translateX(340%); } }
+
+/* ---------- あわじ結び knot: pops where the cords meet (scale 0 -> 1, rotate -30deg -> 0 on one spring) ---------- */
+.st-24 .s24-bow {
+  position: absolute; z-index: 4; left: var(--knot-x); top: var(--knot-y); width: calc(50 * var(--du));
+  translate: -50% -55%; pointer-events: none;
+}
+.st-24 .s24-bow__pop { transform-origin: 50% 55%; }
+.st-24 .s24-bow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st-24:not(.is-in):not(.is-old):not(.is-out) .s24-bow__pop { scale: 0; }
+.st-24.is-in .s24-bow__pop { animation: s24-bow 1s var(--s24-bow) 394ms both; }
+@keyframes s24-bow { from { scale: 0; rotate: -30deg; } to { scale: 1; rotate: 0deg; } }
+.st-24 .s24-knotpt { position: absolute; left: var(--knot-x); top: var(--knot-y); width: 2px; height: 2px; margin: -1px 0 0 -1px; pointer-events: none; }
+
+/* ---------- 短冊 tag: hangs from the knot on a red cord ---------- */
+.st-24 .s24-hang { position: absolute; z-index: 3; left: var(--knot-x); top: var(--knot-y); width: 0; height: 0; }
+.st-24 .s24-sway, .st-24 .s24-swing { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.st-24 .s24-swing { rotate: 11deg; }
+.st-24:not(.is-in):not(.is-old):not(.is-out) .s24-swing { opacity: 0; rotate: -80deg; }
+.st-24.is-in .s24-swing { animation: s24-swing 2.2s var(--s24-swing) 1224ms both, s24-tagin .2s ease-out 1250ms both; }
+@keyframes s24-swing { from { rotate: -80deg; } to { rotate: 11deg; } }
+@keyframes s24-tagin { from { opacity: 0; } }
+/* idle: the pendulum keeps breathing (±2.5deg, 3.2 s alternate, eased out of the rest angle first) */
+.st-24.is-in .s24-sway {
+  animation: s24-sway-in 1.6s var(--k-ease-sway) 3400ms both, s24-sway 3.2s var(--k-ease-sway) 5000ms infinite alternate;
+}
+@keyframes s24-sway-in { from { rotate: 0deg; } to { rotate: -2.5deg; } }
+@keyframes s24-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+
+.st-24 .s24-string {
+  position: absolute; z-index: 2; left: calc(-.35 * var(--du)); top: calc(-1 * var(--du)); width: calc(.7 * var(--du)); height: calc(20.5 * var(--du));
+  border-radius: 99cqw; background: linear-gradient(90deg, #7E1420, #E2505A 55%, #7E1420);
+}
+.st-24 .s24-tag { position: absolute; z-index: 1; left: calc(-15.5 * var(--du)); top: calc(15.8 * var(--du)); width: calc(31 * var(--du)); height: calc(47 * var(--du)); }
+.st-24 .s24-tag__shadow, .st-24 .s24-tag__body {
+  position: absolute; inset: 0;
+  clip-path: polygon(20% 0, 80% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+}
+.st-24 .s24-tag__shadow { translate: calc(1.2 * var(--du)) calc(2 * var(--du)); background: rgb(50 0 8 / .55); }
+.st-24 .s24-tag__body {
+  background: radial-gradient(130% 80% at 20% 0%, rgb(255 255 255 / .6), transparent 55%), var(--wa-shironeri, #FBF8F1);
+  color: var(--wa-sumi, #171412);
+}
+.st-24 .s24-tag__body .wa-washi { --wa-washi-o: .6; }
+/* fine gold double frame inside the die-cut */
+.st-24 .s24-tag__body::before {
+  content: ""; position: absolute; inset: calc(1.5 * var(--du));
+  clip-path: polygon(19% 0, 81% 0, 100% 11%, 100% 100%, 0 100%, 0 11%);
+  box-shadow: inset 0 0 0 calc(.24 * var(--du)) var(--wa-kin, #C9A24A), inset 0 0 0 calc(.7 * var(--du)) transparent, inset 0 0 0 calc(.86 * var(--du)) rgb(201 162 74 / .6);
+}
+.st-24 .s24-tag__hole {
+  position: absolute; left: 50%; top: calc(4.4 * var(--du)); width: calc(3.6 * var(--du)); height: calc(3.6 * var(--du));
+  margin: calc(-1.8 * var(--du)) 0 0 calc(-1.8 * var(--du)); border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #F08080, var(--wa-kurenai, #C1272D) 55%, #7E1420);
+  box-shadow: 0 0 0 calc(.6 * var(--du)) var(--wa-kin, #C9A24A);
+}
+.st-24 .s24-tag__txt {
+  position: absolute; top: calc(10 * var(--du)); bottom: calc(4.4 * var(--du)); right: calc(5 * var(--du)); left: calc(4.4 * var(--du));
+}
+.st-24 .s24-tag__to {
+  margin: 0; font-family: var(--f-poster); font-weight: 800; font-size: calc(7.4 * var(--du)); line-height: 1.25; letter-spacing: .1em;
+}
+.st-24 .s24-tag__from {
+  margin: 0 calc(2.6 * var(--du)) 0 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(4.6 * var(--du)); line-height: 1.3;
+  letter-spacing: .12em; text-align: end; color: color-mix(in oklab, var(--wa-sumi, #171412) 80%, transparent);
+}
+.st-24 .s24-tag__seal { position: absolute; left: calc(4.4 * var(--du)); top: calc(10.6 * var(--du)); line-height: 0; }
+
+/* ---------- type: chapter label top right, title + sentence at the bottom ---------- */
+.st-24 .s24-chap { color: var(--wa-shironeri, #FBF8F1); top: max(var(--k-top), calc(var(--lcs-top, 0px) + 2 * var(--k-fs))); }
+.st-24 .s24-chap .wa-chapter__t { opacity: .85; }
+.st-24 .s24-frame {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  padding: max(var(--k-top), calc(var(--lcs-top, 0px) + 2 * var(--k-fs))) var(--k-pad) var(--k-bottom); pointer-events: none;
+}
+.st-24 .s24-foot { margin-top: auto; color: var(--ink); }
+.st-24 .s24-title { font-size: calc(9.4 * var(--k-fs)); line-height: 1.3; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--ink); }
+.st-24 .s24-lede { --k-dy: 2.56cqw; margin-top: calc(3.4 * var(--k-fs)); max-width: 80cqw; font-weight: 500; letter-spacing: .04em; word-break: auto-phrase; }
+
+/* ---------- reduced motion: everything lands with short fades, the tag hangs still ---------- */
+.st-24.k-reduced.is-in :is(.s24-cam, .s24-band, .s24-sway, .s24-paper) { animation: none; }
+.st-24.k-reduced.is-in .s24-num { animation: k-fade .24s ease-out 40ms both; }
+.st-24.k-reduced.is-in .s24-bow__pop { animation: k-fade .24s ease-out 140ms both; scale: 1; }
+.st-24.k-reduced.is-in .s24-swing { animation: k-fade .24s ease-out 300ms both; rotate: 11deg; }
+.st-24.k-reduced .s24-band__sheen { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .st-24.is-in :is(.s24-cam, .s24-band, .s24-sway, .s24-paper) { animation: none; }
+  .st-24.is-in .s24-num { animation: k-fade .24s ease-out 40ms both; }
+  .st-24.is-in .s24-bow__pop { animation: k-fade .24s ease-out 140ms both; scale: 1; }
+  .st-24.is-in .s24-swing { animation: k-fade .24s ease-out 300ms both; rotate: 11deg; }
+  .st-24 .s24-band__sheen { animation: none !important; }
+}
+
+/* ambient: a few flecks of gold leaf on the paper catch the light */
+.st-24 .s24-flecks { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.st-24 .s24-flecks i {
+  position: absolute; width: calc(1.3 * var(--du)); height: calc(1 * var(--du)); background: linear-gradient(135deg, #F6E2A6, var(--wa-kin, #C9A24A) 60%, #9C7A2E);
+  clip-path: polygon(10% 0, 100% 20%, 85% 100%, 0 75%); opacity: .35; rotate: 18deg;
+}
+.st-24.is-in .s24-flecks i { animation: s24-fleck 3.4s ease-in-out var(--k-phase, 0s) infinite alternate; }
+@keyframes s24-fleck { from { opacity: .25; scale: .8; } to { opacity: .95; scale: 1.15; } }
+.st-24.k-reduced .s24-flecks i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .st-24 .s24-flecks i { animation: none; } }
+.st-24.k-reduced.is-in .s24-num { clip-path: none; }
+@media (prefers-reduced-motion: reduce) { .st-24.is-in .s24-num { clip-path: none; } }
+
+/* hold-to-pause: holding freezes the whole scene */
+.st-24.is-held, .st-24.is-held *, .st-24.is-held *::before, .st-24.is-held *::after { animation-play-state: paused !important; }

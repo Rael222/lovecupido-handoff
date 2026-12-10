@@ -1,0 +1,253 @@
+/* s19 · 地図でたどる、ふたりの旅 (gated section, 墨 · night map in 藍 with 金 and 朱)
+   Geometry at 390 x 844 (1fs = 1cqw):
+   header 0-30.9% with a dark fade · kicker 21.6fs · title 8.4fs mincho two lines · lede 3.7fs (.8)
+   camera focus (pin) at 38.5% x 51.3% · polaroid 30.3 x 54fs, tilted 4deg, upper right of the pin, red offset shadow
+   boarding pass 92.8cqw wide docked 5fs above the bottom: 9.3fs red band, poster title 10fs/.9, facts, hand note,
+   torn edge with two notches, 12.3fs pill button (+ round back button from the second stop on). */
+.st-19 .s19 {
+  --pass-bg: var(--c-cream);
+  --pass-ink: var(--c-ink);
+  --pass-note: color-mix(in srgb, var(--acc) 38%, var(--c-wine) 62%);
+  --night: #0E1622;
+  background-color: var(--wa-sumi);
+}
+
+/* ---------- map ---------- */
+.st-19 .s19-mapwrap { position: absolute; inset: 0; z-index: 0; }
+.st-19 .s19-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-19:not(.is-in):not(.is-old) .s19-map { opacity: 0; }
+.st-19.is-in .s19-map { animation: s19-mapin 900ms cubic-bezier(.3, .2, .3, 1) 60ms both; }
+@keyframes s19-mapin { from { opacity: 0; } }
+
+/* markers live in stage pixels; JS moves them with transform only */
+.st-19 .s19-marks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.st-19 .s19-dot, .st-19 .s19-pin, .st-19 .s19-pol { position: absolute; left: 0; top: 0; will-change: transform; }
+.st-19 .s19-dot::before {
+  content: ""; position: absolute; left: calc(-1.8 * var(--k-fs)); top: calc(-1.8 * var(--k-fs));
+  width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); box-sizing: border-box; border-radius: 50%;
+  background: var(--c-cream); border: calc(.77 * var(--k-fs)) solid var(--acc);
+  box-shadow: 0 0 0 calc(.5 * var(--k-fs)) color-mix(in srgb, var(--night) 45%, transparent);
+}
+.st-19 .s19-dot.is-on { opacity: 0; }
+
+.st-19 .s19-pin { z-index: 3; }
+.st-19 .s19-heart {
+  position: absolute; left: calc(-4.35 * var(--k-fs)); top: calc(-4.35 * var(--k-fs));
+  width: calc(8.7 * var(--k-fs)); height: calc(8.7 * var(--k-fs)); color: var(--acc);
+  filter: drop-shadow(0 calc(.6 * var(--k-fs)) calc(.9 * var(--k-fs)) color-mix(in srgb, var(--night) 70%, transparent));
+}
+.st-19 .s19-heart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-19 .s19-heart path { fill: currentColor; stroke: var(--c-cream); stroke-width: 1.7; stroke-linejoin: round; paint-order: stroke; }
+.st-19 .s19-pulse {
+  position: absolute; left: calc(-6.9 * var(--k-fs)); top: calc(-6.9 * var(--k-fs));
+  width: calc(13.8 * var(--k-fs)); height: calc(13.8 * var(--k-fs)); border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 35%, transparent); opacity: 0;
+}
+.st-19.is-in .s19-pulse { animation: s19-pulse 1.8s cubic-bezier(0, 0, .2, 1) 900ms infinite; }
+@keyframes s19-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+.st-19.is-in .s19-heart { animation: s19-pinin 620ms var(--k-spring) 780ms both; }
+@keyframes s19-pinin { from { transform: translateY(calc(-3 * var(--k-fs))) scale(.4); opacity: 0; } 30% { opacity: 1; } }
+
+/* 印 seal pin: a round vermilion seal with the place's first kanji in brush, a thin inner ring (replaces the heart) */
+.st-19 .s19-seal {
+  display: grid; place-items: center; border-radius: 50%; background: var(--acc); color: var(--wa-shironeri);
+  box-shadow: inset 0 0 0 calc(.55 * var(--k-fs)) var(--acc), inset 0 0 0 calc(.8 * var(--k-fs)) color-mix(in srgb, var(--wa-shironeri) 70%, transparent),
+              0 0 0 calc(.45 * var(--k-fs)) color-mix(in srgb, var(--wa-shironeri) 85%, transparent);
+}
+.st-19 .s19-seal { position: absolute; inset: 0; }
+.st-19 .s19-heart { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-19 .s19-heart:active .s19-seal { scale: .9 .86; transition: scale 90ms ease-out; }
+.st-19 .s19-seal { transition: scale .45s var(--k-spring-soft); }
+/* arrival / tap payoff: the seal presses onto the map (squash) and ink spreads under it */
+.st-19 .s19-seal.is-press { animation: s19-press 560ms linear both; }
+@keyframes s19-press {
+  0%   { transform: scale(1.35) translateY(-8%); animation-timing-function: cubic-bezier(.4, 0, .7, .4); }
+  35%  { transform: scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  62%  { transform: scale(.96, 1.05); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  100% { transform: none; }
+}
+.st-19 .s19-ink {
+  position: absolute; left: calc(-6 * var(--k-fs)); top: calc(-6 * var(--k-fs)); width: calc(12 * var(--k-fs)); height: calc(12 * var(--k-fs));
+  border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 60%, transparent) 45%, transparent 100%); opacity: 0; pointer-events: none;
+}
+.st-19 .s19-ink.is-on { animation: s19-ink 900ms cubic-bezier(.2, .7, .3, 1) 180ms both; }
+@keyframes s19-ink { 0% { opacity: 0; transform: scale(.5); } 6% { opacity: .7; } 100% { opacity: 0; transform: scale(1.6); } }
+/* ink ripple from the finger on the pass buttons */
+.st-19 .s19-pass__act button { position: relative; overflow: hidden; }
+.st-19 .s19-ripple {
+  position: absolute; width: calc(30 * var(--k-fs)); height: calc(30 * var(--k-fs)); margin: calc(-15 * var(--k-fs)) 0 0 calc(-15 * var(--k-fs));
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .34), rgba(255, 255, 255, .12) 60%, transparent); pointer-events: none;
+  animation: s19-ripple 650ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.st-19 .s19-back .s19-ripple { background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 30%, transparent), transparent); }
+@keyframes s19-ripple { from { transform: scale(.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.st-19 .s19-seal b { font-family: var(--f-brush); font-weight: 400; font-size: calc(4.7 * var(--k-fs)); line-height: 1; translate: 0 -.04em; }
+
+/* polaroid: 30.3 x ~54fs card, 1.8fs border, photo 26.7 x 33.3fs, hand caption + date; pops from the pin side.
+   The figure is a zero-size anchor at the pin; the card hangs up and to the right of it. */
+.st-19 .s19-pol { z-index: 4; margin: 0; width: 0; height: 0; --pw: calc(30.3 * var(--k-fs)); }
+.st-19 .s19-pol__ph {
+  width: 100%; aspect-ratio: 26.7 / 33.3; border-radius: calc(.5 * var(--k-fs)); overflow: hidden;
+  background: color-mix(in srgb, var(--c-cream) 78%, var(--c-ink) 22%);
+}
+.st-19 .s19-pol img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st-19 .s19-pol figcaption { display: block; text-align: center; padding: calc(1.6 * var(--k-fs)) calc(.4 * var(--k-fs)) 0; color: var(--pass-ink); }
+.st-19 .s19-pol b {
+  display: block; font-family: var(--f-hand); font-weight: 600; font-size: calc(4 * var(--k-fs)); line-height: 1.3; letter-spacing: 0; white-space: nowrap;
+}
+.st-19 .s19-pol i {
+  display: block; margin-top: calc(.8 * var(--k-fs)); font-style: normal; font-family: var(--f-mono); font-weight: 500;
+  font-size: calc(2.4 * var(--k-fs)); letter-spacing: .08em; opacity: .55;
+}
+.st-19 .s19-pol .s19-card {
+  position: absolute; left: calc(9.3 * var(--k-fs)); bottom: calc(-4.6 * var(--k-fs)); width: var(--pw);
+  box-sizing: border-box; padding: calc(1.8 * var(--k-fs)) calc(1.8 * var(--k-fs)) calc(3.2 * var(--k-fs));
+  background: var(--c-cream); border-radius: calc(.8 * var(--k-fs));
+  box-shadow: calc(1.55 * var(--k-fs)) calc(1.8 * var(--k-fs)) 0 0 var(--acc), 0 calc(3 * var(--k-fs)) calc(6 * var(--k-fs)) color-mix(in srgb, var(--night) 55%, transparent);
+  rotate: 4deg; transform-origin: 0% 100%;
+  opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6);
+}
+/* 和紙テープ: a strip of translucent washi tape holds the polaroid to the map */
+.st-19 .s19-pol .s19-card::before {
+  content: ""; position: absolute; left: 50%; top: calc(-1.9 * var(--k-fs)); width: calc(13 * var(--k-fs)); height: calc(4 * var(--k-fs));
+  translate: -50% 0; rotate: -5deg; background: color-mix(in srgb, var(--wa-sakura) 72%, transparent);
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(1.6 * var(--k-fs)), rgba(255, 255, 255, .22) calc(1.6 * var(--k-fs)) calc(3.2 * var(--k-fs)));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 4% 96%, transparent); mask: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
+}
+.st-19 .s19-pol.is-pop .s19-card { animation: s19-pop 500ms cubic-bezier(.34, 1.56, .64, 1) both; }
+.st-19 .s19-pol.is-gone .s19-card { animation: none; opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6); }
+@keyframes s19-pop {
+  0% { opacity: 0; transform: translateX(calc(-4.1 * var(--k-fs))) scale(.6); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- top fade under the player chrome + header ---------- */
+.st-19 .s19-topfade {
+  position: absolute; left: 0; right: 0; top: 0; height: 8.5cqh; z-index: 6; pointer-events: none;
+  background: linear-gradient(var(--night) 62%, transparent);
+}
+.st-19 .s19-head {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 5; pointer-events: none;
+  padding: max(calc(var(--k-top) + 1.1 * var(--k-fs)), calc(var(--lcs-top) + 2 * var(--k-fs))) var(--k-pad) calc(10 * var(--k-fs));   /* kit --k-top sits under the chrome on squat stages */
+  background: linear-gradient(color-mix(in srgb, var(--night) 95%, transparent) 0%, color-mix(in srgb, var(--night) 70%, transparent) 55%, transparent 100%);
+}
+.st-19 .s19-kick { color: var(--acc); }
+.st-19 .s19-kick { letter-spacing: .24em; }
+.st-19 .s19-title { --k-rise: 126%; margin-top: calc(1.6 * var(--k-fs)); font-size: calc(8.4 * var(--k-fs)); line-height: 1.24; letter-spacing: .04em; font-feature-settings: "palt"; }
+.st-19 .s19-lede {
+  margin: calc(1.4 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.7 * var(--k-fs)); line-height: 1.6;
+  letter-spacing: .04em; opacity: .8;
+}
+.st-19:not(.is-in):not(.is-old) :is(.s19-kick, .s19-lede) { opacity: 0; }
+.st-19.is-in .s19-kick { animation: s19-rise 650ms var(--k-ease) 330ms both; }
+.st-19.is-in .s19-lede { animation: s19-rise-soft 480ms var(--k-ease) 470ms both; }
+@keyframes s19-rise { from { opacity: 0; translate: 0 calc(1.92 * var(--k-fs)); } }
+@keyframes s19-rise-soft { from { opacity: 0; translate: 0 calc(2 * var(--k-fs)); } to { opacity: .8; } }
+
+/* ---------- boarding pass ---------- */
+.st-19 .s19-pass {
+  position: absolute; left: 3.6cqw; right: 3.6cqw; bottom: calc(5 * var(--k-fs)); z-index: 8;
+  background: var(--pass-bg); color: var(--pass-ink); border-radius: 4.6cqw;
+  box-shadow: 0 calc(2.56 * var(--k-fs)) 0 0 color-mix(in srgb, var(--acc) 90%, transparent),
+              0 calc(5 * var(--k-fs)) calc(12 * var(--k-fs)) calc(-1 * var(--k-fs)) color-mix(in srgb, var(--night) 80%, transparent);
+}
+.st-19:not(.is-in):not(.is-old) .s19-pass { transform: translateY(calc(41 * var(--k-fs) + 10cqh)); }
+.st-19.is-in .s19-pass { animation: s19-pass 840ms cubic-bezier(.7, 0, .3, 1) 20ms both; }
+@keyframes s19-pass { from { transform: translateY(calc(41 * var(--k-fs) + 10cqh)); } }
+
+.st-19 .s19-pass__top {
+  display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
+  height: calc(9.3 * var(--k-fs)); padding: 0 4.1cqw; border-radius: 4.6cqw 4.6cqw 0 0;
+  background: var(--acc); color: var(--c-cream);
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(2.9 * var(--k-fs));
+  letter-spacing: .12em; line-height: 1.4; white-space: nowrap;
+}
+.st-19 .s19-pass__brand { overflow: hidden; text-overflow: ellipsis; }
+.st-19 .s19-pass__state { display: inline-flex; }
+.st-19 .s19-lab { display: inline-flex; align-items: center; gap: 1.4cqw; }
+.st-19 .s19-lab svg { width: calc(3.6 * var(--k-fs)); height: calc(3.6 * var(--k-fs)); rotate: 90deg; }
+.st-19 .s19-pass__state.is-out { animation: s19-lab-out 380ms cubic-bezier(.45, 0, .55, 1) both; }
+.st-19 .s19-pass__state.is-in { animation: s19-lab-in 300ms cubic-bezier(.2, .6, .35, 1) both; }
+.st-19 .s19-pass__state.is-route .s19-lab svg { animation: s19-plane 1.6s ease-in-out infinite alternate; }
+@keyframes s19-lab-out { to { opacity: 0; } }
+@keyframes s19-lab-in { from { opacity: 0; } }
+@keyframes s19-plane { from { translate: -.5cqw 0; } to { translate: .5cqw 0; } }
+
+.st-19 .s19-pass__body { padding: calc(3.46 * var(--k-fs)) 4.1cqw 0; overflow: hidden; }
+.st-19 .s19-pt {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(7.2 * var(--k-fs)); line-height: 1.3; letter-spacing: .03em; font-feature-settings: "palt"; text-wrap: balance;
+}
+.st-19 .s19-facts { display: grid; grid-template-columns: 35.7cqw 1fr; margin-top: calc(3 * var(--k-fs)); }
+.st-19 .s19-fl {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(2.6 * var(--k-fs)); line-height: 1.5;
+  letter-spacing: .24em; opacity: .55;
+}
+.st-19 .s19-fv { margin: calc(.6 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(3.5 * var(--k-fs)); line-height: 1.45; letter-spacing: .04em; padding-right: 2cqw; }
+.st-19 .s19-note {
+  margin: calc(2.6 * var(--k-fs)) 0 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(4.5 * var(--k-fs)); line-height: 1.6; letter-spacing: .02em;
+  color: var(--pass-note); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; /* 文節 breaks via LCKit.jaWrap */
+}
+.st-19 .s19-pass__body.is-out > * { animation: s19-txt-out 320ms var(--k-ease) both; }
+.st-19 .s19-pass__body.is-in > * { animation: s19-txt-in 380ms var(--k-ease) both; }
+@keyframes s19-txt-out { to { opacity: 0; translate: -6.15cqw 0; } }
+@keyframes s19-txt-in { from { opacity: 0; translate: 6.15cqw 0; } }
+
+/* torn edge: dashed rule + two punched notches */
+.st-19 .s19-pass__tear { position: relative; margin: calc(2.6 * var(--k-fs)) 4.1cqw 0; border-top: 2px dashed color-mix(in srgb, var(--pass-ink) 25%, transparent); }
+.st-19 .s19-pass__tear::before, .st-19 .s19-pass__tear::after {
+  content: ""; position: absolute; top: calc(-2.6 * var(--k-fs) - 1px); width: calc(5.2 * var(--k-fs)); height: calc(5.2 * var(--k-fs));
+  border-radius: 50%; background: var(--c-night);
+}
+.st-19 .s19-pass__tear::before { left: calc(-4.1cqw - 2.6 * var(--k-fs)); }
+.st-19 .s19-pass__tear::after { right: calc(-4.1cqw - 2.6 * var(--k-fs)); }
+
+.st-19 .s19-pass__act { display: flex; gap: 2.57cqw; padding: calc(3 * var(--k-fs)) 4.1cqw calc(4.3 * var(--k-fs)); }
+.st-19 .s19-pass__act button {
+  -webkit-appearance: none; appearance: none; margin: 0; border: 0; cursor: pointer; font: inherit; color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; height: calc(12.3 * var(--k-fs)); border-radius: 99px;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform .45s var(--k-spring-soft), background-color 200ms ease, box-shadow 200ms ease;
+}
+.st-19 .s19-pass__act button:active { transform: scale(.95, .9); transition-duration: 90ms; }
+.st-19 .s19-pass__act button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.st-19 .s19-next {
+  flex: 1; gap: 1.6cqw; background: var(--acc); color: var(--c-cream) !important;
+  font-family: var(--f-ui) !important; font-weight: 700 !important; font-size: calc(3.85 * var(--k-fs)) !important; letter-spacing: .14em;
+  box-shadow: 0 calc(1 * var(--k-fs)) 0 0 color-mix(in srgb, var(--acc) 55%, var(--c-ink) 45%);
+}
+.st-19 .s19-next svg { width: calc(4.6 * var(--k-fs)); height: calc(4.6 * var(--k-fs)); transition: translate 220ms var(--k-ease); }
+.st-19 .s19-next:hover svg { translate: .8cqw 0; }
+.st-19 .s19-back {
+  flex: 0 0 14.9cqw; background: transparent; color: var(--pass-ink) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pass-ink) 18%, transparent);
+}
+.st-19 .s19-back[hidden] { display: none; }
+.st-19 .s19-back svg { width: calc(5 * var(--k-fs)); height: calc(5 * var(--k-fs)); }
+.st-19 .s19-back:not([hidden]) { animation: s19-backin 360ms var(--k-spring) both; }
+@keyframes s19-backin { from { transform: scale(.5); opacity: 0; } }
+.st-19 .s19-next span { white-space: nowrap; }
+
+/* squat stages: the pass gets tighter so the header and the pin keep their room */
+@container (max-aspect-ratio: 3/5) { .st-19 .s19 { --s19-squat: 0; } }
+@container (min-aspect-ratio: 13/20) {
+  .st-19 .s19-pt { font-size: calc(6.4 * var(--k-fs)); }
+  .st-19 .s19-note { font-size: calc(4.1 * var(--k-fs)); line-height: 1.5; margin-top: calc(2 * var(--k-fs)); }
+  .st-19 .s19-facts { margin-top: calc(2.2 * var(--k-fs)); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .st-19.is-in .s19-pulse { animation: none; opacity: 0; }
+  .st-19 .s19-seal.is-press, .st-19 .s19-ink.is-on { animation: none; }
+  .st-19.is-in .s19-pass, .st-19.is-in .s19-heart { animation: k-fade .24s ease-out both; }
+  .st-19 .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+  .st-19 .s19-pass__body.is-out > *, .st-19 .s19-pass__body.is-in > * { animation-duration: 1ms; }
+}
+.st-19.k-reduced.is-in .s19-pulse { animation: none; opacity: 0; }
+.st-19.k-reduced .s19-seal.is-press, .st-19.k-reduced .s19-ink.is-on { animation: none; }
+.st-19.k-reduced.is-in .s19-pass, .st-19.k-reduced.is-in .s19-heart { animation: k-fade .24s ease-out both; }
+.st-19.k-reduced .s19-pol.is-pop .s19-card { animation: s19-fadein 240ms ease-out both; transform: none; }
+.st-19.k-reduced .s19-pass__body.is-out > *, .st-19.k-reduced .s19-pass__body.is-in > * { animation-duration: 1ms; }
+@keyframes s19-fadein { from { opacity: 0; } to { opacity: 1; } }

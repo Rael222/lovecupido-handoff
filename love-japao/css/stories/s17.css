@@ -1,0 +1,180 @@
+/* Love Cupido · stories · s17 「はじまりの日の夜空」 (和 edition)
+   Centred column on deep 藍-black: date kicker, the couple's names (Klee One), the turnable star chart (washi rim,
+   gold ticks, 北・東・南・西), hint, Mincho title, rule, place line, pill. Same sky and drawing language as s16. */
+
+.st-17 .s17 {
+  --s17-gold: #D9B866;
+  --s17-silver: #E4E2DA;
+  --s17-line: rgba(214, 220, 238, .10);
+  background: #0B0D16;
+}
+.st-17 .s17-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(52% 26% at 50% 45%, rgba(38, 62, 120, .22) 0%, rgba(38, 62, 120, 0) 100%),
+    radial-gradient(120% 80% at 50% 45%, #121A33 0%, #0B0D16 52%, #07080E 100%);
+}
+.st-17 .s17-washi { --wa-washi-o: .06; z-index: 0; mix-blend-mode: screen; }
+
+/* ---------------- column ---------------- */
+.st-17 .s17 { --s17-top: max(calc(21 * var(--k-fs)), calc(var(--lcs-top, 57px) + 1.5 * var(--k-fs))); }   /* first line under the chrome */
+.st-17 .s17-col {
+  position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: var(--s17-top) var(--k-pad) calc(7.2 * var(--k-fs));
+}
+.st-17 .s17-col > * { flex: none; }
+.st-17 .s17-when {
+  --k-dy: 2.05cqw; display: flex; align-items: center; gap: calc(2.2 * var(--k-fs));
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(3.3 * var(--k-fs)); letter-spacing: .14em; color: var(--s17-gold);
+}
+.st-17 .s17-when i { display: block; width: calc(5 * var(--k-fs)); height: max(1px, .26cqw); background: currentColor; opacity: .55; }
+.st-17 .s17-names {
+  --k-dy: 2.56cqw;
+  margin: calc(1.4 * var(--k-fs)) 0 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(7.4 * var(--k-fs)); line-height: 1.3;
+  letter-spacing: .06em; color: var(--ink);
+}
+.st-17 .s17-area { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.st-17 .s17-hint { margin: 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3 * var(--k-fs)); letter-spacing: .12em; }
+.st-17 .s17-hint-t { display: inline-block; transition: opacity .45s ease; }
+.st-17 .s17.is-touched .s17-hint-t { opacity: 0; }
+.st-17 .s17-title { --k-rise: 120%; margin-top: calc(3.3 * var(--k-fs)); font-size: calc(7.8 * var(--k-fs)); line-height: 1.3; letter-spacing: .06em; }
+.st-17 .s17-rule {
+  display: block; width: 11.3cqw; height: max(1px, .3cqw); margin-top: calc(2.8 * var(--k-fs));
+  background: var(--s17-gold); opacity: .6; scale: 0 1;
+}
+.st-17.is-in .s17-rule { animation: s17-rule .7s var(--k-ease) 688ms both; }
+.st-17 .s17-place {
+  --k-dy: 2.05cqw;
+  display: flex; flex-direction: column; align-items: center; gap: calc(.4 * var(--k-fs));
+  margin: calc(2.4 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500;
+  font-size: calc(3.2 * var(--k-fs)); line-height: 1.5; letter-spacing: .14em; opacity: .82;
+}
+.st-17 .s17-place__a, .st-17 .s17-names { max-width: 100%; overflow-wrap: anywhere; }
+.st-17 .s17-place__c { font-family: var(--f-mono); font-size: calc(2.7 * var(--k-fs)); letter-spacing: .08em; opacity: .62; }
+.st-17 .s17-pillw { width: 100%; margin-top: calc(4.4 * var(--k-fs)); }
+.st-17:not(.is-in):not(.is-old) .s17-pillw { opacity: 0; }
+.st-17.is-in .s17-pillw { animation: s17-pill-o .5s var(--k-ease) 1086ms both, s17-pill-y .68s cubic-bezier(.33, 1, .68, 1) 1086ms both; }
+
+/* ---------------- chart ---------------- */
+.st-17 .s17-chart {
+  --sz: min(80cqw, calc((100cqh - var(--s17-top) - 96 * var(--k-fs)) / 1.1));   /* what the text stack leaves, minus the washi band */
+  position: relative; width: var(--sz); height: var(--sz); flex: none;
+  touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.st-17 .s17-chart.is-grab { cursor: grabbing; }
+.st-17 :is(.s17-grid, .s17-rot, .s17-labels, .s17-dirs) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-17 .s17-grid { overflow: visible; pointer-events: none; }
+.st-17 .s17-rot { transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
+.st-17 .s17-sky { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-17 .s17-band { fill: none; stroke: #E9E0CB; stroke-opacity: .075; stroke-width: 4.4; }
+.st-17 .s17-tick { stroke: var(--s17-gold); stroke-opacity: .42; stroke-width: .16; }
+.st-17 .s17-tick--b { stroke-opacity: .8; stroke-width: .26; }
+.st-17 .s17-ray { stroke: var(--s17-line); stroke-width: .1; }
+.st-17 .s17-ring { fill: none; stroke: var(--s17-line); stroke-width: .15; }
+.st-17 .s17-ring--3 { fill: var(--s17-gold); fill-opacity: .5; stroke: none; }
+.st-17 .s17-rim { fill: none; stroke: var(--s17-gold); stroke-opacity: .55; stroke-width: .24; }
+.st-17 .s17-dirs { pointer-events: none; }
+.st-17 .s17-dir {
+  position: absolute; transform: translate(-50%, -50%);
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(3 * var(--k-fs)); line-height: 1;
+  color: var(--s17-gold); opacity: .9;
+}
+
+.st-17:not(.is-in):not(.is-old) .s17-in { opacity: 0; }
+.st-17.is-in .s17-in { animation: s17-in .6s ease-out both; }
+.st-17 .s17-tw { animation: s17-tw var(--tw, 3s) ease-in-out var(--td, 0s) infinite alternate; }
+
+/* constellations: gold ink; highlight on pick, the others step back */
+.st-17 .s17-con { transition: opacity .35s ease; }
+.st-17 .s17.has-pick .s17-con:not(.is-on) { opacity: .35; }
+.st-17 .s17-cl {
+  fill: none; stroke: var(--s17-gold); stroke-opacity: .85; stroke-width: .22; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke-width .3s ease, stroke-opacity .3s ease;
+}
+.st-17 .s17-con.is-on .s17-cl { stroke: #F1D894; stroke-width: .42; stroke-opacity: 1; }
+.st-17 .s17-cs { fill: #FFF6DE; }
+.st-17 .s17-tri { fill: none; stroke: var(--s17-silver); stroke-opacity: .32; stroke-width: .14; stroke-dasharray: .006 .012; }
+.st-17 .s17.has-pick .s17-tri { opacity: .4; }
+
+/* glints */
+.st-17 .s17-spk { fill: #FFF4D8; opacity: .85; transform-box: fill-box; transform-origin: 50% 50%; animation: s17-breathe 2.6s ease-in-out var(--sd, 0s) infinite alternate; }
+.st-17 .s17-halo { fill: url(#s17-hg); }
+
+/* star names: upright, follow the turn (translate set per frame) */
+.st-17 .s17-labels { pointer-events: none; }
+.st-17 .s17-nm { position: absolute; width: 0; height: 0; will-change: transform; }
+.st-17 .s17-nm-a {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(2.7 * var(--k-fs));
+  line-height: 1.4; letter-spacing: .12em; color: rgba(238, 234, 246, .8);
+  transform: translate(2cqw, -50%);
+}
+.st-17 .s17-nm--l { transform: translate(calc(-100% - 2cqw), -50%); }
+.st-17:not(.is-in):not(.is-old) .s17-nm-a { opacity: 0; }
+.st-17.is-in .s17-nm-a { animation: s17-in .5s ease-out var(--d) both; }
+.st-17 .s17-nm-t { display: block; transition: opacity .45s ease calc(var(--i, 0) * 120ms); }
+.st-17 .s17.has-pick .s17-nm-t { opacity: .35; transition-delay: 0ms; }
+
+/* pick label above the chosen figure: a small washi tag with a gold edge */
+.st-17 .s17-pick { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; will-change: transform; }
+.st-17 .s17-pick-b {
+  position: absolute; left: 0; top: 0; white-space: nowrap; transform: translate(-50%, -100%);
+  padding: calc(1.2 * var(--k-fs)) calc(2.6 * var(--k-fs)) calc(1.1 * var(--k-fs));
+  border-radius: calc(.8 * var(--k-fs)); background: #F3ECDF; color: #171412;
+  box-shadow: inset 0 0 0 max(1px, .26cqw) rgba(201, 162, 74, .7), 0 .5cqw 2.4cqw rgba(0, 0, 0, .4);
+  font-family: var(--f-poster); font-weight: 700; font-size: calc(3 * var(--k-fs));
+  line-height: 1.3; letter-spacing: .08em;
+  animation: s17-pick-in .3s cubic-bezier(.16, 1, .3, 1) both;
+}
+.st-17 .s17-pick.is-out .s17-pick-b { animation: s17-pick-out .25s ease-in forwards; }
+
+/* keyboard / screen-reader buttons for the figures */
+.st-17 .s17-sr {
+  position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; margin: 0; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: none; color: inherit;
+}
+
+/* ---------------- keyframes ---------------- */
+@keyframes s17-in      { from { opacity: 0; } }
+@keyframes s17-tw      { from { opacity: var(--a, 1); } to { opacity: calc(var(--a, 1) * .4); } }
+@keyframes s17-breathe { from { scale: 1; } to { scale: .7; } }
+@keyframes s17-rule    { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes s17-pill-o  { from { opacity: 0; } }
+@keyframes s17-pill-y  { from { translate: 0 4.1cqw; } }
+@keyframes s17-pick-in { from { opacity: 0; translate: 0 1.54cqw; } }
+@keyframes s17-pick-out { to { opacity: 0; translate: 0 -1.03cqw; } }
+
+/* ---------------- reduced motion ---------------- */
+.st-17.k-reduced :is(.s17-tw, .s17-spk) { animation: none; }
+.st-17.k-reduced .s17-in { animation: k-fade .24s ease-out both; }
+.st-17.k-reduced .s17-rule { animation: k-fade .24s ease-out both; scale: 1 1; }
+.st-17.k-reduced .s17-pillw { animation: k-fade .24s ease-out both; }
+.st-17.k-reduced .s17-nm-a { animation: k-fade .24s ease-out both; }
+.st-17.k-reduced .s17-pick-b { animation: k-fade .15s ease-out both; }
+.st-17.k-reduced .s17-pick.is-out .s17-pick-b { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .st-17 :is(.s17-tw, .s17-spk) { animation: none; }
+  .st-17 .s17-pick-b { animation-duration: .15s; }
+}
+
+/* ---------------- motion pass ---------------- */
+/* ambient: faint night haze drifting behind the column (outside the sky disc) */
+.st-17 .s17-mistw { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.st-17:not(.is-in):not(.is-old) .s17-mistw { opacity: 0; }
+.st-17.is-in .s17-mistw { animation: s17-in 2.4s ease-out 400ms both; }
+.st-17 .s17-mist { --h: 26cqh; --a: .05; --t: 24s; --k-phase: -6s; top: 16%; }
+.st-17 .s17-mist--2 { --h: 22cqh; --a: .04; --t: 31s; --k-phase: -15s; top: 56%; }
+/* press: the disc gives a little under the finger and springs back */
+.st-17 .s17-chart { transition: transform .5s cubic-bezier(.3, 1.25, .5, 1); }
+.st-17 .s17-chart.is-grab { transform: scale(.985); transition-duration: .16s; }
+/* tap: a small gold ring where the finger touched */
+.st-17 .s17-ripple {
+  position: absolute; width: 9cqw; height: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; border-radius: 50%; pointer-events: none;
+  border: max(1px, .3cqw) solid rgba(233, 214, 160, .8); opacity: 0;
+  animation: s17-ripple .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes s17-ripple { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(1.6); } }
+.st-17.k-reduced .s17-mistw { animation: none; opacity: 1; }
+.st-17.k-reduced .s17-ripple { display: none; }
+.st-17.k-reduced .s17-chart { transition: none; }
+@media (prefers-reduced-motion: reduce) { .st-17 .s17-ripple { display: none; } .st-17 .s17-chart { transition: none; } }

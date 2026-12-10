@@ -1,0 +1,108 @@
+/* Love Cupido · stories · s04 "O amor em números" (tone-cream + acento laranja: a família das faixas do wipe)
+   Livro-caixa: título / faixa fantasma A / quatro linhas pautadas / faixa fantasma B / selo / nota à mão.
+   Medidas da referência a 390 x 844: lista centrada em ~57 % H (linhas de 17.8fs), faixas 14 px acima e 18 px abaixo
+   da lista, números em contorno 31fs a 20 %, tarjas 15.4fs que abraçam o número, selo 30.8fs sangrando 34 px à direita. */
+.st-04 .s4 {
+  position: absolute; inset: 0; color: var(--ink);
+  --acc: var(--c-orange);
+  --s4-lt: calc(57cqh - 35.6 * var(--k-fs));        /* topo da lista (centro em 57 % H) */
+  --s4-ease-bar: cubic-bezier(.22, 1, .36, 1);
+}
+.st-04 .s4-head { top: max(var(--k-top), calc(var(--lcs-top) + 2 * var(--k-fs))); z-index: 2; }
+.st-04 .s4-head .k-head { font-size: calc(8.2 * var(--k-fs)); }
+.st-04 .s4-head > .k-kicker + * { margin-top: calc(2.05 * var(--k-fs)); }
+.st-04 .s4-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- faixas fantasma (marquee em contorno, bordas esmaecidas) ---------- */
+.st-04 .s4-band {
+  position: absolute; left: 0; right: 0; height: calc(28.5 * var(--k-fs)); z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.st-04 .s4-band--a { top: calc(var(--s4-lt) - 32.1 * var(--k-fs)); }
+.st-04 .s4-band--b { top: calc(var(--s4-lt) + 75.8 * var(--k-fs)); }
+.st-04 .s4-band .k-ghost { height: 100%; line-height: .92; }
+
+/* ---------- lista pautada ---------- */
+.st-04 .s4-list {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--s4-lt); z-index: 2;
+  margin: 0; padding: 0; list-style: none;
+}
+.st-04 .s4-row { position: relative; display: flex; align-items: center; gap: 3.6cqw; height: calc(17.8 * var(--k-fs)); }
+.st-04 .s4-end { position: relative; height: 0; }
+.st-04 .s4-rule {
+  position: absolute; left: 0; right: 0; top: -.255cqw; height: .51cqw; background: var(--rule);
+  transform-origin: 0 50%; scale: 0 1;
+}
+.st-04 .s4-chip {
+  position: relative; display: inline-block; flex: none; overflow: hidden; overflow: clip;
+  padding: .09em .18em 0; transform-origin: 0 50%;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 67.5%; font-size: calc(15.4 * var(--k-fs));
+  line-height: .84; letter-spacing: -.015em; font-variant-numeric: tabular-nums lining-nums; color: var(--bg);
+}
+.st-04 .s4-bar { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; scale: 0 1; }
+.st-04 .s4-mask { position: relative; display: inline-grid; }
+.st-04 .s4-mask > * { grid-area: 1 / 1; white-space: nowrap; }
+.st-04 .s4-size { visibility: hidden; }
+.st-04 .s4-live { translate: 0 110%; }
+.st-04 .s4-lab {
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(4.4 * var(--k-fs)); line-height: 1.2; letter-spacing: -.01em;
+  white-space: nowrap; min-width: 0;
+}
+.st-04 .s4-lab.k-left { --k-dx: 2.56cqw; --k-dur: .45s; }
+.st-04.is-in .s4-rule { animation: s4-scx .65s var(--k-ease) var(--t-rule) both; }
+.st-04.is-in .s4-bar  { animation: s4-scx .375s var(--s4-ease-bar) var(--t-bar) both; }
+.st-04.is-in .s4-live { animation: s4-rise .475s var(--s4-ease-bar) var(--t-rise) both; }
+.st-04.is-in .s4-chip { animation: s4-pop .35s linear var(--t-pop) both; }
+@keyframes s4-scx  { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes s4-rise { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes s4-pop {
+  0%   { scale: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  31%  { scale: 1.08; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  100% { scale: 1; }
+}
+
+/* ---------- selo (salta com mola, gira 40 s por volta; o coração fica de pé) ---------- */
+.st-04 .s4-sticker {
+  position: absolute; z-index: 3; left: 78cqw; top: calc(var(--s4-lt) + 82.3 * var(--k-fs));
+  width: min(calc(30.8 * var(--k-fs)), 14.2cqh); aspect-ratio: 1;   /* 120 px a 390 x 844 (fixo na referência) */
+}
+.st-04 .s4-spring { position: relative; width: 100%; height: 100%; scale: 0; }
+.st-04.is-in .s4-spring {
+  animation: s4-spring .74s linear(0, .034, .123, .245, .386, .529, .667, .79, .895, .98, 1.044, 1.089, 1.116, 1.129, 1.13, 1.122, 1.108, 1.091, 1.072, 1.054, 1.036, 1.021, 1.009, .999, .992, .987, .984, .983, .983, .985, .987, .989, .992, .994, .996, .998, .999, 1) 2780ms both;
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-04.is-in .s4-spring { animation-timing-function: cubic-bezier(.34, 1.45, .6, 1); }
+}
+@keyframes s4-spring { from { scale: 0; } to { scale: 1; } }
+.st-04 .s4-burst { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-04 .s4-burst polygon { fill: var(--acc); }
+.st-04 .s4-burst circle { fill: none; stroke: var(--bg); stroke-width: 1.1; stroke-dasharray: 2.2 2.6; opacity: .85; }
+.st-04 .s4-heart { position: absolute; left: 50%; top: 50%; width: 30%; translate: -50% -47%; fill: var(--bg); overflow: visible; }
+
+/* ---------- nota à mão ---------- */
+.st-04 .s4-note {
+  position: absolute; z-index: 3; left: 5.5cqw; bottom: calc(5 * var(--k-fs) + var(--lcs-bottom));
+  white-space: nowrap;
+}
+.st-04:not(.is-in):not(.is-old) .s4-note { opacity: 0; }
+.st-04.is-in .s4-note { animation: s4-note .4s var(--k-ease) 2980ms both; }
+@keyframes s4-note { from { opacity: 0; scale: .8; } }
+
+/* segurar a tela: a cena inteira congela (o relógio JS também para) */
+.st-04.is-hfz, .st-04.is-hfz *, .st-04.is-hfz *::before, .st-04.is-hfz *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: cada linha aparece pronta, num esmaecimento curto, na mesma ordem */
+.st-04.k-reduced .s4-rule, .st-04.k-reduced .s4-bar { scale: none; }
+.st-04.k-reduced .s4-live { translate: none; }
+.st-04.k-reduced .s4-spring { scale: 1; }
+.st-04.k-reduced.is-in :is(.s4-rule, .s4-bar, .s4-live, .s4-chip, .s4-spring) { animation: none; }
+.st-04.k-reduced:not(.is-in) :is(.s4-row, .s4-end, .s4-sticker) { opacity: 0; }
+.st-04.k-reduced.is-in :is(.s4-row, .s4-end) { animation: k-fade .24s ease-out calc(var(--t-rule) * .35) both; }
+.st-04.k-reduced.is-in .s4-sticker { animation: k-fade .24s ease-out 980ms both; }
+.st-04.k-reduced.is-in .s4-note { animation: k-fade .24s ease-out 1040ms both; }
+
+/* relógio da cena: animação infinita e invisível; o JS lê o currentTime dela a cada quadro */
+.st-04 .s4-clock { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.st-04.is-in .s4-clock { animation: s4-clk 3600s linear infinite; }
+@keyframes s4-clk { to { opacity: .01; } }

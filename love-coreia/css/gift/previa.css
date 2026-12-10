@@ -1,0 +1,73 @@
+/* Love Cupido · previa.html (usa criar.css para cartões, carta, lua e tabuleiro) */
+.pv-main{width:min(1120px,100% - 32px);margin:0 auto;padding:28px 0 80px}
+.pv-loading{padding:20vh 0;text-align:center;color:var(--ink-3)}
+.pv-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;background:var(--ink);color:#FFD1DA;font:700 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+.pv-badge .ic{width:14px;height:14px}
+.pv-warn{display:flex;gap:10px;align-items:flex-start;margin-bottom:20px;padding:12px 14px;border-radius:14px;background:#FFF7ED;border:1.5px solid #FED7AA;color:#9A3412;font-size:14px}
+.pv-empty{max-width:520px;margin:12vh auto;text-align:center;display:grid;gap:14px;justify-items:center}
+.pv-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+@media (min-width:860px){.pv-hero{grid-template-columns:340px minmax(0,1fr);gap:48px}}
+.pv-hero__photo{aspect-ratio:4/5;border-radius:var(--r-lg);background:linear-gradient(140deg,#F43F5E,#7A0F2E) center/cover;box-shadow:0 5px 0 var(--line),var(--shadow-lg);animation:pvIn .5s var(--ease-out) both}
+@media (max-width:859px){.pv-hero__photo{max-width:260px;justify-self:center;width:100%}}
+.pv-hero__copy{display:grid;gap:4px}
+.pv-open{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.pv-sec{margin-top:56px}
+.pv-h{font:800 clamp(24px,3vw,32px)/1.1 var(--f-display);letter-spacing:-.03em;margin-bottom:16px;grid-column:1/-1}
+.pv-h small{font:700 14px/1 var(--f-body);color:var(--rose-d);vertical-align:middle;margin-left:6px;padding:5px 9px;border-radius:99px;background:var(--blush)}
+.pv-count{text-align:center;padding:30px 20px}
+.pv-count__big{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 10px}
+.pv-count__big b{font:800 clamp(48px,8vw,84px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pv-count__big span{font:600 16px/1 var(--f-body);color:#E8B9C6;margin-right:12px}
+.pv-count__live{margin-top:14px;font:600 15px/1.4 var(--f-body);color:#FFD1DA;font-variant-numeric:tabular-nums}
+.pv-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media (min-width:760px){.pv-nums{grid-template-columns:repeat(4,1fr)}}
+.pv-nums li{padding:16px;border-radius:var(--r);background:var(--paper);border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.pv-nums b{display:block;font:800 26px/1 var(--f-display);letter-spacing:-.03em;color:var(--rose-d)}
+.pv-nums span{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.3}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:860px){.pv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pv-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pv-day__wd{font:800 30px/1.05 var(--f-display);letter-spacing:-.03em;margin-top:12px}
+.pv-day__date{color:var(--ink-2);margin:4px 0 14px}
+.pv-cal{width:100%;border-collapse:collapse;text-align:center;font-size:13.5px;margin-bottom:8px}
+.pv-cal caption{font:700 13px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding-bottom:8px;text-align:left}
+.pv-cal th{font-weight:700;color:var(--ink-3);padding:4px 0}
+.pv-cal td{padding:6px 0;font-variant-numeric:tabular-nums}
+.pv-cal td.is-day{background:var(--rose);color:#fff;border-radius:10px;font-weight:800}
+.pv-moon{display:grid;justify-items:center;text-align:center;gap:6px}
+.pv-moon .cr-card__kicker{justify-self:start}
+.pv-moon .lc-moon{margin:8px 0;animation:pvIn .6s var(--ease-out) both}
+.pv-moon__name{font:800 24px/1.1 var(--f-display)}
+.pv-moon__pct{color:#FFD1DA;font-weight:600}
+.pv-moon__note{color:#E8B9C6!important;max-width:30ch}
+.pv-big{font:800 26px/1.1 var(--f-display);letter-spacing:-.03em;margin-top:8px}
+.pv-dl{display:grid;gap:8px;margin-top:10px;font-size:14px}
+.pv-dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.pv-dl dt{color:var(--ink-3)}
+.pv-dl dd{margin:0;font-weight:600;text-align:right}
+.pv-next{margin-bottom:14px}
+.pv-countdown{margin-top:6px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pv-countdown b{font:800 22px/1 var(--f-display);color:var(--rose-d)}
+.pv-anns{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.pv-anns li{display:grid;gap:2px;padding:14px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line)}
+.pv-anns li.is-past{background:var(--blush-2);border-color:#F3B4C2}
+.pv-anns b{font:800 26px/1 var(--f-display);color:var(--rose-d)}
+.pv-anns span{font-size:12px;color:var(--ink-3)}
+.pv-anns em{font:600 italic 18px/1.2 var(--f-serif);color:var(--ink)}
+.pv-anns small{font-size:12px;color:var(--ink-3)}
+.pv-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pv-photos li{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--blush)}
+.pv-photos img{width:100%;height:100%;object-fit:cover}
+.pv-photos span{position:absolute;inset:auto 0 0;padding:20px 8px 8px;background:linear-gradient(transparent,rgba(28,14,22,.72));color:#fff;font-size:12px;line-height:1.3}
+.pv-secret__hint{margin:10px 0 14px;font:600 16px/1.4 var(--f-body);color:#FBEFF2}
+.pv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pv-chips li{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line);font:600 13.5px/1 var(--f-body)}
+.pv-chips .ic{width:15px;height:15px;color:#15803D}
+.pv-final{text-align:center;display:grid;justify-items:center;padding:40px 20px;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--blush-2),#fff);border:1.5px solid var(--line)}
+.pv-final .pv-open{justify-content:center}
+@keyframes pvIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pv-hero__photo,.pv-moon .lc-moon{animation:none}}
+
+/* 한국어판 */
+:lang(ko) .pv-badge,:lang(ko) .pv-cal caption{letter-spacing:.02em;text-transform:none}
+:lang(ko) .pv-anns em{font-style:normal}
+:lang(ko) .pv-nums span,:lang(ko) .pv-h,:lang(ko) .pv-warn{word-break:keep-all;overflow-wrap:anywhere}

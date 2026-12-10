@@ -1,0 +1,184 @@
+/* Love Cupido · Retrospectiva · tela 32 · "A carta" (tela de letra de música)
+   Medidas da referência a 390 x 844 (1cqw = 3,9 px); vertical e tipos em --k-fs. Ver js/stories/s32.js. */
+.st-32.tone-burgundy { --bg: #8C1832; }
+.st-32 .s32 {
+  --f: var(--k-fs);
+  --cream: #FFF1E6;
+  --dim: rgba(42, 4, 13, .58);              /* verses still to come: dark wine on the burgundy */
+  /* side padding (head, list, transport). Kept at --k-pad everywhere: the lyrics read better wide on short screens */
+  --px: var(--k-pad);
+  --vinyl-ease: linear(0, .338, .562, .71, .808, .873, .916, .945, .964, .976, .985, .99, .994, .996, .998, .999, 1);
+  color: var(--cream);
+}
+.st-32 .s32-frame {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  /* top never under the player chrome (short landscape column: 20.5 fs < 57 px) */
+  padding: max(calc(20.5 * var(--f)), calc(var(--lcs-top, 0px) + 1.5 * var(--f))) var(--px) calc(6.67 * var(--f));
+}
+
+/* ---------------------------------------------------------------- now-playing head */
+.st-32 .s32-head { position: relative; z-index: 2; flex: none; padding-bottom: calc(1.54 * var(--f)); }
+.st-32 .s32-float { animation: s32-drift-x 9.6s var(--k-ease-sway) -2.4s infinite alternate; }
+.st-32 .s32-float2 { display: flex; align-items: center; gap: calc(3.59 * var(--f)); animation: s32-drift-y 13s var(--k-ease-sway) -6s infinite alternate; }
+@keyframes s32-drift-x { from { transform: translateX(-.45cqw); } to { transform: translateX(.45cqw); } }
+@keyframes s32-drift-y { from { transform: translateY(.5cqw); } to { transform: translateY(-.5cqw); } }
+
+.st-32 .s32-art { position: relative; flex: none; width: calc(19.5 * var(--f)); height: calc(14.87 * var(--f)); }
+.st-32.is-in .s32-art { animation: s32-art .6s var(--k-ease) 120ms both; }
+@keyframes s32-art { from { opacity: 0; transform: translateX(-3.6cqw); } }
+
+.st-32 .s32-vinyl {
+  position: absolute; left: calc(5.84 * var(--f)); top: calc(.77 * var(--f));
+  width: calc(13.33 * var(--f)); height: calc(13.33 * var(--f)); border-radius: 50%; overflow: hidden;
+  box-shadow: 0 .26cqw .51cqw rgba(8, 0, 2, .6), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  transform: translateX(38%);
+}
+.st-32.is-in .s32-vinyl { animation: s32-vinyl .7s var(--vinyl-ease) 690ms both; }
+@keyframes s32-vinyl { from { transform: translateX(0); } }
+.st-32 .s32-grooves {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #17121A 0, #17121A .28cqw, #241B25 .28cqw, #241B25 .56cqw);
+  animation: s32-spin 3.2s linear infinite;
+}
+@keyframes s32-spin { to { transform: rotate(360deg); } }
+.st-32 .s32-label {
+  position: absolute; left: 50%; top: 50%; width: 44%; height: 44%; margin: -22% 0 0 -22%; border-radius: 50%;
+  background:
+    radial-gradient(circle, #17121A 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(122, 15, 46, .35) 53% 56%, transparent 57%),
+    linear-gradient(90deg, transparent 47%, rgba(122, 15, 46, .22) 47% 53%, transparent 53%),
+    #FFC2CE;
+}
+.st-32 .s32-sheen {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 24deg, transparent 0deg, rgba(255, 255, 255, .15) 30deg, transparent 64deg, transparent 184deg, rgba(255, 255, 255, .09) 212deg, transparent 246deg);
+}
+.st-32 .s32-cover {
+  position: absolute; left: 0; top: 0; width: calc(14.87 * var(--f)); height: calc(14.87 * var(--f));
+  border-radius: calc(1.28 * var(--f)); overflow: hidden; background: #C23250;
+  box-shadow: 0 .26cqw .38cqw rgba(10, 0, 3, .45), 0 1.28cqw 2.56cqw -1.03cqw rgba(10, 0, 3, .55);
+}
+.st-32 .s32-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.85) contrast(1.05); }
+.st-32 .s32-tint { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 120, 150, .22), rgba(70, 8, 26, .42)); mix-blend-mode: multiply; }
+.st-32 .s32-gloss {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(128deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .06) 34%, rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+.st-32 .s32-titles { min-width: 0; flex: 1; }
+.st-32.is-in .s32-titles { animation: s32-up .6s var(--k-ease) 200ms both; --dy: 2.05cqw; }
+@keyframes s32-up { from { opacity: 0; transform: translateY(var(--dy, 2.5cqw)); } }
+.st-32 .s32-title { margin: 0; font-family: var(--f-ui); font-weight: 800; font-size: calc(4.15 * var(--f)); line-height: 1.15; letter-spacing: -.012em; }
+.st-32 .s32-sub {
+  display: flex; align-items: flex-end; gap: calc(1.8 * var(--f)); margin: calc(.77 * var(--f)) 0 0;
+  font-family: var(--f-ui); font-weight: 600; font-size: calc(3.33 * var(--f)); line-height: 1.2; opacity: .72;
+}
+.st-32 .s32-eq { display: inline-flex; align-items: flex-end; gap: calc(.37 * var(--f)); height: calc(3.08 * var(--f)); margin-bottom: calc(.25 * var(--f)); opacity: .35; transition: none; }
+.st-32.is-in .s32-eq { animation: s32-eq-in .45s ease-out both; }
+@keyframes s32-eq-in { from { opacity: 0; } }
+.st-32 .s32-eq i { display: block; width: calc(.49 * var(--f)); height: 100%; border-radius: 2px; background: var(--cream); transform-origin: 50% 100%; transform: scaleY(.3); }
+.st-32 .s32-eq.is-play { opacity: 1; animation: none; }
+.st-32 .s32-eq.is-play i { animation: s32-eq 1.1s var(--k-ease-sway) infinite; }
+.st-32 .s32-eq.is-play i:nth-child(2) { animation-duration: .74s; animation-delay: -.3s; }
+.st-32 .s32-eq.is-play i:nth-child(3) { animation-duration: .92s; animation-delay: -.62s; }
+.st-32 .s32-eq.is-play i:nth-child(4) { animation-duration: .66s; animation-delay: -.15s; }
+@keyframes s32-eq { 0%, 100% { transform: scaleY(.28); } 22% { transform: scaleY(.9); } 41% { transform: scaleY(.46); } 63% { transform: scaleY(1); } 82% { transform: scaleY(.38); } }
+
+/* ---------------------------------------------------------------- lyrics */
+.st-32 .s32-stage { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 calc(-1 * var(--px)); }
+.st-32 .s32-lyrics {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0, transparent calc(3.08 * var(--f)), rgba(0, 0, 0, .35) calc(10.26 * var(--f)), #000 calc(19.5 * var(--f)), #000 86%, transparent 100%);
+          mask-image: linear-gradient(transparent 0, transparent calc(3.08 * var(--f)), rgba(0, 0, 0, .35) calc(10.26 * var(--f)), #000 calc(19.5 * var(--f)), #000 86%, transparent 100%);
+}
+.st-32 .s32-list { position: absolute; left: var(--px); right: var(--px); top: calc(28.13 * var(--f)); will-change: transform; }
+.st-32 .s32-lw { margin-bottom: calc(3.53 * var(--f)); }
+.st-32.is-in .s32-lw { animation: s32-lw .7s var(--k-ease) calc(400ms + var(--i, 0) * 45ms) both; }
+@keyframes s32-lw { from { opacity: .22; transform: translateY(4.6cqw); } }
+.st-32 .s32-line {
+  margin: 0; cursor: pointer; transform-origin: 0 50%; transform: scale(.955);
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(8.4 * var(--f)); line-height: 1.12; letter-spacing: -.028em;
+  color: var(--cream); -webkit-tap-highlight-color: transparent;
+}
+.st-32 .s32-line.is-future, .st-32 .s32-line.is-current { color: var(--dim); }
+.st-32 .s32-word { position: relative; display: inline-block; }
+.st-32 .s32-sweep {
+  position: absolute; left: 0; top: -.2em; bottom: -.2em; width: calc(100% + .5em); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - .5em), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - .5em), transparent);
+  transform: translateX(-100%);
+}
+.st-32 .s32-sin { position: absolute; left: 0; top: .2em; width: 100%; white-space: nowrap; color: var(--cream); transform: translateX(100%); }
+.st-32 .s32-line.is-past .s32-sweep, .st-32 .s32-line.is-done .s32-sweep { visibility: hidden; }
+
+/* ---------------------------------------------------------------- signature */
+/* slot is as tall as the ref's (ink + swash + breathing room): its bottom is what lands on the 86 % line at the end */
+.st-32 .s32-sigslot { padding-top: calc(.5 * var(--f)); padding-bottom: calc(17 * var(--f)); }
+.st-32 .s32-sig { position: relative; display: inline-block; margin-left: 1cqw; transform: rotate(-4deg); }
+.st-32 .s32-sig-ghost, .st-32 .s32-sig-txt {
+  font-family: var(--f-hand); font-weight: 700; font-size: calc(31 * var(--f)); line-height: 1.05; white-space: nowrap;
+}
+.st-32 .s32-sig-ghost { color: transparent; }
+.st-32 .s32-sig-win {
+  position: absolute; left: -.1em; top: -.2em; right: -.8em; bottom: -.1em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - .5em), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - .5em), transparent);
+  transform: translateX(-100%);
+}
+.st-32 .s32-sig-txt { position: absolute; left: 0; top: .2em; width: 100%; box-sizing: border-box; padding-left: .1em; color: var(--cream); transform: translateX(100%); }
+.st-32 .s32-swash {
+  position: absolute; left: 3%; bottom: -2%; width: 92%; height: auto; overflow: visible; opacity: .85;
+  fill: none; stroke: var(--cream); stroke-width: 2.6; stroke-linecap: round;
+}
+.st-32 .s32-swash path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.st-32 .s32-spark {
+  position: absolute; left: var(--x); top: var(--y); width: calc(1.6 * var(--f)); height: calc(1.6 * var(--f)); margin: calc(-.8 * var(--f));
+  background: var(--cream); opacity: 0; transform: scale(0) rotate(45deg);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.st-32 .s32.is-sig .s32-sig-win, .st-32 .s32.is-sig .s32-sig-txt { animation: s32-write 1s cubic-bezier(.65, 0, .35, 1) both; }
+.st-32 .s32.is-sig .s32-swash path { animation: s32-swash .45s cubic-bezier(.45, 0, .2, 1) 1.02s both; }
+.st-32 .s32.is-sig .s32-spark { animation: s32-spark .9s ease-out var(--sd) both; }
+@keyframes s32-write { from { transform: translateX(var(--from, -100%)); } to { transform: none; } }
+.st-32 .s32-sig-txt { --from: 100%; }
+@keyframes s32-swash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s32-spark { 0% { opacity: 0; transform: scale(0) rotate(45deg); } 35% { opacity: .95; transform: scale(1) rotate(90deg); } 100% { opacity: 0; transform: scale(.2) rotate(160deg); } }
+
+/* ---------------------------------------------------------------- transport */
+.st-32 .s32-transport { position: relative; z-index: 2; flex: none; padding-top: calc(2.56 * var(--f)); }
+.st-32.is-in .s32-transport { animation: s32-up .6s var(--k-ease) 300ms both; }
+.st-32 .s32-track { position: relative; height: max(2px, calc(1.03 * var(--f))); border-radius: 1cqw; background: rgba(255, 241, 230, .26); }
+.st-32 .s32-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--cream); transform-origin: 0 50%; transform: scaleX(0); }
+.st-32 .s32-rail { position: absolute; inset: 0; transform: translateX(0); pointer-events: none; }
+.st-32 .s32-knob {
+  position: absolute; left: calc(-1.54 * var(--f)); top: 50%; width: calc(3.08 * var(--f)); height: calc(3.08 * var(--f)); margin-top: calc(-1.54 * var(--f));
+  border-radius: 50%; background: var(--cream); box-shadow: 0 .26cqw .77cqw rgba(10, 0, 3, .45);
+}
+.st-32 .s32-times {
+  position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: calc(2.31 * var(--f));
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.08 * var(--f)); line-height: 1.5;
+}
+.st-32 .s32-time { opacity: .72; font-variant-numeric: tabular-nums; }
+.st-32 .s32-next {
+  position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: calc(1.54 * var(--f));
+  margin: 0; padding: calc(2.05 * var(--f)) calc(1.03 * var(--f)); border: 0; background: none; color: var(--cream); cursor: pointer;
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(3.59 * var(--f)); line-height: 1.5; white-space: nowrap;
+  transform: translate(-50%, -50%); opacity: 0; visibility: hidden; -webkit-tap-highlight-color: transparent;
+}
+.st-32 .s32-next svg { width: calc(3.6 * var(--f)); height: calc(3.6 * var(--f)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-32 .s32.is-sig .s32-next { visibility: visible; animation: s32-next .6s var(--k-ease) 1.35s both; }
+@keyframes s32-next { from { opacity: 0; transform: translate(-50%, calc(-50% + 2.05cqw)); visibility: visible; } to { opacity: 1; transform: translate(-50%, -50%); visibility: visible; } }
+.st-32 .s32-next:focus-visible { outline: .5cqw solid var(--cream); outline-offset: .3cqw; border-radius: 1cqw; }
+
+/* ---------------------------------------------------------------- reduced motion */
+.st-32.k-reduced :is(.s32-float, .s32-float2, .s32-grooves, .s32-eq i, .s32-spark) { animation: none !important; }
+.st-32.k-reduced.is-in :is(.s32-art, .s32-titles, .s32-transport, .s32-lw, .s32-vinyl) { animation: k-fade .24s ease-out both; }
+.st-32.k-reduced .s32.is-sig :is(.s32-sig-win, .s32-sig-txt) { animation: none; transform: none; }
+.st-32.k-reduced .s32.is-sig .s32-swash path { animation: none; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .st-32 :is(.s32-float, .s32-float2, .s32-grooves, .s32-eq i, .s32-spark) { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- hold = the whole scene freezes (JS clock stops too) */
+.st-32.is-held, .st-32.is-held * { animation-play-state: paused !important; }

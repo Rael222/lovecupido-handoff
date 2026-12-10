@@ -1,0 +1,224 @@
+/* ---------- shared roulette scene (identical in s22.css and s23.css) ----------
+   Geometry measured on the reference at 390 x 844 (1fs = var(--k-fs) = 1cqw there): wheel centre 123.6fs from
+   the top, slices r 43.6fs, rings r 60.5 / 81.3 / 103.6fs, pointer box 56.4-83.8fs, header 21.6 / 28.1fs. */
+:is(.st-22, .st-23) {
+  --lcr-red: color-mix(in oklab, var(--c-rose) 78%, var(--acc));
+  --lcr-wine: color-mix(in oklab, var(--c-burgundy) 70%, var(--c-rose));
+  --lcr-pink: var(--c-blush);
+  --lcr-cream: var(--c-paper);
+  --lcr-dark: var(--c-black);
+  --lcr-kick: color-mix(in oklab, var(--c-blush), var(--c-rose) 9%);
+  --lcr-ring: var(--c-blush);
+  --lcr-hot: var(--acc);
+  /* short stages (phone landscape): the type scale follows the height, so the kicker would slide under the
+     player chrome row; drop the whole scene just enough (0 on portrait phones / desktop; the foot keeps its
+     bottom anchor) */
+  --lcr-dy: max(0cqh, calc(var(--lcs-top) - 20.1 * var(--k-fs)));
+  --lcr-cy: calc(123.6 * var(--k-fs) + var(--lcr-dy));
+}
+:is(.st-22, .st-23) .lcr-scene { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--ink); }
+
+/* header */
+:is(.st-22, .st-23) .lcr-kick {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(21.6 * var(--k-fs) + var(--lcr-dy)); z-index: 4;
+  color: var(--lcr-kick);
+}
+:is(.st-22, .st-23) .lcr-title {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(28.1 * var(--k-fs) + var(--lcr-dy)); z-index: 4; margin: 0;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w, 68%);
+  font-size: calc(9.6 * var(--k-fs)); line-height: .84; letter-spacing: -.015em; text-transform: uppercase;
+  color: var(--ink); white-space: pre-line;
+}
+:is(.st-22, .st-23) .lcr-ch { position: relative; display: inline-block; }
+
+/* rings of words: three svgs centred on the wheel, rotated by JS (transform only) */
+:is(.st-22, .st-23) .lcr-rings { position: absolute; left: 50%; top: var(--lcr-cy); width: 0; height: 0; z-index: 1; }
+:is(.st-22, .st-23) .lcr-ring {
+  position: absolute; width: calc(var(--rs) * var(--k-fs)); height: calc(var(--rs) * var(--k-fs));
+  left: calc(var(--rs) * var(--k-fs) / -2); top: calc(var(--rs) * var(--k-fs) / -2);
+  overflow: visible; will-change: transform; transform-origin: 50% 50%;
+}
+:is(.st-22, .st-23) .lcr-rw {
+  font-family: var(--f-heavy); font-weight: 900; font-stretch: 110%; font-size: 8.4px; letter-spacing: .08em;
+}
+:is(.st-22, .st-23) .lcr-ring__opt .lcr-rw { fill: none; stroke: var(--lcr-ring); stroke-opacity: .42; stroke-width: .3; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ring__opt .lcr-rh { fill: none; stroke: var(--lcr-ring); stroke-opacity: .4; stroke-width: .22; }
+:is(.st-22, .st-23) .lcr-ring__win { opacity: 0; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rw.is-fill { fill: var(--lcr-hot); stroke: none; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rw.is-line { fill: none; stroke: var(--lcr-hot); stroke-opacity: .9; stroke-width: .3; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ring__win .lcr-rh { fill: var(--lcr-hot); stroke: none; }
+
+/* wheel */
+:is(.st-22, .st-23) .lcr-wheel {
+  position: absolute; left: 50%; top: var(--lcr-cy); width: calc(96.4 * var(--k-fs)); height: calc(96.4 * var(--k-fs));
+  translate: -50% -50%; z-index: 2; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+:is(.st-22, .st-23) .lcr-wheel-in { position: absolute; inset: 0; }
+:is(.st-22, .st-23) .lcr-wheel-in > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+:is(.st-22, .st-23) .lcr-wheel__rot { will-change: transform; transform-origin: 50% 50%; }
+:is(.st-22, .st-23) .lcr-outline { fill: none; stroke: var(--lcr-cream); stroke-opacity: .5; stroke-width: .3; }
+:is(.st-22, .st-23) .lcr-sl--pink { fill: var(--lcr-pink); }
+:is(.st-22, .st-23) .lcr-sl--red { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-sl--cream { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-sl--wine { fill: var(--lcr-wine); }
+:is(.st-22, .st-23) .lcr-lab { font-family: var(--f-poster); font-weight: 900; font-stretch: 92%; letter-spacing: .01em; }
+:is(.st-22, .st-23) .lcr-lab--cream { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-lab--red { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-lab--wine { fill: var(--lcr-wine); }
+:is(.st-22, .st-23) .lcr-dim { opacity: 0; }
+:is(.st-22, .st-23) .lcr-dim path { fill: var(--lcr-dark); opacity: .62; }
+:is(.st-22, .st-23) .lcr-dim path.is-win { opacity: 0; }
+:is(.st-22, .st-23) .lcr-seps line { stroke: var(--lcr-dark); stroke-width: .8; stroke-linecap: round; }
+:is(.st-22, .st-23) .lcr-rim { fill: none; stroke: var(--lcr-dark); stroke-width: 2.4; }
+:is(.st-22, .st-23) .lcr-pegs circle { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-hub-o { fill: var(--lcr-dark); }
+:is(.st-22, .st-23) .lcr-hub-i { fill: var(--lcr-cream); }
+:is(.st-22, .st-23) .lcr-hub-h path { fill: var(--lcr-red); }
+:is(.st-22, .st-23) .lcr-hub-h .lcr-hl, :is(.st-22, .st-23) .lcr-ptr .lcr-hl { fill: var(--lcr-cream); opacity: .75; }
+
+/* pointer (cupid arrow), rotated by JS around the nock */
+:is(.st-22, .st-23) .lcr-ptr {
+  position: absolute; left: calc(50% - 6 * var(--k-fs)); top: calc(56.4 * var(--k-fs) + var(--lcr-dy));
+  width: calc(12 * var(--k-fs)); height: calc(27.4 * var(--k-fs)); z-index: 3;
+  transform-origin: 50% 19%; will-change: transform; pointer-events: none;
+  filter: drop-shadow(0 calc(.5 * var(--k-fs)) calc(.6 * var(--k-fs)) rgb(0 0 0 / .35));
+}
+:is(.st-22, .st-23) .lcr-ptr svg { display: block; width: 100%; height: 100%; overflow: visible; }
+:is(.st-22, .st-23) .lcr-ptr__shaft { fill: var(--lcr-cream); stroke: var(--lcr-dark); stroke-width: .42; }
+:is(.st-22, .st-23) .lcr-ptr__fl { fill: var(--lcr-red); stroke: var(--lcr-dark); stroke-width: .42; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ptr__fr { fill: var(--lcr-wine); stroke: var(--lcr-dark); stroke-width: .42; stroke-linejoin: round; }
+:is(.st-22, .st-23) .lcr-ptr__st { fill: none; stroke: var(--lcr-pink); stroke-width: .32; stroke-linecap: round; opacity: .9; }
+:is(.st-22, .st-23) .lcr-ptr__h { fill: var(--lcr-red); stroke: var(--lcr-dark); stroke-width: .16; }
+
+/* reduced motion: nothing moves by itself */
+:is(.st-22, .st-23).k-reduced .lcr-ring, :is(.st-22, .st-23).k-reduced .lcr-wheel__rot { will-change: auto; }
+
+/* ---------- s23 only: hand-over fade, hint, spin states, result card, actions, confetti ---------- */
+.st-23.is-hold { animation: s23-hold 180ms ease 240ms both; }
+@keyframes s23-hold { from { opacity: 0; } }
+
+.st-23 .lcr-wheel { cursor: pointer; }
+.st-23 .lcr-wheel[aria-disabled] { cursor: default; }
+.st-23 .lcr-wheel:focus-visible { outline: .6cqw solid var(--lcr-kick); outline-offset: .8cqw; }
+.st-23 .lcr-ring--1 { --j: 1; } .st-23 .lcr-ring--2 { --j: 2; }
+
+/* hint (where s22's chapter text was) */
+.st-23 .s23-hint { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(10.4 * var(--k-fs)); height: calc(6.2 * var(--k-fs)); z-index: 5; pointer-events: none; }
+.st-23 .s23-hint p {
+  position: absolute; inset: 0; margin: 0; text-align: center; rotate: 0deg;
+  font-size: calc(6.15 * var(--k-fs)); line-height: 1; color: var(--lcr-kick); white-space: nowrap;
+}
+.st-23 .s23-hint__tap { opacity: .95; }
+.st-23 .s23-hint__spin { opacity: 0; }
+.st-23.ph-spin .s23-hint__tap { animation: s23-hint-out 150ms ease-out both; }
+.st-23.ph-spin .s23-hint__spin { animation: s23-hint-in 350ms var(--k-ease) 180ms both; }
+.st-23.ph-again .s23-hint__spin { animation: s23-hint-in2 350ms var(--k-ease) 170ms both; }
+.st-23.ph-result .s23-hint__spin { animation: s23-hint-out2 150ms ease-out 30ms both; }
+@keyframes s23-hint-out { from { opacity: .95; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1.54 * var(--k-fs)); } }
+@keyframes s23-hint-in { from { opacity: 0; translate: 0 calc(1.54 * var(--k-fs)); } to { opacity: .55; translate: 0 0; } }
+@keyframes s23-hint-in2 { from { opacity: 0; translate: 0 calc(1.54 * var(--k-fs)); } to { opacity: .55; translate: 0 0; } }
+@keyframes s23-hint-out2 { from { opacity: .55; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1.54 * var(--k-fs)); } }
+
+/* landing: other slices go dark, rings switch to the winner (inner ring first) */
+.st-23.ph-result .lcr-dim { animation: s23-on 150ms ease 280ms both; }
+.st-23.ph-again .lcr-dim { animation: s23-off 120ms ease both; }
+.st-23.ph-result .lcr-ring__win { animation: s23-on 120ms ease calc(340ms + var(--j, 0) * 35ms) both; }
+.st-23.ph-result .lcr-ring__opt { animation: s23-off 120ms ease calc(340ms + var(--j, 0) * 35ms) both; }
+.st-23.ph-again .lcr-ring__win { animation: s23-off 120ms ease calc(350ms + var(--j, 0) * 35ms) both; }
+.st-23.ph-again .lcr-ring__opt { animation: s23-on 120ms ease calc(350ms + var(--j, 0) * 35ms) both; }
+@keyframes s23-on { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s23-off { from { opacity: 1; } to { opacity: 0; } }
+
+/* result card: springs out of the wheel, hangs under a wax seal */
+.st-23 .s23-slot {
+  position: absolute; left: 50%; top: calc(136.6 * var(--k-fs) + var(--lcr-dy)); width: calc(78.9 * var(--k-fs)); height: calc(38.5 * var(--k-fs));
+  translate: -50% -50%; z-index: 5; pointer-events: none;
+}
+.st-23 .s23-card {
+  position: absolute; inset: 0; border-radius: calc(2.6 * var(--k-fs)); opacity: 0; rotate: -2.2deg;
+  background: var(--lcr-cream); color: var(--c-wine);
+  box-shadow: 0 calc(1.3 * var(--k-fs)) 0 color-mix(in oklab, var(--lcr-pink), var(--lcr-wine) 35%),
+              0 calc(4 * var(--k-fs)) calc(9 * var(--k-fs)) rgb(0 0 0 / .5);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.st-23 .s23-card::before {
+  content: ""; position: absolute; inset: calc(1.9 * var(--k-fs)); border-radius: calc(1.3 * var(--k-fs)); pointer-events: none;
+  box-shadow: inset 0 0 0 calc(.26 * var(--k-fs)) color-mix(in oklab, var(--lcr-pink), var(--lcr-red) 22%),
+              inset 0 0 0 calc(.85 * var(--k-fs)) var(--lcr-cream),
+              inset 0 0 0 calc(1.05 * var(--k-fs)) color-mix(in oklab, var(--lcr-pink), var(--lcr-cream) 35%);
+}
+.st-23 .s23-seal {
+  position: absolute; left: 50%; top: 0; width: calc(13.8 * var(--k-fs)); height: calc(13.8 * var(--k-fs));
+  translate: -50% -58%; rotate: -6deg; filter: drop-shadow(0 calc(.6 * var(--k-fs)) calc(.5 * var(--k-fs)) rgb(60 0 15 / .35));
+}
+.st-23 .s23-seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-23 .s23-seal__wax { fill: var(--lcr-red); }
+.st-23 .s23-seal__ring { fill: none; stroke: var(--lcr-wine); stroke-width: .7; opacity: .55; }
+.st-23 .s23-seal__h { fill: var(--lcr-cream); }
+.st-23 .s23-card__k {
+  margin: calc(6.3 * var(--k-fs)) 0 0; font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%;
+  font-size: calc(2.53 * var(--k-fs)); line-height: 1.5; letter-spacing: .2em; text-transform: uppercase;
+  color: color-mix(in oklab, var(--lcr-red), var(--lcr-wine) 45%);
+}
+.st-23 .s23-card__w {
+  margin: calc(.7 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w, 68%);
+  font-size: calc(14.1 * var(--k-fs)); line-height: .9; letter-spacing: -.015em; text-transform: uppercase;
+  color: color-mix(in oklab, var(--c-wine) 82%, var(--c-ink));
+}
+.st-23 .s23-card__m { display: inline-block; overflow: hidden; padding: .04em .02em 0; vertical-align: top; }
+.st-23 .s23-l { display: inline-block; }
+.st-23 .s23-card__n {
+  margin: calc(.5 * var(--k-fs)) 0 0; font-size: calc(6.2 * var(--k-fs)); rotate: -3deg;
+  color: color-mix(in oklab, var(--lcr-red), var(--lcr-wine) 45%);
+}
+.st-23.ph-result .s23-card {
+  animation: s23-card-pop 780ms linear(0, 0.0467, 0.1663, 0.3298, 0.5114, 0.6903, 0.8514, 0.9849, 1.0858, 1.1534, 1.1903, 1.2008, 1.1908, 1.1664, 1.1334, 1.0968, 1.061, 1.0288, 1.0022, 0.9822, 0.9688, 0.9616, 0.9597, 0.9618, 0.9668, 0.9735, 0.9808, 0.988, 0.9944, 0.9997, 1.0037, 1.0063, 1.0077, 1.0081, 1.0076, 1.0066, 1.0053, 1.0038, 1.0024, 1.0011, 1) 520ms both,
+             s23-card-in 120ms ease-out 520ms both;
+}
+.st-23.ph-again .s23-card { animation: s23-off 220ms ease-in both; }
+@keyframes s23-card-pop { from { rotate: -12deg; scale: .22; translate: 0 calc(-4.6 * var(--k-fs)); } to { rotate: -2.2deg; scale: 1; translate: 0 0; } }
+@keyframes s23-card-in { from { opacity: 0; } to { opacity: 1; } }
+.st-23 .s23-l { translate: 0 0; }
+.st-23.ph-result .s23-l { animation: s23-letter 450ms var(--k-ease) calc(705ms + var(--i) * 40ms) both; }
+@keyframes s23-letter { from { translate: 0 108%; } }
+.st-23.ph-result .s23-seal { animation: s23-seal-in 60ms ease-out 1220ms both, s23-seal-thump 320ms var(--k-ease) 1220ms both; }
+@keyframes s23-seal-in { from { opacity: 0; } }
+@keyframes s23-seal-thump { from { scale: 1.45; } }
+.st-23.ph-result .s23-card__n { animation: s23-note 450ms var(--k-ease) 1370ms both; }
+@keyframes s23-note { from { opacity: 0; translate: 0 calc(1.54 * var(--k-fs)); } }
+
+/* actions: "Rodar de novo" + pill */
+.st-23 .s23-actions {
+  position: absolute; left: 0; right: 0; bottom: calc(8.7 * var(--k-fs)); height: calc(13.3 * var(--k-fs)); z-index: 6;
+  opacity: 0; pointer-events: none; visibility: hidden;
+}
+.st-23 .s23-actions.is-live { pointer-events: auto; }
+.st-23.ph-result .s23-actions { visibility: visible; animation: s23-actions 450ms var(--k-ease) 1660ms both; }
+.st-23.ph-again .s23-actions { visibility: visible; animation: s23-actions-out 150ms ease-out both; }
+@keyframes s23-actions-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(1.54 * var(--k-fs)); } }
+@keyframes s23-actions { from { opacity: 0; translate: 0 calc(2.56 * var(--k-fs)); } to { opacity: 1; translate: 0 0; } }
+.st-23 .s23-again {
+  position: absolute; left: var(--k-pad); top: 0; bottom: 0; display: flex; align-items: center; gap: calc(1.6 * var(--k-fs));
+  margin: 0; padding: 0 calc(1 * var(--k-fs)) 0 0; border: 0; background: none; cursor: pointer; color: var(--lcr-kick);
+  font-size: calc(3.08 * var(--k-fs)); -webkit-tap-highlight-color: transparent;
+}
+.st-23 .s23-again svg { width: calc(4.1 * var(--k-fs)); height: calc(4.1 * var(--k-fs)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-23 .s23-again:focus-visible { outline: .5cqw solid var(--lcr-kick); outline-offset: .6cqw; border-radius: 1cqw; }
+.st-23 .s23-pill {
+  left: auto; right: 1.6cqw; bottom: 0; width: 47.3cqw; height: 100%; padding: 0 4cqw;
+  font-size: calc(4.1 * var(--k-fs)); white-space: nowrap;
+}
+.st-23 .s23-pill::after { width: calc(4.1 * var(--k-fs)); height: calc(4.1 * var(--k-fs)); }
+
+.st-23 .s23-confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; }
+.st-23 .s23-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+/* reduced motion: short fades instead of springs and travel */
+.st-23.k-reduced.is-hold { animation-delay: 0ms; animation-duration: 240ms; }
+.st-23.k-reduced :is(.s23-card, .s23-l, .s23-seal, .s23-card__n, .s23-actions, .s23-hint p, .lcr-dim, .lcr-ring__win, .lcr-ring__opt) {
+  animation-duration: 240ms !important; animation-timing-function: ease !important; translate: none !important;
+}
+.st-23.k-reduced.ph-result :is(.s23-l, .s23-seal, .s23-card__n, .s23-actions) { animation-delay: 120ms !important; }
+.st-23.k-reduced.ph-result .s23-card { animation-name: s23-card-in, s23-card-in !important; animation-delay: 0ms !important; }
+.st-23.k-reduced.ph-result :is(.lcr-dim, .lcr-ring__win, .lcr-ring__opt) { animation-delay: 0ms !important; }

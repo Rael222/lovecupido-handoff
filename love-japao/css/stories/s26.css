@@ -1,0 +1,100 @@
+/* Love Cupido · stories · s26 · 太陽をめぐった回数 (see js/stories/s26.js for the timeline) — gold Sun, silver orbit, 二十四節気 */
+.st-26 { --s26-y: #E5C27A; --s26-ink: var(--wa-kinari, #F3ECDF); color: var(--s26-ink); background: #0B0D16; }
+.st-26 .s26-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-26.is-in .s26-cam { animation: s26-cam 1140ms var(--k-ease) both; }
+.st-26:not(.is-in):not(.is-old) .s26-cam { scale: 1.045; }
+
+/* ---------------------------------------------------------------- sky */
+.st-26 .s26-sky { position: absolute; inset: -15%; transform-origin: var(--s26-ox, 50%) var(--s26-oy, 52%); pointer-events: none; }
+.st-26 .s26-stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-26 .s26-sky--far { opacity: 0; }
+.st-26.is-in .s26-sky--near { animation: s26-near 1390ms cubic-bezier(.6, 0, .35, 1) 4769ms both; }
+.st-26.is-in .s26-sky--far { animation: s26-far 1700ms cubic-bezier(.2, .7, .3, 1) 5150ms both; }
+.st-26 .s26-tw { position: absolute; width: .7cqw; height: .7cqw; margin: -.35cqw; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 1.2cqw .35cqw rgba(220, 230, 255, .55), 0 0 3cqw .6cqw rgba(200, 215, 255, .18); }
+.st-26.is-in .s26-tw { animation: s26-tw 3.4s ease-in-out var(--k-phase, 0s) infinite; }
+
+/* ---------------------------------------------------------------- canvases */
+.st-26 .s26-orb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.st-26 .s26-gal { position: absolute; left: 0; top: 0; display: block; transform-origin: 50% 50%; opacity: 0; will-change: transform, opacity; pointer-events: none; }
+
+/* ---------------------------------------------------------------- orbit tags (positioned by JS) */
+.st-26 .s26-tags { position: absolute; inset: 0; pointer-events: none; }
+.st-26 .s26-tag { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; will-change: transform, opacity;
+  font-family: var(--f-ui); font-size: calc(2.82 * var(--k-fs)); line-height: 1.35; letter-spacing: .08em; }
+.st-26 .s26-tag b { display: block; font-weight: 700; font-family: var(--f-poster); letter-spacing: .14em; }
+.st-26 .s26-tag span { display: block; font-weight: 600; opacity: .66; }
+.st-26 .s26-tag--day1 { opacity: 1; }
+.st-26 .s26-tag--yr { font-size: calc(2.45 * var(--k-fs)); font-weight: 500; opacity: 0; color: rgba(243, 236, 223, .8); }
+.st-26 .s26-tag--earth .s26-pill { display: block; opacity: 1; background: var(--s26-ink); color: #0B0D16; font-weight: 700;
+  padding: .3em .6em .26em; border-radius: 2px; letter-spacing: .08em; }
+.st-26 .s26-tag--mem { color: var(--s26-y); font-size: calc(2.7 * var(--k-fs)); }
+.st-26 .s26-tag--mem span { color: var(--s26-ink); opacity: .72; }
+.st-26 .s26-tag--sun { opacity: 1; }
+.st-26 .s26-sunin { display: block; opacity: 0; color: var(--s26-y); }
+.st-26 .s26-sunin b { font-size: calc(2.95 * var(--k-fs)); }
+.st-26 .s26-sunin span { color: var(--s26-ink); opacity: .72; font-size: calc(2.82 * var(--k-fs)); }
+.st-26.is-in .s26-sunin { animation: s26-suntag 520ms var(--k-ease) 6887ms both; }
+
+/* ---------------------------------------------------------------- head block */
+.st-26 .s26-drift { position: absolute; inset: 0; pointer-events: none; }
+.st-26.is-in .s26-drift { animation: s26-drift 9.4s linear both; }
+.st-26.is-in .s26-drift--foot { animation-name: s26-drift-f; }
+.st-26 .s26-head { position: absolute; left: 5.5cqw; right: 5.5cqw; top: max(calc(20.3 * var(--k-fs)), calc(var(--lcs-top, 57px) + 1.2 * var(--k-fs))); }
+.st-26.is-in .s26-head { animation: s26-headout 750ms cubic-bezier(.45, 0, .55, 1) 4869ms both; }
+.st-26 .s26-kick { margin: 0; color: var(--s26-ink); font-size: calc(3.08 * var(--k-fs)); }
+.st-26 .s26-lap { display: flex; align-items: flex-end; gap: 3.4cqw; margin-top: calc(1.5 * var(--k-fs)); }
+.st-26 .s26-num { display: block; font-family: var(--f-poster); font-weight: 800; font-size: calc(38 * var(--k-fs));
+  line-height: .9; color: var(--s26-y); font-variant-numeric: tabular-nums; letter-spacing: 0; text-shadow: 0 0 calc(6 * var(--k-fs)) rgb(229 194 122 / .25); }
+.st-26 .s26-num { position: relative; white-space: nowrap; flex-shrink: 0; }   /* 2 digits (10+ laps, or a first-year %) stay on one line */
+.st-26 .s26-num .wa-hanabi { --wa-hanabi-z: 0; }
+.st-26 .s26-num__d { display: inline-block; transform-origin: 50% 100%; }
+.st-26 .s26-num__d.pop-a { animation: s26-pop-a 420ms var(--k-ease) both; }
+.st-26 .s26-num__d.pop-b { animation: s26-pop-b 420ms var(--k-ease) both; }
+.st-26 .s26-unit { display: block; padding-bottom: calc(2.4 * var(--k-fs)); }
+.st-26 .s26-unit b { display: block; font-family: var(--f-poster); font-weight: 800; font-size: calc(12 * var(--k-fs)); line-height: 1.1; color: var(--s26-y); }
+.st-26 .s26-unit span { display: block; margin-top: calc(1 * var(--k-fs)); font-family: var(--f-poster); font-weight: 600; font-size: calc(4.6 * var(--k-fs)); line-height: 1.3; letter-spacing: .1em; }
+.st-26.is-in .s26-unit { animation: s26-unit 600ms var(--k-ease) 274ms both; }
+.st-26 .s26-km { margin: calc(2.6 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3 * var(--k-fs));
+  letter-spacing: .06em; opacity: .78; font-variant-numeric: tabular-nums; }
+.st-26 .s26-km__n { font-family: var(--f-poster); font-weight: 700; font-size: calc(4.2 * var(--k-fs)); letter-spacing: .02em; color: var(--s26-ink); }
+.st-26 .s26-km__n small { font-size: .62em; margin: 0 .08em; font-weight: 600; }
+.st-26 .s26-km__u { margin: 0 .9em 0 .2em; font-size: .95em; }
+
+/* ---------------------------------------------------------------- foot lines */
+.st-26 .s26-foot { position: absolute; left: 5.8cqw; right: 5.8cqw; bottom: calc(var(--k-bottom) + var(--lcs-bottom, 0px)); height: calc(21.6 * var(--k-fs)); }
+.st-26 .s26-say { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-family: var(--f-poster); font-weight: 700; font-size: calc(4.8 * var(--k-fs));
+  line-height: 1.6; letter-spacing: .02em; font-feature-settings: "palt"; --k-rise: 170%; }
+.st-26 .s26-say em { font-style: normal; color: var(--s26-y); }
+.st-26.is-in .s26-say--1 { animation: s26-sayout 450ms cubic-bezier(.3, 0, .2, 1) 6469ms both; }
+
+/* ---------------------------------------------------------------- hold freezes the scene */
+.st-26.is-held, .st-26.is-held *, .st-26.is-held *::before, .st-26.is-held *::after { animation-play-state: paused !important; }
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes s26-cam { from { scale: 1.045; } }
+@keyframes s26-near { to { transform: scale(.45); opacity: .04; } }
+@keyframes s26-far { from { transform: scale(1.75); opacity: 0; } to { transform: none; opacity: .9; } }
+@keyframes s26-tw { 0%, 100% { opacity: .95; scale: 1; } 50% { opacity: .35; scale: .7; } }
+@keyframes s26-unit { from { opacity: 0; translate: -2.6cqw 0; } }
+@keyframes s26-pop-a { from { opacity: .4; translate: 0 calc(5.9 * var(--k-fs)); scale: .92; } }
+@keyframes s26-pop-b { from { opacity: .4; translate: 0 calc(5.9 * var(--k-fs)); scale: .92; } }
+@keyframes s26-headout { to { opacity: 0; translate: 0 calc(-6.2 * var(--k-fs)); } }
+@keyframes s26-sayout { to { opacity: 0; translate: 0 calc(-3.6 * var(--k-fs)); } }
+@keyframes s26-suntag { from { opacity: 0; translate: 0 calc(1.6 * var(--k-fs)); } to { opacity: 1; translate: 0 0; } }
+@keyframes s26-drift { from { translate: -.45cqw -.25cqw; } to { translate: .48cqw .4cqw; } }
+@keyframes s26-drift-f { from { translate: .38cqw .2cqw; } to { translate: -.4cqw -.33cqw; } }
+
+/* ---------------------------------------------------------------- reduced motion: fades only */
+.st-26.k-reduced .s26-cam, .st-26.k-reduced .s26-drift, .st-26.k-reduced .s26-sky--near, .st-26.k-reduced .s26-tw { animation: none !important; scale: none; translate: none; }
+.st-26.k-reduced.is-in .s26-unit { animation: k-fade .24s ease-out both; }
+.st-26.k-reduced.is-in .s26-head { animation: s26-fadeout 400ms ease 4800ms both; }
+.st-26.k-reduced.is-in .s26-sky--far { animation: s26-fadein 600ms ease 5000ms both; }
+.st-26.k-reduced.is-in .s26-say--1 { animation: s26-fadeout 400ms ease 4800ms both; }
+.st-26.k-reduced.is-in .s26-say--2 .k-wi, .st-26.k-reduced.is-in .s26-say--2.wa-sumi.k-words .k-wi { animation: k-fade .4s ease-out 5200ms both; }
+.st-26.k-reduced.is-in .s26-sunin { animation: s26-fadein 500ms ease 5300ms both; }
+@keyframes s26-fadeout { to { opacity: 0; } }
+@keyframes s26-fadein { from { opacity: 0; } to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-26 .s26-cam, .st-26 .s26-drift, .st-26 .s26-sky--near, .st-26 .s26-tw { animation: none !important; scale: none; translate: none; }
+}

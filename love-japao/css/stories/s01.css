@@ -1,0 +1,283 @@
+/* Love Cupido · Retrospectiva · tela 01 · クイズ「すべてが始まった日は？」 (edição japonesa)
+   Três 入場券 de um cinema de bairro japonês sobre a mesa escura (墨): papel 和紙 (生成り, 桜, 藍),
+   半券 destacável, 21:30 上映. Certo = 印鑑 redondo 「正解」 + canhoto rasgado + furo em forma de sakura;
+   errado = selo 「ざんねん」 a pincel. Medidas a 390 x 844 (1cqw = 3,9 px). Tudo em --k-fs na vertical
+   e em `em` dentro do ingresso (font-size do ingresso = 1 fs). */
+
+.st-01 {
+  /* extra drop when the top chrome would cover the kicker (landscape / very short stages) */
+  --y0: max(0cqw, calc(var(--lcs-top, 57px) + 1.6 * var(--k-fs) - 21.6 * var(--k-fs)));
+  --q-hot: var(--wa-shu, #D9452B);
+  --q-gold: var(--wa-kin, #C9A24A);
+  --q-paper: var(--wa-kinari, #F3ECDF);
+  /* springs measured on the reference (linear() samples) — deal/hero softened for 間 */
+  --q-deal: cubic-bezier(.16, 1, .3, 1);
+  --q-slam: linear(0, .123, .393, .689, .935, 1.095, 1.168, 1.173, 1.138, 1.085, 1.035, .998, .976, .969, .971, .979, .989, .997, 1.002, 1.005, 1.006, 1.005, 1.003, 1.001, 1);
+  --q-hero: linear(0, .060, .199, .372, .546, .702, .829, .925, .991, 1.020, 1.030, 1.028, 1.022, 1.015, 1.009, 1.005, 1.002, 1.001, 1, 1, 1, 1, 1);
+  --q-punch: linear(0, .099, .325, .589, .828, 1.008, 1.118, 1.165, 1.164, 1.133, 1.090, 1.046, 1.011, .987, .974, .971, .975, .981, .989, .996, 1.001, 1.004, 1.005, 1.004, 1);
+  --q-out: cubic-bezier(.55, 0, .9, .45);
+  background: var(--wa-sumi, #171412);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-01 { --q-slam: cubic-bezier(.3, 1.6, .5, 1); --q-hero: cubic-bezier(.3, 1.15, .5, 1); --q-punch: cubic-bezier(.3, 1.6, .5, 1); }
+}
+
+/* camera: the whole scene settles from 104.5 % while the iris uncovers it */
+.st-01 .q-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-01.is-in .q-cam { animation: s01-cam 1200ms var(--k-ease) both; }
+@keyframes s01-cam { from { scale: 1.045; } }
+
+/* the projector's light: a soft cone from the top, breathing very slowly (film flicker, barely there) */
+.st-01 .q-beam {
+  position: absolute; left: 50%; top: -24cqh; width: 170cqw; height: 100cqh; translate: -50% 0; pointer-events: none;
+  background:
+    radial-gradient(48% 62% at 50% 0, rgba(243, 236, 223, .11), rgba(243, 236, 223, .04) 55%, transparent 75%);
+}
+.st-01.is-in .q-beam { animation: s01-beam 3.6s ease-in-out infinite alternate; }
+@keyframes s01-beam { from { opacity: .82; } to { opacity: 1; } }
+
+/* vertical marquee label in gold, top-right: 「ふたりの映画館　本日上映」 */
+.st-01 .q-side {
+  position: absolute; right: 4.6cqw; top: calc(var(--y0) + 21.2 * var(--k-fs)); margin: 0;
+  font-family: var(--f-ui); font-weight: 500; font-size: max(calc(2.5 * var(--k-fs)), 2.3cqw); line-height: 1;
+  letter-spacing: .42em; color: var(--q-gold); opacity: .78;
+  padding-right: .9em; border-right: .1em solid color-mix(in srgb, var(--q-gold) 60%, transparent);
+}
+.st-01.is-in .q-side { animation: s01-side 1200ms var(--k-ease) 300ms both; }
+@keyframes s01-side { from { opacity: 0; translate: 0 calc(-3 * var(--k-fs)); } to { opacity: .78; translate: 0 0; } }
+
+/* ---------- kicker + headline ---------- */
+.st-01 .q-kick {
+  position: absolute; left: 5.6cqw; right: 14cqw; top: calc(var(--y0) + 21.6 * var(--k-fs));
+  font-size: max(calc(3 * var(--k-fs)), 2.8cqw); letter-spacing: .16em; color: var(--q-gold); white-space: nowrap;
+}
+.st-01.is-in .q-kick { animation: s01-kick 700ms var(--k-ease) both; }
+@keyframes s01-kick { from { opacity: 0; translate: calc(-2.56 * var(--k-fs)) 0; } }
+
+.st-01 .q-head { position: absolute; left: 5.6cqw; right: 12cqw; top: calc(var(--y0) + 30 * var(--k-fs)); }
+.st-01 .q-h {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(11 * var(--k-fs)); line-height: 1.22; letter-spacing: .04em; font-feature-settings: "palt";
+  color: var(--q-paper);
+}
+.st-01 .q-h em { font-style: normal; color: var(--q-hot); }
+.st-01 .q-ans { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.st-01 .q-ans .k-w { padding-block: .08em .12em; margin-block: -.08em -.12em; }
+.st-01 .q-ans .k-wi { translate: 0 112%; }
+.st-01 .q-ans.is-on .k-wi { animation: s01-wup 800ms var(--k-ease) calc(var(--i, 0) * 70ms) both; }
+@keyframes s01-wup { from { translate: 0 112%; } to { translate: 0 0; } }
+.st-01 .q-ask.is-out { animation: s01-hout 260ms ease-out both; }
+@keyframes s01-hout { to { translate: 0 calc(-3.6 * var(--k-fs)); opacity: 0; } }
+
+/* ---------- tickets ---------- */
+.st-01 .q-deck { position: absolute; inset: 0; pointer-events: none; }
+.st-01 .tk {
+  --tw: 88.7em; --th: 27em; --r: 1.6em; --notch: 2.5em;
+  position: absolute; left: calc(50% - 44.35em); top: calc(var(--y0) + var(--ty));
+  width: var(--tw); height: var(--th); margin: 0; padding: 0; border: 0; background: none; color: var(--ti);
+  font: inherit; font-size: var(--k-fs); line-height: 1; text-align: left; cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  rotate: var(--rest); border-radius: var(--r);
+  filter: drop-shadow(0 1.4em 1.6em rgba(0, 0, 0, .45));
+}
+/* 生成り with 朱 · 桜 with 臙脂 · 藍 with 金 */
+.st-01 .tk--1 { --ty: calc(84 * var(--k-fs)); --rest: -2.2deg; --fr: -6deg; --dd: 575ms;
+  --tp: var(--wa-kinari, #F3ECDF); --ti: var(--wa-sumi, #171412); --tt: var(--wa-shu, #D9452B); --tc: var(--wa-shironeri, #FBF8F1); --wo: .5; }
+.st-01 .tk--2 { --ty: calc(115.3 * var(--k-fs)); --rest: 1.6deg; --fr: 12deg; --dd: 725ms;
+  --tp: color-mix(in srgb, var(--wa-sakura, #F1BCC6) 58%, var(--wa-shironeri, #FBF8F1)); --ti: var(--wa-enji, #5A1622); --tt: var(--wa-nadeshiko, #DE7D97); --tc: var(--wa-shironeri, #FBF8F1); --wo: .45; }
+.st-01 .tk--3 { --ty: calc(146.6 * var(--k-fs)); --rest: -1.1deg; --fr: 0deg; --dd: 875ms;
+  --tp: var(--wa-ai, #1D4E7E); --ti: var(--wa-kinari, #F3ECDF); --tt: var(--wa-kin, #C9A24A); --tc: var(--wa-kon, #1B2A4E); --wo: .32; }
+.st-01:not(.is-in) .tk { translate: 110cqw 0; }
+.st-01.is-in .tk { animation: s01-deal 900ms var(--q-deal) var(--dd) both; }
+@keyframes s01-deal { from { translate: 110cqw 0; rotate: var(--fr); } }
+.st-01 .tk:focus { outline: none; }
+.st-01 .tk:focus-visible { outline: .5em solid var(--q-gold); outline-offset: 1.2em; }
+.st-01 .tk.is-pick { z-index: 2; }
+.st-01 .tk.is-torn, .st-01 .tk.is-win { z-index: 3; }
+.st-01 .q-deck.is-done .tk { cursor: default; }
+.st-01 .q-deck.is-done .tk__float { animation-play-state: paused; }
+
+.st-01 .tk__float, .st-01 .tk__body { display: block; width: 100%; height: 100%; }
+.st-01 .tk__body { display: flex; position: relative; transform-origin: 50% 50%; transition: scale 140ms ease-out; }
+.st-01 .tk.is-press .tk__body { scale: .965; }
+.st-01 .tk .wa-washi { --wa-washi-o: var(--wo); border-radius: inherit; }
+
+/* main body: washi, a double hairline frame, notches cut at the perforation */
+.st-01 .tk__main {
+  position: relative; flex: 0 0 76.5%; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 2.9em 3.2em 2.5em 4.2em; box-sizing: border-box; background: var(--tp); color: var(--ti);
+  border-radius: var(--r) 0 0 var(--r);
+  -webkit-mask: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+          mask-composite: intersect;
+}
+.st-01 .tk__main::before {
+  content: ""; position: absolute; inset: 1.2em 1.3em 1.2em 1.4em; pointer-events: none;
+  border: .22em solid color-mix(in srgb, var(--ti) 22%, transparent); border-right: 0; border-radius: .9em 0 0 .9em;
+  box-shadow: inset 0 0 0 .5em var(--tp), inset 0 0 0 .62em color-mix(in srgb, var(--ti) 14%, transparent);
+}
+/* a thin vertical colour band down the left edge, like the printed edge of a Japanese ticket */
+.st-01 .tk__main::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.2em; background: var(--tt); opacity: .9;
+}
+.st-01 .tk__top {
+  position: relative; display: flex; align-items: center; gap: 1.6em; white-space: nowrap;
+  font-family: var(--f-ui); font-weight: 700; font-size: 2.4em; letter-spacing: .14em; line-height: 1.3;
+}
+.st-01 .tk__adm { padding: .14em .5em .14em .64em; background: var(--tt); color: var(--tc); border-radius: .16em; letter-spacing: .3em; }
+.st-01 .tk__show { opacity: .86; font-feature-settings: "palt"; }
+.st-01 .tk__no { margin-left: auto; font-family: var(--f-mono); font-weight: 500; letter-spacing: .06em; opacity: .62; }
+.st-01 .tk__date { position: relative; display: flex; align-items: flex-end; gap: 1.6em; }
+.st-01 .tk__ym, .st-01 .tk__dw { display: flex; flex-direction: column; gap: .7em; padding-bottom: .9em; }
+.st-01 .tk__yr, .st-01 .tk__wd { font-family: var(--f-ui); font-weight: 700; font-size: 2.5em; line-height: 1.1; letter-spacing: .1em; opacity: .72; white-space: nowrap; }
+.st-01 .tk__mon, .st-01 .tk__ni { font-family: var(--f-poster); font-weight: 800; font-size: 6.6em; line-height: 1; letter-spacing: 0; font-feature-settings: "palt"; white-space: nowrap; }
+.st-01 .tk__wd { margin-left: -.5em; }
+.st-01 .tk__day {
+  font-family: var(--f-poster); font-weight: 800; font-size: 15.5em; line-height: .92;
+  letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums;
+}
+.st-01 .tk__foot {
+  position: relative; font-family: var(--f-ui); font-weight: 500; font-size: 2.15em; line-height: 1.2; letter-spacing: .26em; opacity: .58; white-space: nowrap;
+}
+
+/* stub (半券): dashed perforation on its left edge, the two notch halves, a sakura and 「ふたり席」 */
+.st-01 .tk__stub {
+  position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em;
+  color: var(--ti); border-radius: 0 var(--r) var(--r) 0; transform-origin: 30% 50%;
+  background: linear-gradient(color-mix(in srgb, var(--ti) 40%, transparent) 55%, #0000 0) 0 .4em / .3em 1.4em repeat-y, var(--tp);
+  -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+          mask-composite: intersect;
+}
+.st-01 .tk__stub > :not(.wa-washi) { position: relative; }
+.st-01 .tk__half { font-family: var(--f-ui); font-weight: 700; font-size: 2.2em; letter-spacing: .4em; margin-right: -.4em; opacity: .7; }
+.st-01 .tk__bl { width: 6.4em; height: 6.4em; fill: var(--tt); }
+.st-01 .tk__lbl { font-family: var(--f-poster); font-weight: 700; font-size: 2.7em; letter-spacing: .12em; margin-right: -.12em; white-space: nowrap; }
+
+/* tap: a drop of ink spreads under the finger, then fades into the paper */
+.st-01 .tk__ink {
+  position: absolute; z-index: 1; width: 22em; height: 22em; margin: -11em 0 0 -11em; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tt) 42%, transparent), color-mix(in srgb, var(--tt) 18%, transparent) 60%, transparent);
+  animation: s01-ink 780ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes s01-ink { from { transform: scale(.08); opacity: 1; } 40% { opacity: .9; } to { transform: scale(1); opacity: 0; } }
+.st-01 .tk__body { transition: scale 140ms ease-out; }
+.st-01 .tk:not(.is-press) .tk__body { transition: scale 520ms cubic-bezier(.3, 1.4, .5, 1); }   /* spring back on release */
+.st-01 .q-hanabi { --wa-hanabi-z: 1; }
+
+/* ---------- hint + reveal line ---------- */
+.st-01 .q-hint {
+  position: absolute; left: 5.6cqw; right: 5.6cqw; bottom: calc(7.7 * var(--k-fs) + var(--lcs-bottom, 0px)); margin: 0;
+  font-family: var(--f-ui); font-weight: 500; font-size: max(calc(3 * var(--k-fs)), 2.8cqw); line-height: 1.6;
+  letter-spacing: .2em; text-align: center; color: color-mix(in srgb, var(--q-paper) 62%, transparent);
+}
+.st-01 .q-hint.is-gone { animation: s01-fadeout 200ms ease-out both; }
+@keyframes s01-fadeout { to { opacity: 0; } }
+.st-01 .q-say {
+  position: absolute; left: 6.2cqw; right: 6.1cqw; top: calc(var(--y0) + 139 * var(--k-fs)); margin: 0; opacity: 0; pointer-events: none;
+  font-family: var(--f-ui); font-weight: 500; font-size: max(calc(4 * var(--k-fs)), 3.6cqw); line-height: 1.8; letter-spacing: .04em;
+  color: var(--q-paper); font-feature-settings: "palt"; line-break: strict;
+}
+.st-01 .q-say b {
+  display: inline-block; margin-bottom: .3em;
+  font-family: var(--f-poster); font-weight: 800; font-size: 1.3em; letter-spacing: .04em; color: var(--q-gold);
+}
+.st-01 .q-say.is-on { animation: s01-say 900ms var(--k-ease) both; }
+@keyframes s01-say { from { opacity: 0; translate: 0 calc(3 * var(--k-fs)); } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- answer: tear, sweep, stamp, hero, punch ---------- */
+.st-01 .tk.is-torn .tk__main {
+  -webkit-mask: none; mask: none; clip-path: var(--tear-main);
+  animation: s01-recoil 300ms both;
+}
+.st-01 .tk.is-torn.is-squash .tk__main { animation: s01-recoil 300ms both, s01-squash 300ms both; }
+@keyframes s01-recoil {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  63% { translate: -1.3em 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { translate: 0 0; }
+}
+@keyframes s01-squash {
+  0% { scale: 1; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  12.5% { scale: .965; animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  62% { scale: 1.006; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1; }
+}
+.st-01 .tk.is-torn .tk__stub { clip-path: var(--tear-stub); animation: s01-stub 1150ms both, s01-stubfade 1150ms both; }
+@keyframes s01-stub {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  19% { transform: translate(4.1em, -3.1em) rotate(9deg); animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  100% { transform: translate(11.8em, 76cqh) rotate(38deg); }
+}
+@keyframes s01-stubfade {
+  0%, 16% { opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  100% { opacity: 0; }
+}
+.st-01 .tk.is-out-r { animation: s01-outr 700ms var(--q-out) both; }
+.st-01 .tk.is-out-l { animation: s01-outl 700ms var(--q-out) both; }
+@keyframes s01-outr { to { translate: 118cqw 3cqh; rotate: 12deg; scale: .98; opacity: .9; } }
+@keyframes s01-outl { to { translate: -118cqw 3cqh; rotate: -12deg; scale: .98; opacity: .9; } }
+.st-01 .tk.is-win { animation: s01-hero 900ms var(--q-hero) both; }
+@keyframes s01-hero { to { translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } }
+
+/* 「正解」 round 印鑑, pressed over the date */
+.st-01 .tk__seal { position: absolute; left: 76%; top: 50%; z-index: 2; translate: -50% -50%; --k-dur: .62s; --wa-hanko-c: var(--wa-hanko, #C8321E); }
+.st-01 .tk--3 .tk__seal { --wa-hanko-c: #E0533A; }
+
+/* 「ざんねん」 brush stamp (wrong pick): sumi on a white label, worn edges */
+.st-01 .tk__stamp {
+  position: absolute; left: 64%; top: 50%; z-index: 2; translate: -50% -50%; rotate: -9deg;
+  padding: .22em .42em .26em; border: .07em solid currentColor; border-radius: .1em;
+  font-family: var(--f-brush); font-weight: 400; font-size: 6.6em; line-height: 1; letter-spacing: .06em;
+  white-space: nowrap; color: var(--wa-sumi, #171412); background: var(--wa-shironeri, #FBF8F1);
+  box-shadow: inset 0 0 0 .1em var(--wa-shironeri, #FBF8F1), inset 0 0 0 .14em color-mix(in srgb, var(--wa-sumi, #171412) 60%, transparent);
+  -webkit-mask: var(--wa-worn) 0 0 / 3.2em auto; mask: var(--wa-worn) 0 0 / 3.2em auto;
+  animation: s01-stamp 600ms var(--q-slam) both;
+}
+@keyframes s01-stamp { from { scale: 2.2; rotate: 4deg; opacity: 0; } 30% { opacity: 1; } to { scale: 1; rotate: -9deg; opacity: 1; } }
+
+/* the conductor's punch: a sakura-shaped hole */
+.st-01 .tk__punch { position: absolute; left: 90%; top: 76%; width: 6.6em; height: 6.6em; translate: -50% -50%; fill: var(--wa-sumi, #171412); opacity: 0; }
+.st-01 .tk.is-punched .tk__punch { animation: s01-punch 520ms var(--q-punch) both; }
+@keyframes s01-punch { from { scale: 1.6; opacity: 0; rotate: -20deg; } 35% { opacity: 1; } to { scale: 1; opacity: 1; rotate: 0deg; } }
+
+/* wrong pick: 「ざんねん」 stamp, a small head-shake, then it drops off the table */
+.st-01 .tk.is-shake .tk__body { animation: s01-shake 480ms both, s01-squash2 360ms both; }
+@keyframes s01-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -2.6em 0; } 40% { translate: 2.2em 0; } 60% { translate: -1.2em 0; } 80% { translate: .8em 0; }
+}
+@keyframes s01-squash2 {
+  0% { scale: 1; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  20% { scale: .96; animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  55% { scale: 1.01; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1; }
+}
+.st-01 .tk.is-drop { animation: s01-drop 820ms cubic-bezier(.5, 0, .85, .4) both; }
+@keyframes s01-drop { to { translate: -7cqw 38cqh; rotate: calc(var(--rest) * 9); scale: .96; opacity: 0; } }
+
+/* ---------- reduced motion: no deal, no flights; fades only, same timings ---------- */
+.st-01.k-reduced.is-in .q-cam, .st-01.k-reduced.is-in .tk, .st-01.k-reduced .tk__float, .st-01.k-reduced.is-in .q-beam { animation: none; }
+.st-01.k-reduced:not(.is-in) .tk { translate: none; }
+.st-01.k-reduced.is-in .q-kick, .st-01.k-reduced.is-in .q-side { animation: k-fade .24s ease-out both; }
+.st-01.k-reduced.is-in .q-side { opacity: .78; }
+.st-01.k-reduced .tk.is-torn .tk__main { animation: none; }
+.st-01.k-reduced .tk.is-torn .tk__stub, .st-01.k-reduced .tk.is-out-r, .st-01.k-reduced .tk.is-out-l, .st-01.k-reduced .tk.is-drop { animation: s01-fadeout 200ms ease-out both; }
+.st-01.k-reduced .tk.is-shake .tk__body { animation: none; }
+.st-01.k-reduced .tk.is-win { animation: s01-hero-r 400ms linear both; }
+@keyframes s01-hero-r { 0% { opacity: 1; } 49% { opacity: 0; translate: 0 0; rotate: var(--rest); scale: 1; } 50% { opacity: 0; translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } 100% { opacity: 1; translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } }
+.st-01.k-reduced .tk__stamp, .st-01.k-reduced .tk.is-punched .tk__punch, .st-01.k-reduced .q-say.is-on { animation: k-fade 200ms ease-out both; }
+.st-01.k-reduced .tk.is-punched .tk__punch { opacity: 1; }
+.st-01.k-reduced .q-say.is-on { opacity: 1; }
+.st-01.k-reduced .q-ans.is-on .k-wi { animation: k-fade 200ms ease-out both; translate: 0 0; }
+.st-01.k-reduced .q-ask.is-out { animation: s01-fadeout 200ms ease-out both; }
+
+/* ---------- buyer gift: their own question (longer than the drawn one), longer theater name ---------- */
+.st-01 .q-ask--long { font-size: calc(8.6 * var(--k-fs)); line-height: 1.3; text-wrap: balance; }
+.st-01 .q-ask--xl { font-size: calc(7 * var(--k-fs)); }
+.st-01 .tk__foot { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

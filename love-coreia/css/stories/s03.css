@@ -1,0 +1,158 @@
+/* Love Cupido · stories · s03 "Entre 100 casais" (tone-blue: azul, creme, lima)
+   Coluna: rótulos em letreiro / grid de corações (no fundo do poço flexível) / bloco do contador / legenda.
+   Medidas da referência a 390 x 844: rótulo 9.48 % H, carimbo 11.66 % H, grid 88.7 % W com a base em 70.1 % H,
+   bloco do contador 71.3 % H (18.48 % H), legenda 91.47 % H. */
+.st-03 {
+  --s3-expo: cubic-bezier(.19, 1, .22, 1);           /* expo-out medido nos letreiros (60 % em 37 ms, 87 % em 88 ms) */
+  --s3-in: cubic-bezier(.55, .055, .675, .19);       /* saída do bloco: acelera para fora */
+}
+.st-03 .s3 {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: max(var(--k-top), calc(var(--lcs-top) + 2 * var(--k-fs))) var(--k-pad) calc(3.1cqh + var(--lcs-bottom));
+  color: var(--ink);
+}
+/* 쪽빛 night: hanji grain + a 단청 band along the bottom edge */
+.st-03::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--k-hanji) 0 0 / 260px 260px, radial-gradient(90% 55% at 50% 40%, rgba(120, 160, 255, .22), transparent 70%);
+  mix-blend-mode: soft-light; opacity: .8;
+}
+.st-03 .s3-dan {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3cqw; pointer-events: none;
+  background: var(--k-dancheong) 0 50% / auto 100% repeat-x; opacity: .95;
+}
+.st-03 .s3-dan.k-shimmer { position: absolute; }
+.st-03 .s3-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- letreiros (rótulo + carimbo) ---------- */
+.st-03 .s3-head { flex: none; }
+.st-03 .s3-head p { margin: 0; }
+.st-03 .s3-kick {
+  font-family: var(--f-heavy); font-weight: 700; font-size: calc(3.4 * var(--k-fs));
+  line-height: 1.3; letter-spacing: .05em; opacity: .86;
+}
+.st-03 .s3-stamp {
+  margin-top: calc(1.03 * var(--k-fs)) !important;
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400; font-size: calc(10 * var(--k-fs));
+  line-height: 1.05; letter-spacing: 0; white-space: nowrap;
+}
+/* flip box: os itens empilham na mesma célula; quem sai sobe, quem entra vem de baixo (referência: 110 %) */
+.st-03 .s3-fb {
+  display: inline-grid; vertical-align: top; overflow: hidden; overflow: clip;
+  padding: .06em 0 .12em; margin: -.06em 0 -.12em;
+}
+.st-03 .s3-fb > .s3-fi { grid-area: 1 / 1; white-space: nowrap; translate: 0 140%; }   /* 140 % (não 110): o acento de MÊS não espia por baixo */
+.st-03 .s3-fb > .s3-fi.is-first { translate: none; }
+.st-03.is-in .s3-fi[data-in] { animation: s3-fin .32s var(--s3-expo) var(--in) both; }
+.st-03.is-in .s3-fi[data-out] { animation: s3-fout .32s var(--s3-expo) var(--out) forwards; }
+.st-03.is-in .s3-fi[data-in][data-out] { animation: s3-fin .32s var(--s3-expo) var(--in) both, s3-fout .32s var(--s3-expo) var(--out) forwards; }
+@keyframes s3-fin  { from { translate: 0 140%; } to { translate: 0 0; } }
+@keyframes s3-fout { from { translate: 0 0; } to { translate: 0 -140%; } }
+
+/* ---------- grid de corações ---------- */
+.st-03 .s3-well {
+  flex: 1 1 0; min-height: 0; margin: 1.45cqh 0 1.15cqh;
+  container-type: size; display: flex; align-items: flex-end; justify-content: center;
+}
+.st-03 .s3-tilt { width: min(100cqw, 100cqh); aspect-ratio: 1; transform-style: preserve-3d; will-change: transform; }
+.st-03 .s3-grid { position: relative; width: 100%; height: 100%; }
+.st-03 .s3-grid > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-03 .s3-still use { fill: var(--ink); }
+.st-03 .s3-still use.is-you { fill: var(--acc); }
+.st-03 .s3-cv { opacity: 0; }
+.st-03.s3-live .s3-cv { opacity: 1; }
+.st-03.s3-live .s3-still { visibility: hidden; }
+
+/* ---------- bloco do contador: os três blocos ocupam o poço inteiro, conteúdo embaixo à esquerda ---------- */
+.st-03 .s3-lk {
+  flex: none; display: grid; min-height: 18.48cqh; overflow: hidden; overflow: clip;
+  margin-bottom: 1.7cqh;
+}
+.st-03 .s3-lock {
+  grid-area: 1 / 1; display: flex; align-items: flex-end; justify-content: flex-start; gap: .085em;
+  font-size: min(14.93cqh, 34.5cqw); line-height: .8;   /* referência: 126 px a 390 x 844 (segue a altura) */
+}
+.st-03 .s3-num {
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.st-03 .s3-unit {
+  display: flex; flex-direction: column; padding-bottom: .02em;
+  font-family: var(--f-heavy); font-weight: 800; font-size: .15em; line-height: 1.22;
+  letter-spacing: -.02em; white-space: nowrap;
+}
+.st-03 .s3-lock--n, .st-03 .s3-lock--top { translate: 0 105%; }
+.st-03 .s3-lock--top { font-size: min(21.45cqh, 48.5cqw); color: var(--acc); gap: .07em; }   /* 181 px a 390 x 844 */
+.st-03 .s3-lock--top.s3-lock--3d { font-size: min(16cqh, 36cqw); }   /* 상위 100%: 세 자리 */
+.st-03 .s3-top {
+  writing-mode: vertical-rl; text-orientation: upright; padding-bottom: .12em;   /* 상위: 세로로 똑바로 */
+  font-family: "Black Han Sans", var(--f-poster); font-weight: 400; font-size: .2em; line-height: 1;
+  letter-spacing: .04em;
+}
+.st-03 .s3-pct {
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.02em;
+  transform-origin: 0 100%; font-variant-numeric: tabular-nums lining-nums;
+}
+.st-03.is-in .s3-lock--0 { animation: s3-lout .205s var(--s3-in) 998ms forwards; }
+.st-03.is-in .s3-lock--n { animation: s3-lin .45s var(--s3-expo) 1206ms both, s3-lout .2s var(--s3-in) 4201ms forwards; }
+.st-03.is-in .s3-lock--top { animation: s3-lin .45s var(--s3-expo) 4406ms both; }
+.st-03.is-in .s3-pct { animation: s3-squash .34s linear 4406ms both; }
+@keyframes s3-lin  { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes s3-lout { from { translate: 0 0; } to { translate: 0 -105%; } }
+@keyframes s3-squash {
+  0%   { scale: 1 1; animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+  44%  { scale: 1 .97; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1 1; }
+}
+
+/* ---------- legenda: três frases na mesma célula, palavras sobem das máscaras ---------- */
+.st-03 .s3-cap { flex: none; display: grid; max-width: 84.6cqw; }
+.st-03 .s3-capl {
+  grid-area: 1 / 1; margin: 0; align-self: start;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(4.7 * var(--k-fs)); line-height: 1.45; letter-spacing: -.02em;
+  min-height: 2.9em;
+}
+.st-03.is-in .s3-capl--1 { animation: s3-capout .25s var(--s3-expo) 1000ms forwards; }
+.st-03.is-in .s3-capl--2 { animation: s3-capout .25s var(--s3-expo) 4203ms forwards; }
+@keyframes s3-capout { to { translate: 0 -2.56cqw; opacity: 0; } }
+
+/* segurar a tela: a cena inteira congela (o relógio JS também para) */
+.st-03.is-hfz, .st-03.is-hfz *, .st-03.is-hfz *::before, .st-03.is-hfz *::after { animation-play-state: paused !important; }
+
+/* movimento reduzido: os saltos continuam (são a informação), mas trocam por esmaecimento, sem deslocar */
+.st-03.k-reduced.is-in .s3-fi[data-in] { animation: s3-rfin .2s ease-out var(--in) both; }
+.st-03.k-reduced.is-in .s3-fi[data-out] { animation: s3-rfout .2s ease-out var(--out) forwards; }
+.st-03.k-reduced.is-in .s3-fi[data-in][data-out] { animation: s3-rfin .2s ease-out var(--in) both, s3-rfout .2s ease-out var(--out) forwards; }
+.st-03.k-reduced .s3-fb > .s3-fi:not(.is-first) { translate: none; opacity: 0; }
+.st-03.k-reduced .s3-lock--n, .st-03.k-reduced .s3-lock--top { translate: none; opacity: 0; }
+.st-03.k-reduced.is-in .s3-lock--0 { animation: s3-rfout .2s ease-out 998ms forwards; }
+.st-03.k-reduced.is-in .s3-lock--n { animation: s3-rfin .2s ease-out 1206ms both, s3-rfout .2s ease-out 4201ms forwards; }
+.st-03.k-reduced.is-in .s3-lock--top { animation: s3-rfin .24s ease-out 4406ms both; }
+.st-03.k-reduced.is-in .s3-pct { animation: none; }
+.st-03.k-reduced.is-in .s3-capl--1 { animation: s3-rfout .2s ease-out 1000ms forwards; }
+.st-03.k-reduced.is-in .s3-capl--2 { animation: s3-rfout .2s ease-out 4203ms forwards; }
+@keyframes s3-rfin  { from { opacity: 0; translate: none; } to { opacity: 1; translate: none; } }
+@keyframes s3-rfout { from { opacity: 1; translate: none; } to { opacity: 0; translate: none; } }
+/* legendas no modo reduzido: cada frase aparece inteira no seu tempo (sem a escala .35 dos atrasos do kit) */
+.st-03.k-reduced.is-in .s3-capl .k-wi { animation: k-fade .24s ease-out var(--wd, 0ms) both; }
+.st-03.k-reduced:not(.is-in) .s3-capl .k-wi { opacity: 0; }
+
+/* relógio da cena: animação infinita e invisível; o JS lê o currentTime dela a cada quadro */
+.st-03 .s3-clock { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.st-03.is-in .s3-clock { animation: s3-clk 3600s linear infinite; }
+@keyframes s3-clk { to { opacity: .01; } }
+
+/* ---------------------------------------------------------------- MOTION PASS (s03)
+   entrance: the 100-counter block lands on a spring; living middle: 단청 band shimmer, TOP% glows, petals (JS) */
+.st-03.is-in .s3-lock--0 .s3-num { animation: s3-pop0 .8s var(--k-spring) 260ms both; display: inline-block; transform-origin: 0 100%; }
+@keyframes s3-pop0 { from { opacity: 0; scale: .7; translate: 0 18%; } 35% { opacity: 1; } }
+.st-03.is-in .s3-lock--0 .s3-unit > span { animation: s3-unit0 .7s var(--k-spring) calc(380ms + var(--ui, 0) * 70ms) both; }
+.st-03 .s3-lock--0 .s3-unit > span:nth-child(2) { --ui: 1; }
+.st-03 .s3-lock--0 .s3-unit > span:nth-child(3) { --ui: 2; }
+@keyframes s3-unit0 { from { opacity: 0; translate: -1.2em 0; } 40% { opacity: 1; } }
+.st-03 .s3-top { transform-origin: 50% 50%; }
+.st-03.is-in .s3-top { animation: s3-topglow 1.25s var(--k-ease-sway) 4900ms infinite alternate; }
+@keyframes s3-topglow { from { scale: 1; opacity: 1; } to { scale: 1.1; opacity: .8; } }
+.st-03 .s3 .k-petals { z-index: 1; }
+.st-03.k-reduced :is(.s3-lock--0 .s3-num, .s3-lock--0 .s3-unit > span, .s3-top) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-03 :is(.s3-lock--0 .s3-num, .s3-lock--0 .s3-unit > span, .s3-top) { animation: none !important; } }

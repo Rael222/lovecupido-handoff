@@ -1,0 +1,103 @@
+/* p31 · Parquinho de dois (esq.) — barraca de jogos */
+.pg-p31,.pg-p31 *{font-variant-numeric:lining-nums!important}
+.pg-p31 .x31-scrim{height:30%}
+.pg-p31 .x31-head{top:6.6cqw;gap:1.2cqw}
+.pg-p31 .x31-head .k-title{font-size:7.8cqw}
+
+/* lâmpadas da barraca: pisca-pisca correndo */
+.x31-bulbs{position:absolute;left:0;top:59.5cqw;width:100%;height:0;z-index:2;pointer-events:none}
+.x31-bulbs i{position:absolute;top:0;width:7cqw;height:7cqw;margin:-3.5cqw;border-radius:50%;opacity:.35;
+  background:radial-gradient(closest-side,rgba(255,240,190,.95),rgba(255,200,120,.45) 40%,rgba(255,190,110,0));mix-blend-mode:screen}
+.pg-p31.is-rest .x31-bulbs i{animation:x31-chase 1.08s linear calc(var(--i) * 120ms) infinite}
+.pg-p31.is-shown .x31-bulbs i{opacity:.7}
+@keyframes x31-chase{0%{opacity:.3}12%{opacity:1}36%{opacity:.4}100%{opacity:.3}}
+.x31-stars{position:absolute;left:0;top:0;width:100cqw;height:40cqw;z-index:1;pointer-events:none}
+.x31-stars use{color:#FFF3D6;opacity:.3;transform-box:fill-box;transform-origin:50% 50%}
+.pg-p31.is-rest .x31-stars use{animation:x31-tw 3s ease-in-out infinite}
+.pg-p31.is-rest .x31-stars use:nth-child(2){animation-delay:-1s;animation-duration:3.6s}
+.pg-p31.is-rest .x31-stars use:nth-child(3){animation-delay:-2s;animation-duration:2.6s}
+.pg-p31.is-rest .x31-stars use:nth-child(4){animation-delay:-.4s;animation-duration:4s}
+@keyframes x31-tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1) rotate(30deg)}}
+
+/* a máquina */
+.x31-cab{position:absolute;left:15cqw;top:62.4cqw;width:73cqw;height:32.6cqw;z-index:5;border-radius:1cqw;overflow:hidden;color:#FFF3E4;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 3.4cqw,rgba(0,0,0,.16) 3.4cqw 4.6cqw,rgba(255,255,255,.04) 4.6cqw 5.2cqw),radial-gradient(120% 90% at 50% 30%,#6E1A3C,#3E0B24 70%,#2A0718);
+  box-shadow:inset 0 0 0 .45cqw #E7C27A,inset 0 0 0 .85cqw #5C0E24,inset 0 0 0 1.1cqw rgba(231,194,122,.6),inset 0 1.6cqw 3cqw rgba(0,0,0,.45),0 1.2cqw 2.4cqw -.6cqw rgba(20,0,10,.6)}
+.x31-cab.is-bonk .x31-track{animation:x31-bonk .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes x31-bonk{0%{transform:none}30%{transform:translateY(.6cqw) scale(.99)}100%{transform:none}}
+.x31-scr{position:absolute;inset:1.4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s,transform .3s;transform:scale(.97)}
+.x31-cab[data-s="menu"] .x31-scr--menu,.x31-cab[data-s="hammer"] .x31-scr--hammer,.x31-cab[data-s="shoot"] .x31-scr--shoot,.x31-cab[data-s="done"] .x31-scr--done{opacity:1;visibility:visible;transform:none;transition:opacity .35s .05s,visibility 0s,transform .35s .05s}
+.x31-k{font:600 2.65cqw/1.1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#E7C27A}
+.x31-big{margin-top:.8cqw;font:italic 500 5.6cqw/1 var(--serif);color:#FFF3E4}
+.x31-choices{display:flex;gap:3cqw;margin-top:2.4cqw}
+.pg .x31-choice{width:28cqw;height:13.6cqw;border-radius:1cqw;display:grid;grid-template-columns:7.2cqw 1fr;grid-template-rows:auto auto;align-content:center;column-gap:1.4cqw;padding:0 2cqw;text-align:left;
+  background:linear-gradient(180deg,rgba(255,243,228,.12),rgba(255,243,228,.04));border:.25cqw solid rgba(231,194,122,.7);color:#FFF3E4;transition:transform .15s,background .2s}
+.x31-choice svg{grid-row:1/3;width:7.2cqw;height:7.2cqw;color:#F3DDA8}
+.x31-choice b{font:italic 600 3.6cqw/1.05 var(--serif)}
+.x31-choice small{font:600 2.65cqw/1.2 var(--serif);letter-spacing:.06em;color:rgba(243,221,168,.85);margin-top:.5cqw}
+.x31-choice:active{transform:scale(.96);background:rgba(231,194,122,.2)}
+
+/* martelo */
+.x31-scr--hammer{flex-direction:row;justify-content:flex-start;gap:2cqw}
+.x31-tower{position:relative;width:24cqw;height:100%;flex:none}
+.x31-bell{position:absolute;left:3.4cqw;top:0;width:6.2cqw;height:6.2cqw;color:#E7C27A;transform-origin:50% 10%}
+.x31-cab.is-rang .x31-bell{animation:x31-ring .9s cubic-bezier(.3,.6,.3,1)}
+@keyframes x31-ring{0%,100%{transform:none}15%{transform:rotate(18deg)}35%{transform:rotate(-14deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+.x31-track{position:absolute;left:4.8cqw;top:6.6cqw;bottom:.6cqw;width:3.4cqw;border-radius:2cqw;background:linear-gradient(90deg,#2A0718,#4A1030 50%,#2A0718);box-shadow:inset 0 0 0 .25cqw rgba(231,194,122,.65)}
+.x31-track i{position:absolute;left:3.6cqw;width:1.2cqw;height:.22cqw;background:rgba(231,194,122,.6)}
+.x31-track i.is-big{width:2cqw;background:#E7C27A}
+.x31-puck{position:absolute;left:-.6cqw;right:-.6cqw;bottom:0;height:calc(100% - 4.6cqw);will-change:transform}
+.x31-puck svg{position:absolute;left:0;bottom:0;width:4.6cqw;height:4.6cqw;color:#FF7A96;filter:drop-shadow(0 0 1cqw rgba(255,140,170,.8))}
+.x31-lv{position:absolute;left:11cqw;font:600 3.6cqw/1 var(--hand);color:#F3DDA8;white-space:nowrap}
+.x31-lv--a{top:6.6cqw;color:#FF9AB0}
+.x31-lv--b{top:13.8cqw}
+.x31-lv--c{top:21cqw;opacity:.75}
+.x31-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;padding-right:1cqw}
+.x31-say{font:italic 500 3.7cqw/1.2 var(--serif);color:#FFF3E4;text-wrap:balance;max-width:34cqw}
+.pg .x31-hit{min-height:9cqw;font-size:3.4cqw;padding:0 6cqw;border-radius:99cqw;color:#3A1508;background:linear-gradient(180deg,#F6E2A8,#D4AE66 55%,#A9813F);box-shadow:inset 0 .2cqw 0 rgba(255,255,255,.5),0 1cqw 2cqw -.8cqw rgba(0,0,0,.6)}
+
+/* tiro ao coração */
+.x31-scr--shoot{flex-direction:row;gap:2cqw;justify-content:flex-start}
+.x31-wins{display:grid;grid-template-columns:repeat(3,13.6cqw);grid-template-rows:repeat(2,13.2cqw);gap:1.4cqw;flex:none}
+.pg .x31-win{position:relative;overflow:hidden;border-radius:6cqw 6cqw .6cqw .6cqw;background:radial-gradient(90% 70% at 50% 100%,#3B1430,#16050F);box-shadow:inset 0 0 0 .3cqw #C9A25E,inset 0 -1.6cqw 1.6cqw rgba(0,0,0,.5)}
+.x31-win::before,.x31-win::after{content:'';position:absolute;top:0;width:34%;height:100%;z-index:2;background:linear-gradient(90deg,#8E2846,#B5304F 60%,#6A1531);pointer-events:none}
+.x31-win::before{left:0;clip-path:polygon(0 0,100% 0,40% 100%,0 100%)}
+.x31-win::after{right:0;clip-path:polygon(0 0,100% 0,100% 100%,60% 100%)}
+.x31-heart{position:absolute;left:50%;bottom:.6cqw;width:8.4cqw;height:8.4cqw;margin-left:-4.2cqw;transform:translateY(110%);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.x31-heart svg{width:100%;height:100%;color:#FF5C82;filter:drop-shadow(0 0 .8cqw rgba(255,120,150,.7))}
+.x31-win.is-up .x31-heart{transform:none}
+.x31-win.is-hit .x31-heart{transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s}
+.x31-hits{font-size:9cqw;color:#F3DDA8}
+.x31-time{width:16cqw;height:1.6cqw;border-radius:1cqw;background:rgba(255,243,228,.15);overflow:hidden}
+.x31-time i{display:block;height:100%;background:linear-gradient(90deg,#E7C27A,#FF7A96);transform-origin:0 50%}
+
+/* resultado */
+.x31-scr--done{gap:.6cqw}
+.x31-won{font-size:10cqw;color:#F3DDA8;text-shadow:0 0 2cqw rgba(255,200,120,.5)}
+.x31-cab[data-s="done"] .x31-won{animation:x31-won .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes x31-won{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.x31-res-l{font-size:4.4cqw;color:#FFD9E2}
+.pg .x31-again{margin-top:1cqw;min-height:7.6cqw;font-size:2.8cqw;padding:0 5cqw;border:.25cqw solid rgba(243,221,168,.8);border-radius:99cqw;color:#F3DDA8;background:rgba(255,243,228,.06)}
+
+/* cofrinho da ficha + placa de tíquetes */
+.x31-slot{position:absolute;left:14cqw;top:103.4cqw;width:12cqw;height:13.4cqw;z-index:5;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;
+  background:linear-gradient(160deg,#F3DDA0,#C9A25E 45%,#8C6A32);box-shadow:inset 0 0 0 .3cqw rgba(80,50,10,.4),0 .8cqw 1.4cqw rgba(30,10,10,.45)}
+.x31-slit{width:1.4cqw;height:6cqw;border-radius:1cqw;background:#2A0718;box-shadow:inset 0 .3cqw .4cqw rgba(0,0,0,.8)}
+.x31-slot b{font:600 2.65cqw/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#4A2A12}
+.x31-coin{position:absolute;left:50%;top:2cqw;width:5.4cqw;height:5.4cqw;margin-left:-2.7cqw;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#FFF1C4,#E7C27A 45%,#9C7438);box-shadow:inset 0 0 0 .4cqw rgba(140,100,40,.7)}
+.x31-coin.is-drop{animation:x31-coin .65s cubic-bezier(.5,0,.6,1) both}
+@keyframes x31-coin{0%{opacity:0;transform:translateY(-16cqw) rotateY(0)}20%{opacity:1}70%{opacity:1;transform:translateY(0) rotateY(540deg)}100%{opacity:0;transform:translateY(1.6cqw) scaleX(.15)}}
+.x31-plate{position:absolute;left:30cqw;top:103cqw;width:42cqw;height:14cqw;z-index:5;border-radius:1.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;
+  background:linear-gradient(160deg,#F3DDA0,#C9A25E 45%,#E9CB86 65%,#8C6A32);box-shadow:inset 0 0 0 .3cqw rgba(80,50,10,.4),0 .8cqw 1.4cqw rgba(30,10,10,.45)}
+.x31-plate>b{font:600 2.65cqw/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#4A2A12}
+.x31-count{font:600 6cqw/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.14em;color:#FFE7A8;background:#2A0718;padding:.7cqw 1.8cqw .5cqw 2.4cqw;border-radius:.6cqw;box-shadow:inset 0 .3cqw .6cqw rgba(0,0,0,.7);text-shadow:0 0 1.2cqw rgba(255,200,120,.6)}
+.x31-strip{position:absolute;left:50%;top:100%;width:11cqw;margin-left:-5.5cqw;display:flex;flex-direction:column;opacity:0;clip-path:inset(0 0 100% 0);pointer-events:none}
+.x31-strip i{height:4cqw;background:#F7E1C4;border-bottom:.25cqw dashed rgba(142,40,70,.5);position:relative}
+.x31-strip i::after{content:'';position:absolute;inset:.9cqw 2.4cqw;border:.2cqw solid rgba(142,40,70,.5);border-radius:.4cqw}
+.x31-strip.is-print{animation:x31-print 3s cubic-bezier(.3,0,.3,1) both}
+@keyframes x31-print{0%{opacity:1;clip-path:inset(0 0 100% 0)}30%{opacity:1;clip-path:inset(0 0 0 0)}80%{opacity:1;clip-path:inset(0 0 0 0);transform:none}100%{opacity:0;clip-path:inset(0 0 0 0);transform:translateY(2cqw)}}
+.pg-p31 .x31-hint{position:absolute;left:0;right:0;top:128.6cqw;justify-content:center;z-index:6}
+
+.pg-p31.x31-red *{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:150ms!important}
+@media (prefers-reduced-motion:reduce){.pg-p31 .x31-bulbs i,.pg-p31 .x31-stars use{animation:none!important}}

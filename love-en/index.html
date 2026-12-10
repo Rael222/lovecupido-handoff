@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Cupido - a digital love gift made from your photos and memories</title>
+<meta name="description" content="Turn your photos, your song and your story into a Story Recap or an illustrated Love Book to flip through. Delivered by link or QR code, no app needed.">
+<meta name="theme-color" content="#7A0F2E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lang-switch.css">
+<link rel="stylesheet" href="css/landing-v2.css?v=mascote-20261209">
+<script src="js/landing-v2.js?v=20261209"></script>
+</head>
+<body class="lp">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12.5s-3-1.9-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.1-3 4-3 4z" fill="currentColor"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M3 15h18M8 4v5M16 4v5M8 15v5M16 15v5" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 12 4-4 4 4-4 4z" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2.5v12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h10v6.5H7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.5 5 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="1.4" fill="currentColor"/></symbol>
+    <!-- Cupid mark: heart pierced by arrow -->
+        <symbol id="logo-mark" viewBox="532 529 1025 992">
+      <path fill="#E11D48" d="M 846.484 668.397 C 855.608 667.001 875.72 667.596 885.194 668.23 C 944.544 672.199 980.517 692.189 1027.21 724.766 C 1055.53 703.467 1083.41 688.128 1117.66 677.555 C 1164.9 662.973 1222.49 664.968 1269.13 680.87 C 1286.78 686.886 1308.32 698.626 1324.81 707.575 C 1297.93 735.373 1269.97 761.726 1242.78 789.066 C 1157.31 756.336 1068.45 806.954 1027.31 883.235 C 1005.42 851.897 987.356 825.805 953.947 804.869 C 879.187 758.019 791.195 771.084 742.933 847.155 C 728.19 872.851 723.789 896.735 724.888 925.654 C 726.576 976.137 757.756 1009.39 791.999 1042.29 C 822.951 1072.02 851.81 1106.2 883.567 1135.07 C 858.398 1158.14 830.193 1186.98 805.687 1211.15 C 794.89 1198.41 779.816 1184.5 767.723 1172.74 C 748.768 1154.4 729.954 1135.91 711.282 1117.28 C 675.171 1081.32 648.393 1055.35 629.997 1005.49 C 622.113 984.125 617.711 970.122 615.344 946.986 C 607.959 878.901 628.543 810.736 672.376 758.117 C 716.744 704.125 777.571 675.214 846.484 668.397 z"/>
+      <path fill="#E11D48" d="M 1374.79 754.734 C 1380.4 759.409 1390.67 775.128 1394.66 781.292 C 1446.13 860.861 1448.78 966.507 1397.68 1046.97 C 1379.03 1076.34 1355.59 1097.41 1330.95 1121.34 L 1269.09 1181.36 C 1222.64 1226.95 1176.52 1272.86 1130.72 1319.09 C 1097.44 1352.24 1054.32 1393.84 1023.16 1428.62 C 989.647 1392.41 948.513 1353.41 913.044 1318.31 C 894.359 1299.76 873.843 1278.61 854.523 1261.11 C 879.852 1234.81 906.839 1209.8 932.597 1183.83 C 961.304 1212.61 993.27 1246.53 1022.78 1273.71 C 1037.18 1260.78 1052.2 1244.27 1066.17 1230.36 L 1171.26 1124.98 L 1251.22 1045.56 C 1262.28 1034.54 1284.41 1013.59 1293.23 1002.24 C 1306.23 985.485 1315.52 966.16 1320.5 945.543 C 1330.79 902.787 1319.57 866.99 1297.55 830.727 C 1322.5 807.82 1348.93 779.026 1374.79 754.734 z"/>
+      <path fill="#2A0E18" d="M 1360.31 630.222 C 1368.69 628.074 1402.52 611.518 1412.11 607.302 C 1451.96 589.795 1492.57 569.583 1532.72 552.912 C 1505.95 608.451 1475.27 664.908 1446.32 719.531 C 1447.67 698.127 1450.43 667.904 1450.25 647.433 L 1038.83 1047.79 C 938.312 1143.82 838.646 1240.73 739.846 1338.53 C 739.657 1376.46 733.827 1400.76 705.803 1428.4 C 682.958 1450.93 656.971 1473.31 635.358 1496.67 C 636.638 1459.35 642.301 1438 656.108 1404.07 C 616.649 1415.69 597.305 1419.79 555.662 1419.17 C 562.176 1413.12 568.426 1406.83 574.943 1400.81 C 617.733 1361.27 646.949 1316.02 711.474 1318.04 C 716.436 1318.23 721.388 1318.61 726.321 1319.18 L 1190.85 867.028 C 1270.06 789.556 1349.83 714.633 1428.46 636.126 C 1413.62 635.338 1377.25 632.427 1363.81 633.23 L 1360.31 630.222 z"/>
+      <path fill="#2A0E18" d="M 1363.81 633.23 C 1362.83 633.175 1357.9 633.282 1357.62 632.446 C 1357.91 631.951 1358.24 631.668 1358.72 631.356 L 1360.31 630.222 L 1363.81 633.23 z"/>
+    </symbol>
+    <!-- Gold line-art ornament for book cover -->
+    <symbol id="cover-art" viewBox="0 0 300 420">
+      <g fill="none" stroke="#E7C27A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+        <rect x="12" y="12" width="276" height="396" rx="6"/>
+        <rect x="20" y="20" width="260" height="380" rx="4" stroke-dasharray="2 5"/>
+        <path d="M150 30c-3-5-10-3-10 2.5 0 5 10 10 10 10s10-5 10-10c0-5.5-7-7.5-10-2.5z"/>
+        <path d="M44 120l30-22M74 98l-6 1 3 4M44 120l2-5M44 120l5-1"/>
+        <path d="M256 120l-30-22M226 98l6 1-3 4M256 120l-2-5M256 120l-5-1"/>
+        <circle cx="52" cy="190" r="10"/><circle cx="52" cy="190" r="4"/>
+        <circle cx="248" cy="190" r="10"/><circle cx="248" cy="190" r="4"/>
+        <path d="M36 250c8 6 8 18 0 24M264 250c-8 6-8 18 0 24"/>
+        <path d="M46 300c-6-8-18-3-14 6 3 6 14 10 14 10s11-4 14-10c4-9-8-14-14-6zM254 300c-6-8-18-3-14 6 3 6 14 10 14 10s11-4 14-10c4-9-8-14-14-6z"/>
+        <path d="M70 372c18-10 40-10 58 0M172 372c18-10 40-10 58 0"/>
+        <path d="M128 380l22-14 22 14"/>
+        <path d="M36 150l4 4M40 150l-4 4M262 150l4 4M266 150l-4 4M34 336l4 4M38 336l-4 4M262 336l4 4M266 336l-4 4"/>
+        <path d="M92 327c28 7 88 7 116 0"/>
+      </g>
+      <g fill="#E7C27A"><circle cx="150" cy="392" r="2"/><circle cx="30" cy="30" r="2"/><circle cx="270" cy="30" r="2"/><circle cx="30" cy="390" r="2"/><circle cx="270" cy="390" r="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar" data-loop>
+  <div class="topbar__msgs" id="topbarMsgs" aria-live="off">
+    <p class="is-on"><svg class="ic"><use href="#i-qr"/></svg><span>Arrives by link or QR code. Nobody has to download anything.</span></p>
+    <p><svg class="ic"><use href="#i-eye"/></svg><span>Build it now, see the preview, and only pay if you love it.</span></p>
+    <p><svg class="ic"><use href="#i-shield"/></svg><span data-guarantee>7-day money-back guarantee: if you do not love it, we refund you.</span></p>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="header__inner wrap">
+    <a href="#topo" class="logo" aria-label="Love Cupido, home">
+      <svg class="logo__mark"><use href="#logo-mark"/></svg>
+      <span class="logo__word">Love<em>Cupido</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#como-funciona">How it works</a>
+      <a href="#presentes">Gifts</a>
+      <a href="#exemplos">Examples</a>
+      <a href="#planos">Pricing</a>
+      <a href="#duvidas">FAQ</a>
+    </nav>
+    <div class="header__actions">
+      <a href="https://lovecupido.com/minha-conta/" class="btn btn--ghost btn--sm">Log in</a>
+      <a href="criar.html" class="btn btn--primary btn--sm" data-cta="header">Create a gift <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="logo"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">Love<em>Cupido</em></span></span>
+      <button class="burger" id="drawerClose" aria-label="Close menu"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="drawer__nav" aria-label="Menu">
+      <a href="#como-funciona">How it works <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#presentes">Gifts <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#por-dentro">Inside <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#exemplos">Live examples <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#planos">Pricing <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="#duvidas">FAQ <svg class="ic"><use href="#i-chev-r"/></svg></a>
+      <a href="https://lovecupido.com/minha-conta/">My account <svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+    </nav>
+    <a href="criar.html" class="btn btn--primary btn--block" data-cta="drawer">Create my gift <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="topo" data-loop>
+  <div class="hero__bg" aria-hidden="true">
+    <span class="fh fh--1"><svg><use href="#i-heart"/></svg></span>
+    <span class="fh fh--2"><svg><use href="#i-heart"/></svg></span>
+    <span class="fh fh--3"><svg><use href="#i-heart"/></svg></span>
+  </div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="pill reveal"><svg class="ic"><use href="#i-heart"/></svg> A digital gift for couples <span class="pill__sep" aria-hidden="true"></span> <span class="pill__soft">ready in 10 minutes</span></p>
+      <h1 class="hero__title reveal">
+        Aim straight<br>for the heart
+        <span class="hand">with your story together</span>
+      </h1>
+      <p class="hero__lead reveal">Your photos, your song and a letter from you become a story-style recap or an illustrated book to flip through. Build it on your phone and deliver it by link or QR code.</p>
+      <div class="hero__ctas reveal">
+        <a href="criar.html" class="btn btn--primary btn--lg btn--shine" id="heroCta" data-cta="hero">Create my gift <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#exemplos" class="link-down">See a finished example <svg class="ic"><use href="#i-down"/></svg></a>
+      </div>
+      <ul class="hero__facts reveal">
+        <li><svg class="ic"><use href="#i-eye"/></svg> See it finished before you pay</li>
+        <li><svg class="ic"><use href="#i-bolt"/></svg> Instant delivery</li>
+        <li><svg class="ic"><use href="#i-phone"/></svg> No app needed</li>
+      </ul>
+    </div>
+
+    <div class="hero__stage reveal" id="heroStage" data-show="livro" aria-label="Gift previews">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="hero-switch" role="tablist" aria-label="Choose a gift">
+        <button role="tab" type="button" data-hero-tab="livro" aria-selected="true" class="is-active"><svg class="ic"><use href="#i-book"/></svg> Love Book</button>
+        <button role="tab" type="button" data-hero-tab="retro" aria-selected="false"><svg class="ic"><use href="#i-film"/></svg> Story Recap</button>
+        <span class="hero-switch__thumb" aria-hidden="true"></span>
+      </div>
+      <!-- this heart belongs to the stage (not to the page background), so it keeps its place between the note and the cupid at every width -->
+      <span class="fh fh--4" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+      <svg class="cupid-arrow" viewBox="0 0 600 300" aria-hidden="true">
+        <path class="cupid-arrow__path" d="M30 250 C 190 205, 360 125, 560 50" fill="none" stroke="#2A0E18" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+        <g class="cupid-arrow__head"><path d="M560 50 l-22 -1 l7 14 z" fill="#E11D48"/></g>
+        <g stroke="#E7A93B" stroke-width="3" stroke-linecap="round"><path d="M30 250 l-6 -14 M30 250 l-14 4 M44 245 l-6 -14 M44 245 l-14 4"/></g>
+      </svg>
+      <div class="hs hs--book"><figure class="real-phone real-cycle capture-mark" data-cycle="3000"><img class="is-on" src="assets/real/book-cover.jpg" alt="Real screen of the book Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/book-p1.jpg" alt="Real screen of the book Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/book-p2.jpg" alt="Real screen of the book Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/book-p3.jpg" alt="Real screen of the book Bia made for Léo" width="560" height="1126"></figure></div>
+      <div class="hs hs--phone" aria-hidden="true"><figure class="real-phone real-cycle capture-mark" data-cycle="2800"><img class="is-on" src="assets/real/retro-1.jpg" alt="Real screen of the retrospective Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/retro-2.jpg" alt="Real screen of the retrospective Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/retro-3.jpg" alt="Real screen of the retrospective Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/retro-4.jpg" alt="Real screen of the retrospective Bia made for Léo" width="560" height="1126"><img class="" src="assets/real/retro-5.jpg" alt="Real screen of the retrospective Bia made for Léo" width="560" height="1126"></figure></div>
+      <div class="chip chip--music">
+        <span class="chip__disc"><svg class="ic"><use href="#i-music"/></svg></span>
+        <span><small>Now playing</small><b>Our song</b></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="chip chip--note">
+        <span class="hand">open this when you miss me</span>
+      </div>
+      <img class="hero__cupid" src="assets/img/mascote-hero.webp" alt="" width="600" height="600" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section real stories-live" id="storiesLive" aria-labelledby="storiesH">
+  <div class="wrap stories-live__inner">
+    <div class="real-head"><span class="kicker">Story retrospective</span><h2 id="storiesH">This is what the retrospective really looks like</h2><p>Real screens, with music and photos. They play on their own.</p></div>
+    <figure class="real-phone real-cycle stories-live__phone" data-cycle="2400"><img class="is-on" src="assets/real/retro-1.jpg" alt="Real retrospective screen of Bia and Léo" width="560" height="1126"><img class="" src="assets/real/retro-2.jpg" alt="Real retrospective screen of Bia and Léo" width="560" height="1126"><img class="" src="assets/real/retro-3.jpg" alt="Real retrospective screen of Bia and Léo" width="560" height="1126"><img class="" src="assets/real/retro-4.jpg" alt="Real retrospective screen of Bia and Léo" width="560" height="1126"><img class="" src="assets/real/retro-5.jpg" alt="Real retrospective screen of Bia and Léo" width="560" height="1126"></figure>
+  </div>
+</section>
+
+<section class="proof" aria-label="Why it works">
+  <div class="wrap proof__inner reveal">
+    <div class="proof__people">
+      <span class="proof__faces" aria-hidden="true">
+        <img src="assets/img/selfie.jpg" alt="" width="720" height="1286" loading="lazy">
+        <img src="assets/img/festa.jpg" alt="" width="800" height="1000" loading="lazy">
+        <img src="assets/img/cozinha.jpg" alt="" width="800" height="1000" loading="lazy">
+        <span><svg class="ic"><use href="#i-heart"/></svg></span>
+      </span>
+      <p><b>Made for people who keep everything</b>the screenshot of your first conversation, the blurry photo, the song that became yours.</p>
+    </div>
+    <ul class="proof__stats">
+      <li><b><span data-count-to="10">10</span> min</b><span>to build, one question at a time</span></li>
+      <li><b data-count-to="36">36</b><span>animated screens in the Story Recap</span></li>
+      <li><b data-count-to="44">44</b><span>illustrated pages in the Love Book</span></li>
+      <li><b><span data-count-to="7">7</span> days</b><span>of guarantee to change your mind</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="ribbon-wrap"><div class="ribbon" aria-label="Occasions">
+  <div class="ribbon__track">
+    <ul class="ribbon__list">
+      <li>Valentine's Day</li><li class="hand">Anniversary</li><li>Mother's Day</li><li class="hand">Father's Day</li><li>Birthday</li><li class="hand">Christmas</li><li>Engagement</li><li class="hand">Wedding</li><li>Graduation</li><li class="hand">Long-distance</li><li>Just because</li><li class="hand">New Year's</li>
+    </ul>
+    <ul class="ribbon__list" aria-hidden="true">
+      <li>Valentine's Day</li><li class="hand">Anniversary</li><li>Mother's Day</li><li class="hand">Father's Day</li><li>Birthday</li><li class="hand">Christmas</li><li>Engagement</li><li class="hand">Wedding</li><li>Graduation</li><li class="hand">Long-distance</li><li>Just because</li><li class="hand">New Year's</li>
+    </ul>
+  </div>
+</div></div>
+
+<!-- COMO FUNCIONA -->
+<section class="section section--tint" id="como-funciona">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <p class="eyebrow"><svg class="ic"><use href="#i-heart"/></svg> How it works</p>
+        <h2 class="h2">From the photos on your phone<br><span class="accent">to a gift that feels&nbsp;real</span></h2>
+      </div>
+      <p class="sec-lead">One question per screen, everything saved as you go. Pick out your photos and set aside about 10 minutes.</p>
+    </header>
+
+    <div class="steps" id="steps">
+      <ol class="steps__tabs" role="tablist">
+        <li><button role="tab" class="is-active" data-step="0" aria-selected="true"><i class="bar"><b></b></i><span>01</span> Choose your gift</button></li>
+        <li><button role="tab" data-step="1" aria-selected="false"><i class="bar"><b></b></i><span>02</span> Tell your story</button></li>
+        <li><button role="tab" data-step="2" aria-selected="false"><i class="bar"><b></b></i><span>03</span> See it all finished</button></li>
+        <li><button role="tab" data-step="3" aria-selected="false"><i class="bar"><b></b></i><span>04</span> Deliver and surprise</button></li>
+      </ol>
+
+      <div class="steps__body">
+        <div class="steps__copy">
+          <div class="step-copy is-active" data-step-copy="0">
+            <p class="kicker">Step 1 of 4</p>
+            <h3 class="h3">Choose your gift</h3>
+            <p>A Story Recap, an illustrated Love Book, or both together on a single link. There is a finished example of each to peek at first.</p>
+          </div>
+          <div class="step-copy" data-step-copy="1">
+            <p class="kicker">Step 2 of 4</p>
+            <h3 class="h3">Tell your story</h3>
+            <p>Your names, the day it all started, your song and your favorite photos. The letter is yours to write, in your own words, with no template.</p>
+          </div>
+          <div class="step-copy" data-step-copy="2">
+            <p class="kicker">Step 3 of 4</p>
+            <h3 class="h3">See it all finished</h3>
+            <p>The preview opens fully built, screen by screen. Swap a photo, tweak a line, and only pick a plan once it looks the way you pictured it.</p>
+          </div>
+          <div class="step-copy" data-step-copy="3">
+            <p class="kicker">Step 4 of 4</p>
+            <h3 class="h3">Deliver and surprise</h3>
+            <p>Your link is ready right away. Text it, or print the QR code and tuck it inside a card, a box of chocolates, or a book.</p>
+          </div>
+          <p class="assure"><svg class="ic"><use href="#i-heart"/></svg> You see everything before you pay</p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="cta-row reveal">
+      <a href="criar.html" class="btn btn--primary btn--lg btn--shine" data-cta="steps">Get started <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <span>Building it and previewing it is free. You only pay at the end.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTES -->
+<section class="section real" id="presentes" aria-labelledby="realH">
+  <div class="wrap">
+    <div class="real-head">
+      <span class="kicker">No frills</span>
+      <h2 id="realH">See how it really looks</h2>
+      <p>These are real screens of Bia's gift to Léo. No mockups.</p>
+    </div>
+    <div class="real-group">
+      <h3>Book</h3>
+      <div class="real-track">
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-cover.jpg" alt="Real book cover of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Cover</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p1.jpg" alt="Real book opening of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Opening</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p2.jpg" alt="Real inside page of Bia and Léo's book" loading="lazy" width="560" height="1126"></span><figcaption>Inside page</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/book-p3.jpg" alt="Real page of Bia and Léo's book" loading="lazy" width="560" height="1126"></span><figcaption>One more page</figcaption></figure>
+      </div>
+    </div>
+    <div class="real-group">
+      <h3>Retrospective</h3>
+      <div class="real-track">
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-1.jpg" alt="Real retrospective screen of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Start</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-2.jpg" alt="Real retrospective screen of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Music and message</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-3.jpg" alt="Real retrospective screen of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Couple milestones</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-4.jpg" alt="Real retrospective screen of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>Recap</figcaption></figure>
+        <figure class="real-shot"><span class="capture-mark"><img src="assets/real/retro-5.jpg" alt="Real retrospective screen of Bia and Léo" loading="lazy" width="560" height="1126"></span><figcaption>The end</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIPBOOK -->
+<section class="section section--tint" id="por-dentro">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-gift"/></svg> Inside</p>
+      <h2 class="h2">What goes in <span class="accent">each gift</span></h2>
+      <p class="sec-lead">The chapters are ready and fill in with what you tell. You pick which ones go in and change the order as you like.</p>
+    </header>
+    <div class="inside-grid reveal">
+      <div class="inside-col"><p class="kicker">Extra pages in the book</p>
+        <ul class="inside-list">
+          <li>Garden of reasons</li><li>The couple's dictionary</li><li>Open when…</li><li>Scratch card</li><li>What the dark keeps</li><li>Jar of reasons</li><li>Time capsule</li><li>Once upon a time</li><li>Who knows who?</li><li>Love contract</li><li>Padlock on the bridge</li><li>One question</li>
+        </ul></div>
+      <div class="inside-col"><p class="kicker">Retrospective chapters</p>
+        <ol class="inside-list inside-list--num">
+          <li>Cover and music</li><li>Day 1 quiz</li><li>Timeline</li><li>Only we understand</li><li>Our places</li><li>Date roulette</li><li>Next stops</li><li>Couple's card</li><li>End credits</li>
+        </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS -->
+<section class="section" id="exemplos">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-play"/></svg> Live examples</p>
+      <h2 class="h2">Open a gift <span class="accent">before you give yours</span></h2>
+      <p class="sec-lead">These are Emma's gifts to Noah, exactly as he received them. Tap to open them right here or full screen.</p>
+    </header>
+
+    <div class="demos">
+      <article class="demo reveal" data-demo-live>
+        <div class="demo__device">
+          <div class="dphone">
+            <div class="dphone__screen">
+              <img class="demo__poster" src="assets/img/exemplo-retro.jpg" alt="Opening screen of Emma's Story Recap for Noah" width="585" height="1266" loading="lazy" decoding="async">
+              <button type="button" class="demo__play" data-src="presente/bia-e-leo.html" data-title="Emma and Noah's Story Recap"><span><svg class="ic"><use href="#i-play"/></svg></span> Open here</button>
+            </div>
+          </div>
+        </div>
+        <div class="demo__copy">
+          <p class="tag"><svg class="ic"><use href="#i-film"/></svg> Story Recap</p>
+          <h3 class="h3">Emma and Noah's story</h3>
+          <p>A cover with your song, a day 1 quiz, a timeline, a date night wheel and final credits. Turn the sound on.</p>
+          <div class="demo__ctas">
+            <a href="presente/bia-e-leo.html" class="play-link" data-cta="live-retro"><span><svg class="ic"><use href="#i-ext"/></svg></span> Full screen</a>
+            <a href="criar.html?produto=retro" class="btn btn--primary btn--sm" data-cta="live-create-retro">I want one like this <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo demo--book reveal" data-demo-live>
+        <div class="demo__device">
+          <div class="dphone">
+            <div class="dphone__screen">
+              <img class="demo__poster" src="assets/img/exemplo-livro.jpg" alt="First page of Emma's Love Book for Noah" width="585" height="1266" loading="lazy" decoding="async">
+              <button type="button" class="demo__play" data-src="presente/livro-bia-e-leo.html" data-title="Emma and Noah's Love Book"><span><svg class="ic"><use href="#i-book"/></svg></span> Flip through here</button>
+            </div>
+          </div>
+        </div>
+        <div class="demo__copy">
+          <p class="tag"><svg class="ic"><use href="#i-book"/></svg> Love Book</p>
+          <h3 class="h3">Emma and Noah's Love Book</h3>
+          <p>Painted scenes, the couple's photos, the letter and the sky on the night it all began. Turn the pages with your finger.</p>
+          <div class="demo__ctas">
+            <a href="presente/livro-bia-e-leo.html" class="play-link" data-cta="live-livro"><span><svg class="ic"><use href="#i-ext"/></svg></span> Full screen</a>
+            <a href="criar.html?produto=livro" class="btn btn--primary btn--sm" data-cta="live-create-livro">I want one like this <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="fine" id="giftEnNote" style="text-align:center;margin-top:20px">The sample gift is currently shown in Portuguese — English gift screens are coming soon.</p>
+  </div>
+</section>
+
+<!-- ENTREGA -->
+<section class="section section--tint" id="entrega">
+  <div class="wrap delivery">
+    <div class="delivery__visual reveal">
+      <div class="phone phone--lock">
+        <div class="phone__notch"></div>
+        <div class="phone__screen lock" style="background-image:url(assets/img/selfie.jpg)">
+          <svg class="ic lock__pad"><use href="#i-lock"/></svg>
+          <p class="lock__date">Saturday, March 14</p>
+          <p class="lock__time">8:30</p>
+          <div class="notif">
+            <span class="notif__app"><svg class="ic"><use href="#i-chat"/></svg></span>
+            <span class="notif__body"><b>Emma <svg class="ic"><use href="#i-heart"/></svg></b><span>open this when you are alone</span><small>lovecupido.com/p/emma-and-noah</small></span>
+            <span class="notif__time">now</span>
+          </div>
+        </div>
+      </div>
+      <img class="delivery__card" src="assets/img/cartao.jpg" alt="Printed card with a heart-shaped QR code" loading="lazy" width="1000" height="753">
+    </div>
+    <div class="delivery__copy">
+      <p class="eyebrow reveal"><svg class="ic"><use href="#i-gift"/></svg> The delivery</p>
+      <h2 class="h2 reveal">One tap on the link<br><span class="accent">and the surprise begins</span></h2>
+      <p class="sec-lead reveal">Your person just taps the link or points their camera at the QR code. It opens right in the browser, exactly the way you left it.</p>
+      <ul class="feats">
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-link"/></svg></span><div><b>The link is all yours</b><p>Text it at midnight sharp, in the middle of the workday, or after a silly fight.</p></div></li>
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-print"/></svg></span><div><b>A QR code ready to print</b><p>Stick it on a card, a box of chocolates, or the first page of a paper book.</p></div></li>
+        <li class="reveal"><span class="feats__ic"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>Nothing to install</b><p>Opens on any phone or computer. No account to create and no app to download.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-tag"/></svg> Pricing</p>
+      <h2 class="h2">Pay once, <span class="accent">keep it&nbsp;forever</span></h2>
+      <p class="sec-lead">Pick your gift and how long it stays online. Link and QR code come with every plan, and the preview is always free.</p>
+    </header>
+
+    <div class="switch switch--plans reveal" role="tablist" aria-label="Choose a gift" data-switch="plans">
+      <button role="tab" type="button" class="is-active" data-value="livro" aria-selected="true"><svg class="ic"><use href="#i-book"/></svg> Love Book</button>
+      <button role="tab" type="button" data-value="retro" aria-selected="false"><svg class="ic"><use href="#i-film"/></svg> Story Recap</button>
+      <button role="tab" type="button" data-value="both" aria-selected="false"><svg class="ic"><use href="#i-gift"/></svg> Both</button>
+      <span class="switch__thumb" aria-hidden="true"></span>
+    </div>
+
+    <div class="plans" id="plans">
+      <article class="plan reveal" data-plan="24h">
+        <p class="plan__kicker"><span data-f="kicker">For one special day</span></p>
+        <h3 class="plan__name"><span class="plan__ic"><svg class="ic"><use href="#i-clock"/></svg></span> <span data-f="name">24 hours</span></h3>
+        <p class="plan__desc" data-f="desc">The whole gift, live for one day. Perfect for a date you have marked on the calendar.</p>
+        <dl class="plan__specs" data-f="specs"><div><dt>Live for</dt><dd>24 hours</dd></div><div><dt>Editing</dt><dd>During the 24 hours</dd></div><div><dt>QR code</dt><dd>Standard</dd></div></dl>
+        <p class="plan__warn" data-f="warn">After 24 hours it goes offline. You can keep it forever later, on the same link.</p>
+        <div class="plan__price">
+          <div><p class="plan__was"><s data-f="old"></s> <em class="plan__off" data-f="off"></em></p><p><small>$</small><b data-f="price">&nbsp;</b></p></div>
+          <p class="plan__pay"><b>one-time payment</b><span data-f="parcel">Card, Apple Pay or Google Pay</span></p>
+        </div>
+        <a href="criar.html?plano=24h" class="btn btn--outline btn--block" data-create="24h"><span>Create <span data-pname>the Love Book</span></span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan plan--featured reveal" data-plan="sempre">
+        <p class="plan__kicker"><svg class="ic"><use href="#i-heart"/></svg> <span data-f="kicker">Most popular</span></p>
+        <h3 class="plan__name"><span class="plan__ic"><svg class="ic"><use href="#i-infinity"/></svg></span> <span data-f="name">Forever</span></h3>
+        <p class="plan__desc" data-f="desc">Stays live and grows with you: new photos, pages and letters whenever you like.</p>
+        <dl class="plan__specs" data-f="specs"><div><dt>Live for</dt><dd>Forever</dd></div><div><dt>Editing</dt><dd>Anytime</dd></div><div><dt>QR code</dt><dd>Standard</dd></div></dl>
+        <div class="plan__price">
+          <div><p class="plan__was"><s data-f="old"></s> <em class="plan__off" data-f="off"></em></p><p><small>$</small><b data-f="price">&nbsp;</b></p></div>
+          <p class="plan__pay"><b>one-time payment</b><span data-f="parcel">Card, Apple Pay or Google Pay</span></p>
+        </div>
+        <a href="criar.html?plano=sempre" class="btn btn--primary btn--shine btn--block" data-create="sempre"><span>Create <span data-pname>the Love Book</span></span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan reveal" data-plan="completo">
+        <p class="plan__kicker"><span data-f="kicker">With extras to print</span></p>
+        <h3 class="plan__name"><span class="plan__ic"><svg class="ic"><use href="#i-gift"/></svg></span> <span data-f="name">Complete</span></h3>
+        <p class="plan__desc" data-f="desc">Everything in Forever, plus files ready to hand over in person.</p>
+        <dl class="plan__specs" data-f="specs"><div><dt>Live for</dt><dd>Forever</dd></div><div><dt>Editing</dt><dd>Anytime</dd></div><div><dt>QR code</dt><dd>Special art</dd></div></dl>
+        <p class="plan__extra"><svg class="ic"><use href="#i-print"/></svg> <span data-f="extra">Posters, a couple card and high-resolution QR code art</span></p>
+        <div class="plan__price">
+          <div><p class="plan__was"><s data-f="old"></s> <em class="plan__off" data-f="off"></em></p><p><small>$</small><b data-f="price">&nbsp;</b></p></div>
+          <p class="plan__pay"><b>one-time payment</b><span data-f="parcel">Card, Apple Pay or Google Pay</span></p>
+        </div>
+        <a href="criar.html?plano=completo" class="btn btn--outline btn--block" data-create="completo"><span>Create <span data-pname>the Love Book</span></span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <p class="fine reveal">The Complete extras are digital files you can print anywhere. Nothing is shipped by mail.</p>
+
+    <ul class="trust reveal">
+      <li><span><svg class="ic"><use href="#i-eye"/></svg></span>Free preview before you pay</li>
+      <li><span><svg class="ic"><use href="#i-pix"/></svg></span>Card, Apple Pay or Google Pay</li>
+      <li><span><svg class="ic"><use href="#i-bolt"/></svg></span>Link unlocked instantly</li>
+      <li><span><svg class="ic"><use href="#i-shield"/></svg></span>7-day guarantee</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section section--wine" id="depoimentos">
+  <div class="wrap testi">
+    <div class="testi__intro">
+      <p class="eyebrow eyebrow--light reveal"><svg class="ic"><use href="#i-chat"/></svg> Real gifts, real reactions</p>
+      <h2 class="h2 reveal">The people who get one<br><span class="hand hand--xl">never forget it</span></h2>
+      <p class="sec-lead reveal">What people say after building a gift and sending it to someone they love.</p>
+      <figure class="quote-big reveal">
+        <blockquote>“She opened it on the bus and sent me a voice message, crying. Worth every minute I spent picking the photos.”</blockquote>
+        <figcaption><span class="avatar">R</span><span><b>Ryan</b><small>Love Book</small></span></figcaption>
+      </figure>
+    </div>
+    <div class="testi__cols" aria-label="Testimonials">
+      <div class="testi__col">
+        <div class="testi__track">
+          <figure class="tcard"><blockquote>I made it at the last minute for our anniversary and it looked like I had planned it for weeks.</blockquote><figcaption><span class="avatar">C</span><b>Claire</b><small>Story Recap</small></figcaption></figure>
+          <figure class="tcard"><blockquote>I printed the QR code and put it inside the box of chocolates. Her reaction was the best part.</blockquote><figcaption><span class="avatar">G</span><b>Grant</b><small>Love Book</small></figcaption></figure>
+          <figure class="tcard"><blockquote>We live in different cities. He watched the Story Recap with me on a video call.</blockquote><figcaption><span class="avatar">L</span><b>Lauren</b><small>Story Recap</small></figcaption></figure>
+          <figure class="tcard"><blockquote>Every month on our anniversary date I add a new page. It turned into our diary.</blockquote><figcaption><span class="avatar">T</span><b>Tyler and Dani</b><small>Love Book</small></figcaption></figure>
+        </div>
+      </div>
+      <div class="testi__col testi__col--rev">
+        <div class="testi__track">
+          <figure class="tcard"><blockquote>I built the whole thing on my phone on my lunch break. So simple.</blockquote><figcaption><span class="avatar">M</span><b>Maya</b><small>Love Book</small></figcaption></figure>
+          <figure class="tcard"><blockquote>I used it to propose. The last page was the question. She said yes.</blockquote><figcaption><span class="avatar">P</span><b>Parker</b><small>Love Book</small></figcaption></figure>
+          <figure class="tcard"><blockquote>He is not one to show his feelings, but he watched it three times in a row and screenshotted every screen.</blockquote><figcaption><span class="avatar">J</span><b>Julia</b><small>Story Recap</small></figcaption></figure>
+          <figure class="tcard"><blockquote>I loved being able to see everything finished before paying. No surprises.</blockquote><figcaption><span class="avatar">A</span><b>Andrew</b><small>Story Recap</small></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--tint" id="duvidas">
+  <div class="wrap faq">
+    <aside class="faq__side">
+      <p class="eyebrow reveal"><svg class="ic"><use href="#i-help"/></svg> FAQ</p>
+      <h2 class="h2 reveal">Before you take aim,<br><span class="accent">get your answers</span></h2>
+      <p class="sec-lead reveal">How the gift works, how it arrives, and what changes from one plan to the next.</p>
+      <nav class="faq__topics reveal" aria-label="Topics">
+        <p class="kicker">Topics</p>
+        <a href="#faq-presente" class="is-active"><svg class="ic"><use href="#i-gift"/></svg> About the gift <span>04</span></a>
+        <a href="#faq-entrega"><svg class="ic"><use href="#i-send"/></svg> Delivery <span>03</span></a>
+        <a href="#faq-planos"><svg class="ic"><use href="#i-tag"/></svg> Pricing and payment <span>04</span></a>
+        <a href="#faq-confianca"><svg class="ic"><use href="#i-shield"/></svg> Privacy and safety <span>02</span></a>
+      </nav>
+      <form class="ask reveal" id="askForm">
+        <div class="ask__head"><img src="assets/img/mascote-suporte.webp" alt="" width="600" height="600" loading="lazy"><span><b>Love Cupido Support</b><small>We reply by email</small></span></div>
+        <label for="askInput" class="ask__bubble">Still have a question? Type it here and we will get back to you.</label>
+        <div class="ask__field">
+          <input id="askInput" name="q" type="text" placeholder="Type your question…" autocomplete="off" required>
+          <button type="submit" aria-label="Send question"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+        <p class="ask__hint">Replies by email, Monday to Friday</p>
+      </form>
+    </aside>
+
+    <div class="faq__list">
+      <div class="faq__group" id="faq-presente">
+        <p class="faq__cat"><svg class="ic"><use href="#i-gift"/></svg> About the gift</p>
+        <details open><summary><span class="n">01</span>So what exactly do I get?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>A digital gift made from what you have lived together: photos, your song, dates and a letter from you. It becomes a Story Recap, an illustrated Love Book to flip through, or both, and it opens on any phone by link or QR code.</p></div></details>
+        <details><summary><span class="n">02</span>Story Recap or Love Book: how do I choose?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>The Story Recap is quick and emotional, with your song playing and the chapters moving along on their own, story-style. The Love Book is for reading slowly, turning the pages, with more room for photos and letters. Not sure? Open both examples or get both together.</p></div></details>
+        <details><summary><span class="n">03</span>What occasions is it good for?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>Valentine's Day, anniversaries, birthdays, Christmas, an engagement or wedding, graduation, Mother's and Father's Day, long-distance milestones, New Year's. And for no special day at all, which is sometimes the best reason.</p></div></details>
+        <details><summary><span class="n">04</span>How long does it take to build?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>About 10 minutes if your photos are already picked out. Everything is saved in this browser while you work, so you can pause and come back later.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-entrega">
+        <p class="faq__cat"><svg class="ic"><use href="#i-send"/></svg> Delivery</p>
+        <details><summary><span class="n">05</span>How does the other person receive it?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>You get a link to send in any message (text, iMessage, WhatsApp, email) and a QR code to print or show on a screen. You choose when it is delivered.</p></div></details>
+        <details><summary><span class="n">06</span>Does the recipient need to install anything or create an account?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>No. The gift opens in the browser of any phone or computer, with no app and no sign-up.</p></div></details>
+        <details><summary><span class="n">07</span>Can I change anything later?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>On the 24 hours plan, while the gift is live. On Forever and Complete, anytime: the link and QR code stay the same.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-planos">
+        <p class="faq__cat"><svg class="ic"><use href="#i-tag"/></svg> Pricing and payment</p>
+        <details><summary><span class="n">08</span>How much does it cost?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p><span data-faq-price>Prices for each plan are in the Pricing section.</span> It is a one-time payment, with no subscription. <a href="#planos" class="faq__link">See the plans</a></p></div></details>
+        <details><summary><span class="n">09</span>Can I see it before I pay?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>Yes, and we hope you do. Build everything, open the preview, adjust whatever you like, and only choose a plan at the end.</p></div></details>
+        <details><summary><span class="n">10</span>How do I pay?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>With a credit or debit card, Apple Pay or Google Pay. Your link is unlocked as soon as the payment goes through.</p></div></details>
+        <details><summary><span class="n">11</span>What if I change my mind?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p><span data-guarantee>7-day money-back guarantee: if you do not love it, we refund you.</span> Just contact support.</p></div></details>
+      </div>
+      <div class="faq__group" id="faq-confianca">
+        <p class="faq__cat"><svg class="ic"><use href="#i-shield"/></svg> Privacy and safety</p>
+        <details><summary><span class="n">12</span>Who can see our photos?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>Only people who have the link or the QR code. The gift does not show up in search engines.</p></div></details>
+        <details><summary><span class="n">13</span>Do you keep my payment details?<i><svg class="ic"><use href="#i-plus"/></svg></i></summary><div class="faq__a"><p>No. Payments go through a certified processor, and your card details are never stored by us.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="section" id="ocasioes">
+  <div class="wrap">
+    <header class="sec-head sec-head--center reveal">
+      <p class="eyebrow"><svg class="ic"><use href="#i-calendar"/></svg> For every occasion</p>
+      <h2 class="h2">Got a date in mind? <span class="accent">Got a gift.</span></h2>
+      <p class="sec-lead">Pick the occasion and start with the format that fits best. You can switch later.</p>
+    </header>
+    <div class="occasions reveal">
+      <ul>
+        <li><span>Valentine's Day</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Anniversary</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Mother's Day</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Father's Day</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Birthday</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Christmas</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Engagement</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Wedding</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Graduation</span><i></i><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Long-distance</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>Just because</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a><a href="criar.html?produto=livro" data-cta="occ-livro">Love Book <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+        <li><span>New Year's</span><i></i><a href="criar.html?produto=retro" data-cta="occ-retro">Story Recap <svg class="ic"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" id="comecar" data-loop>
+  <div class="wrap final__inner reveal">
+    <img class="final__cupid" src="assets/img/mascote-suporte.webp" alt="" width="600" height="600" loading="lazy">
+    <div>
+      <h2 class="h2">Ready to <span class="hand hand--xl">hit the mark?</span></h2>
+      <p>Start with one photo and your song. The preview is free, and you only pay once it is just the way you want it<span data-from-line></span>.</p>
+    </div>
+    <a href="criar.html" class="btn btn--light btn--lg" data-cta="final">Create my gift <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#topo" class="logo"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">Love<em>Cupido</em></span></a>
+        <p>Digital gifts for couples: your story as a Story Recap to watch together or an illustrated Love Book to flip through.</p>
+        <div class="social"><span>Follow Love Cupido</span><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a><a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a></div>
+      </div>
+      <div class="footer__col footer__col--products">
+        <p class="kicker">Gifts</p>
+        <a href="criar.html?produto=retro" class="fprod" data-cta="footer-retro"><span class="fprod__ic fprod__ic--film"><svg class="ic"><use href="#i-film"/></svg></span><span><b>Story Recap</b><small>Stories with music</small></span><svg class="ic"><use href="#i-ext"/></svg></a>
+        <a href="criar.html?produto=livro" class="fprod" data-cta="footer-livro"><span class="fprod__ic"><svg class="ic"><use href="#i-book"/></svg></span><span><b>Love Book</b><small>To flip through</small></span><svg class="ic"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="footer__col"><p class="kicker">Product</p><a href="#como-funciona">How it works</a><a href="#planos">Pricing</a><a href="#exemplos">Examples</a><a href="criar.html" data-cta="footer">Create a gift</a></div>
+      <div class="footer__col"><p class="kicker">Help</p><a href="#duvidas">FAQ</a><a href="#askForm">Support</a><a href="#entrega">Delivery</a></div>
+      <div class="footer__col"><p class="kicker">Legal</p><a href="#" title="Placeholder - to be published" data-toast="Terms of Service coming soon.">Terms of Service <small>(placeholder)</small></a><a href="#" title="Placeholder - to be published" data-toast="Privacy Policy coming soon.">Privacy Policy <small>(placeholder)</small></a><a href="#" title="Placeholder - to be published" data-toast="Refund Policy coming soon.">Refund Policy <small>(placeholder)</small></a></div>
+    </div>
+    <div class="footer__bar">
+      <span><svg class="ic"><use href="#i-shield"/></svg> Secure payment</span>
+      <span><svg class="ic"><use href="#i-lock"/></svg> Encrypted data</span>
+      <span class="footer__made">Made with <svg class="ic"><use href="#i-heart"/></svg> for couples</span>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Love Cupido. All rights reserved.<br><a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm" target="_blank" rel="noopener noreferrer">Brazilian Copyright Law No. 9,610/1998</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/l9609.htm" target="_blank" rel="noopener noreferrer">Software Law No. 9,609/1998</a></p>
+  </div>
+  <p class="footer__word" aria-hidden="true">Love Cupido</p>
+</footer>
+
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <p><small>Free preview</small><b data-from-short>Digital gift</b></p>
+  <a href="criar.html" class="btn btn--primary" data-cta="sticky" tabindex="-1">Create my gift <svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+
+<div class="demo-modal" id="demoModal" hidden>
+  <div class="demo-modal__box" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="demo-modal__bar"><p id="demoModalTitle">Example</p><a href="#" id="demoModalFull" class="demo-modal__full">Full screen <svg class="ic"><use href="#i-ext"/></svg></a><button type="button" class="demo-modal__close" id="demoModalClose" aria-label="Close example"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="demo-modal__frame"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/gift/plans.js"></script>
+<script src="js/main.js" defer></script>
+<script src="js/lang-switch.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your gift — Love Cupido</title>
+<meta name="description" content="Build your gift in a few minutes: your names, day one, your song, your photos and a letter.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF8F7">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/gift/criar.css">
+<link rel="stylesheet" href="css/lang-switch.css">
+</head>
+<body class="cr">
+<a class="skip" href="#cr-stage">Skip to the form</a>
+
+<header class="cr-top">
+  <div class="cr-top__bar">
+    <button class="cr-iconbtn" id="cr-back" type="button" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <a href="index.html" class="logo cr-logo" aria-label="Love Cupido, back to home"><svg class="logo__mark"><use href="#i-logo"/></svg><span class="logo__word">Love<em>Cupido</em></span></a>
+    <span class="cr-saved" id="cr-saved" aria-live="polite"></span>
+    <button class="cr-iconbtn cr-iconbtn--label" id="cr-drafts-open" type="button" aria-haspopup="dialog"><svg class="ic"><use href="#i-folder"/></svg><span>Drafts</span></button>
+  </div>
+  <nav class="cr-progress" id="cr-progress" aria-label="Progress">
+    <ol>
+      <li data-part="1"><span class="cr-progress__label">The two of you</span><span class="cr-progress__track"><i></i></span></li>
+      <li data-part="2"><span class="cr-progress__label">Your memories</span><span class="cr-progress__track"><i></i></span></li>
+      <li data-part="3"><span class="cr-progress__label">Done</span><span class="cr-progress__track"><i></i></span></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="cr-main" id="main">
+  <div class="cr-stage" id="cr-stage" tabindex="-1"></div>
+</main>
+
+<footer class="cr-cta" id="cr-cta">
+  <div class="cr-cta__in">
+    <p class="cr-cta__hint" id="cr-hint" aria-live="polite"></p>
+    <div class="cr-cta__row">
+      <button class="btn btn--ghost cr-cta__alt" id="cr-alt" type="button" hidden></button>
+      <button class="btn btn--primary btn--lg cr-cta__go" id="cr-next" type="button"><span>Continue</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<!-- drafts -->
+<dialog class="cr-dialog cr-dialog--sheet" id="cr-drafts" aria-labelledby="cr-drafts-h">
+  <div class="cr-dialog__in">
+    <header class="cr-dialog__head">
+      <h2 id="cr-drafts-h">Your drafts</h2>
+      <button class="cr-iconbtn" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <p class="cr-dialog__note">Drafts are saved only in this browser. To continue on another device, export the file and import it there.</p>
+    <ul class="cr-drafts" id="cr-drafts-list"></ul>
+    <div class="cr-dialog__actions">
+      <button class="btn btn--primary" type="button" id="cr-new"><svg class="ic"><use href="#i-plus"/></svg> New gift</button>
+      <label class="btn btn--ghost cr-file"><svg class="ic"><use href="#i-upload"/></svg> Import file<input type="file" accept="application/json,.json" id="cr-import"></label>
+      <button class="btn btn--ghost" type="button" id="cr-demo"><svg class="ic"><use href="#i-sparkle"/></svg> Open the example</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- photo focus / caption -->
+<dialog class="cr-dialog" id="cr-photo" aria-labelledby="cr-photo-h">
+  <div class="cr-dialog__in">
+    <header class="cr-dialog__head">
+      <h2 id="cr-photo-h">Adjust photo</h2>
+      <button class="cr-iconbtn" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="cr-focus">
+      <div class="cr-focus__pick">
+        <p class="cr-help" id="cr-focus-help">Tap what must stay in the frame (a face, for example). The crops on the right follow that point.</p>
+        <div class="cr-focus__frame" id="cr-focus-frame">
+          <img alt="" id="cr-focus-img">
+          <button type="button" class="cr-focus__dot" id="cr-focus-dot" aria-describedby="cr-focus-help"><span class="sr-only">Focus point. Use the arrow keys to move it.</span></button>
+        </div>
+      </div>
+      <div class="cr-focus__crops" aria-hidden="true">
+        <figure><span class="cr-crop cr-crop--story" data-crop></span><figcaption>Stories</figcaption></figure>
+        <figure><span class="cr-crop cr-crop--book" data-crop></span><figcaption>Book</figcaption></figure>
+        <figure><span class="cr-crop cr-crop--sq" data-crop></span><figcaption>Square</figcaption></figure>
+      </div>
+    </div>
+    <div class="cr-grid2">
+      <label class="cr-field cr-field--full"><span class="cr-field__label">Caption <small>(optional)</small></span><input type="text" maxlength="120" id="cr-ph-caption" placeholder="E.g. our first coffee, which lasted all afternoon"></label>
+      <label class="cr-field"><span class="cr-field__label">Date <small>(optional)</small></span><input type="date" id="cr-ph-date"></label>
+      <label class="cr-field"><span class="cr-field__label">Place <small>(optional)</small></span><input type="text" maxlength="60" id="cr-ph-place" placeholder="E.g. Santa Monica Pier"></label>
+    </div>
+    <div class="cr-dialog__actions cr-dialog__actions--split">
+      <button class="btn btn--ghost cr-danger" type="button" id="cr-ph-remove"><svg class="ic"><use href="#i-trash"/></svg> Remove photo</button>
+      <button class="btn btn--primary" type="button" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/gift/config.js"></script>
+<script src="js/gift/derive.js"></script>
+<script src="js/gift/adapter.js"></script>
+<script src="js/gift/store.js"></script>
+<script src="js/gift/ui.js"></script>
+<script src="js/gift/db.js"></script>
+<script src="js/gift/places.js"></script>
+<script src="js/stories/world.js"></script>
+<script src="js/gift/criar.js"></script>
+<script src="js/lang-switch.js" defer></script>
+</body>
+</html>

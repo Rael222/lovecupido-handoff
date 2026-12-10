@@ -1,0 +1,229 @@
+/* Love Cupido · Retrospectiva · tela 01 · quiz "Qual foi o nosso dia 1?" (três ingressos de cinema)
+   Medidas da referência a 390 x 844 (1cqw = 3,9 px). Tudo em unidades do palco: --k-fs na vertical
+   (encolhe nos palcos baixos) e em dentro do ingresso (font-size do ingresso = 1 fs). */
+
+.st-01 {
+  /* extra drop when the top chrome would cover the kicker (landscape / very short stages) */
+  --y0: max(0cqw, calc(var(--lcs-top, 57px) + 1.6 * var(--k-fs) - 21.6 * var(--k-fs)));
+  --q-hot: var(--c-rose);
+  --q-pink: var(--acc-2);
+  /* springs measured on the reference (linear() samples) */
+  --q-deal: linear(0, .060, .197, .365, .530, .677, .797, .888, .952, .995, 1.020, 1.032, 1.035, 1.033, 1.029, 1.023, 1.017, 1.012, 1.007, 1.004, 1.002, 1, 1);
+  --q-slam: linear(0, .123, .393, .689, .935, 1.095, 1.168, 1.173, 1.138, 1.085, 1.035, .998, .976, .969, .971, .979, .989, .997, 1.002, 1.005, 1.006, 1.005, 1.003, 1.001, 1);
+  --q-hero: linear(0, .060, .199, .372, .546, .702, .829, .925, .991, 1.033, 1.054, 1.061, 1.059, 1.051, 1.040, 1.030, 1.020, 1.012, 1.005, 1.001, .998, .998, 1);
+  --q-punch: linear(0, .099, .325, .589, .828, 1.008, 1.118, 1.165, 1.164, 1.133, 1.090, 1.046, 1.011, .987, .974, .971, .975, .981, .989, .996, 1.001, 1.004, 1.005, 1.004, 1);
+  --q-out: cubic-bezier(.55, 0, .9, .45);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-01 { --q-deal: cubic-bezier(.3, 1.25, .5, 1); --q-slam: cubic-bezier(.3, 1.6, .5, 1); --q-hero: cubic-bezier(.3, 1.3, .5, 1); --q-punch: cubic-bezier(.3, 1.6, .5, 1); }
+}
+
+/* camera: the whole scene settles from 104.5 % while the iris uncovers it */
+.st-01 .q-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-01.is-in .q-cam { animation: s01-cam 1000ms var(--k-ease) both; }
+@keyframes s01-cam { from { scale: 1.045; } }
+
+/* ---------- kicker + headline ---------- */
+.st-01 .q-kick {
+  position: absolute; left: 5.6cqw; right: 5.6cqw; top: calc(var(--y0) + 21.6 * var(--k-fs));
+  font-size: max(calc(3.08 * var(--k-fs)), 2.9cqw); color: var(--q-pink); white-space: nowrap;
+}
+.st-01.is-in .q-kick { animation: s01-kick 500ms var(--k-ease) both; }
+@keyframes s01-kick { from { opacity: 0; translate: calc(-2.56 * var(--k-fs)) 0; } }
+
+.st-01 .q-head { position: absolute; left: 5.6cqw; right: 5.6cqw; top: calc(var(--y0) + 29.6 * var(--k-fs)); }
+.st-01 .q-h {
+  margin: 0; font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w);
+  font-size: calc(14.5 * var(--k-fs)); line-height: .9; letter-spacing: -.012em; text-transform: uppercase;
+  color: var(--ink);
+}
+.st-01 .q-h em { font-style: normal; color: var(--q-hot); }
+.st-01 .q-ans { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.st-01 .q-ans .k-wi { translate: 0 112%; rotate: 4deg; transform-origin: 0 100%; }
+.st-01 .q-ans.is-on .k-wi { animation: s01-wup 700ms var(--k-ease) calc(var(--i, 0) * 62ms) both; }
+@keyframes s01-wup { from { translate: 0 112%; rotate: 4deg; } to { translate: 0 0; rotate: 0deg; } }
+.st-01 .q-ask.is-out { animation: s01-hout 200ms ease-out both; }
+@keyframes s01-hout { to { translate: 0 calc(-3.6 * var(--k-fs)); opacity: 0; } }
+
+/* ---------- tickets ---------- */
+.st-01 .q-deck { position: absolute; inset: 0; pointer-events: none; }
+.st-01 .tk {
+  --tw: 88.7em; --th: 26em; --r: 3.1em; --notch: 2.66em;
+  position: absolute; left: calc(50% - 44.35em); top: calc(var(--y0) + var(--ty));
+  width: var(--tw); height: var(--th); margin: 0; padding: 0; border: 0; background: none; color: var(--ti);
+  font: inherit; font-size: var(--k-fs); line-height: 1; text-align: left; cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  rotate: var(--rest); border-radius: var(--r);
+}
+.st-01 .tk--1 { --ty: calc(85.4 * var(--k-fs)); --rest: -2.4deg; --fr: -6deg; --dd: 575ms; --tp: var(--c-rose); --ti: var(--c-cream); --tt: var(--c-blush); }
+.st-01 .tk--2 { --ty: calc(116.3 * var(--k-fs)); --rest: 1.8deg; --fr: 15deg; --dd: 725ms; --tp: var(--c-cream); --ti: color-mix(in srgb, var(--c-rose) 82%, var(--c-ink)); --tt: color-mix(in srgb, var(--c-rose) 42%, var(--c-cream)); }
+.st-01 .tk--3 { --ty: calc(147.2 * var(--k-fs)); --rest: -1.2deg; --fr: 0deg; --dd: 875ms; --tp: var(--c-blush); --ti: var(--c-burgundy); --tt: color-mix(in srgb, var(--c-burgundy) 45%, var(--c-blush)); }
+.st-01:not(.is-in) .tk { translate: 110cqw 0; }
+.st-01.is-in .tk { animation: s01-deal 700ms var(--q-deal) var(--dd) both; }
+@keyframes s01-deal { from { translate: 110cqw 0; rotate: var(--fr); } }
+.st-01 .tk:focus { outline: none; }
+.st-01 .tk:focus-visible { outline: .77em solid var(--ti); outline-offset: 1.28em; }
+.st-01 .tk.is-pick { z-index: 2; }
+.st-01 .tk.is-torn, .st-01 .tk.is-win { z-index: 3; }
+.st-01 .q-deck.is-done .tk { cursor: default; }
+.st-01 .q-deck.is-done .tk__float { animation-play-state: paused; }
+
+.st-01 .tk__float, .st-01 .tk__body { display: block; width: 100%; height: 100%; }
+.st-01 .tk__body { display: flex; position: relative; transform-origin: 50% 50%; transition: scale 120ms ease-out; }
+.st-01 .tk.is-press .tk__body { scale: .965; }
+
+/* main body: paper, hairline frame, notches cut at the perforation */
+.st-01 .tk__main {
+  position: relative; flex: 0 0 76.5%; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 3.3em 3.2em 3em 4.4em; box-sizing: border-box; background: var(--tp); color: var(--ti);
+  border-radius: var(--r) 0 0 var(--r);
+  -webkit-mask: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+          mask-composite: intersect;
+}
+.st-01 .tk__main::before {
+  content: ""; position: absolute; inset: 1.35em 1.4em 1.35em 1.5em; pointer-events: none;
+  border: .26em solid color-mix(in srgb, var(--ti) 24%, transparent); border-right: 0; border-radius: 1.9em 0 0 1.9em;
+}
+.st-01 .tk__top {
+  position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 2em; white-space: nowrap;
+  font-family: var(--f-heavy); font-weight: 800; font-stretch: 112%; font-size: 2.3em; letter-spacing: .16em; text-transform: uppercase;
+  opacity: .88;
+}
+.st-01 .tk__no { opacity: .68; letter-spacing: .1em; }
+.st-01 .tk__date { position: relative; display: flex; align-items: center; gap: 2.4em; margin-bottom: -.4em; }
+.st-01 .tk__day {
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: 17em; line-height: .8;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums lining-nums;
+}
+.st-01 .tk__mw { display: flex; flex-direction: column; gap: .9em; min-width: 0; }
+.st-01 .tk__mon { font-family: var(--f-poster); font-weight: 900; font-stretch: 100%; font-size: 6.4em; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; }
+.st-01 .tk__wd { font-family: var(--f-heavy); font-weight: 700; font-stretch: 112%; font-size: 2.6em; letter-spacing: .14em; text-transform: uppercase; opacity: .74; white-space: nowrap; }
+
+/* stub: dashed perforation on its left edge, the two notch halves, heart pierced by an arrow, "2 lugares" */
+.st-01 .tk__stub {
+  position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5em;
+  color: var(--ti); border-radius: 0 var(--r) var(--r) 0; transform-origin: 30% 50%;
+  background: linear-gradient(color-mix(in srgb, var(--ti) 46%, transparent) 55%, #0000 0) 0 .4em / .34em 1.55em repeat-y, var(--tp);
+  -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .1em)),
+                radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .1em));
+          mask-composite: intersect;
+}
+.st-01 .tk__heart { width: 4.4em; height: 4.4em; overflow: visible; }
+.st-01 .tk__heart path:first-child { fill: var(--tt); }
+.st-01 .tk__arrow { fill: none; stroke: var(--ti); stroke-width: 1.7; stroke-linecap: round; opacity: .8; }
+.st-01 .tk__tip { fill: var(--ti); opacity: .8; }
+.st-01 .tk__n { font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: 10em; line-height: .78; }
+.st-01 .tk__lbl { font-family: var(--f-heavy); font-weight: 800; font-stretch: 112%; font-size: 2.15em; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- hint + reveal line ---------- */
+.st-01 .q-hint {
+  position: absolute; left: 5.6cqw; right: 5.6cqw; bottom: calc(7.7 * var(--k-fs) + var(--lcs-bottom, 0px)); margin: 0;
+  font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%; font-size: max(calc(3.08 * var(--k-fs)), 2.9cqw); line-height: 1.5;
+  letter-spacing: .14em; text-transform: uppercase; text-align: center; color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+.st-01 .q-hint.is-gone { animation: s01-fadeout 150ms ease-out both; }
+@keyframes s01-fadeout { to { opacity: 0; } }
+.st-01 .q-say {
+  position: absolute; left: 6.2cqw; right: 6.1cqw; top: calc(var(--y0) + 143.7 * var(--k-fs)); margin: 0; opacity: 0;
+  font-family: var(--f-ui); font-weight: 700; font-size: max(calc(5 * var(--k-fs)), 3.9cqw); line-height: 1.25; letter-spacing: -.01em;
+  color: var(--ink); text-wrap: pretty;
+}
+.st-01 .q-say b { font-weight: 800; color: var(--q-pink); }
+.st-01 .q-say.is-on { animation: s01-say 600ms var(--k-ease) both; }
+@keyframes s01-say { from { opacity: 0; translate: 0 calc(3.6 * var(--k-fs)); } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- answer: tear, sweep, stamp, hero, punch ---------- */
+.st-01 .tk.is-torn .tk__main {
+  -webkit-mask: none; mask: none; clip-path: var(--tear-main);
+  animation: s01-recoil 270ms both;
+}
+.st-01 .tk.is-torn.is-squash .tk__main { animation: s01-recoil 270ms both, s01-squash 280ms both; }
+@keyframes s01-recoil {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  63% { translate: -1.54em 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { translate: 0 0; }
+}
+@keyframes s01-squash {
+  0% { scale: 1; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  12.5% { scale: .96; animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  62% { scale: 1.008; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1; }
+}
+.st-01 .tk.is-torn .tk__stub { clip-path: var(--tear-stub); animation: s01-stub 1050ms both, s01-stubfade 1050ms both; }
+@keyframes s01-stub {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  19% { transform: translate(4.1em, -3.1em) rotate(9deg); animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  100% { transform: translate(11.8em, 76cqh) rotate(38deg); }
+}
+@keyframes s01-stubfade {
+  0%, 16% { opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .85, .4); }
+  100% { opacity: 0; }
+}
+.st-01 .tk.is-out-r { animation: s01-outr 620ms var(--q-out) both; }
+.st-01 .tk.is-out-l { animation: s01-outl 620ms var(--q-out) both; }
+@keyframes s01-outr { to { translate: 118cqw 3cqh; rotate: 14deg; scale: .98; opacity: .9; } }
+@keyframes s01-outl { to { translate: -118cqw 3cqh; rotate: -14deg; scale: .98; opacity: .9; } }
+.st-01 .tk.is-win { animation: s01-hero 750ms var(--q-hero) both; }
+@keyframes s01-hero { to { translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } }
+
+.st-01 .tk__stamp {
+  position: absolute; left: 76%; top: 27%; z-index: 2; translate: -50% -50%; rotate: -11deg;
+  padding: .16em .42em .08em; border: .13em solid currentColor; border-radius: .34em;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 78%; font-size: 6.2em; line-height: 1; letter-spacing: .01em;
+  text-transform: uppercase; white-space: nowrap; color: var(--ti); background: var(--tp);
+  box-shadow: inset 0 0 0 .07em var(--tp), inset 0 0 0 .12em color-mix(in srgb, var(--ti) 55%, transparent);
+  -webkit-mask: radial-gradient(circle at 22% 34%, #0000 0 .045em, #000 .07em) 0 0 / .9em .62em,
+                radial-gradient(circle at 68% 72%, #0000 0 .03em, #000 .055em) 0 0 / .64em .5em;
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 22% 34%, #0000 0 .045em, #000 .07em) 0 0 / .9em .62em,
+                radial-gradient(circle at 68% 72%, #0000 0 .03em, #000 .055em) 0 0 / .64em .5em;
+          mask-composite: intersect;
+  animation: s01-stamp 600ms var(--q-slam) both;
+}
+@keyframes s01-stamp { from { scale: 2.5; rotate: 6deg; opacity: 0; } 30% { opacity: 1; } to { scale: 1; rotate: -11deg; opacity: 1; } }
+
+.st-01 .tk__punch { position: absolute; left: 87%; top: 70%; width: 8.8em; height: 8.8em; translate: -50% -50%; fill: var(--bg); opacity: 0; }
+.st-01 .tk.is-punched .tk__punch { animation: s01-punch 520ms var(--q-punch) both; }
+@keyframes s01-punch { from { scale: 1.6; opacity: 0; } 35% { opacity: 1; } to { scale: 1; opacity: 1; } }
+
+/* wrong pick: "OPS!" stamp, head-shake, then it drops off the table */
+.st-01 .tk.is-shake .tk__body { animation: s01-shake 450ms both, s01-squash2 360ms both; }
+@keyframes s01-shake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -3.33em 0; } 40% { translate: 2.82em 0; } 60% { translate: -1.54em 0; } 80% { translate: 1.03em 0; }
+}
+@keyframes s01-squash2 {
+  0% { scale: 1; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  20% { scale: .957; animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  55% { scale: 1.012; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { scale: 1; }
+}
+.st-01 .tk.is-drop { animation: s01-drop 820ms cubic-bezier(.5, 0, .85, .4) both; }
+@keyframes s01-drop { to { translate: -7cqw 38cqh; rotate: calc(var(--rest) * 9); scale: .96; opacity: 0; } }
+
+/* ---------- reduced motion: no deal, no flights; fades only, same timings ---------- */
+.st-01.k-reduced.is-in .q-cam, .st-01.k-reduced.is-in .tk, .st-01.k-reduced .tk__float { animation: none; }
+.st-01.k-reduced:not(.is-in) .tk { translate: none; }
+.st-01.k-reduced.is-in .q-kick { animation: k-fade .24s ease-out both; }
+.st-01.k-reduced .tk.is-torn .tk__main { animation: none; }
+.st-01.k-reduced .tk.is-torn .tk__stub, .st-01.k-reduced .tk.is-out-r, .st-01.k-reduced .tk.is-out-l, .st-01.k-reduced .tk.is-drop { animation: s01-fadeout 200ms ease-out both; }
+.st-01.k-reduced .tk.is-shake .tk__body { animation: none; }
+.st-01.k-reduced .tk.is-win { animation: s01-hero-r 400ms linear both; }
+@keyframes s01-hero-r { 0% { opacity: 1; } 49% { opacity: 0; translate: 0 0; rotate: var(--rest); scale: 1; } 50% { opacity: 0; translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } 100% { opacity: 1; translate: 10.7em 17em; rotate: -1.6deg; scale: 1.14; } }
+.st-01.k-reduced .tk__stamp, .st-01.k-reduced .tk.is-punched .tk__punch, .st-01.k-reduced .q-say.is-on { animation: k-fade 200ms ease-out both; }
+.st-01.k-reduced .tk.is-punched .tk__punch { opacity: 1; }
+.st-01.k-reduced .q-say.is-on { opacity: 1; }
+.st-01.k-reduced .q-ans.is-on .k-wi { animation: k-fade 200ms ease-out both; translate: 0 0; rotate: 0deg; }
+.st-01.k-reduced .q-ask.is-out { animation: s01-fadeout 200ms ease-out both; }
+
+/* ---------- presente de cliente: pergunta escrita por ele, nomes longos no ingresso ---------- */
+.st-01 .q-ask--long { font-size: calc(10.5 * var(--k-fs)); line-height: .95; text-wrap: balance; }
+.st-01 .q-ask--xl { font-size: calc(8.2 * var(--k-fs)); }
+.st-01 .tk__ses { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

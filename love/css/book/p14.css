@@ -1,0 +1,65 @@
+/* p14 · Cada lanterna, um desejo (dupla, dir.) — o bilhete da lanterna. Prefixo .x14- */
+.pg-p14 .x14-head{top:9cqw;gap:1.2cqw}
+.pg-p14 .k-eyebrow{font-size:2.65cqw;letter-spacing:.28em;color:#F3DDA0}
+.pg-p14 .k-title{font-size:7.4cqw;white-space:nowrap}
+.pg-p14 .x14-hint{position:absolute;left:10cqw;right:10cqw;top:24.4cqw;z-index:5;justify-content:center}
+
+/* lanterninhas (mesmo desenho da p13, continuam pela lombada) */
+.x14-sky{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.pg-p14.is-rest .x14-sky{animation:k-fade 2s ease-out both}
+.pg-p14.is-shown .x14-sky{opacity:1}
+.x14-dr{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s) * 1.25)}
+.x14-dr::before{content:'';position:absolute;inset:0;border-radius:42% 42% 30% 30%;opacity:.9;
+  background:radial-gradient(70% 70% at 50% 70%,#FFF2C8,#FFC46E 45%,#E0794A 100%);box-shadow:0 0 1.4cqw .3cqw rgba(255,180,100,.55)}
+.pg-p14.is-rest .x14-dr{animation:x14-drift var(--t) linear var(--dl) infinite}
+.pg-p14.is-rest .x14-dr::before{animation:x14-fade var(--t) linear var(--dl) infinite}
+@keyframes x14-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--dx),-64cqw) scale(.55)}}
+@keyframes x14-fade{0%{opacity:0}10%{opacity:.95}80%{opacity:.8}100%{opacity:0}}
+.x14-dr--more{opacity:0;transition:opacity 1.6s ease}
+.pg-p14.x14-many .x14-dr--more{opacity:1}
+
+/* lanterna + fio + bilhete: --p = quanto o fio foi puxado (cqw), --pk = 0..1 */
+.x14-rig{position:absolute;inset:0;z-index:6;pointer-events:none;--p:0cqw;--pk:0}
+.x14-lan{position:absolute;left:43cqw;top:33cqw;width:14cqw;height:17.7cqw;transform:translateY(calc(var(--p) * .3));transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.x14-lan svg{position:relative;display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 0}
+.pg-p14.is-rest .x14-lan svg{animation:x14-bob 3.8s ease-in-out infinite}
+@keyframes x14-bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-.7cqw) rotate(1.4deg)}}
+.x14-halo{position:absolute;left:50%;top:55%;width:54cqw;height:54cqw;margin:-27cqw 0 0 -27cqw;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,200,120,.5),rgba(255,170,90,.16) 45%,rgba(255,170,90,0))}
+.pg-p14.is-rest .x14-halo{animation:x14-glow 2.8s ease-in-out infinite}
+@keyframes x14-glow{0%,100%{opacity:1}50%{opacity:.78}}
+.x14-flame{transform-origin:30px 72px}
+.pg-p14.is-rest .x14-flame{animation:x14-flick .26s steps(2,end) infinite}
+@keyframes x14-flick{0%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}100%{transform:scale(1.05,.95)}}
+.x14-str{position:absolute;left:49.85cqw;top:50.6cqw;width:.3cqw;height:12cqw;transform-origin:50% 0;background:linear-gradient(180deg,#E9D3B0,#C9A877);
+  transform:translateY(calc(var(--p) * .3)) scaleY(calc(1 + var(--pk) * .93));transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.x14-note{position:absolute;left:25cqw;width:50cqw;top:62cqw;transform:translateY(var(--p));transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.x14-rig.is-drag .x14-lan,.x14-rig.is-drag .x14-str,.x14-rig.is-drag .x14-note{transition:none}
+.x14-roll{position:relative;display:block;width:30cqw;height:4.2cqw;margin:0 auto;border-radius:2.1cqw;z-index:2;
+  background:linear-gradient(180deg,#F8EBD3 0%,#E6CFA6 45%,#BF9C6A 100%);box-shadow:0 .6cqw 1.2cqw rgba(10,6,30,.5)}
+.x14-roll::before,.x14-roll::after{content:'';position:absolute;top:-.4cqw;width:2.6cqw;height:5cqw;border-radius:1cqw;background:linear-gradient(90deg,#8E5A3A,#C9A25E,#7C4A2A)}
+.x14-roll::before{left:-1.6cqw}
+.x14-roll::after{right:-1.6cqw}
+.x14-card{position:relative;margin:-1.4cqw auto 0;width:44cqw;padding:4.4cqw 4cqw 4cqw;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;text-align:center;
+  background:radial-gradient(120% 90% at 50% 30%,#FBF1DE,#EED9B4);color:#3A1E26;box-shadow:0 1.6cqw 3cqw -1cqw rgba(10,6,30,.6);
+  clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.3,.9,.3,1)}
+.pg-p14.x14-open .x14-card{clip-path:inset(0 0 0 0)}
+.x14-k{font:600 2.65cqw/1.2 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:#8E2846}
+.x14-t{font:italic 500 6.2cqw/1.05 var(--serif)}
+.x14-n{font-size:4.2cqw;line-height:1.12;color:#5A2E3A}
+.x14-tag{position:absolute;left:0;right:0;top:5.4cqw;text-align:center;font-size:4.2cqw;color:#FFE9C4;text-shadow:0 .2cqw 1.2cqw rgba(10,6,30,.9);transition:opacity .3s}
+.pg-p14.x14-open .x14-tag{opacity:0}
+.x14-pull{position:absolute;left:28cqw;top:47cqw;width:44cqw;height:56cqw;pointer-events:auto;touch-action:none;cursor:grab;border-radius:3cqw;-webkit-tap-highlight-color:transparent}
+.x14-rig.is-drag .x14-pull{cursor:grabbing}
+.x14-pull:focus-visible{outline:.4cqw solid rgba(255,233,196,.8);outline-offset:.6cqw}
+
+/* reflexo da lanterna na água */
+.x14-wave{position:absolute;left:41cqw;top:107cqw;width:18cqw;height:9cqw;border-radius:50%;z-index:3;pointer-events:none;opacity:.55;
+  background:radial-gradient(closest-side,rgba(255,200,120,.7),rgba(255,180,100,0))}
+.pg-p14.is-rest .x14-wave{animation:x14-wave 3.4s ease-in-out infinite}
+@keyframes x14-wave{0%,100%{opacity:.55;transform:scaleX(1)}50%{opacity:.35;transform:scaleX(1.25)}}
+
+.pg-p14.x14-rm .k-in,.pg-p14.x14-rm .x14-sky{opacity:1!important;animation:none!important}
+.pg-p14.x14-rm .x14-dr,.pg-p14.x14-rm .x14-dr::before,.pg-p14.x14-rm .x14-lan svg,.pg-p14.x14-rm .x14-halo,.pg-p14.x14-rm .x14-flame,.pg-p14.x14-rm .x14-wave{animation:none!important}
+.pg-p14.x14-rm .x14-card{transition-duration:.2s}
+@media (prefers-reduced-motion:reduce){.pg-p14 .x14-sky{opacity:1;animation:none!important}.pg-p14 .x14-dr,.pg-p14 .x14-dr::before,.pg-p14 .x14-lan svg,.pg-p14 .x14-halo,.pg-p14 .x14-flame,.pg-p14 .x14-wave{animation:none!important}}

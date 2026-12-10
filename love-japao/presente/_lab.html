@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lab · Retrospectiva em stories · Love Cupido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Shippori+Mincho+B1:wght@500;600;700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/stories/kit.css">
+<link rel="stylesheet" href="../css/stories/player.css">
+<style>
+  /* página de fundo do lab (só aparece com o player fechado) */
+  body { margin: 0; min-height: 100vh; background: #1A0B11; color: #FFF3E4; font: 500 15px/1.45 Figtree, system-ui, sans-serif; }
+  .lab { max-width: 448px; margin: 0 auto; padding: 28px 18px 60px; }
+  .lab h1 { font: 800 26px/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin: 0 0 6px; }
+  .lab p { margin: 0 0 16px; opacity: .75; }
+  .lab__open { appearance: none; border: 0; border-radius: 99px; padding: 14px 22px; font: 800 15px/1 Figtree, sans-serif; background: #E11D48; color: #FFF3E4; cursor: pointer; }
+  .lab__list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lab__list a { display: block; padding: 9px 10px; border-radius: 10px; background: rgba(255, 243, 228, .07); color: inherit; text-decoration: none; font-size: 13px; }
+  .lab__list a b { font-variant-numeric: tabular-nums; opacity: .6; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main class="lab">
+  <h1>Lab da retrospectiva</h1>
+  <p>?s=NN abre direto na tela NN (sem splash) · ?splash=1 força o splash · &amp;all=1 carrega todas as telas · &amp;reduced=1 simula movimento reduzido.</p>
+  <button class="lab__open" type="button" id="labOpen">Abrir a retrospectiva</button>
+  <ul class="lab__list" id="labList"></ul>
+</main>
+<script>window.LCStoriesNoPreload = true;</script>
+<script src="../js/stories/data.js"></script>
+<script src="../js/stories/kit.js"></script>
+<script src="../js/stories/player.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var hasS = q.has('s'), s = Math.max(0, Math.min(35, parseInt(q.get('s') || '0', 10) || 0));
+  var splash = q.get('splash') === '1' || (!hasS);
+  var opts = { start: s, splash: splash && s === 0, instant: true, load: hasS && q.get('all') !== '1' ? 'near' : 'all', music: false };
+  var list = document.getElementById('labList');
+  LCStories.order.forEach(function (id, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="?s=' + String(i).padStart(2, '0') + '"><b>' + String(i).padStart(2, '0') + '</b>' + LCStories.manifest[id].title + '</a>';
+    list.appendChild(li);
+  });
+  var btn = document.getElementById('labOpen');
+  btn.addEventListener('click', function () { LCStories.open({ from: btn, start: 0, splash: true, load: 'all', music: false }); });
+  if (q.get('closed') !== '1') LCStories.open(opts);
+})();
+</script>
+</body>
+</html>

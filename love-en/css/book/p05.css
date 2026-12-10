@@ -1,0 +1,68 @@
+/* p05 · Lá em cima, no nosso dia — planisfério de 14/03/2023 */
+.pg-p05 .x5-dim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,28,.55),rgba(12,8,28,.25) 40%,rgba(12,8,28,.45) 80%,rgba(12,8,28,.7))}
+.pg-p05 .x5-head{top:8cqw;gap:1.2cqw}
+.pg-p05 .x5-head .k-title{font-size:7.4cqw;white-space:nowrap}
+.pg-p05 .x5-head .k-sub{font-size:3.6cqw;color:rgba(246,220,196,.88)}
+
+.pg-p05 .x5-map{position:absolute;left:10cqw;top:28.5cqw;width:80cqw;height:80cqw;z-index:4}
+.pg-p05 .x5-map>svg{display:block;width:100%;height:100%;overflow:visible}
+.pg-p05 .x5-map::before{content:'';position:absolute;inset:-2cqw;border-radius:50%;pointer-events:none;box-shadow:0 2cqw 6cqw rgba(4,2,12,.7),0 0 0 .2cqw rgba(231,194,122,.12)}
+
+/* anel de latão com as coordenadas: entra girando 12° até o lugar */
+.pg-p05 .x5-ring{transform-box:view-box;transform-origin:100px 100px}
+.pg-p05.is-rest .x5-ring{animation:p05-ring 1.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes p05-ring{from{transform:rotate(-12deg)}to{transform:none}}
+.pg-p05 .x5-r1{fill:rgba(22,14,30,.55);stroke:#C9A25E;stroke-width:.9}
+.pg-p05 .x5-r2{stroke:#E7C27A;stroke-width:.7}
+.pg-p05 .x5-tk{stroke:rgba(231,194,122,.7);stroke-width:.45;stroke-linecap:round;fill:none}
+.pg-p05 .x5-rt{font:600 5.4px var(--serif);letter-spacing:.9px;fill:rgba(243,221,168,.92)}
+.pg-p05 .x5-grid{fill:none;stroke:rgba(231,194,122,.16);stroke-width:.35;stroke-dasharray:1.2 2}
+.pg-p05 .x5-card text{font:600 7px var(--serif);fill:rgba(243,221,168,.75);text-anchor:middle}
+
+/* estrelas de fundo: acendem escalonadas, algumas cintilam */
+.pg-p05 .x5-st{fill:#FFF3E4;opacity:0}
+.pg-p05.is-rest .x5-st{animation:p05-on .9s ease-out var(--d) both}
+.pg-p05.is-rest .x5-st.x5-tw{animation:p05-on .9s ease-out var(--d) both,p05-tw var(--tw) ease-in-out calc(var(--d) + .9s) infinite}
+.pg-p05.is-shown .x5-st{opacity:.8}
+@keyframes p05-on{from{opacity:0}to{opacity:.8}}
+@keyframes p05-tw{0%,100%{opacity:.8}50%{opacity:.2}}
+
+/* constelações */
+.pg-p05 .x5-c{cursor:pointer;outline:none}
+.pg-p05 .x5-hit{fill:rgba(255,236,190,0);stroke:rgba(255,236,190,0);stroke-width:.5;stroke-dasharray:1.5 2;transition:fill .3s,stroke .3s}
+.pg-p05 .x5-c:hover .x5-hit,.pg-p05 .x5-c:focus-visible .x5-hit{fill:rgba(255,236,190,.05);stroke:rgba(255,236,190,.35)}
+.pg-p05 .x5-c:active .x5-hit{fill:rgba(255,236,190,.1)}
+.pg-p05 .x5-cs{fill:#FFF6DE;opacity:0}
+.pg-p05 .x5-halo{fill:#FFE9B8;opacity:0}
+.pg-p05.is-rest .x5-cs{animation:p05-cs .8s ease-out var(--d) both}
+.pg-p05.is-rest .x5-halo{animation:p05-halo 3.4s ease-in-out .6s infinite}
+.pg-p05.is-shown .x5-cs{opacity:1}
+.pg-p05.is-shown .x5-halo{opacity:.18}
+@keyframes p05-cs{from{opacity:0}to{opacity:1}}
+@keyframes p05-halo{0%,100%{opacity:.12}50%{opacity:.3}}
+.pg-p05 .x5-ln{fill:none;stroke:#E7C27A;stroke-width:.75;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.95;transition:stroke-dashoffset .6s cubic-bezier(.45,0,.3,1)}
+.pg-p05 .x5-c.is-found .x5-ln{stroke-dashoffset:0}
+.pg-p05 .x5-lb{font:italic 600 7.2px var(--serif);fill:#FFE9B8;opacity:0;transition:opacity .4s .35s;paint-order:stroke;stroke:rgba(14,8,30,.7);stroke-width:1.6px}
+.pg-p05 .x5-c.is-found .x5-lb{opacity:.92}
+.pg-p05 .x5-c.is-on .x5-ln{stroke:#FFE2A0;filter:drop-shadow(0 0 1.4px rgba(255,220,150,.9))}
+.pg-p05 .x5-c.is-on .x5-lb{fill:#FFF3E4}
+
+/* cartela com o nome + lembrança + contador */
+.pg-p05 .x5-cart{position:absolute;left:12cqw;right:12cqw;top:110.5cqw;z-index:6;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.pg-p05 .x5-nm{font:600 3cqw/1.1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#E7C27A;padding-left:.3em}
+.pg-p05 .x5-tx{font:italic 500 3.9cqw/1.25 var(--serif);color:#FFF3E4;text-shadow:0 .2cqw 1.4cqw rgba(10,4,20,.8);text-wrap:balance;min-height:9.8cqw}
+.pg-p05 .x5-n{font:600 4cqw/1 var(--hand);color:rgba(246,220,196,.85)}
+.pg-p05 .x5-cart.is-new .x5-nm,.pg-p05 .x5-cart.is-new .x5-tx{animation:p05-new .6s cubic-bezier(.16,1,.3,1) both}
+.pg-p05 .x5-cart.is-new .x5-tx{animation-delay:.08s}
+@keyframes p05-new{from{opacity:0;transform:translateY(1.4cqw)}to{opacity:1;transform:none}}
+.pg-p05 .x5-hint{position:absolute;left:8cqw;right:8cqw;top:128.4cqw;z-index:6;text-align:center}
+
+/* estrela cadente quando as seis aparecem */
+.pg-p05 .x5-meteor{position:absolute;left:78cqw;top:30cqw;width:30cqw;height:.5cqw;z-index:7;border-radius:1cqw;opacity:0;pointer-events:none;transform-origin:100% 50%;
+  background:linear-gradient(90deg,rgba(255,240,210,0),rgba(255,240,210,.9) 85%,#fff)}
+.pg-p05 .x5-meteor.is-on{animation:p05-met 1.1s cubic-bezier(.3,0,.6,1) both}
+@keyframes p05-met{0%{opacity:0;transform:translate(0,0) rotate(-28deg) scaleX(.3)}15%{opacity:1}100%{opacity:0;transform:translate(-62cqw,34cqw) rotate(-28deg) scaleX(1)}}
+
+.pg-p05.x5-rm *{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.15s!important;transition-delay:0s!important}
+.pg-p05.x5-rm .x5-meteor{display:none}
+@media (prefers-reduced-motion:reduce){.pg-p05 .x5-st,.pg-p05 .x5-cs{animation:none!important;opacity:.85}.pg-p05 .x5-ring{animation:none!important}}

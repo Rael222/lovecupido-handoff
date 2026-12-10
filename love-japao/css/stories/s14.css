@@ -1,0 +1,156 @@
+/* Love Cupido · tela 14 · 第三章「ふたりだけのこと」 (藤, three washi envelopes sealed with a brushed 〆) — 和 edition
+   Measures at 390 x 844 (1cqw = 3.9px). --du = composition unit: 1cqw on reference-shaped stages, shrinks on low
+   stages so the envelope table fits between the kicker and the title. */
+/* short stages (phone landscape: 280 x 390 column): keep the first line just below the player chrome and shrink the
+   composition unit by the same amount (no-op at 390x844) */
+.st.st-14 {
+  --s14-k0: calc(20.5 * var(--k-fs));
+  --k-top: max(var(--s14-k0), calc(var(--lcs-top) + var(--k-fs)));
+  --du: min(1cqw, calc((100cqh - 1.5 * (var(--k-top) - var(--s14-k0))) / 216.4));
+}
+.st-14 {
+  --s14-sumi: #171412;
+  --s14-murasaki: #4F3A87;
+  --s14-deal: linear(0, 0.034, 0.1179, 0.2296, 0.3525, 0.475, 0.5895, 0.6914, 0.7785, 0.8502, 0.9073, 0.9509, 0.9829, 1.0052, 1.0196, 1.0279, 1.0316, 1.0321, 1.0303, 1.0272, 1.0235, 1.0195, 1.0156, 1.012, 1.0089, 1.0063, 1.0041, 1.0025, 1.0012, 1.0003, 0.9996, 0.9993, 0.999, 0.999, 0.999, 0.9991, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-14 { --s14-deal: cubic-bezier(.16, 1, .3, 1); }
+}
+.st-14 .s14 { background: var(--wa-fuji); }
+.st-14 .s14-washi { --wa-washi-o: .5; z-index: 0; }
+
+/* ---------- frame: kicker on top, deal table in the middle, title block at the bottom ---------- */
+.st-14 .s14-frame {
+  position: absolute; inset: 0; display: flex; flex-direction: column; z-index: 2;
+  padding: var(--k-top) var(--k-pad) var(--k-bottom);
+}
+.st-14 .s14-kick {
+  position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: calc(2.2 * var(--k-fs));
+  margin-top: calc(1.2 * var(--k-fs));
+  font-family: var(--f-poster); font-weight: 600; font-size: calc(3.4 * var(--k-fs)); letter-spacing: .2em;
+}
+.st-14 .s14-kick i { display: block; width: calc(10 * var(--k-fs)); height: max(1px, .26cqw); background: currentColor; opacity: .5; }
+.st-14 .s14-table { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; }
+.st-14 .s14-float { position: absolute; inset: 0; }
+.st-14 .s14-foot { position: relative; z-index: 3; flex: none; }
+.st-14 .s14-title { font-size: calc(10.6 * var(--k-fs)); line-height: 1.26; letter-spacing: .05em; color: var(--ink); }
+.st-14 .s14-lede { margin-top: calc(2.6 * var(--k-fs)); max-width: 82cqw; }
+
+/* chapter label (vertical), 江戸紫 ink */
+.st-14 .s14-chap { color: var(--s14-murasaki); z-index: 4; }
+.st-14 .s14-chap .wa-chapter__n { font-size: calc(8 * var(--k-fs)); }
+.st-14 .s14-chap::after { height: calc(6 * var(--k-fs)); }
+
+/* ---------- letters (tall 和封筒) ---------- */
+.st-14 .s14-letter {
+  --ew: calc(43 * var(--du));
+  position: absolute; left: 50%; top: 50%;
+  width: var(--ew); height: calc(var(--ew) * 1.78);
+  margin: calc(var(--ew) * -.89) 0 0 calc(var(--ew) * -.5 - 4 * var(--du));
+}
+.st-14 .s14-l0 { z-index: 1; translate: calc(-15 * var(--du)) calc(3 * var(--du)); rotate: -10deg; }
+.st-14 .s14-l1 { z-index: 2; translate: calc(1 * var(--du)) calc(-2.4 * var(--du)); rotate: 2deg; }
+.st-14 .s14-l2 { z-index: 3; translate: calc(12 * var(--du)) calc(4.4 * var(--du)); rotate: 7deg; }
+
+/* dealt from the bottom-right corner, one every ~320 ms (first one already on its way when the wipe uncovers it) */
+.st-14:not(.is-in):not(.is-old) .s14-letter { opacity: 0; }
+.st-14.is-in .s14-l0 { animation: s14-deal0 .9s var(--s14-deal) 10ms both; }
+.st-14.is-in .s14-l1 { animation: s14-deal .9s var(--s14-deal) 315ms both, s14-show .15s ease-out 315ms both; }
+.st-14.is-in .s14-l2 { animation: s14-deal .9s var(--s14-deal) 638ms both, s14-show .15s ease-out 638ms both; }
+@keyframes s14-deal0 { from { translate: calc(26.7 * var(--du)) calc(30.8 * var(--du)); rotate: 20deg; } }
+@keyframes s14-deal  { from { translate: calc(60 * var(--du)) calc(76.9 * var(--du)); rotate: 30deg; } }
+@keyframes s14-show  { from { opacity: 0; } }
+
+/* the whole table breathes once everything has landed (very small, slow) */
+.st-14.is-in .s14-float { animation: s14-float 4.2s ease-in-out 1.6s infinite; }
+@keyframes s14-float { 0%, 100% { transform: none; } 50% { transform: translateY(calc(-1 * var(--du))) rotate(.5deg); } }
+
+/* ---------- envelope (all sizes are fractions of the letter width --ew) ---------- */
+.st-14 .s14-env { position: absolute; inset: 0; --pc: var(--wa-shironeri); --pe: #E9E2D3; }
+.st-14 .s14-env--1 { --pc: #F7E9E6; --pe: #EAD6D2; }       /* pale sakura washi */
+.st-14 .s14-env--2 { --pc: var(--wa-kinari); --pe: #E3D8C2; }
+.st-14 .s14-env > span:not(.wa-hanko) { position: absolute; display: block; }
+.st-14 .s14-paper {
+  inset: 0; border-radius: calc(var(--ew) * .018); background: var(--pc); overflow: hidden;
+  box-shadow: 0 calc(var(--ew) * .01) 0 rgba(29, 20, 56, .22), 0 calc(var(--ew) * .08) calc(var(--ew) * .12) calc(var(--ew) * -.05) rgba(29, 20, 56, .5);
+}
+.st-14 .s14-paper .wa-washi { --wa-washi-o: .75; }
+/* centre seam of a 中貼り envelope: a faint overlapped strip down the middle */
+.st-14 .s14-seam {
+  left: 50%; top: 17%; bottom: 0; width: calc(var(--ew) * .07); margin-left: calc(var(--ew) * -.035);
+  border-left: max(1px, calc(var(--ew) * .006)) solid rgba(80, 60, 40, .14);
+  background: linear-gradient(90deg, rgba(80, 60, 40, .05), rgba(80, 60, 40, 0));
+}
+/* top flap folded down: a straight band with a shallow point, slightly darker paper, a soft shadow under its edge */
+.st-14 .s14-flap { left: 0; top: 0; width: 100%; height: 19%; filter: drop-shadow(0 calc(var(--ew) * .012) calc(var(--ew) * .01) rgba(60, 40, 30, .2)); }
+.st-14 .s14-flap__face {
+  position: absolute; inset: 0; display: block;
+  border-radius: calc(var(--ew) * .018) calc(var(--ew) * .018) 0 0;
+  background: linear-gradient(to bottom, var(--pc), var(--pe));
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+/* sender, written vertically at the lower left (Klee One) */
+.st-14 .s14-from {
+  left: 14%; bottom: 9%; writing-mode: vertical-rl;
+  font-family: var(--f-hand); font-weight: 600; font-size: calc(var(--ew) * .085); line-height: 1; letter-spacing: .18em;
+  color: var(--s14-sumi); opacity: .72;
+}
+
+/* 〆: brushed across the flap's point, sumi ink; written top-left to bottom-right (clip reveal) */
+.st-14 .s14-shime {
+  left: 50%; top: 19%; width: calc(var(--ew) * .5); height: calc(var(--ew) * .5);
+  margin: calc(var(--ew) * -.26) 0 0 calc(var(--ew) * -.25);
+  display: grid; place-items: center;
+}
+.st-14 .s14-shime__g {
+  display: block; font-family: var(--f-brush); font-weight: 400; font-size: calc(var(--ew) * .44); line-height: 1;
+  color: var(--s14-sumi); rotate: -8deg; opacity: .92;
+}
+.st-14:not(.is-in):not(.is-old) .s14-shime { clip-path: polygon(0 0, 0 0, 0 0); }
+.st-14.is-in .s14-shime--0 { animation: s14-brush .5s cubic-bezier(.55, 0, .25, 1) 445ms both; }
+.st-14.is-in .s14-shime--1 { animation: s14-brush .5s cubic-bezier(.55, 0, .25, 1) 768ms both; }
+.st-14.is-in .s14-shime--2 { animation: s14-brush .5s cubic-bezier(.55, 0, .25, 1) 1083ms both; }
+/* the ink settles into the washi as the brush lifts (darkens, a hair of shrink) */
+.st-14.is-in .s14-shime__g { animation: s14-ink .9s cubic-bezier(.16, 1, .3, 1) var(--bd, 0ms) both; }
+@keyframes s14-ink { from { opacity: .55; scale: 1.06; } to { opacity: .92; scale: 1; } }
+/* falling 藤 petals: ambient, only once the scene has settled */
+.st-14 .s14-petals { opacity: 0; }
+.st-14.is-in .s14-petals { animation: s14-petin 1.6s ease-out 1.8s both; }
+@keyframes s14-petin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s14-brush {
+  from { clip-path: polygon(-10% -10%, -10% -10%, -10% -10%); }
+  to   { clip-path: polygon(-10% -10%, 230% -10%, -10% 230%); }
+}
+
+/* small seal under the sender's name on the front envelope */
+.st-14 .s14-hanko { position: absolute; left: 12.5%; bottom: calc(9% + var(--ew) * .44); z-index: 1; }
+
+/* ---------- polish: when the front 〆 is written, a little ink bloom spreads into the washi ---------- */
+.st-14 .s14-shime--2::after {
+  content: ""; position: absolute; inset: 18%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(23, 20, 18, .14), rgba(23, 20, 18, 0) 70%);
+}
+.st-14.is-in .s14-shime--2::after { animation: s14-bloom 1.1s cubic-bezier(.16, 1, .3, 1) 1350ms both; }
+@keyframes s14-bloom { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+.st-14.is-in .s14-l2 .s14-env { animation: s14-press 420ms cubic-bezier(.3, .7, .3, 1) 1330ms both; }
+@keyframes s14-press { 0%, 100% { scale: 1; } 35% { scale: .985; } }
+
+/* ---------- reduced motion: everything just fades in place ---------- */
+.st-14.k-reduced.is-in .s14-letter { animation: s14-show .24s ease-out both; }
+.st-14.k-reduced.is-in .s14-l1 { animation-delay: 110ms; }
+.st-14.k-reduced.is-in .s14-l2 { animation-delay: 220ms; }
+.st-14.k-reduced.is-in .s14-shime { animation: s14-show .24s ease-out 300ms both; clip-path: none; }
+.st-14.k-reduced.is-in .s14-shime__g { animation: none; }
+.st-14.k-reduced.is-in .s14-petals { animation: none; opacity: 1; }
+.st-14.k-reduced.is-in .s14-float,
+.st-14.k-reduced.is-in .s14-shime--2::after,
+.st-14.k-reduced.is-in .s14-l2 .s14-env { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-14.is-in .s14-letter { animation: s14-show .24s ease-out both; }
+  .st-14.is-in .s14-l1 { animation-delay: 110ms; }
+  .st-14.is-in .s14-l2 { animation-delay: 220ms; }
+  .st-14.is-in .s14-shime { animation: s14-show .24s ease-out 300ms both; clip-path: none; }
+  .st-14.is-in .s14-shime__g { animation: none; }
+  .st-14.is-in .s14-petals { animation: none; opacity: 1; }
+  .st-14.is-in .s14-float, .st-14.is-in .s14-shime--2::after, .st-14.is-in .s14-l2 .s14-env { animation: none; }
+}

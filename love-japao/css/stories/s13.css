@@ -1,0 +1,177 @@
+/* Love Cupido · stories · s13 · 「心に残った瞬間」: the photo deck (gated, '>>' in the chrome), 和 edition
+   Takes over from s12 with no wipe: head, chapter label, ensō and deck are drawn exactly as s12 leaves them, only
+   the bottom block changes (chapter text -> arrows, counter, hint). Drag the top print sideways or use the arrows;
+   every photo brings its own traditional colour scheme (base + ensō + seal). Deck geometry is shared with s12.css. */
+
+.st-13 {
+  --top13: max(calc(21.6 * var(--k-fs)), calc(var(--lcs-top) + 1.6 * var(--k-fs)));
+  --cu: min(var(--k-fs), calc((100cqh - var(--top13) - 66.8 * var(--k-fs) - var(--lcs-bottom)) / 128));
+  --deck-top: calc(var(--top13) + 30.1 * var(--k-fs));
+  --paper: var(--wa-kinari);
+  --card-ink: var(--wa-sumi);
+  --card-note: color-mix(in srgb, var(--wa-sumi) 72%, var(--wa-suou));
+}
+.st-13 .s13-scene { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.st-13 .s13-scene > .wa-washi { --wa-washi-o: .17; z-index: 1; }
+
+/* ---------- head (identical in s12 / s13) ---------- */
+.st-13 .s13-head { position: absolute; left: var(--k-pad); right: calc(var(--k-pad) + 12 * var(--k-fs)); top: var(--top13); z-index: 5; }
+.st-13 .s13-kick { color: var(--wa-sakura); letter-spacing: .16em; }
+.st-13 .s13-title { margin-top: calc(1.6 * var(--k-fs)); color: var(--wa-kinari); font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(8.2 * var(--k-fs)); line-height: 1.26; letter-spacing: .05em; font-feature-settings: "palt"; }
+.st-13 .s13-chap { top: calc(var(--top13) - .6 * var(--k-fs)); color: var(--wa-kinari); }
+.st-13 .s13-chap .wa-chapter__n { color: var(--wa-kin); }
+.st-13 .s13-chap::after { display: none; }
+
+/* ---------- deck (identical in s12.css / s13.css) ---------- */
+.st-13 .s13-deck { position: absolute; left: 0; right: 0; top: var(--deck-top); height: calc(128 * var(--cu)); z-index: 2; }
+.st-13 .s13-starw { position: absolute; left: 50%; top: 50%; width: calc(128 * var(--cu)); height: calc(128 * var(--cu));
+  margin: calc(-64 * var(--cu)) 0 0 calc(-64 * var(--cu)); }
+.st-13 .s13-star { position: absolute; inset: 0; }
+/* 円相 behind the deck: a soft disc of the photo's colour, the gold brush ring, a few gold-leaf flecks */
+.st-13 .dk-halo { position: absolute; left: 50%; top: 50%; width: calc(126 * var(--cu)); height: calc(126 * var(--cu));
+  margin: calc(-63 * var(--cu)) 0 0 calc(-63 * var(--cu)); }
+.st-13 .dk-disc { position: absolute; inset: -12%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, currentColor 34%, transparent) 0, color-mix(in srgb, currentColor 20%, transparent) 60%, transparent 100%); }
+.st-13 .dk-enso { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-13 .dk-fleck { position: absolute; width: calc(1.7 * var(--cu) * var(--z, 1)); aspect-ratio: 1.3; margin: calc(-.85 * var(--cu)) 0 0 calc(-.85 * var(--cu));
+  background: linear-gradient(135deg, #F1DA9A, #C9A24A 60%, #9C7A2E); clip-path: polygon(8% 18%, 62% 0, 100% 34%, 84% 92%, 30% 100%, 0 58%); opacity: .85; }
+.st-13 .s13-cards { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+.st-13 .dk-card {
+  position: absolute; left: 50%; top: calc(4.1 * var(--cu));
+  width: calc(79 * var(--cu)); height: calc(120 * var(--cu)); margin-left: calc(-39.5 * var(--cu));
+  transform-origin: 50% 50%; will-change: transform, opacity;
+}
+.st-13 .dk-paper {
+  position: absolute; inset: 0; border-radius: calc(1.6 * var(--cu)); background: var(--paper); overflow: hidden;
+  box-shadow: 0 calc(.26 * var(--cu)) 0 rgb(0 0 0 / .22), 0 calc(5.1 * var(--cu)) calc(9.2 * var(--cu)) calc(-3.6 * var(--cu)) rgb(20 4 8 / .72);
+}
+.st-13 .dk-paper .wa-washi { --wa-washi-o: .55; }
+.st-13 .dk-photo {
+  position: absolute; left: calc(3.2 * var(--cu)); top: calc(3.2 * var(--cu)); width: calc(72.6 * var(--cu)); height: calc(91.4 * var(--cu));
+  border-radius: calc(.8 * var(--cu)); overflow: hidden; background: #2A2024;
+}
+.st-13 .dk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.st-13 .dk-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 calc(.26 * var(--cu)) rgb(0 0 0 / .14); background: linear-gradient(165deg, rgb(255 255 255 / .1), transparent 38%); }
+/* number seal: a small square 印 in the photo's colour with the kanji numeral */
+.st-13 .dk-stamp {
+  position: absolute; left: calc(2.8 * var(--cu)); top: calc(2.8 * var(--cu)); z-index: 1;
+  display: grid; place-items: center; width: calc(7.6 * var(--cu)); height: calc(7.6 * var(--cu));
+  border-radius: calc(1 * var(--cu)); background: var(--st-acc); color: var(--st-ink2);
+  font-family: var(--f-brush); font-weight: 400; font-size: calc(5 * var(--cu)); line-height: 1;
+  box-shadow: 0 calc(.5 * var(--cu)) calc(1.2 * var(--cu)) rgb(0 0 0 / .28);
+}
+/* the camera date imprint in the corner of every print (写ルンです style) */
+.st-13 .dk-date {
+  position: absolute; right: calc(2.6 * var(--cu)); bottom: calc(2.2 * var(--cu)); z-index: 1;
+  font-family: var(--f-mono); font-weight: 500; font-size: calc(3.3 * var(--cu)); letter-spacing: .08em; line-height: 1;
+  color: #FF9A3C; text-shadow: 0 0 calc(1 * var(--cu)) rgb(255 120 40 / .75), 0 0 calc(.2 * var(--cu)) rgb(255 170 90 / .9);
+  opacity: .9;
+}
+.st-13 .dk-words { position: absolute; left: calc(4.6 * var(--cu)); right: calc(4.6 * var(--cu)); top: calc(97.6 * var(--cu)); }
+.st-13 .dk-t {
+  display: block; margin: 0; font-family: var(--f-poster); font-weight: 700; font-size: calc(min(var(--tfs, 6), 5.6) * var(--cu)); line-height: 1.25;
+  letter-spacing: .04em; font-feature-settings: "palt"; color: var(--card-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.st-13 .dk-n {
+  display: block; margin: calc(.7 * var(--cu)) 0 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(var(--nfs, 4) * var(--cu));
+  line-height: 1.38; letter-spacing: .02em; color: var(--card-note); line-break: strict; word-break: keep-all; overflow-wrap: anywhere;
+}
+.st-13 .dk-shade { position: absolute; inset: 0; border-radius: calc(1.6 * var(--cu)); background: #12080B; opacity: 0; pointer-events: none; }
+
+/* the six colour schemes of the deck (accent of the seal + halo, ink on the accent) = SCHEMES in s13.js */
+.st-13 .sc-1 { --st-acc: #C9A24A; --st-ink2: #2A1406; }
+.st-13 .sc-2 { --st-acc: #F1BCC6; --st-ink2: #3A1420; }
+.st-13 .sc-3 { --st-acc: #B6C38A; --st-ink2: #17301F; }
+.st-13 .sc-4 { --st-acc: #B3A9D8; --st-ink2: #2A1C40; }
+.st-13 .sc-5 { --st-acc: #EDB12A; --st-ink2: #2A1A07; }
+.st-13 .sc-6 { --st-acc: #C7C6C1; --st-ink2: #1B2A4E; }
+
+/* ambient life once settled (same loops in s12 and s13, so the hand-over stays seamless): the disc breathes, the gold leaf twinkles */
+@keyframes dk-glow { from { opacity: 1; scale: 1; } to { opacity: .72; scale: 1.035; } }
+@keyframes dk-twinkle { from { opacity: .85; scale: 1; } 50% { opacity: .35; scale: .8; } to { opacity: .95; scale: 1.08; } }
+.st-13.k-reduced .dk-disc, .st-13.k-reduced .dk-fleck { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-13 .dk-disc, .st-13 .dk-fleck { animation: none !important; } }
+
+/* the ensō is already drawn when s13 takes over (no second brush stroke) */
+.st-13 .wa-enso__m, .st-13.is-in .wa-enso__m, .st-13:not(.is-in):not(.is-old):not(.is-out) .wa-enso__m { animation: none !important; stroke-dashoffset: 0; }
+
+/* ambient loops already running when s13 takes over (as in s12) */
+.st-13 .dk-disc { animation: dk-glow 4.8s ease-in-out -2.55s infinite alternate; }
+.st-13 .dk-fleck { animation: dk-twinkle 3.4s ease-in-out calc(var(--i, 0) * 211ms - 2.3s) infinite alternate; }
+
+/* tap: the arrow presses, springs back and sends out a thin gold ink ring */
+.st-13 .s13-btn::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: calc(.4 * var(--k-fs)) solid var(--wa-kin); opacity: 0; pointer-events: none; }
+.st-13 .s13-btn.is-tap::after { animation: s13-ring 620ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes s13-ring { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 1.55; } }
+.st-13 .s13-btn { transition: opacity .2s ease, transform .45s cubic-bezier(.3, 1.25, .5, 1), background-color .2s ease, border-color .2s ease; }
+.st-13 .s13-btn:active:not(:disabled) { transform: scale(.9); transition-duration: .12s; }
+/* the counter digit settles with a tiny lift when it changes (LCKit.swap handles the roll) */
+.st-13.k-reduced .s13-btn.is-tap::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .st-13 .s13-btn.is-tap::after { animation: none; } }
+
+/* ---------- colour scheme of the current photo: two stacked layers (the next one fades in with the deck) ---------- */
+.st-13 .s13-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.st-13 .s13-bg--b { opacity: 0; }
+.st-13 .s13-deck { touch-action: none; cursor: grab; }
+.st-13 .s13-deck.is-grab { cursor: grabbing; }
+.st-13 .s13-star > .pb { opacity: 0; }
+
+/* ---------- arrows + counter (where s12 had its chapter block) ---------- */
+.st-13 .s13-below { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; pointer-events: none; }
+.st-13 .s13-nav {
+  position: absolute; left: 0; right: 0; bottom: calc(21.3 * var(--k-fs) + var(--lcs-bottom)); height: calc(11.8 * var(--k-fs));
+}
+.st-13 .s13-btn {
+  position: absolute; top: 0; width: calc(11.8 * var(--k-fs)); height: calc(11.8 * var(--k-fs)); padding: 0; margin: 0;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer; pointer-events: auto;
+  background: transparent; color: var(--wa-kinari); border: calc(.4 * var(--k-fs)) solid color-mix(in srgb, var(--wa-kin) 55%, transparent);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .2s ease, transform .15s ease, background-color .2s ease, border-color .2s ease;
+}
+.st-13 .s13-prev { left: calc(50cqw - 35.6 * var(--k-fs)); }
+.st-13 .s13-next { left: calc(50cqw + 23.8 * var(--k-fs)); }
+.st-13 .s13-btn svg { width: calc(5.1 * var(--k-fs)); height: calc(5.1 * var(--k-fs)); fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-13 .s13-btn:disabled { opacity: .25; cursor: default; }
+.st-13 .s13-btn:focus-visible { outline: calc(.6 * var(--k-fs)) solid var(--wa-kin); outline-offset: calc(.8 * var(--k-fs)); }
+@media (hover: hover) { .st-13 .s13-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--wa-kinari) 10%, transparent); border-color: var(--wa-kin); } }
+
+.st-13 .s13-mid { position: absolute; left: 50%; top: 0; width: calc(52 * var(--k-fs)); margin-left: calc(-26 * var(--k-fs)); text-align: center; color: var(--wa-kinari); }
+.st-13 .s13-count {
+  margin: calc(1.4 * var(--k-fs)) 0 0; display: inline-flex; align-items: baseline; gap: calc(1.4 * var(--k-fs));
+  font-family: var(--f-poster); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums;
+}
+.st-13 .s13-now { font-size: calc(8.4 * var(--k-fs)); }
+.st-13 .s13-tot { font-size: calc(4 * var(--k-fs)); opacity: .6; letter-spacing: .06em; }
+.st-13 .s13-hint {
+  margin: calc(.8 * var(--k-fs)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3 * var(--k-fs));
+  line-height: 1.5; letter-spacing: .1em; white-space: nowrap; opacity: .85;
+  transition: opacity .25s ease, translate .25s ease;
+}
+.st-13 .s13-hint.is-gone { opacity: 0 !important; translate: 0 calc(1 * var(--k-fs)); }
+.st-13 .s13-pill {
+  bottom: calc(4.1 * var(--k-fs) + var(--lcs-bottom)); height: calc(13.4 * var(--k-fs)); pointer-events: auto;
+  background: var(--wa-kinari); color: var(--wa-enji); letter-spacing: .12em;
+  opacity: 0; visibility: hidden; translate: 0 calc(2 * var(--k-fs));
+  transition: opacity .2s ease-out, translate .3s var(--k-ease), visibility 0s linear .3s;
+}
+.st-13.is-done .s13-pill { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .2s ease-out .16s, translate .45s var(--k-ease) .16s, visibility 0s; }
+
+/* ---------- take-over from s12 (no wipe): this layer fades in over the identical s12 scene, so only the
+   bottom block changes (chapter text -> arrows) ---------- */
+.st-13.is-hold { animation: s13-hold 175ms ease 124ms both; }
+@keyframes s13-hold { from { opacity: 0; } }
+.st-13:not(.is-in):not(.is-old) .s13-hint { opacity: 0; }
+.st-13.is-in .s13-hint { animation: s13-hint 500ms var(--k-ease) 500ms both; }
+@keyframes s13-hint { from { opacity: 0; translate: 0 calc(1.55 * var(--k-fs)); } }
+
+.st-13.k-reduced.is-hold { animation-duration: .24s; animation-delay: 0s; }
+.st-13.k-reduced.is-in .s13-hint { animation: k-fade .24s ease-out .2s both; }
+@media (prefers-reduced-motion: reduce) {
+  .st-13.is-hold { animation-duration: .24s; animation-delay: 0s; }
+  .st-13.is-in .s13-hint { animation: k-fade .24s ease-out .2s both; }
+  .st-13 .s13-pill, .st-13.is-done .s13-pill { transition-duration: .2s, 0s, 0s; transition-delay: 0s; }
+}

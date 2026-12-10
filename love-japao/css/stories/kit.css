@@ -1,0 +1,805 @@
+/* =====================================================================
+   Love Cupido - retrospective stories KIT (shared visual + motion language)
+   Everything is sized in container units (cqw/cqh of the story stage).
+   Classes are prefixed k-. Reference numbers in comments are measured on the
+   reference player at 390 x 844 (1cqw = 3.9px there).
+   Conventions
+   - entrances  : .k-up/.k-fade/... start when the story <section class="st"> gets .is-in;
+                  delay with style="--d:420ms"; they animate the individual
+                  `translate` / `scale` properties + opacity (from-only keyframes:
+                  they land on the element's own values).
+   - tilt       : use the `rotate` property (style="rotate:-4deg").
+   - idle loops : .k-float/.k-sway/.k-spin/... animate `transform`; put them on an
+                  inner wrapper when the same element also has an entrance class
+                  (one `animation` shorthand per element).
+   ===================================================================== */
+
+.st {
+  /* ---------- fonts (和 · Japanese edition) ----------
+     All faces carry full Japanese glyphs (Google Fonts, linked in the page <head>).
+     CJK glyphs are square and ~1.6x wider than the old condensed Latin poster face: size titles by
+     characters per line (content width 88.8cqw / chars), never rely on font-stretch. */
+  --f-poster: "Shippori Mincho B1", "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;   /* 600-800 : titles, big numerals (mincho) */
+  --f-heavy:  "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif; /* 700-900 : kickers, chips, labels */
+  --f-ui:     "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif; /* 400-700 : headlines, lede, body */
+  --f-hand:   "Klee One", "Yomogi", "Hiragino Maru Gothic ProN", cursive;                              /* 400-600 : handwritten notes (pen) */
+  --f-serif:  "Zen Old Mincho", "Shippori Mincho B1", "Yu Mincho", serif;                              /* 400-900 : editorial serif */
+  --f-display:"Dela Gothic One", "Zen Kaku Gothic New", sans-serif;                                    /* 400 only : punchy display (sparingly) */
+  --f-brush:  "Yuji Syuku", "Shippori Mincho B1", serif;                                               /* 400 only : brush calligraphy, single kanji */
+  --f-mono:   "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --k-poster-w: 100%;           /* (was the condensed width of the Latin poster face; CJK faces have no width axis) */
+
+  /* ---------- motion ---------- */
+  --k-ease: cubic-bezier(.16, 1, .3, 1);       /* reference house ease (entrances, count-ups, word reveals) */
+  --k-ease-io: cubic-bezier(.7, 0, .2, 1);     /* date tickers / long scrubs */
+  --k-ease-slide: cubic-bezier(.5, 0, .3, 1);  /* scene slides (engine transition) */
+  --k-ease-sway: cubic-bezier(.45, 0, .55, 1); /* pendulums, tags */
+  --k-spring: linear(0, .062, .211, .4, .593, .766, .907, 1.009, 1.075, 1.11, 1.12, 1.112, 1.094, 1.072, 1.049, 1.028, 1.011, .999, .991, .987, .986, .987, .989, .991, .994, .997, .999, 1, 1);
+  --k-spring-soft: linear(0, .088, .277, .488, .676, .822, .925, .989, 1.023, 1.037, 1.038, 1.032, 1.024, 1.017, 1.01, 1.005, 1.002, 1, .999, 1);
+  --k-beat: 420ms;              /* rhythm between successive content rows */
+
+  /* ---------- layout ---------- */
+  --k-fs: min(1cqw, .5cqh);     /* type/vertical unit: = 1cqw on reference-shaped stages (h >= 2w, e.g. 390x844,
+                                   448x900), shrinks on squat stages (320x568 -> .89cqw) so blocks never collide */
+  --k-pad: 5.6cqw;              /* side margin (22px) */
+  --k-top: max(calc(20.5 * var(--k-fs)), calc(var(--lcs-top, 0px) + 2 * var(--k-fs)));
+                                /* first line under the player chrome (80px at 390x844). The floor keeps it below the
+                                   57px chrome on squat stages (844x390 landscape -> 280x390 column: 40px -> 61px);
+                                   on reference-shaped stages the first term always wins. */
+  --k-bottom: calc(6.6 * var(--k-fs));           /* last line above the bottom edge */
+
+  /* ---------- palette: 日本の伝統色 (traditional Japanese colours, tuned for screens) ----------
+     The old variable names are kept so every story keeps working; each now holds a traditional colour. */
+  --wa-kurenai: #C1272D;  /* 紅  crimson            */  --wa-shu: #D9452B;      /* 朱  torii vermilion   */
+  --wa-ai: #1D4E7E;       /* 藍  indigo             */  --wa-kon: #1B2A4E;      /* 紺  navy indigo       */
+  --wa-ruri: #1F4FA0;     /* 瑠璃 lapis             */  --wa-sumi: #171412;     /* 墨  ink               */
+  --wa-kinari: #F3ECDF;   /* 生成り unbleached paper */  --wa-washi-c: #F7F1E6;  /* 和紙 paper            */
+  --wa-sakura: #F1BCC6;   /* 桜  cherry blossom     */  --wa-nadeshiko: #DE7D97;/* 撫子 pink             */
+  --wa-fuji: #B3A9D8;     /* 藤  wisteria           */  --wa-murasaki: #4F3A87; /* 江戸紫 purple          */
+  --wa-yamabuki: #EDB12A; /* 山吹 golden yellow     */  --wa-kin: #C9A24A;      /* 金  gold leaf         */
+  --wa-matcha: #B6C38A;   /* 抹茶 matcha            */  --wa-tokiwa: #1E4B37;   /* 常磐 evergreen        */
+  --wa-suou: #7E2635;     /* 蘇芳 sappanwood        */  --wa-enji: #5A1622;     /* 臙脂 deep crimson     */
+  --wa-nasukon: #3A2440;  /* 茄子紺 aubergine       */  --wa-hiwa: #C9C23F;     /* 鶸  siskin green      */
+  --wa-shironeri: #FBF8F1;/* 白練 silk white        */  --wa-gin: #C7C6C1;      /* 銀  silver            */
+  --wa-hanko: #C8321E;    /* 印泥 seal-paste red    */
+
+  --c-ink: #1A1513;   --c-paper: var(--wa-washi-c);
+  --c-red: var(--wa-kurenai);  --c-rose: var(--wa-shu);  --c-pink: var(--wa-nadeshiko); --c-blush: var(--wa-sakura);
+  --c-black: var(--wa-sumi);   --c-night: #0B0D16;       --c-cream: var(--wa-kinari);
+  --c-blue: var(--wa-ruri);    --c-navy: var(--wa-kon);  --c-violet: var(--wa-murasaki); --c-lilac: var(--wa-fuji);
+  --c-yellow: var(--wa-yamabuki); --c-gold: var(--wa-kin); --c-orange: #E07A3F; --c-coral: var(--wa-sakura);
+  --c-mint: var(--wa-matcha);  --c-green: var(--wa-tokiwa); --c-lime: var(--wa-hiwa);
+  --c-burgundy: var(--wa-suou); --c-wine: var(--wa-enji); --c-plum: var(--wa-nasukon);
+
+  /* default tone = cream */
+  --bg: var(--c-cream); --ink: var(--c-ink); --kick: var(--c-rose); --acc: var(--c-rose); --acc-2: var(--c-orange);
+  --ghost: color-mix(in srgb, var(--bg) 93%, var(--ink));
+  --rule: var(--ink);
+  --pill-bg: var(--ink); --pill-ink: var(--bg);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Japanese line breaking: strict 禁則 (no 。、ー ぁ at a line start), break anywhere only as a last resort */
+  line-break: strict; word-break: normal; overflow-wrap: anywhere;
+  font-kerning: normal;
+}
+
+/* ---------- tones: base colour + ink + kicker + accents ---------- */
+.tone-red      { --bg: var(--c-red);      --ink: var(--wa-shironeri); --kick: var(--wa-shironeri); --acc: var(--wa-kin);  --acc-2: var(--wa-sakura); --pill-bg: var(--wa-shironeri); --pill-ink: var(--c-red); }
+.tone-black    { --bg: var(--c-black);    --ink: var(--c-cream); --kick: var(--wa-kin);   --acc: #E5533D;          --acc-2: var(--wa-sakura); --pill-bg: var(--c-cream); --pill-ink: var(--c-ink); }
+.tone-night    { --bg: var(--c-night);    --ink: #EEEAF6;        --kick: #EEEAF6;        --acc: #F2D58A;          --acc-2: #9FB2E6;        --pill-bg: #EEEAF6;        --pill-ink: var(--c-ink); }
+.tone-cream    { --bg: var(--c-cream);    --ink: var(--c-ink);   --kick: var(--wa-kurenai); --acc: var(--wa-kurenai); --acc-2: var(--wa-ai); --pill-bg: var(--c-ink);  --pill-ink: var(--c-cream); }
+.tone-blue     { --bg: var(--c-blue);     --ink: var(--wa-shironeri); --kick: var(--wa-shironeri); --acc: var(--wa-yamabuki); --acc-2: #A9BFE8; --pill-bg: var(--wa-shironeri); --pill-ink: var(--c-ink); }
+.tone-pink     { --bg: var(--c-pink);     --ink: #2B0D16;        --kick: #2B0D16;        --acc: var(--wa-shironeri); --acc-2: var(--wa-enji); --pill-bg: #2B0D16;    --pill-ink: var(--wa-shironeri); }
+.tone-yellow   { --bg: var(--c-yellow);   --ink: #2A1A07;        --kick: #2A1A07;        --acc: var(--wa-kurenai); --acc-2: var(--wa-ai);  --pill-bg: #2A1A07;        --pill-ink: var(--c-yellow); }
+.tone-navy     { --bg: var(--c-navy);     --ink: #ECE8F5;        --kick: #F2D58A;        --acc: #F2D58A;          --acc-2: #9FB2E6;        --pill-bg: #ECE8F5;        --pill-ink: var(--c-navy); }
+.tone-coral    { --bg: var(--c-coral);    --ink: #3A1418;        --kick: #3A1418;        --acc: var(--wa-kurenai); --acc-2: var(--wa-shironeri); --pill-bg: #3A1418;   --pill-ink: var(--c-coral); }
+.tone-violet   { --bg: var(--c-violet);   --ink: var(--wa-shironeri); --kick: var(--wa-shironeri); --acc: var(--wa-kin); --acc-2: var(--wa-fuji); --pill-bg: var(--wa-shironeri); --pill-ink: var(--c-ink); }
+.tone-lilac    { --bg: var(--c-lilac);    --ink: #1D1438;        --kick: #1D1438;        --acc: var(--wa-kurenai); --acc-2: var(--wa-shironeri); --pill-bg: #1D1438;   --pill-ink: var(--c-lilac); }
+.tone-mint     { --bg: var(--c-mint);     --ink: #1B1E12;        --kick: #1B1E12;        --acc: var(--wa-kurenai); --acc-2: var(--wa-tokiwa); --pill-bg: #1B1E12;    --pill-ink: var(--c-mint); }
+.tone-green    { --bg: var(--c-green);    --ink: var(--c-cream); --kick: var(--wa-kin);  --acc: var(--wa-shu);    --acc-2: var(--wa-kin);  --pill-bg: var(--c-cream); --pill-ink: var(--c-green); }
+.tone-burgundy { --bg: var(--c-burgundy); --ink: var(--c-cream); --kick: var(--wa-sakura); --acc: var(--wa-sakura); --acc-2: var(--wa-kin); --pill-bg: var(--c-cream); --pill-ink: var(--c-burgundy); }
+.tone-wine     { --bg: var(--c-wine);     --ink: var(--c-cream); --kick: var(--c-cream); --acc: var(--wa-shu);    --acc-2: var(--wa-sakura); --pill-bg: var(--c-cream); --pill-ink: var(--c-wine); }
+.tone-plum     { --bg: var(--c-plum);     --ink: var(--c-cream); --kick: var(--wa-kin);  --acc: var(--wa-kin);    --acc-2: var(--wa-sakura); --pill-bg: var(--c-cream); --pill-ink: var(--c-plum); }
+.tone-lime     { --bg: var(--c-lime);     --ink: #1B1E12;        --kick: #1B1E12;        --acc: var(--wa-murasaki); --acc-2: var(--wa-kurenai); --pill-bg: #1B1E12;  --pill-ink: var(--c-lime); }
+.tone-gold     { --bg: var(--c-gold);     --ink: #2A1A07;        --kick: #2A1A07;        --acc: var(--wa-suou);   --acc-2: var(--wa-kurenai); --pill-bg: #2A1A07;    --pill-ink: var(--c-gold); }
+[class*="tone-"] { --rule: var(--ink); --ghost: color-mix(in srgb, var(--bg) 93%, var(--ink)); --st-bg: var(--bg); --st-ink: var(--ink); }
+.st[class*="tone-"], .k-tone { background-color: var(--bg); color: var(--ink); }
+/* full-bleed scene wrapper: use it when the engine owns the <section class="st st-NN"> element:
+   <div class="k-scene tone-yellow"> ... </div>  (everything inside inherits the tone variables) */
+.k-scene { position: absolute; inset: 0; overflow: hidden; background-color: var(--bg); color: var(--ink); }
+
+/* =====================================================================
+   TYPE
+   ===================================================================== */
+/* kicker: Archivo 700, stretch 115%, 12px (3.08cqw), tracking .14em, caps */
+.k-kicker {
+  margin: 0; font-family: var(--f-heavy); font-weight: 700;
+  font-size: calc(3.08 * var(--k-fs)); line-height: 1.5; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--kick);
+}
+.k-kicker--ink { color: var(--ink); }
+.k-kicker--sub { font-size: calc(2.82 * var(--k-fs)); opacity: .62; color: var(--ink); }          /* "7 letras · 6 tentativas" */
+.k-kicker--over { font-size: calc(3.08 * var(--k-fs)); font-stretch: 118%; letter-spacing: .16em; line-height: 1.2; color: var(--acc); } /* small accent line right above a big title */
+
+/* headline in sentence case (Figtree 800, 7.8-8.2cqw, lh 1.04, -.025em) */
+.k-head {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(7 * var(--k-fs)); line-height: 1.32;
+  letter-spacing: .02em; font-feature-settings: "palt";
+}
+.k-head--s { font-size: calc(5.8 * var(--k-fs)); }
+.k-head--balance { text-wrap: balance; }
+.k-head em, .k-head .k-hot { font-style: normal; color: var(--acc); }
+
+/* poster title (Archivo 900 condensed caps, lh .84, -.015em): chapter 17cqw / 3 lines 15cqw */
+.k-title {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(12.4 * var(--k-fs)); line-height: 1.16; letter-spacing: .02em; text-transform: uppercase;
+  font-feature-settings: "palt";
+}
+.k-title--m  { font-size: calc(11 * var(--k-fs)); }
+.k-title--s  { font-size: calc(9.4 * var(--k-fs)); line-height: 1.18; }
+.k-title--xs { font-size: calc(8.2 * var(--k-fs)); line-height: 1.2; }
+.k-title em, .k-title .k-hot { font-style: normal; color: var(--acc); }
+
+/* lede (Figtree 600, 4.6cqw, lh 1.3, -.01em) */
+.k-lede { margin: 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(4.2 * var(--k-fs)); line-height: 1.7; letter-spacing: .04em; text-wrap: pretty; }
+.k-lede--soft { opacity: .8; }
+.k-body { margin: 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.9 * var(--k-fs)); line-height: 1.7; letter-spacing: .04em; text-wrap: pretty; }
+.k-body b, .k-lede b { font-weight: 700; color: var(--acc); }
+.k-meta { margin: 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(3.4 * var(--k-fs)); line-height: 1.6; letter-spacing: .04em; opacity: .66; }
+
+/* big numbers (Archivo 900 condensed, tabular) */
+.k-num {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(30 * var(--k-fs)); line-height: .96; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums;
+  color: var(--acc);
+}
+.k-num--m { font-size: calc(22 * var(--k-fs)); }
+.k-num--s { font-size: calc(14 * var(--k-fs)); line-height: .9; }
+.k-num-label {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(7 * var(--k-fs)); line-height: 1.15; letter-spacing: .02em; text-transform: uppercase;
+}
+/* outlined giant numeral of the chapter card: 52cqw, lh .78, stroke 1.5px, opacity .9, right 3.6cqw / top 28.1cqw */
+.k-num-outline {
+  margin: 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(46 * var(--k-fs)); line-height: .9; letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  color: transparent; -webkit-text-stroke: .385cqw var(--ink); opacity: .9;
+}
+.k-num-outline.is-filled { color: var(--acc); -webkit-text-stroke-color: var(--acc); transition: color .5s var(--k-ease); }
+/* tiny caps label (stat captions, legend) */
+.k-label { margin: 0; font-family: var(--f-heavy); font-weight: 700; font-size: calc(2.7 * var(--k-fs)); line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; }
+
+/* handwritten note (Caveat 700, 6.67cqw, tilted -4deg, accent ink) */
+.k-hand {
+  margin: 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(5.4 * var(--k-fs)); line-height: 1.35;
+  color: var(--acc); rotate: -2deg; transform-origin: left center;
+}
+.k-hand--s { font-size: calc(4.1 * var(--k-fs)); font-weight: 600; line-height: 1.4; }
+.k-hand--l { font-size: calc(6.6 * var(--k-fs)); }
+.k-hand--ink { color: var(--ink); }
+
+/* =====================================================================
+   LAYOUT BLOCKS (chapter card / section header)
+   ===================================================================== */
+.k-head-block { position: absolute; left: var(--k-pad); right: var(--k-pad); top: var(--k-top); }
+.k-head-block > .k-kicker + * { margin-top: calc(2.3 * var(--k-fs)); }
+.k-head-block > .k-title + .k-lede, .k-head-block > .k-head + .k-lede { margin-top: calc(3 * var(--k-fs)); }
+.k-foot-block { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: var(--k-bottom); }
+.k-foot-block > .k-title + .k-lede, .k-foot-block > .k-title + .k-body { margin-top: calc(3.1 * var(--k-fs)); }
+.k-foot-block > .k-kicker + * { margin-top: calc(2 * var(--k-fs)); }
+/* chapter card numeral position */
+.k-card-num { position: absolute; right: 3.6cqw; top: calc(28.1 * var(--k-fs)); }
+
+/* =====================================================================
+   CHIPS, PILL, HINT
+   ===================================================================== */
+/* solid chip ("DICA"): Archivo 800 112% 2.82cqw, .16em, ink on bg */
+.k-chip {
+  display: inline-flex; align-items: center; gap: 1.2cqw; width: max-content;
+  padding: 1.45cqw 3cqw 1.35cqw; border-radius: 1.3cqw;
+  font-family: var(--f-heavy); font-weight: 800; font-stretch: 112%; font-size: calc(2.82 * var(--k-fs)); line-height: 1;
+  letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--bg);
+}
+.k-chip--acc { background: var(--acc); color: var(--ink); }
+/* soft pill chip ("+6 meses depois") */
+.k-chip--soft {
+  padding: 2.2cqw 4cqw; border-radius: 99cqw; font-family: var(--f-ui); font-stretch: 100%;
+  font-weight: 700; font-size: calc(3.6 * var(--k-fs)); letter-spacing: -.01em; text-transform: none;
+  background: var(--c-paper); color: var(--c-ink);
+}
+.k-chip--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 .38cqw currentColor; }
+
+/* continue pill: full width, 13.3cqw high, 7.2cqw from the bottom, Figtree 800 4.1cqw + arrow */
+.k-pill {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(7.2 * var(--k-fs)); height: calc(13.3 * var(--k-fs));
+  display: flex; align-items: center; justify-content: center; gap: 2cqw;
+  margin: 0; padding: 0 6cqw; border: 0; border-radius: 99cqw; cursor: pointer;
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(4.1 * var(--k-fs)); line-height: 1; letter-spacing: -.01em;
+  background: var(--pill-bg); color: var(--pill-ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: translate .15s ease, filter .2s ease;
+}
+.k-pill--inline { position: relative; left: auto; right: auto; bottom: auto; width: 100%; }
+.k-pill::after {
+  content: ""; width: 4.1cqw; height: 4.1cqw; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.k-pill:active { translate: 0 .5cqw; }
+.k-pill:focus-visible { outline: .6cqw solid var(--acc); outline-offset: .8cqw; }
+
+/* hint line: Archivo 700 115% 2.56cqw .1em caps, 55% */
+.k-hint {
+  margin: 0; font-family: var(--f-heavy); font-weight: 700; font-stretch: 115%; font-size: calc(2.56 * var(--k-fs));
+  line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; text-align: center; opacity: .55;
+}
+.k-hint--strong { font-size: calc(2.82 * var(--k-fs)); letter-spacing: .14em; opacity: .8; }
+/* swipe-up hint: chevron bobbing above the label */
+.k-swipe { display: flex; flex-direction: column; align-items: center; gap: .8cqw; }
+.k-swipe::before {
+  content: ""; width: 3.6cqw; height: 3.6cqw; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: k-bob 1.4s var(--k-ease-sway) infinite;
+}
+
+/* ruled list rows (stat rows) */
+.k-rows { list-style: none; margin: 0; padding: 0; border-top: .38cqw solid var(--rule); }
+.k-row { display: flex; align-items: center; gap: 3.4cqw; min-height: calc(17.8 * var(--k-fs)); border-bottom: .38cqw solid var(--rule); }
+/* black number chip inside a row (Archivo 900 condensed) */
+.k-numchip {
+  display: inline-grid; place-items: center start; padding: .4cqw 2.2cqw 0; min-height: calc(14.6 * var(--k-fs));
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 84%; font-size: calc(14 * var(--k-fs)); line-height: 1;
+  letter-spacing: -.01em; font-variant-numeric: tabular-nums; background: var(--ink); color: var(--bg);
+}
+
+/* =====================================================================
+   MARQUEES (LCKit.marquee builds the track; CSS runs it)
+   ===================================================================== */
+.k-marquee { overflow: hidden; white-space: nowrap; contain: layout paint; pointer-events: none; }
+.k-mq__track { display: flex; width: max-content; will-change: transform; animation: k-mq-x var(--k-mq-dur, 20s) linear infinite; }
+.k-mq__seq { display: flex; flex: none; align-items: center; }
+.k-marquee--right .k-mq__track { animation-direction: reverse; }
+.k-marquee--up, .k-marquee--down { white-space: normal; }
+.k-marquee--up .k-mq__track, .k-marquee--down .k-mq__track { flex-direction: column; width: auto; height: max-content; animation-name: k-mq-y; }
+.k-marquee--up .k-mq__seq, .k-marquee--down .k-mq__seq { flex-direction: column; }
+.k-marquee--down .k-mq__track { animation-direction: reverse; }
+.k-marquee--vertical-text .k-mq__seq > * { writing-mode: vertical-rl; }
+/* ghost outlined numerals band: 31cqw, stroke 1.6px, 20% (34s per loop, opposite rows) */
+.k-ghost {
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 88%; font-size: calc(31 * var(--k-fs)); line-height: .92;
+  letter-spacing: -.015em; font-variant-numeric: tabular-nums; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: .41cqw var(--ink); opacity: .2;
+}
+.k-ghost .k-mq__seq > * { padding-inline: .2em; }
+/* ghost faint filled words: 20-26cqw, 64% wide, bg tinted 7% toward ink */
+.k-ghost--fill { -webkit-text-stroke: 0; color: var(--ghost); opacity: 1; font-stretch: 64%; font-size: calc(26 * var(--k-fs)); letter-spacing: .005em; }
+.k-ghost--fill .k-mq__seq > * { padding-inline: .1em; }
+/* ribbon band (tilted strip with a marquee inside) */
+.k-ribbon {
+  position: absolute; left: -12cqw; right: -12cqw; rotate: var(--r, -7deg);
+  padding: 1.5cqw 0 1.1cqw; background: var(--rib-bg, var(--c-cream)); color: var(--rib-ink, var(--c-ink));
+  box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, .18);
+}
+.k-ribbon__big { font-family: var(--f-poster); font-weight: 900; font-stretch: 68%; font-size: calc(9 * var(--k-fs)); line-height: 1; letter-spacing: -.015em; text-transform: uppercase; }
+.k-ribbon__small { font-family: var(--f-heavy); font-weight: 800; font-stretch: 118%; font-size: calc(3.6 * var(--k-fs)); line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
+.k-ribbon--dark { --rib-bg: var(--c-ink); --rib-ink: var(--c-cream); }
+.k-sep { display: inline-block; padding-inline: .35em; color: var(--sep, inherit); }
+/* vertical band on the right edge (12.5cqw wide, text 12.5cqw, 9s loop) */
+.k-band-v { position: absolute; top: 0; bottom: 0; right: 0; width: 12.5cqw; background: var(--acc); color: var(--bg); }
+.k-band-v .k-mq__seq > * { writing-mode: vertical-rl; font-family: var(--f-poster); font-weight: 900; font-stretch: 68%; font-size: calc(12.5 * var(--k-fs)); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; padding-block: .25em; }
+
+/* =====================================================================
+   STICKERS, BADGES, STAMPS
+   ===================================================================== */
+/* tilted square sticker (chapter number tile) */
+.k-sticker {
+  display: inline-grid; place-items: center; width: var(--s, 25.6cqw); aspect-ratio: 1; rotate: var(--r, 6deg);
+  border-radius: 2.4cqw; background: var(--st-bg, var(--acc)); color: var(--st-ink, var(--c-paper));
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 72%; font-size: calc(var(--s, 25.6cqw) * .56);
+  line-height: 1; letter-spacing: -.02em; box-shadow: 0 1.2cqw 0 rgba(0, 0, 0, .16), 0 2.6cqw 5cqw rgba(0, 0, 0, .18);
+}
+/* starburst badge (14 points) - spin it with .k-spin on a wrapper or itself if it has no entrance */
+.k-burst {
+  display: inline-grid; place-items: center; width: var(--s, 22cqw); aspect-ratio: 1; background: var(--burst, var(--c-orange));
+  color: var(--burst-ink, var(--c-ink)); text-align: center;
+  clip-path: polygon(50% 0%,58.2% 13.9%,71.7% 5%,73.1% 21.1%,89.1% 18.8%,83.3% 33.9%,98.7% 38.9%,87% 50%,98.7% 61.1%,83.3% 66.1%,89.1% 81.2%,73.1% 78.9%,71.7% 95%,58.2% 86.1%,50% 100%,41.8% 86.1%,28.3% 95%,26.9% 78.9%,10.9% 81.2%,16.7% 66.1%,1.3% 61.1%,13% 50%,1.3% 38.9%,16.7% 33.9%,10.9% 18.8%,26.9% 21.1%,28.3% 5%,41.8% 13.9%);
+}
+.k-burst--fine { clip-path: polygon(50% 0%,55.6% 7.4%,62.9% 1.7%,66.5% 10.3%,75% 6.7%,76.2% 15.9%,85.4% 14.6%,84.1% 23.8%,93.3% 25%,89.7% 33.5%,98.3% 37.1%,92.6% 44.4%,100% 50%,92.6% 55.6%,98.3% 62.9%,89.7% 66.5%,93.3% 75%,84.1% 76.2%,85.4% 85.4%,76.2% 84.1%,75% 93.3%,66.5% 89.7%,62.9% 98.3%,55.6% 92.6%,50% 100%,44.4% 92.6%,37.1% 98.3%,33.5% 89.7%,25% 93.3%,23.8% 84.1%,14.6% 85.4%,15.9% 76.2%,6.7% 75%,10.3% 66.5%,1.7% 62.9%,7.4% 55.6%,0% 50%,7.4% 44.4%,1.7% 37.1%,10.3% 33.5%,6.7% 25%,15.9% 23.8%,14.6% 14.6%,23.8% 15.9%,25% 6.7%,33.5% 10.3%,37.1% 1.7%,44.4% 7.4%); }
+.k-burst > * { font-family: var(--f-poster); font-weight: 900; font-stretch: 68%; font-size: calc(var(--s, 22cqw) * .2); line-height: .9; text-transform: uppercase; }
+/* rubber stamp ("COMBINADO"): red, double rule, tilted, multiplied like ink */
+.k-stamp {
+  display: inline-block; width: max-content; padding: 1.3cqw 2.6cqw 1.1cqw; rotate: var(--r, -8deg);
+  font-family: var(--f-poster); font-weight: 900; font-stretch: 72%; font-size: calc(5 * var(--k-fs)); line-height: 1;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--stamp, var(--c-rose));
+  border: .55cqw solid currentColor; border-radius: 1.4cqw;
+  box-shadow: inset 0 0 0 .55cqw transparent, inset 0 0 0 .85cqw currentColor;
+  opacity: .92; mix-blend-mode: multiply;
+  -webkit-mask: radial-gradient(circle at 18% 30%, transparent 0 .3cqw, #000 .45cqw) 0 0 / 7cqw 5cqw,
+                radial-gradient(circle at 70% 75%, transparent 0 .22cqw, #000 .35cqw) 0 0 / 5cqw 4cqw;
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle at 18% 30%, transparent 0 .3cqw, #000 .45cqw) 0 0 / 7cqw 5cqw,
+                radial-gradient(circle at 70% 75%, transparent 0 .22cqw, #000 .35cqw) 0 0 / 5cqw 4cqw;
+          mask-composite: intersect;
+}
+.k-stamp--light { mix-blend-mode: normal; }
+/* round seal with text on a circle (LCKit.ring builds the svg) */
+.k-seal { position: relative; display: inline-grid; place-items: center; width: var(--s, 32cqw); aspect-ratio: 1; border-radius: 50%; color: var(--seal-ink, var(--ink)); }
+.k-seal > .k-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.k-seal--solid { background: var(--seal-bg, var(--c-gold)); box-shadow: inset 0 0 0 .6cqw rgba(0, 0, 0, .14); }
+.k-ring text { font-family: var(--f-heavy); font-weight: 800; text-transform: uppercase; fill: currentColor; }
+
+/* =====================================================================
+   COUNTERS, SLOT ROLLER, DATE TICKER (structure built by kit.js)
+   ===================================================================== */
+.k-count { display: inline-grid; font-variant-numeric: tabular-nums lining-nums; }
+.k-count > * { grid-area: 1 / 1; }
+.k-count__sizer { visibility: hidden; }
+.k-count__val { text-align: inherit; }
+
+.k-slot { display: inline-block; font-variant-numeric: tabular-nums lining-nums; --k-lh: .86; line-height: var(--k-lh); white-space: nowrap; }
+.k-slot__line { display: block; }
+.k-slot__reel {
+  display: inline-block; vertical-align: top; height: calc(var(--k-lh) * 1em); overflow: hidden; overflow: clip;
+}
+.k-slot__drum { display: block; transform-origin: 50% 50%; }
+.k-slot__strip { display: block; translate: 0 var(--k-to, 0%); }
+.k-slot__strip > span { display: block; height: calc(var(--k-lh) * 1em); text-align: center; }
+.k-slot__sep { display: inline-block; vertical-align: top; }
+.k-slot.is-rolling .k-slot__strip { animation: var(--k-anim, k-reel-a) var(--k-dur, 1000ms) linear var(--k-delay, 0ms) both; }
+.k-slot.is-rolling .k-slot__drum { animation: var(--k-anim2, k-drum-a) calc(var(--k-dur, 1000ms) * .65) cubic-bezier(.2, .7, .3, 1) var(--k-delay, 0ms) both; }
+.k-slot.is-rolling .k-slot__line { animation: k-fade 180ms ease-out var(--k-delay, 0ms) both; }
+
+.k-tick { display: inline-grid; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.k-tick > .k-tick__l { grid-area: 1 / 1; }
+.k-tick__blur { filter: blur(var(--k-blur, .056em)); opacity: 0; }
+.k-tick__y { color: var(--k-tick-y, inherit); }
+.k-tick__p + .k-tick__p { margin-inline-start: .16em; }
+/* poster date ("12 FEV 2021"): Archivo 900 at 82% width */
+.k-date {
+  margin: 0; font-family: var(--f-poster); font-weight: 900; font-stretch: 82%; font-size: calc(14 * var(--k-fs)); line-height: .9;
+  letter-spacing: -.01em; text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* stepping label / counter (LCKit.swap) */
+.k-swap { display: inline-grid; vertical-align: top; overflow: hidden; overflow: clip; padding: .1em .04em; margin: -.1em -.04em; }
+.k-swap > * { grid-area: 1 / 1; }
+.k-swap__in  { animation: k-swap-in var(--k-swap-dur, .42s) var(--k-ease) both; }
+.k-swap__out { animation: k-swap-out var(--k-swap-dur, .42s) var(--k-ease) both; }
+.k-swap__in.is-down  { animation-name: k-swap-in-d; }
+.k-swap__out.is-down { animation-name: k-swap-out-d; }
+@keyframes k-swap-in    { from { opacity: 0; translate: 0 100%; } }
+@keyframes k-swap-out   { to { opacity: 0; translate: 0 -100%; } }
+@keyframes k-swap-in-d  { from { opacity: 0; translate: 0 -100%; } }
+@keyframes k-swap-out-d { to { opacity: 0; translate: 0 100%; } }
+
+/* =====================================================================
+   WORD / CHAR REVEALS (LCKit.words splits; CSS animates)
+   ===================================================================== */
+.k-w { display: inline-block; vertical-align: top; overflow: hidden; overflow: clip; padding: .12em .05em .16em; margin: -.12em -.05em -.16em; }
+.k-wi, .k-c { display: inline-block; }
+/* word rise = 150% of the word box (reference heads/kickers, story 09). Reference chapter titles travel ~1.04em
+   (68.8px at 66.3px type, 700 ms house ease, ~67 ms per word); we keep 150% (1.26em) there too because a
+   shorter travel lets the acute/tilde of a second-line capital (É, Ã, Ê) peek out of its mask. Override per
+   element with --k-rise if a story needs it. */
+
+/* =====================================================================
+   ENTRANCES (start with .st.is-in, delay --d)
+   ===================================================================== */
+.st:not(.is-in):not(.is-old):not(.is-out) :is(.k-up, .k-down, .k-left, .k-right, .k-fade, .k-pop, .k-zoom, .k-thump, .k-wipe, .k-deal, .k-drop, .k-write, .k-rise) { opacity: 0; }
+.st:not(.is-in):not(.is-old):not(.is-out) .k-words .k-wi { translate: 0 var(--k-rise, 150%); }
+.st:not(.is-in):not(.is-old):not(.is-out) .k-chars .k-c { opacity: 0; }
+.st:not(.is-in):not(.is-old):not(.is-out) .k-draw :is(path, line, polyline, circle, ellipse, rect) { stroke-dashoffset: 1; }
+
+.st.is-in .k-up    { animation: k-up    var(--k-dur, .7s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-down  { animation: k-down  var(--k-dur, .7s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-left  { animation: k-left  var(--k-dur, .7s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-right { animation: k-right var(--k-dur, .7s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-fade  { animation: k-fade  var(--k-dur, .7s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-rise  { animation: k-up    var(--k-dur, .6s) var(--k-ease) var(--d, 0ms) both; --k-dy: 4.1cqw; }
+.st.is-in .k-pop   { animation: k-pop   var(--k-dur, .7s) linear var(--d, 0ms) both; }
+.st.is-in .k-zoom  { animation: k-zoom  var(--k-dur, .9s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-thump { animation: k-thump var(--k-dur, .42s) linear var(--d, 0ms) both; }
+.st.is-in .k-wipe  { animation: k-wipe  var(--k-dur, .8s) var(--k-ease) var(--d, 0ms) both; }
+.st.is-in .k-write { animation: k-write var(--k-dur, .9s) cubic-bezier(.45, .05, .35, 1) var(--d, 0ms) both; }
+.st.is-in .k-deal  { animation: k-deal  var(--k-dur, .8s) var(--k-spring-soft) var(--d, 0ms) both; }
+.st.is-in .k-drop  { animation: k-drop  var(--k-dur, .7s) var(--k-spring-soft) var(--d, 0ms) both; }
+.st.is-in .k-draw :is(path, line, polyline, circle, ellipse, rect) { animation: k-draw var(--k-dur, 1.2s) cubic-bezier(.45, 0, .2, 1) var(--d, 0ms) both; }
+.st.is-in .k-words .k-wi { animation: k-rise var(--k-wdur, .7s) var(--k-ease) calc(var(--wd, 0ms) + var(--i, 0) * var(--ws, 70ms)) both; }
+.st.is-in .k-chars .k-c  { animation: k-charup var(--k-wdur, .6s) var(--k-ease) calc(var(--wd, 0ms) + var(--i, 0) * var(--ws, 45ms)) both; }
+.k-draw :is(path, line, polyline, circle, ellipse, rect) { stroke-dasharray: 1 1; }
+
+/* pure-CSS stagger for markup strings: <ul class="k-stagger" style="--d0:826ms;--step:420ms"><li class="k-up">..
+   child n gets --d = d0 + (n-1) * step (12 children; inline --d on a child still wins) */
+.k-stagger > * { --d: calc(var(--d0, 0ms) + var(--i, 0) * var(--step, 120ms)); }
+.k-stagger > :nth-child(2) { --i: 1; }  .k-stagger > :nth-child(3) { --i: 2; }  .k-stagger > :nth-child(4) { --i: 3; }
+.k-stagger > :nth-child(5) { --i: 4; }  .k-stagger > :nth-child(6) { --i: 5; }  .k-stagger > :nth-child(7) { --i: 6; }
+.k-stagger > :nth-child(8) { --i: 7; }  .k-stagger > :nth-child(9) { --i: 8; }  .k-stagger > :nth-child(10) { --i: 9; }
+.k-stagger > :nth-child(11) { --i: 10; } .k-stagger > :nth-child(12) { --i: 11; }
+
+/* idle loops (transform) */
+.k-float   { animation: k-float 4.8s var(--k-ease-sway) var(--k-phase, 0s) infinite; }
+.k-sway    { animation: k-sway 3.2s var(--k-ease-sway) var(--k-phase, 0s) infinite alternate; transform-origin: 50% 0; }
+.k-spin    { animation: k-spin var(--k-spin, 40s) linear infinite; }
+.k-spin--ring { --k-spin: 14s; }
+.k-spin--disc { --k-spin: 5.5s; }
+.k-breathe { animation: k-breathe 2.4s var(--k-ease-sway) var(--k-phase, 0s) infinite; }
+.k-twinkle { animation: k-twinkle var(--k-tw, 3.4s) linear var(--k-phase, 0s) infinite alternate; }
+.k-pulse   { animation: k-pulse 2s cubic-bezier(.4, 0, .6, 1) var(--k-phase, 0s) infinite; }
+.k-bob     { animation: k-bob 1.4s var(--k-ease-sway) infinite; }
+
+@keyframes k-up    { from { opacity: 0; translate: 0 var(--k-dy, 3cqw); } }
+@keyframes k-down  { from { opacity: 0; translate: 0 calc(var(--k-dy, 3cqw) * -1); } }
+@keyframes k-left  { from { opacity: 0; translate: calc(var(--k-dx, 8cqw) * -1) 0; } }
+@keyframes k-right { from { opacity: 0; translate: var(--k-dx, 8cqw) 0; } }
+@keyframes k-fade  { from { opacity: 0; } }
+@keyframes k-pop   { from { scale: 0; opacity: 0; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); animation-timing-function: linear(0, .062, .211, .4, .593, .766, .907, 1.009, 1.075, 1.11, 1.12, 1.112, 1.094, 1.072, 1.049, 1.028, 1.011, .999, .991, .987, .986, .987, .989, .991, .994, .997, .999, 1, 1); } 14% { opacity: 1; } }
+@keyframes k-zoom  { from { opacity: 0; scale: 1.12; } }
+@keyframes k-thump {
+  0%   { opacity: 0; scale: 1.85; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  55%  { opacity: 1; scale: .94;  animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  78%  { scale: 1.025; }
+  100% { opacity: 1; }
+}
+@keyframes k-wipe  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes k-write { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+@keyframes k-deal  { from { opacity: 0; translate: var(--fx, 0) var(--fy, 60cqw); rotate: var(--fr, -14deg); } 12% { opacity: 1; } }
+@keyframes k-drop  { from { opacity: 0; translate: 0 calc(var(--k-dy, 14cqw) * -1); } 20% { opacity: 1; } }
+@keyframes k-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes k-rise  { from { translate: 0 var(--k-rise, 150%); } }
+@keyframes k-charup { from { opacity: 0; translate: 0 .5em; } }
+@keyframes k-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-.64cqw) rotate(.45deg); } }
+@keyframes k-sway  { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes k-spin  { to { transform: rotate(360deg); } }
+@keyframes k-breathe { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.045) rotate(-3deg); } }
+@keyframes k-twinkle { from { opacity: 1; } to { opacity: .4; } }
+@keyframes k-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes k-bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1cqw); } }
+@keyframes k-mq-x  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes k-mq-y  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+/* slot reels: two identical copies so a re-roll can restart without a reflow */
+@keyframes k-reel-a {
+  0%  { translate: 0 var(--k-from, 0%); animation-timing-function: cubic-bezier(.12, .6, .3, 1); }
+  80% { translate: 0 var(--k-over, var(--k-to)); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  100% { translate: 0 var(--k-to, 0%); }
+}
+@keyframes k-reel-b {
+  0%  { translate: 0 var(--k-from, 0%); animation-timing-function: cubic-bezier(.12, .6, .3, 1); }
+  80% { translate: 0 var(--k-over, var(--k-to)); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  100% { translate: 0 var(--k-to, 0%); }
+}
+@keyframes k-drum-a { from { scale: 1 var(--k-stretch, 1.5); } }
+@keyframes k-drum-b { from { scale: 1 var(--k-stretch, 1.5); } }
+
+/* browsers without linear() easing: spring tokens fall back to overshooting beziers */
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st { --k-spring: cubic-bezier(.34, 1.56, .64, 1); --k-spring-soft: cubic-bezier(.3, 1.25, .5, 1); }
+}
+
+/* =====================================================================
+   REDUCED MOTION: entrances become short fades, loops stop
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .st.is-in :is(.k-up, .k-down, .k-left, .k-right, .k-fade, .k-rise, .k-pop, .k-zoom, .k-thump, .k-wipe, .k-write, .k-deal, .k-drop) {
+    animation: k-fade .24s ease-out calc(var(--d, 0ms) * .35) both;
+  }
+  .st.is-in .k-words .k-wi, .st.is-in .k-chars .k-c { animation: k-fade .24s ease-out calc(var(--wd, 0ms) * .35) both; }
+  .st.is-in .k-draw :is(path, line, polyline, circle, ellipse, rect) { animation: none; stroke-dashoffset: 0; }
+  .k-swipe::before,
+  .k-float, .k-sway, .k-spin, .k-breathe, .k-twinkle, .k-pulse, .k-bob, .k-mq__track { animation: none !important; }
+  .k-slot.is-rolling :is(.k-slot__strip, .k-slot__drum, .k-slot__line) { animation: none; }
+}
+.st.k-reduced.is-in :is(.k-up, .k-down, .k-left, .k-right, .k-fade, .k-rise, .k-pop, .k-zoom, .k-thump, .k-wipe, .k-write, .k-deal, .k-drop) {
+  animation: k-fade .24s ease-out calc(var(--d, 0ms) * .35) both;
+}
+.st.k-reduced.is-in .k-words .k-wi, .st.k-reduced.is-in .k-chars .k-c { animation: k-fade .24s ease-out calc(var(--wd, 0ms) * .35) both; }
+.st.k-reduced.is-in .k-draw :is(path, line, polyline, circle, ellipse, rect) { animation: none; stroke-dashoffset: 0; }
+.st.k-reduced :is(.k-float, .k-sway, .k-spin, .k-breathe, .k-twinkle, .k-pulse, .k-bob, .k-mq__track),
+.st.k-reduced .k-swipe::before { animation: none !important; }
+.st.k-reduced .k-slot.is-rolling :is(.k-slot__strip, .k-slot__drum, .k-slot__line) { animation: none; }
+
+/* =====================================================================
+   和 · JAPANESE MOTIFS (prefix wa-) · shared by every story of the Japanese edition
+   Calm, precise motion (間 ma): long ease-outs, transform/opacity only, generous pauses.
+   - .wa-washi        : washi-paper fibre overlay (put <i class="wa-washi"></i> inside a positioned box)
+   - .wa-seigaiha / .wa-asanoha / .wa-ichimatsu : pattern fills; the pattern is painted in currentColor
+                        (set `color` and opacity; size with --wa-pat-s)
+   - .wa-tate         : vertical writing (縦書き); .wa-tcy = upright digits inside vertical text (縦中横)
+   - .wa-hanko        : red seal (印鑑) — LCKit.hanko(['結','陽']) builds it; add .wa-stamp to press it in on entry
+   - .wa-enso         : brush circle (円相) — LCKit.enso({...}) builds the SVG; draws itself on entry
+   - .wa-petals       : drifting sakura petals — LCKit.petals(ctx, host, {...})
+   - .wa-fude         : brush-stroke swash under a word (LCKit.fude())
+   - .wa-rule         : thin double rule (和紙の罫)
+   ===================================================================== */
+.st {
+  --wa-seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cmask id='m'%3E%3Crect width='40' height='20' fill='black'/%3E%3Ccircle cx='-40' cy='0' r='20' fill='black'/%3E%3Ccircle cx='-40' cy='0' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='0' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='0' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='0' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='0' r='1.6' fill='white'/%3E%3Ccircle cx='0' cy='0' r='20' fill='black'/%3E%3Ccircle cx='0' cy='0' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='0' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='0' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='0' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='white'/%3E%3Ccircle cx='40' cy='0' r='20' fill='black'/%3E%3Ccircle cx='40' cy='0' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='0' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='0' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='0' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='0' r='1.6' fill='white'/%3E%3Ccircle cx='-20' cy='10' r='20' fill='black'/%3E%3Ccircle cx='-20' cy='10' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='10' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='10' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='10' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='10' r='1.6' fill='white'/%3E%3Ccircle cx='20' cy='10' r='20' fill='black'/%3E%3Ccircle cx='20' cy='10' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='10' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='10' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='10' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='10' r='1.6' fill='white'/%3E%3Ccircle cx='60' cy='10' r='20' fill='black'/%3E%3Ccircle cx='60' cy='10' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='10' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='10' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='10' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='10' r='1.6' fill='white'/%3E%3Ccircle cx='-40' cy='20' r='20' fill='black'/%3E%3Ccircle cx='-40' cy='20' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='20' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='20' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='20' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='20' r='1.6' fill='white'/%3E%3Ccircle cx='0' cy='20' r='20' fill='black'/%3E%3Ccircle cx='0' cy='20' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='20' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='20' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='20' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='20' r='1.6' fill='white'/%3E%3Ccircle cx='40' cy='20' r='20' fill='black'/%3E%3Ccircle cx='40' cy='20' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='20' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='20' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='20' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='20' r='1.6' fill='white'/%3E%3Ccircle cx='-20' cy='30' r='20' fill='black'/%3E%3Ccircle cx='-20' cy='30' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='30' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='30' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='30' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-20' cy='30' r='1.6' fill='white'/%3E%3Ccircle cx='20' cy='30' r='20' fill='black'/%3E%3Ccircle cx='20' cy='30' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='30' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='30' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='30' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='30' r='1.6' fill='white'/%3E%3Ccircle cx='60' cy='30' r='20' fill='black'/%3E%3Ccircle cx='60' cy='30' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='30' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='30' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='30' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='30' r='1.6' fill='white'/%3E%3Ccircle cx='-40' cy='40' r='20' fill='black'/%3E%3Ccircle cx='-40' cy='40' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='40' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='40' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='40' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='-40' cy='40' r='1.6' fill='white'/%3E%3Ccircle cx='0' cy='40' r='20' fill='black'/%3E%3Ccircle cx='0' cy='40' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='40' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='40' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='40' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='40' r='1.6' fill='white'/%3E%3Ccircle cx='40' cy='40' r='20' fill='black'/%3E%3Ccircle cx='40' cy='40' r='17' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='13' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='9' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='1.6' fill='white'/%3E%3C/mask%3E%3Crect width='40' height='20' mask='url(%23m)'/%3E%3C/svg%3E");
+  --wa-asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34.641' viewBox='0 0 20 34.641'%3E%3Cpath d='M-20.00 -5.77L-30.00 0.00M-20.00 -5.77L-10.00 0.00M-20.00 -5.77L-20.00 -17.32M-30.00 0.00L-10.00 0.00M-10.00 0.00L-20.00 -17.32M-20.00 -17.32L-30.00 0.00M-10.00 -11.55L-20.00 -17.32M-10.00 -11.55L0.00 -17.32M-10.00 -11.55L-10.00 0.00M-20.00 -17.32L0.00 -17.32M0.00 -17.32L-10.00 0.00M-10.00 0.00L-20.00 -17.32M0.00 -5.77L-10.00 0.00M0.00 -5.77L10.00 0.00M0.00 -5.77L0.00 -17.32M-10.00 0.00L10.00 0.00M10.00 0.00L0.00 -17.32M0.00 -17.32L-10.00 0.00M10.00 -11.55L0.00 -17.32M10.00 -11.55L20.00 -17.32M10.00 -11.55L10.00 0.00M0.00 -17.32L20.00 -17.32M20.00 -17.32L10.00 0.00M10.00 0.00L0.00 -17.32M20.00 -5.77L10.00 0.00M20.00 -5.77L30.00 0.00M20.00 -5.77L20.00 -17.32M10.00 0.00L30.00 0.00M30.00 0.00L20.00 -17.32M20.00 -17.32L10.00 0.00M30.00 -11.55L20.00 -17.32M30.00 -11.55L40.00 -17.32M30.00 -11.55L30.00 0.00M20.00 -17.32L40.00 -17.32M40.00 -17.32L30.00 0.00M30.00 0.00L20.00 -17.32M40.00 -5.77L30.00 0.00M40.00 -5.77L50.00 0.00M40.00 -5.77L40.00 -17.32M30.00 0.00L50.00 0.00M50.00 0.00L40.00 -17.32M40.00 -17.32L30.00 0.00M50.00 -11.55L40.00 -17.32M50.00 -11.55L60.00 -17.32M50.00 -11.55L50.00 0.00M40.00 -17.32L60.00 -17.32M60.00 -17.32L50.00 0.00M50.00 0.00L40.00 -17.32M60.00 -5.77L50.00 0.00M60.00 -5.77L70.00 0.00M60.00 -5.77L60.00 -17.32M50.00 0.00L70.00 0.00M70.00 0.00L60.00 -17.32M60.00 -17.32L50.00 0.00M70.00 -11.55L60.00 -17.32M70.00 -11.55L80.00 -17.32M70.00 -11.55L70.00 0.00M60.00 -17.32L80.00 -17.32M80.00 -17.32L70.00 0.00M70.00 0.00L60.00 -17.32M-30.00 11.55L-40.00 17.32M-30.00 11.55L-20.00 17.32M-30.00 11.55L-30.00 0.00M-40.00 17.32L-20.00 17.32M-20.00 17.32L-30.00 0.00M-30.00 0.00L-40.00 17.32M-20.00 5.77L-30.00 0.00M-20.00 5.77L-10.00 0.00M-20.00 5.77L-20.00 17.32M-30.00 0.00L-10.00 0.00M-10.00 0.00L-20.00 17.32M-20.00 17.32L-30.00 0.00M-10.00 11.55L-20.00 17.32M-10.00 11.55L0.00 17.32M-10.00 11.55L-10.00 0.00M-20.00 17.32L0.00 17.32M0.00 17.32L-10.00 0.00M-10.00 0.00L-20.00 17.32M0.00 5.77L-10.00 0.00M0.00 5.77L10.00 0.00M0.00 5.77L0.00 17.32M-10.00 0.00L10.00 0.00M10.00 0.00L0.00 17.32M0.00 17.32L-10.00 0.00M10.00 11.55L0.00 17.32M10.00 11.55L20.00 17.32M10.00 11.55L10.00 0.00M0.00 17.32L20.00 17.32M20.00 17.32L10.00 0.00M10.00 0.00L0.00 17.32M20.00 5.77L10.00 0.00M20.00 5.77L30.00 0.00M20.00 5.77L20.00 17.32M10.00 0.00L30.00 0.00M30.00 0.00L20.00 17.32M20.00 17.32L10.00 0.00M30.00 11.55L20.00 17.32M30.00 11.55L40.00 17.32M30.00 11.55L30.00 0.00M20.00 17.32L40.00 17.32M40.00 17.32L30.00 0.00M30.00 0.00L20.00 17.32M40.00 5.77L30.00 0.00M40.00 5.77L50.00 0.00M40.00 5.77L40.00 17.32M30.00 0.00L50.00 0.00M50.00 0.00L40.00 17.32M40.00 17.32L30.00 0.00M50.00 11.55L40.00 17.32M50.00 11.55L60.00 17.32M50.00 11.55L50.00 0.00M40.00 17.32L60.00 17.32M60.00 17.32L50.00 0.00M50.00 0.00L40.00 17.32M60.00 5.77L50.00 0.00M60.00 5.77L70.00 0.00M60.00 5.77L60.00 17.32M50.00 0.00L70.00 0.00M70.00 0.00L60.00 17.32M60.00 17.32L50.00 0.00M-20.00 28.87L-30.00 34.64M-20.00 28.87L-10.00 34.64M-20.00 28.87L-20.00 17.32M-30.00 34.64L-10.00 34.64M-10.00 34.64L-20.00 17.32M-20.00 17.32L-30.00 34.64M-10.00 23.09L-20.00 17.32M-10.00 23.09L0.00 17.32M-10.00 23.09L-10.00 34.64M-20.00 17.32L0.00 17.32M0.00 17.32L-10.00 34.64M-10.00 34.64L-20.00 17.32M0.00 28.87L-10.00 34.64M0.00 28.87L10.00 34.64M0.00 28.87L0.00 17.32M-10.00 34.64L10.00 34.64M10.00 34.64L0.00 17.32M0.00 17.32L-10.00 34.64M10.00 23.09L0.00 17.32M10.00 23.09L20.00 17.32M10.00 23.09L10.00 34.64M0.00 17.32L20.00 17.32M20.00 17.32L10.00 34.64M10.00 34.64L0.00 17.32M20.00 28.87L10.00 34.64M20.00 28.87L30.00 34.64M20.00 28.87L20.00 17.32M10.00 34.64L30.00 34.64M30.00 34.64L20.00 17.32M20.00 17.32L10.00 34.64M30.00 23.09L20.00 17.32M30.00 23.09L40.00 17.32M30.00 23.09L30.00 34.64M20.00 17.32L40.00 17.32M40.00 17.32L30.00 34.64M30.00 34.64L20.00 17.32M40.00 28.87L30.00 34.64M40.00 28.87L50.00 34.64M40.00 28.87L40.00 17.32M30.00 34.64L50.00 34.64M50.00 34.64L40.00 17.32M40.00 17.32L30.00 34.64M50.00 23.09L40.00 17.32M50.00 23.09L60.00 17.32M50.00 23.09L50.00 34.64M40.00 17.32L60.00 17.32M60.00 17.32L50.00 34.64M50.00 34.64L40.00 17.32M60.00 28.87L50.00 34.64M60.00 28.87L70.00 34.64M60.00 28.87L60.00 17.32M50.00 34.64L70.00 34.64M70.00 34.64L60.00 17.32M60.00 17.32L50.00 34.64M70.00 23.09L60.00 17.32M70.00 23.09L80.00 17.32M70.00 23.09L70.00 34.64M60.00 17.32L80.00 17.32M80.00 17.32L70.00 34.64M70.00 34.64L60.00 17.32M-30.00 46.19L-40.00 51.96M-30.00 46.19L-20.00 51.96M-30.00 46.19L-30.00 34.64M-40.00 51.96L-20.00 51.96M-20.00 51.96L-30.00 34.64M-30.00 34.64L-40.00 51.96M-20.00 40.41L-30.00 34.64M-20.00 40.41L-10.00 34.64M-20.00 40.41L-20.00 51.96M-30.00 34.64L-10.00 34.64M-10.00 34.64L-20.00 51.96M-20.00 51.96L-30.00 34.64M-10.00 46.19L-20.00 51.96M-10.00 46.19L0.00 51.96M-10.00 46.19L-10.00 34.64M-20.00 51.96L0.00 51.96M0.00 51.96L-10.00 34.64M-10.00 34.64L-20.00 51.96M0.00 40.41L-10.00 34.64M0.00 40.41L10.00 34.64M0.00 40.41L0.00 51.96M-10.00 34.64L10.00 34.64M10.00 34.64L0.00 51.96M0.00 51.96L-10.00 34.64M10.00 46.19L0.00 51.96M10.00 46.19L20.00 51.96M10.00 46.19L10.00 34.64M0.00 51.96L20.00 51.96M20.00 51.96L10.00 34.64M10.00 34.64L0.00 51.96M20.00 40.41L10.00 34.64M20.00 40.41L30.00 34.64M20.00 40.41L20.00 51.96M10.00 34.64L30.00 34.64M30.00 34.64L20.00 51.96M20.00 51.96L10.00 34.64M30.00 46.19L20.00 51.96M30.00 46.19L40.00 51.96M30.00 46.19L30.00 34.64M20.00 51.96L40.00 51.96M40.00 51.96L30.00 34.64M30.00 34.64L20.00 51.96M40.00 40.41L30.00 34.64M40.00 40.41L50.00 34.64M40.00 40.41L40.00 51.96M30.00 34.64L50.00 34.64M50.00 34.64L40.00 51.96M40.00 51.96L30.00 34.64M50.00 46.19L40.00 51.96M50.00 46.19L60.00 51.96M50.00 46.19L50.00 34.64M40.00 51.96L60.00 51.96M60.00 51.96L50.00 34.64M50.00 34.64L40.00 51.96M60.00 40.41L50.00 34.64M60.00 40.41L70.00 34.64M60.00 40.41L60.00 51.96M50.00 34.64L70.00 34.64M70.00 34.64L60.00 51.96M60.00 51.96L50.00 34.64' fill='none' stroke='black' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wa-washi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .09' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.4 1.25'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23a)'/%3E%3Crect width='300' height='300' filter='url(%23b)' opacity='.55'/%3E%3C/svg%3E");
+  --wa-petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M10 23.5C3.2 19 .2 11.6 3.1 5.2 4.6 1.8 8 1.2 10 4.3 12 1.2 15.4 1.8 16.9 5.2 19.8 11.6 16.8 19 10 23.5Z'/%3E%3C/svg%3E");
+  --wa-worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.35'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+.wa-washi { position: absolute; inset: 0; pointer-events: none; z-index: var(--wa-washi-z, 0);
+  background-image: var(--wa-washi); background-size: 300px 300px; mix-blend-mode: multiply; opacity: var(--wa-washi-o, .5); }
+.wa-washi--light { mix-blend-mode: soft-light; opacity: var(--wa-washi-o, .55); }
+
+.wa-seigaiha, .wa-asanoha, .wa-ichimatsu { background-color: currentColor; }
+.wa-seigaiha { -webkit-mask: var(--wa-seigaiha) 0 0 / var(--wa-pat-s, 14cqw) auto repeat; mask: var(--wa-seigaiha) 0 0 / var(--wa-pat-s, 14cqw) auto repeat; }
+.wa-asanoha  { -webkit-mask: var(--wa-asanoha) 0 0 / var(--wa-pat-s, 10cqw) auto repeat; mask: var(--wa-asanoha) 0 0 / var(--wa-pat-s, 10cqw) auto repeat; }
+.wa-ichimatsu { background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%) 0 0 / var(--wa-pat-s, 9cqw) var(--wa-pat-s, 9cqw); }
+
+.wa-tate { writing-mode: vertical-rl; text-orientation: mixed; line-break: strict; }
+.wa-tcy  { text-combine-upright: all; }
+.wa-rule { height: 0; border-top: .26cqw solid currentColor; padding-top: .55cqw; border-bottom: .13cqw solid currentColor; opacity: .55; }
+
+/* 印鑑 seal: vermilion, worn edges, 1-4 characters (two columns read right to left) */
+.wa-hanko {
+  --s: 16cqw; position: relative; display: inline-grid; place-items: center; width: var(--s); aspect-ratio: 1;
+  color: var(--wa-hanko-c, var(--wa-hanko)); border: calc(var(--s) * .07) solid currentColor; border-radius: calc(var(--s) * .12);
+  font-family: var(--f-brush); line-height: 1; rotate: var(--wa-hanko-r, -4deg);
+  -webkit-mask: var(--wa-worn) 0 0 / calc(var(--s) * 1.6) auto; mask: var(--wa-worn) 0 0 / calc(var(--s) * 1.6) auto;
+}
+.wa-hanko--round { border-radius: 50%; }
+.wa-hanko__in { display: grid; grid-auto-flow: column; direction: rtl; gap: calc(var(--s) * .02); }
+.wa-hanko__in > i { font-style: normal; display: block; font-size: calc(var(--s) * .42); writing-mode: vertical-rl; text-align: center; direction: ltr; }
+.wa-hanko--1 .wa-hanko__in > i { font-size: calc(var(--s) * .62); }
+.wa-hanko--solid { background: currentColor; }
+.wa-hanko--solid .wa-hanko__in > i { color: var(--wa-hanko-ink, var(--wa-shironeri)); }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-stamp { opacity: 0; }
+.st.is-in .wa-stamp { animation: wa-stamp var(--k-dur, .62s) cubic-bezier(.3, 0, .1, 1) var(--d, 0ms) both; }
+
+
+/* 円相 ensō: an SVG built by LCKit.enso(); the stroke is revealed by a masked brush path */
+.wa-enso { display: block; width: var(--s, 60cqw); aspect-ratio: 1; color: var(--wa-enso-c, currentColor); overflow: visible; }
+.wa-enso__ink { fill: currentColor; }
+.wa-enso__m { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1 1; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-enso__m { stroke-dashoffset: 1; }
+.st.is-in .wa-enso__m { animation: k-draw var(--wa-enso-dur, 1.6s) cubic-bezier(.55, .05, .25, 1) var(--d, 0ms) both; }
+
+/* 筆 brush swash (under a title word) */
+.wa-fude { display: block; width: 100%; height: auto; color: var(--wa-fude-c, var(--acc)); overflow: visible; }
+.wa-fude path { fill: currentColor; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-fude { clip-path: inset(-20% 100% -20% 0); }
+.st.is-in .wa-fude { animation: wa-fude var(--k-dur, .9s) cubic-bezier(.6, 0, .2, 1) var(--d, 0ms) both; }
+@keyframes wa-fude { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+
+/* 桜 petals: outer span falls (translate), inner <i> flutters (3D rotate). Pure CSS, paused with the story. */
+.wa-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: var(--wa-petals-z, 5); }
+.wa-petal {
+  position: absolute; left: var(--x, 50%); top: -6cqw; width: calc(3.4cqw * var(--s, 1)); aspect-ratio: 20 / 24;
+  animation: wa-fall var(--dur, 11s) linear var(--del, 0s) infinite; will-change: transform;
+}
+.wa-petal > i {
+  display: block; width: 100%; height: 100%;
+  background: radial-gradient(120% 90% at 50% 100%, var(--c1, #F7D3DA) 0 40%, var(--c2, #EBA3B3) 100%);
+  -webkit-mask: var(--wa-petal) center / contain no-repeat; mask: var(--wa-petal) center / contain no-repeat;
+  animation: wa-flutter var(--fl, 3.2s) ease-in-out var(--del, 0s) infinite alternate; opacity: var(--o, .92);
+}
+@keyframes wa-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); }
+  25%  { transform: translate3d(calc(var(--dx, -14cqw) * .35 + var(--sw, 5cqw)), 30cqh, 0) rotate(calc(var(--r0, 0deg) + 70deg)); }
+  50%  { transform: translate3d(calc(var(--dx, -14cqw) * .55 - var(--sw, 5cqw)), 60cqh, 0) rotate(calc(var(--r0, 0deg) + 150deg)); }
+  75%  { transform: translate3d(calc(var(--dx, -14cqw) * .8 + var(--sw, 5cqw)), 88cqh, 0) rotate(calc(var(--r0, 0deg) + 220deg)); }
+  100% { transform: translate3d(var(--dx, -14cqw), 118cqh, 0) rotate(calc(var(--r0, 0deg) + 300deg)); }
+}
+@keyframes wa-flutter { from { transform: rotateX(0deg) rotateY(-25deg) scale(1); } to { transform: rotateX(68deg) rotateY(35deg) scale(.92); } }
+.wa-petals.is-static .wa-petal, .wa-petals.is-static .wa-petal > i { animation: none; }
+.wa-petals.is-static .wa-petal { top: var(--y, 50%); transform: rotate(var(--r0, 0deg)); }
+
+/* Japanese text helpers */
+.wa-jp-title { font-family: var(--f-poster); font-weight: 800; line-height: 1.2; letter-spacing: .04em; font-feature-settings: "palt"; }
+.wa-kanji-num { font-family: var(--f-brush); font-weight: 400; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st.is-in .wa-stamp { animation: k-fade .24s ease-out calc(var(--d, 0ms) * .35) both; }
+  .st.is-in .wa-enso__m { animation: none; stroke-dashoffset: 0; }
+  .st.is-in .wa-fude { animation: none; clip-path: none; }
+  .wa-petal, .wa-petal > i { animation: none !important; }
+  .wa-petal { top: var(--y, 50%); transform: rotate(var(--r0, 0deg)); }
+}
+.st.k-reduced.is-in .wa-stamp { animation: k-fade .24s ease-out calc(var(--d, 0ms) * .35) both; }
+.st.k-reduced.is-in .wa-enso__m { animation: none; stroke-dashoffset: 0; }
+.st.k-reduced.is-in .wa-fude { animation: none; clip-path: none; }
+.st.k-reduced .wa-petal, .st.k-reduced .wa-petal > i { animation: none !important; }
+.st.k-reduced .wa-petal { top: var(--y, 50%); transform: rotate(var(--r0, 0deg)); }
+
+/* 章 chapter label for the eight chapter cards (s10 s12 s14 s16 s18 s20 s22 s24): vertical brush 「第一章」
+   + the chapter's short name in small mincho, top-right under the chrome. Markup:
+   <p class="wa-chapter k-fade" style="--d:200ms"><span class="wa-chapter__n">第一章</span><span class="wa-chapter__t">ふたりの道のり</span></p> */
+.wa-chapter {
+  position: absolute; right: var(--k-pad); top: var(--k-top); margin: 0; z-index: 6;
+  writing-mode: vertical-rl; display: flex; align-items: center; gap: calc(2.4 * var(--k-fs));
+  color: var(--kick); line-height: 1;
+}
+.wa-chapter__n { font-family: var(--f-brush); font-size: calc(7.2 * var(--k-fs)); letter-spacing: .14em; }
+.wa-chapter__t { font-family: var(--f-poster); font-weight: 600; font-size: calc(3.2 * var(--k-fs)); letter-spacing: .32em; opacity: .78; }
+.wa-chapter::after { content: ""; width: .26cqw; height: calc(10 * var(--k-fs)); background: currentColor; opacity: .45; }
+
+/* =====================================================================
+   和 · 墨 SUMI WRITE-ON (add .wa-sumi next to .k-words / .k-chars)
+   Each phrase is brushed in along the writing direction instead of rising: a soft-edged ink front sweeps
+   across it (mask), the ink lands a touch heavy and settles. Horizontal text sweeps left to right, .wa-tate
+   (縦書き) top to bottom. The mask is a static gradient moved by mask-position: one short paint per phrase.
+   ===================================================================== */
+.wa-sumi .k-w { overflow: visible; }
+.wa-sumi .k-wi, .wa-sumi .k-c {
+  -webkit-mask-image: linear-gradient(90deg, #000 0 37.5%, transparent 50% 100%); mask-image: linear-gradient(90deg, #000 0 37.5%, transparent 50% 100%);
+  -webkit-mask-size: 400% 100%; mask-size: 400% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+}
+.wa-sumi.wa-tate .k-wi, .wa-sumi.wa-tate .k-c {
+  -webkit-mask-image: linear-gradient(180deg, #000 0 37.5%, transparent 50% 100%); mask-image: linear-gradient(180deg, #000 0 37.5%, transparent 50% 100%);
+  -webkit-mask-size: 100% 400%; mask-size: 100% 400%;
+}
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-sumi .k-wi { translate: none; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-sumi .k-c { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-sumi.wa-tate :is(.k-wi, .k-c) { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.st.is-in .wa-sumi.k-words .k-wi { animation: wa-sumi var(--k-wdur, .9s) cubic-bezier(.45, .05, .2, 1) calc(var(--wd, 0ms) + var(--i, 0) * var(--ws, 70ms)) both; }
+.st.is-in .wa-sumi.k-chars .k-c  { animation: wa-sumi var(--k-wdur, .7s) cubic-bezier(.45, .05, .2, 1) calc(var(--wd, 0ms) + var(--i, 0) * var(--ws, 45ms)) both; }
+.st.is-in .wa-sumi.wa-tate.k-words .k-wi, .st.is-in .wa-sumi.wa-tate.k-chars .k-c { animation-name: wa-sumi-v; }
+@keyframes wa-sumi {
+  0%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: .35; scale: 1.035; }
+  60%  { opacity: 1; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; opacity: 1; scale: 1; }
+}
+@keyframes wa-sumi-v {
+  0%   { -webkit-mask-position: 0 100%; mask-position: 0 100%; opacity: .35; scale: 1.035; }
+  60%  { opacity: 1; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-sumi :is(.k-wi, .k-c) { -webkit-mask-image: none; mask-image: none; }
+  .st.is-in .wa-sumi.k-words .k-wi, .st.is-in .wa-sumi.k-chars .k-c { animation: k-fade .24s ease-out calc(var(--wd, 0ms) * .35) both; }
+}
+.st.k-reduced .wa-sumi :is(.k-wi, .k-c) { -webkit-mask-image: none; mask-image: none; }
+.st.k-reduced.is-in .wa-sumi.k-words .k-wi, .st.k-reduced.is-in .wa-sumi.k-chars .k-c { animation: k-fade .24s ease-out calc(var(--wd, 0ms) * .35) both; }
+
+/* 鳥居 torii silhouette (LCKit.torii({ cls, color })): viewBox 60 x 52, fill currentColor */
+.wa-torii { display: block; width: var(--s, 14cqw); height: auto; fill: var(--wa-torii-c, currentColor); overflow: visible; }
+
+/* 扇子 sensu: a folding fan that opens from closed (LCKit.sensu({...})). Each leaf is its own <g> that rotates
+   around the rivet (transform only); the leaves are staggered so the fan fans out like a hand flicking it open. */
+.wa-sensu { display: block; width: var(--s, 60cqw); height: auto; overflow: visible; }
+.wa-sensu__leaf { transform-box: view-box; transform-origin: 100px 100px; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-sensu__leaf { transform: rotate(var(--r0)); opacity: 0; }
+.st.is-in .wa-sensu__leaf { animation: wa-sensu var(--wa-sensu-dur, 1.1s) cubic-bezier(.3, .7, .15, 1) calc(var(--d, 0ms) + var(--i, 0) * 28ms) both; }
+@keyframes wa-sensu { 0% { transform: rotate(var(--r0)); opacity: 0; } 12% { opacity: 1; } 100% { transform: rotate(0deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .st.is-in .wa-sensu__leaf { animation: k-fade .24s ease-out both; } }
+.st.k-reduced.is-in .wa-sensu__leaf { animation: k-fade .24s ease-out both; }
+
+/* =====================================================================
+   和 · 季節 SEASONAL LAYER (LCKit.seasonHTML(date)) · 紅葉 / 雪 / 山茶花 petal shapes · 蛍 fireflies
+   ===================================================================== */
+.st { --wa-momiji: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8l1.7 5.3 3.9-2.7-.8 4.9 5.4-.5-3.4 3.9 2.8 2.3-5.8.6.8 4.1-3.6-2.4-.3 6.9h-1.4l-.3-6.9-3.6 2.4.8-4.1-5.8-.6 2.8-2.3L2 7.8l5.4.5-.8-4.9 3.9 2.7z'/%3E%3C/svg%3E"); }
+.wa-season { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: var(--wa-season-z, 1); }
+.wa-season > .wa-petals { z-index: auto; }
+.wa-petal--momiji { aspect-ratio: 1; }
+.wa-petal--momiji > i { -webkit-mask-image: var(--wa-momiji); mask-image: var(--wa-momiji); background: linear-gradient(160deg, var(--c1) 10%, var(--c2) 90%); }
+.wa-petal--snow { width: calc(3cqw * var(--s, 1)); aspect-ratio: 1; }
+.wa-petal--snow > i { -webkit-mask: none; mask: none; border-radius: 50%; animation: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .98) 0 30%, rgba(255, 255, 255, .55) 46%, rgba(255, 255, 255, 0) 68%); }
+.wa-petal--sazanka > i { background: radial-gradient(110% 90% at 50% 100%, var(--c1) 0 30%, var(--c2) 100%); }
+/* 蛍: a warm point of light that drifts and breathes (radial gradient, no filter) */
+.wa-hotaru { position: absolute; inset: 0; }
+.wa-ho { position: absolute; left: var(--x); top: var(--y); width: calc(5cqw * var(--s, 1)); aspect-ratio: 1; margin: calc(-2.5cqw * var(--s, 1));
+  animation: wa-ho-drift var(--dur, 7s) ease-in-out var(--del, 0s) infinite alternate; will-change: transform; }
+.wa-ho > i { display: block; width: 100%; height: 100%; border-radius: 50%; opacity: .2;
+  background: radial-gradient(circle, #FFF8C8 0 9%, rgba(214, 240, 120, .55) 20%, rgba(190, 230, 90, 0) 62%);
+  animation: wa-ho-blink var(--bl, 2.6s) ease-in-out var(--bd, 0s) infinite alternate; }
+@keyframes wa-ho-drift { to { transform: translate3d(var(--dx, 6cqw), var(--dy, -6cqw), 0); } }
+@keyframes wa-ho-blink { 0%, 30% { opacity: .15; } 100% { opacity: 1; } }
+.wa-season.is-static :is(.wa-ho, .wa-ho > i, .wa-petal, .wa-petal > i) { animation: none !important; }
+.wa-season.is-static .wa-ho > i { opacity: .6; }
+.st.k-reduced .wa-season :is(.wa-ho, .wa-ho > i) { animation: none !important; }
+.st.k-reduced .wa-season .wa-ho > i { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .wa-ho, .wa-ho > i { animation: none !important; } .wa-ho > i { opacity: .6; } }
+/* the layer fades in with the story instead of popping */
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-season { opacity: 0; }
+.st.is-in .wa-season { animation: k-fade 1.2s ease-out var(--wa-season-d, 300ms) both; }
+
+/* 文様 reveal: a pattern layer (wa-seigaiha / wa-asanoha) that blooms out from a point behind a counter, once.
+   Set --rx/--ry (origin) and --d. clip-path one-shot, then static. */
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-reveal { clip-path: circle(0 at var(--rx, 50%) var(--ry, 50%)); }
+.st.is-in .wa-reveal { animation: wa-reveal var(--wa-reveal-dur, 1.8s) cubic-bezier(.3, .1, .2, 1) var(--d, 0ms) both; }
+@keyframes wa-reveal { from { clip-path: circle(0 at var(--rx, 50%) var(--ry, 50%)); } to { clip-path: circle(75% at var(--rx, 50%) var(--ry, 50%)); } }
+@media (prefers-reduced-motion: reduce) { .st.is-in .wa-reveal { animation: k-fade .3s ease-out both; clip-path: none; } }
+.st.k-reduced.is-in .wa-reveal { animation: k-fade .3s ease-out both; clip-path: none; }
+
+/* 折り鶴 (LCKit.tsuru): facets unfold from the body crease, then the crane breathes */
+.wa-tsuru { display: block; width: var(--s, 24cqw); height: auto; overflow: visible; }
+.wa-tsuru__f { transform-box: view-box; transform-origin: 60px 50px; }
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-tsuru__f { opacity: 0; }
+.wa-tsuru:not(.is-open) .wa-tsuru__f { opacity: 0; transform: scale(.08, .02) rotate(-14deg); }
+.st.is-in .wa-tsuru.is-open .wa-tsuru__f { animation: wa-tsuru-f .75s cubic-bezier(.25, .8, .2, 1.08) calc(var(--d, 0ms) + var(--i, 0) * 70ms) both; }
+.st.is-in .wa-tsuru.is-open .wa-tsuru__body { transform-box: view-box; transform-origin: 60px 60px; animation: wa-tsuru-b 4.2s ease-in-out calc(var(--d, 0ms) + 1.3s) infinite alternate; }
+@keyframes wa-tsuru-f { from { opacity: 0; transform: scale(.08, .02) rotate(-14deg); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes wa-tsuru-b { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-2.5px) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .st.is-in .wa-tsuru.is-open .wa-tsuru__f { animation: k-fade .3s ease-out both; } .st.is-in .wa-tsuru.is-open .wa-tsuru__body { animation: none; } }
+.st.k-reduced.is-in .wa-tsuru.is-open .wa-tsuru__f { animation: k-fade .3s ease-out both; }
+.st.k-reduced.is-in .wa-tsuru.is-open .wa-tsuru__body { animation: none; }
+/* soft-edged pattern block: the pattern fades out toward the edges (second mask layer, intersected) */
+.wa-seigaiha.wa-patfade {
+  -webkit-mask: var(--wa-seigaiha) 0 0 / var(--wa-pat-s, 14cqw) auto repeat, radial-gradient(closest-side, #000 35%, transparent 100%) 50% 50% / 100% 100% no-repeat;
+  mask: var(--wa-seigaiha) 0 0 / var(--wa-pat-s, 14cqw) auto repeat, radial-gradient(closest-side, #000 35%, transparent 100%) 50% 50% / 100% 100% no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.wa-asanoha.wa-patfade {
+  -webkit-mask: var(--wa-asanoha) 0 0 / var(--wa-pat-s, 10cqw) auto repeat, radial-gradient(closest-side, #000 35%, transparent 100%) 50% 50% / 100% 100% no-repeat;
+  mask: var(--wa-asanoha) 0 0 / var(--wa-pat-s, 10cqw) auto repeat, radial-gradient(closest-side, #000 35%, transparent 100%) 50% 50% / 100% 100% no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* =====================================================================
+   和 · MOTION PASS (v2) — shared choreography helpers. transform/opacity only (+ clip-path reveals).
+   Loops are CSS animations, so the engine pauses them with the story (pause button, hidden tab, hold).
+   ===================================================================== */
+/* 印鑑 press: squash on impact + ink spreading under the seal */
+@keyframes wa-stamp {
+  0%   { opacity: 0; scale: 1.55; }
+  48%  { opacity: 1; scale: 1.05 .9; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  68%  { scale: .98 1.03; }
+  100% { opacity: 1; scale: 1; }
+}
+.wa-hanko__ink { position: absolute; inset: -6%; border-radius: inherit; background: radial-gradient(closest-side, currentColor 55%, transparent 100%); opacity: 0; pointer-events: none; }
+.st.is-in .wa-stamp .wa-hanko__ink { animation: wa-ink 900ms cubic-bezier(.2, .7, .3, 1) calc(var(--d, 0ms) + var(--k-dur, .62s) * .45) both; }
+@keyframes wa-ink { 0% { opacity: .38; transform: scale(.82); } 100% { opacity: 0; transform: scale(1.22); } }
+
+/* 縦書き reveal: vertical text paints in top-to-bottom like a brush going down the column */
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-tate-in { clip-path: inset(0 0 100% 0); }
+.st.is-in .wa-tate-in { animation: wa-tate-in var(--k-dur, 1.1s) cubic-bezier(.65, 0, .25, 1) var(--d, 0ms) both; }
+@keyframes wa-tate-in { from { clip-path: inset(-4% -10% 100% -10%); } to { clip-path: inset(-4% -10% -4% -10%); } }
+/* horizontal brush reveal for a line of text (left to right with a soft lead) */
+.st:not(.is-in):not(.is-old):not(.is-out) .wa-ink-in { opacity: 0; }
+.st.is-in .wa-ink-in { animation: wa-ink-in var(--k-dur, .9s) cubic-bezier(.6, 0, .2, 1) var(--d, 0ms) both; }
+@keyframes wa-ink-in { from { opacity: 0; clip-path: inset(-20% 100% -20% -2%); transform: translateX(-1.2cqw); } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(-20% -2% -20% -2%); transform: none; } }
+
+/* petals with depth: far petals sit behind, slightly paler */
+.wa-petal.is-far > i { filter: saturate(.7); }
+
+/* 青海波 slow drift: put .wa-drift on an oversized pattern layer (it moves by one tile, seamlessly) */
+.wa-drift { animation: wa-drift var(--wa-drift-t, 26s) linear infinite; will-change: transform; }
+@keyframes wa-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(var(--wa-pat-s, 14cqw) * -1), 0, 0); } }
+/* 霞 mist band: soft white haze that slides and breathes (parallax layer) */
+.wa-mist { position: absolute; left: -30%; right: -30%; height: var(--h, 30cqh); pointer-events: none;
+  background: radial-gradient(50% 50% at 30% 50%, rgba(255, 255, 255, var(--a, .16)), transparent 70%), radial-gradient(40% 45% at 72% 55%, rgba(255, 255, 255, calc(var(--a, .16) * .8)), transparent 70%);
+  animation: wa-mist var(--t, 18s) ease-in-out var(--k-phase, 0s) infinite alternate; }
+@keyframes wa-mist { from { transform: translate3d(-6%, 0, 0); opacity: .7; } to { transform: translate3d(6%, -1.5%, 0); opacity: 1; } }
+/* 提灯 flicker (opacity only, irregular) */
+.wa-flicker { animation: wa-flicker var(--t, 3.6s) steps(1, end) var(--k-phase, 0s) infinite; }
+@keyframes wa-flicker { 0%, 100% { opacity: 1; } 7% { opacity: .86; } 9% { opacity: 1; } 41% { opacity: .93; } 43% { opacity: .82; } 46% { opacity: 1; } 77% { opacity: .9; } 80% { opacity: 1; } }
+.wa-glow { animation: wa-glow var(--t, 4.2s) ease-in-out var(--k-phase, 0s) infinite alternate; }
+@keyframes wa-glow { from { opacity: .65; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
+/* gentle sway for hanging things (lanterns, tags, ema) — transform-origin at the top */
+.wa-sway { transform-origin: 50% 0; animation: wa-sway var(--t, 5.5s) cubic-bezier(.45, 0, .55, 1) var(--k-phase, 0s) infinite alternate; }
+@keyframes wa-sway { from { transform: rotate(calc(var(--amp, 2deg) * -1)); } to { transform: rotate(var(--amp, 2deg)); } }
+
+/* 花火 burst (LCKit.hanabiHTML) */
+.wa-hanabi { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; z-index: var(--wa-hanabi-z, 4); }
+.wa-hanabi > b { position: absolute; left: calc(var(--s) * -.18); top: calc(var(--s) * -.18); width: calc(var(--s) * .36); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 244, 214, .9), rgba(255, 220, 150, .25) 60%, transparent); opacity: 0; }
+.wa-hanabi > i { position: absolute; left: -.5cqw; top: -.5cqw; width: 1cqw; height: 1cqw; border-radius: 50%; background: var(--c); box-shadow: 0 0 1.4cqw var(--c); opacity: 0; }
+.st.is-in .wa-hanabi > b { animation: wa-flash 900ms cubic-bezier(.2, .7, .3, 1) var(--d) both; }
+.st.is-in .wa-hanabi > i { animation: wa-spark 1900ms cubic-bezier(.12, .8, .3, 1) var(--d) both; }
+@keyframes wa-flash { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes wa-spark {
+  0%   { opacity: 0; transform: rotate(var(--a)) translateX(0) scale(.6); }
+  8%   { opacity: 1; }
+  60%  { opacity: .9; transform: rotate(var(--a)) translateX(calc(var(--s) * .5 * var(--l))) scale(1); }
+  100% { opacity: 0; transform: translateY(calc(var(--s) * .16)) rotate(var(--a)) translateX(calc(var(--s) * .56 * var(--l))) scale(.3); }
+}
+
+/* tap micro-interaction: press squash with a soft spring back (add .wa-tap to any tappable thing) */
+.wa-tap, .k-pill { transition: transform .45s var(--k-spring-soft, cubic-bezier(.3, 1.25, .5, 1)); }
+.wa-tap:active, .k-pill:active { transform: scale(.955); transition-duration: .12s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st.is-in .wa-tate-in, .st.is-in .wa-ink-in { animation: k-fade .24s ease-out both; clip-path: none; }
+  .st.is-in .wa-stamp .wa-hanko__ink, .st.is-in .wa-hanabi > b, .st.is-in .wa-hanabi > i { animation: none; opacity: 0; }
+  .wa-drift, .wa-mist, .wa-flicker, .wa-glow, .wa-sway { animation: none !important; }
+  .wa-tap, .k-pill { transition: none; }
+}
+.st.k-reduced.is-in .wa-tate-in, .st.k-reduced.is-in .wa-ink-in { animation: k-fade .24s ease-out both; clip-path: none; }
+.st.k-reduced.is-in .wa-stamp .wa-hanko__ink, .st.k-reduced.is-in .wa-hanabi > b, .st.k-reduced.is-in .wa-hanabi > i { animation: none; opacity: 0; }
+.st.k-reduced :is(.wa-drift, .wa-mist, .wa-flicker, .wa-glow, .wa-sway) { animation: none !important; }

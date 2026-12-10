@@ -1,0 +1,321 @@
+/* Love Cupido · tela 15 · "우리만 아는 세 가지" (violet, top 3: pack of 한지 envelopes, 무궁화 wax seals, 매듭 cords)
+   Medidas da referência a 390 x 844 (1cqw = 3.9px). --du = unidade do maço: 1cqw no formato da referência,
+   encolhe em telas baixas para o maço caber entre o cabeçalho e o rodapé. Nada de transition: cada mudança de
+   estado troca o nome da animação (a/b) e os valores de partida vão em variáveis (--fx, --fy, ...). */
+/* short stages (phone landscape: 280 x 390 column): the kit's --k-top (20.5 k-fs) would slide under the 57 px player
+   chrome; keep the first line just below it and shrink the composition unit by the same amount (no-op at 390x844) */
+.st.st-15 {
+  --s15-k0: calc(20.5 * var(--k-fs));
+  --k-top: max(var(--s15-k0), calc(var(--lcs-top) + var(--k-fs)));
+  --du: min(1cqw, calc((100cqh - 1.5 * (var(--k-top) - var(--s15-k0))) / 216.4));
+}
+.st-15 {
+  --cw: calc(82.56 * var(--du));
+  --ch: calc(103.2 * var(--du));
+  --s15-ink: #24151F;
+  --s15-violet: #8C3B2A;
+  --s15-rise: linear(0, 0.047, 0.158, 0.296, 0.44, 0.574, 0.691, 0.787, 0.863, 0.92, 0.961, 0.989, 1.006, 1.016, 1.021, 1.021, 1.02, 1.018, 1.015, 1.012, 1.009, 1.006, 1.004, 1.003, 1.002, 1.001, 1, 1, 1, 1, 1, 1, 1);
+  --s15-shift: linear(0, 0.039, 0.132, 0.251, 0.377, 0.499, 0.609, 0.703, 0.782, 0.846, 0.895, 0.933, 0.961, 0.98, 0.994, 1.002, 1.007, 1.01, 1.011, 1.01, 1.009, 1.008, 1.007, 1.006, 1.004, 1.003, 1.002, 1.002, 1.001, 1.001, 1, 1, 1);
+  --s15-line: linear(0, 0.068, 0.212, 0.374, 0.525, 0.653, 0.755, 0.832, 0.888, 0.928, 0.955, 0.973, 0.985, 0.992, 0.997, 0.999, 1, 1.001, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-15 { --s15-rise: cubic-bezier(.3, 1.1, .5, 1); --s15-shift: cubic-bezier(.3, 1.05, .5, 1); --s15-line: cubic-bezier(.3, 1, .5, 1); }
+}
+
+/* 한지 grain over the violet + a soft light behind the pack */
+.st-15 .s15-tex { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 42% at 50% 56%, rgb(255 236 250 / .16), transparent 72%); }
+.st-15 .s15-tex::after { content: ""; position: absolute; inset: 0; background: var(--k-hanji) 0 0 / 260px 260px; mix-blend-mode: soft-light; opacity: .3; }
+
+/* ---------- envelope tints (c0 = the front envelope of tela 14) ---------- */
+.st-15 .s15-c0 { --env: #F7DCE2; --env-2: #EDC6CF; --env-ln: rgb(200 40 58 / .28); }
+.st-15 .s15-c1 { --env: #F3E9D2; --env-2: #E7D9BC; --env-ln: rgb(140 59 42 / .26); }
+.st-15 .s15-c2 { --env: #DCEBE2; --env-2: #C9DFD2; --env-ln: rgb(30 81 70 / .3); }
+
+/* ---------- header: kicker, big numeral (outline that fills from the bottom once its letter is open) ---------- */
+.st-15 .s15-head { position: absolute; inset: 0; pointer-events: none; }
+.st-15 .s15-kick { position: absolute; left: var(--k-pad); right: var(--k-pad); top: calc(var(--k-top) + var(--k-fs)); color: var(--acc); letter-spacing: .06em; }
+.st-15 .s15-count {
+  position: absolute; left: calc(50% - 45.6 * var(--du)); top: calc(var(--k-top) + 12.6 * var(--k-fs));
+  width: calc(40 * var(--du)); height: calc(36.7 * var(--du));
+}
+.st-15 .s15-n {
+  position: absolute; left: 0; top: 0; opacity: 0;
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: calc(49.5 * var(--du));
+  line-height: .74; letter-spacing: -.015em; font-variant-numeric: tabular-nums;
+}
+.st-15 .s15-n.is-cur { opacity: 1; }
+.st-15 .s15-n__o { display: block; color: transparent; -webkit-text-stroke: calc(.95 * var(--du)) var(--acc); }
+.st-15 .s15-n__f {
+  position: absolute; left: 0; top: 0; color: var(--acc); -webkit-text-stroke: calc(.95 * var(--du)) var(--acc);
+  clip-path: inset(100% 0 0);
+}
+.st-15 .s15-n.is-filled .s15-n__f { clip-path: inset(0); animation: s15-fill .9s cubic-bezier(.3, 0, .2, 1) .6s both; }
+@keyframes s15-fill { from { clip-path: inset(100% 0 0); } }
+.st-15 .s15-of {
+  position: absolute; left: calc(21.6 * var(--du)); top: calc(.6 * var(--du));
+  font-family: var(--f-poster); font-weight: 900; font-stretch: var(--k-poster-w); font-size: calc(11.9 * var(--du));
+  line-height: 1; letter-spacing: -.03em; color: var(--ink); opacity: .75; white-space: nowrap;
+}
+/* numeral swap on shuffle: old one up and out, new one rises in (250 ms after the tap, 600 ms house) */
+.st-15 .s15-n.out-a { animation: s15-nout-a .6s var(--k-ease) .25s both; }
+.st-15 .s15-n.out-b { animation: s15-nout-b .6s var(--k-ease) .25s both; }
+.st-15 .s15-n.in-a { animation: s15-nin-a .6s var(--k-ease) .25s both; }
+.st-15 .s15-n.in-b { animation: s15-nin-b .6s var(--k-ease) .25s both; }
+@keyframes s15-nout-a { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(-9.2 * var(--du))); } }
+@keyframes s15-nout-b { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(-9.2 * var(--du))); } }
+@keyframes s15-nin-a { from { opacity: 0; transform: translateY(calc(12.8 * var(--du))); } }
+@keyframes s15-nin-b { from { opacity: 0; transform: translateY(calc(12.8 * var(--du))); } }
+
+.st-15:not(.is-in):not(.is-old) .s15-head { opacity: 0; }
+.st-15.is-in .s15-head { animation: s15-show .7s var(--k-ease) 100ms both; }
+
+/* ---------- deck ---------- */
+.st-15 .s15-deck {
+  position: absolute; left: 50%; top: calc(var(--k-top) + 12.6 * var(--k-fs) + 30.5 * var(--du));
+  width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) * -.5);
+}
+.st-15 .s15-card {
+  position: absolute; inset: 0; transform-origin: 50% 70%; perspective: calc(150 * var(--du));
+  transform: translate(calc(var(--x) * var(--du)), calc(var(--y) * var(--du))) rotate(calc(var(--r) * 1deg)) scale(var(--s));
+}
+.st-15 .s15-card > span, .st-15 .s15-card > div { position: absolute; display: block; }
+
+/* entrance: the three cards spring up into their slots (hidden under the wipe) and fade in back to front */
+.st-15:not(.is-in):not(.is-old) .s15-card { opacity: 0; }
+.st-15.is-in .s15-card { animation: s15-rise .9s var(--s15-rise) both, s15-show .2s ease-out var(--od) both; }
+@keyframes s15-rise { from { transform: translate(0, calc(var(--ry) * var(--du))) rotate(calc(var(--rr) * 1deg)) scale(var(--s)); } }
+@keyframes s15-show { from { opacity: 0; } }
+@keyframes s15-gone { from { opacity: 1; } to { opacity: 0; } }
+
+/* shuffle: the top card swings out to the right behind the others and tucks in at the back; the rest move up */
+.st-15.is-in .s15-card.mv-a { animation: s15-mv-a .76s var(--s15-shift) both; }
+.st-15.is-in .s15-card.mv-b { animation: s15-mv-b .76s var(--s15-shift) both; }
+.st-15.is-in .s15-card.out-a { animation: s15-out-a .73s linear both; }
+.st-15.is-in .s15-card.out-b { animation: s15-out-b .73s linear both; }
+@keyframes s15-mv-a { from { transform: translate(calc(var(--fx) * var(--du)), calc(var(--fy) * var(--du))) rotate(calc(var(--fr) * 1deg)) scale(var(--fs)); } }
+@keyframes s15-mv-b { from { transform: translate(calc(var(--fx) * var(--du)), calc(var(--fy) * var(--du))) rotate(calc(var(--fr) * 1deg)) scale(var(--fs)); } }
+@keyframes s15-out-a {
+  0% { transform: translate(0, 0) rotate(-1.5deg) scale(1); animation-timing-function: cubic-bezier(.57, .18, .33, .83); }
+  47.3% { transform: translate(calc(48.7 * var(--du)), calc(-6.7 * var(--du))) rotate(16deg) scale(.97); animation-timing-function: cubic-bezier(.25, -.11, .38, .84); }
+  100% { transform: translate(calc(-2.56 * var(--du)), calc(7.7 * var(--du))) rotate(-4.5deg) scale(.91); }
+}
+@keyframes s15-out-b {
+  0% { transform: translate(0, 0) rotate(-1.5deg) scale(1); animation-timing-function: cubic-bezier(.57, .18, .33, .83); }
+  47.3% { transform: translate(calc(48.7 * var(--du)), calc(-6.7 * var(--du))) rotate(16deg) scale(.97); animation-timing-function: cubic-bezier(.25, -.11, .38, .84); }
+  100% { transform: translate(calc(-2.56 * var(--du)), calc(7.7 * var(--du))) rotate(-4.5deg) scale(.91); }
+}
+
+/* ---------- card (closed envelope) ---------- */
+.st-15 .s15-paper {
+  inset: 0; border-radius: calc(2.1 * var(--du)); background-color: var(--env);
+  box-shadow: 0 calc(.55 * var(--du)) 0 rgba(14, 8, 40, .24), 0 calc(4.4 * var(--du)) calc(6.4 * var(--du)) calc(-2.4 * var(--du)) rgba(14, 8, 40, .55);
+}
+.st-15 .s15-paper::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .45; mix-blend-mode: multiply;
+  background: var(--k-hanji) 0 0 / calc(70 * var(--du)) auto;
+}
+.st-15 .s15-frameline {
+  inset: calc(2.85 * var(--du)); border: max(1px, calc(.26 * var(--du))) solid var(--env-ln); border-radius: calc(1.2 * var(--du));
+  box-shadow: inset 0 0 0 calc(.9 * var(--du)) transparent, inset 0 0 0 max(1px, calc(1.15 * var(--du))) var(--env-ln);
+}
+.st-15 .s15-ruled {
+  left: calc(9 * var(--du)); top: calc(71.5 * var(--du)); width: calc(65 * var(--du)); height: calc(22.3 * var(--du));
+}
+.st-15 .s15-to { position: absolute; left: 0; bottom: calc(1.5 * var(--du)); font-family: var(--f-pen); font-size: calc(7.2 * var(--du)); line-height: 1;
+  color: #3A2430; opacity: .8; rotate: -3deg; }
+.st-15 .s15-flap { left: 0; top: 0; width: 100%; height: 58%; transform-origin: 50% 0; backface-visibility: hidden; }
+.st-15 .s15-flap__shade, .st-15 .s15-flap__face {
+  position: absolute; inset: 0; display: block; clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+.st-15 .s15-flap__shade { translate: 0 calc(1.8 * var(--du)); background: rgba(14, 8, 40, .15); }
+.st-15 .s15-flap__face {
+  border-radius: calc(2.1 * var(--du)) calc(2.1 * var(--du)) 0 0;
+  background: linear-gradient(to bottom, var(--env) 0%, var(--env-2) 100%);
+  box-shadow: inset 0 calc(-.35 * var(--du)) 0 rgb(217 169 63 / .5);
+}
+.st-15 .s15-flap__txt {
+  position: absolute; left: calc(4 * var(--du)); right: calc(4 * var(--du)); top: calc(8.4 * var(--du));
+  font-family: var(--f-hand); font-weight: 700; font-size: calc(6.6 * var(--du)); line-height: 1.15;
+  text-align: center; color: var(--s15-ink); white-space: nowrap;
+}
+.st-15 .s15-cord {
+  top: 58%; width: 50%; height: calc(1.4 * var(--du)); margin-top: calc(-.7 * var(--du));
+  background: repeating-linear-gradient(115deg, #C8283A 0, #C8283A calc(1.1 * var(--du)), #A51C2E calc(1.1 * var(--du)), #A51C2E calc(1.5 * var(--du)), #E6B44A calc(1.5 * var(--du)), #E6B44A calc(1.8 * var(--du)));
+  box-shadow: 0 calc(.45 * var(--du)) 0 rgba(14, 8, 40, .2);
+}
+.st-15 .s15-cord--l { left: 0; transform-origin: 0 50%; }
+.st-15 .s15-cord--r { right: 0; transform-origin: 100% 50%; }
+
+/* seal button (30 % of the card) on the flap tip */
+.st-15 .s15-seal {
+  position: absolute; left: 50%; top: 58%; width: calc(24.8 * var(--du)); height: calc(24.8 * var(--du));
+  margin: calc(-12.4 * var(--du)) 0 0 calc(-12.4 * var(--du)); padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; pointer-events: none;
+}
+.st-15 .s15-seal::before { content: ""; position: absolute; inset: calc(-5 * var(--du)); border-radius: 50%; }
+.st-15 .s15-card.is-front:not(.is-open) .s15-seal { pointer-events: auto; }
+.st-15 .s15-seal:focus-visible { outline: calc(.8 * var(--du)) solid var(--acc); outline-offset: calc(1.2 * var(--du)); }
+.st-15 .s15-seal__whole, .st-15 .s15-half { position: absolute; inset: 0; display: block; }
+.st-15 .s15-seal__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-15.is-in .s15-card.is-front:not(.is-open) .s15-seal__whole { animation: k-breathe 2.4s var(--k-ease-sway) var(--bd, 1400ms) infinite; }
+
+.st-15 .s15-shade { inset: 0; border-radius: calc(2.1 * var(--du)); background: #241052; opacity: var(--sh); pointer-events: none; }
+.st-15 .s15-card.mv-a .s15-shade, .st-15 .s15-card.out-a .s15-shade { animation: s15-sh-a .4s ease-out both; }
+.st-15 .s15-card.mv-b .s15-shade, .st-15 .s15-card.out-b .s15-shade { animation: s15-sh-b .4s ease-out both; }
+@keyframes s15-sh-a { from { opacity: var(--fsh); } }
+@keyframes s15-sh-b { from { opacity: var(--fsh); } }
+
+.st-15 .s15-hit {
+  position: absolute; inset: 0; margin: 0; padding: 0; border: 0; border-radius: calc(2.1 * var(--du));
+  background: none; cursor: pointer; pointer-events: none; -webkit-tap-highlight-color: transparent;
+}
+.st-15 .s15-card.is-front.is-open .s15-hit { pointer-events: auto; }
+.st-15 .s15-hit:focus-visible { outline: calc(.8 * var(--du)) solid var(--acc); outline-offset: calc(1 * var(--du)); }
+
+/* ---------- open letter ---------- */
+.st-15 .s15-letter { inset: 0; }
+/* 편지지: faint ruling under the handwritten lines (appears with the letter) */
+.st-15 .s15-letter::before { content: ""; position: absolute; left: calc(7.4 * var(--du)); right: calc(7.4 * var(--du)); top: calc(37.4 * var(--du)); height: calc(36 * var(--du));
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8.6 * var(--du)), var(--env-ln) calc(8.6 * var(--du)), var(--env-ln) calc(8.97 * var(--du)));
+  opacity: 0; }
+.st-15 .s15-card.is-open .s15-letter::before { opacity: 1; animation: s15-show .5s ease-out .5s both; }
+.st-15.k-reduced .s15-card.is-open .s15-letter::before { animation: s15-show .24s ease-out both; }
+.st-15 .s15-prompt {
+  position: absolute; left: calc(7.4 * var(--du)); right: calc(7.4 * var(--du)); top: calc(8.5 * var(--du)); margin: 0;
+  font-family: var(--f-ui); font-weight: 800; font-size: calc(3.5 * var(--du)); line-height: 1.3;
+  letter-spacing: .02em; color: var(--s15-violet); opacity: 0;
+}
+.st-15 .s15-quote {
+  position: absolute; left: calc(8.5 * var(--du)); top: calc(38 * var(--du)); width: calc(68.5 * var(--du)); margin: 0;
+  font-family: var(--f-hand); font-weight: 700; font-size: calc(7.5 * var(--du)); line-height: 1.196; color: var(--s15-ink);
+}
+.st-15 .s15-w { opacity: 0; }
+.st-15 .s15-note {
+  position: absolute; left: calc(9.7 * var(--du)); right: calc(7 * var(--du)); top: calc(90.5 * var(--du)); margin: 0;
+  font-family: var(--f-pen); font-weight: 400; font-size: calc(6.8 * var(--du)); line-height: 1.1; letter-spacing: 0;
+  color: var(--s15-violet); opacity: 0;
+}
+
+/* tap on the seal (t from the tap) */
+.st-15 .s15-card.is-open .s15-ruled { opacity: 0; }
+.st-15 .s15-card.is-open .s15-seal__whole { opacity: 0; }
+.st-15 .s15-card.is-open .s15-seal { cursor: default; }
+.st-15 .s15-card.is-open .s15-cord { animation: s15-cord .32s cubic-bezier(.71, -.06, .97, .65) both; }
+@keyframes s15-cord { to { transform: scaleX(0); } }
+.st-15 .s15-card.is-open .s15-flap { animation: s15-flap .8s cubic-bezier(.58, -.14, .21, 1.06) 85ms both; }
+@keyframes s15-flap { to { transform: rotateX(-178deg); } }
+.st-15 .s15-card.is-open .s15-prompt { opacity: 1; animation: s15-prompt .4s var(--k-ease) .55s both; }
+@keyframes s15-prompt { from { opacity: 0; transform: translateY(calc(1.54 * var(--du))); } }
+.st-15 .s15-card.is-open .s15-w { opacity: 1; animation: s15-show .45s var(--k-ease) calc(700ms + var(--i) * 50ms) both; }
+.st-15 .s15-card.is-open .s15-note { opacity: 1; animation: s15-show .5s ease-out var(--nd) both; }
+
+/* the wax cracks along a jagged line: two halves drop away (gravity curve), chips burst out */
+.st-15 .s15-half { opacity: 0; }
+.st-15 .s15-half--l {
+  transform-origin: 30% 50%;
+  clip-path: polygon(-30% -30%, 52% -30%, 52% 0, 47% 14%, 55% 27%, 46% 41%, 54% 55%, 45% 69%, 53% 83%, 48% 100%, 48% 130%, -30% 130%);
+}
+.st-15 .s15-half--r {
+  transform-origin: 70% 50%;
+  clip-path: polygon(52% -30%, 130% -30%, 130% 130%, 48% 130%, 48% 100%, 53% 83%, 45% 69%, 54% 55%, 46% 41%, 55% 27%, 47% 14%, 52% 0);
+}
+.st-15 .s15-card.is-open .s15-half--l { animation: s15-fall-l .8s cubic-bezier(.3, -.05, .95, .5) both, s15-gone .18s ease-out .62s both; }
+.st-15 .s15-card.is-open .s15-half--r { animation: s15-fall-r .8s cubic-bezier(.3, -.05, .95, .5) both, s15-gone .18s ease-out .62s both; }
+@keyframes s15-fall-l { to { transform: translate(calc(-16.4 * var(--du)), calc(43.6 * var(--du))) rotate(-52deg); } }
+@keyframes s15-fall-r { to { transform: translate(calc(16.4 * var(--du)), calc(43.6 * var(--du))) rotate(46deg); } }
+
+.st-15 .s15-shards { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.st-15 .s15-sh { position: absolute; left: calc(var(--ox) * var(--du)); top: calc(var(--oy) * var(--du)); opacity: 0; }
+.st-15 .s15-sh > i, .st-15 .s15-sh b { display: block; }
+.st-15 .s15-sh b {
+  width: calc(var(--w) * var(--du)); height: calc(var(--w) * var(--du)); margin: calc(var(--w) * var(--du) * -.5) 0 0 calc(var(--w) * var(--du) * -.5);
+  background: radial-gradient(circle at 34% 30%, #FA6A75 0, #D41A2B 48%, #8E0A16 100%);
+  clip-path: polygon(10% 22%, 68% 0, 100% 52%, 46% 100%, 0 70%);
+}
+.st-15 .s15-sh--1 b { clip-path: polygon(0 12%, 100% 34%, 58% 100%); }
+.st-15 .s15-sh--2 b { clip-path: polygon(22% 0, 100% 18%, 82% 88%, 12% 100%, 0 40%); }
+.st-15 .s15-card.is-open .s15-sh { animation: s15-shx .85s cubic-bezier(0, 0, .58, 1) both, s15-sho .85s linear both; }
+.st-15 .s15-card.is-open .s15-sh > i { animation: s15-shy .85s linear both; }
+.st-15 .s15-card.is-open .s15-sh b { animation: s15-shr .85s cubic-bezier(0, 0, .58, 1) both; }
+@keyframes s15-shx { to { transform: translateX(calc(var(--sx) * var(--du))); } }
+@keyframes s15-sho { 0%, 47% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes s15-shy {
+  0% { transform: none; animation-timing-function: cubic-bezier(.22, .6, .45, 1); }
+  30% { transform: translateY(calc(var(--su) * var(--du) * -1)); animation-timing-function: cubic-bezier(.5, 0, .85, .55); }
+  100% { transform: translateY(calc(var(--sd) * var(--du))); }
+}
+@keyframes s15-shr { to { transform: rotate(calc(var(--sr) * 1deg)); } }
+
+/* after the third letter the deck lifts a little so the closing line has room above the pill */
+.st-15 .s15.is-ended .s15-deck { animation: s15-lift .7s var(--k-ease) both; }
+@keyframes s15-lift { to { transform: translateY(calc(-6.4 * var(--du))); } }
+
+/* ---------- foot: hint line (swaps text, moves up when the pill arrives), closing line, pill ---------- */
+.st-15 .s15-foot { position: absolute; inset: 0; pointer-events: none; }
+.st-15 .s15-line {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(8.46 * var(--k-fs)); height: calc(4.23 * var(--k-fs));
+}
+.st-15 .s15-hint { position: absolute; left: 0; bottom: 0; text-align: left; white-space: nowrap; opacity: 0; color: var(--ink); }
+.st-15 .s15-hint.is-on { opacity: .8; }
+.st-15 .s15-hint.is-on.is-anim { animation: s15-hin .25s ease-out .27s both; }
+.st-15.is-in .s15-hint--seal.is-on:not(.is-anim) { animation: s15-hin .4s ease-out .5s both; }   /* first hint: 500 ms after the wipe starts */
+.st-15 .s15-hint.is-off { animation: s15-hout .25s ease-out both; }
+@keyframes s15-hin { from { opacity: 0; } }
+@keyframes s15-hout { from { opacity: .8; } to { opacity: 0; } }
+.st-15 .s15-foot.is-up .s15-line { animation: s15-up .45s var(--s15-line) both; }
+@keyframes s15-up { to { transform: translateY(calc(-16.4 * var(--k-fs))); } }
+
+.st-15 .s15-end {
+  position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(24.2 * var(--k-fs));
+  font-size: calc(7 * var(--k-fs)); line-height: 1.2; rotate: -2.5deg; color: var(--acc); opacity: 0;
+}
+.st-15 .s15-end.is-shown { opacity: 1; animation: s15-show .5s var(--k-ease) both; }
+
+.st-15 .s15-pill { bottom: calc(8.7 * var(--k-fs)); color: var(--bg); visibility: hidden; opacity: 0; pointer-events: none; }
+.st-15 .s15-pill.is-shown { visibility: visible; opacity: 1; pointer-events: auto; animation: s15-pill .7s var(--k-ease) both; }
+@keyframes s15-pill { from { opacity: 0; transform: translateY(calc(3.6 * var(--k-fs))); } }
+
+.st-15 .s15-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- reduced motion: fades only, no flying wax ---------- */
+.st-15.k-reduced.is-in .s15-head { animation: s15-show .24s ease-out both; }
+.st-15.k-reduced.is-in .s15-card { animation: s15-show .24s ease-out both; }
+.st-15.k-reduced.is-in .s15-card:is(.mv-a, .mv-b, .out-a, .out-b) { animation: s15-dim .24s ease-out both; }
+@keyframes s15-dim { from { opacity: .35; } }
+.st-15.k-reduced .s15-card .s15-shade { animation: none !important; }
+.st-15.k-reduced.is-in .s15-card .s15-seal__whole { animation: none; }
+.st-15.k-reduced .s15-card.is-open .s15-flap,
+.st-15.k-reduced .s15-card.is-open .s15-cord { animation: s15-gone .2s ease-out both; }
+.st-15.k-reduced .s15-card.is-open :is(.s15-half, .s15-sh, .s15-sh > i, .s15-sh b) { animation: none; opacity: 0; }
+.st-15.k-reduced .s15-card.is-open :is(.s15-prompt, .s15-w, .s15-note) { animation: s15-show .24s ease-out .1s both; }
+.st-15.k-reduced .s15-n.is-filled .s15-n__f { clip-path: none; animation: s15-show .24s ease-out both; }
+.st-15.k-reduced .s15-n:is(.in-a, .in-b) { animation: s15-show .24s ease-out both; }
+.st-15.k-reduced .s15-n:is(.out-a, .out-b) { animation: s15-gone .2s ease-out both; }
+.st-15.k-reduced .s15-foot.is-up .s15-line { animation: none; transform: translateY(calc(-16.4 * var(--k-fs))); }
+.st-15.k-reduced .s15-pill.is-shown, .st-15.k-reduced .s15-end.is-shown { animation: s15-show .24s ease-out both; }
+.st-15.k-reduced .s15.is-ended .s15-deck { animation: none; transform: translateY(calc(-6.4 * var(--du))); }
+
+/* polish: while the front letter waits to be opened, light slides across its wax every other breath — the seal is
+   the thing to tap. Mask-position + opacity only; gone once the letter opens and under reduced motion. */
+.st-15 .s15-seal__whole::after {
+  content: ""; position: absolute; inset: 16%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(255 238 230 / .7), rgb(255 238 230 / 0) 70%);
+  -webkit-mask: linear-gradient(115deg, transparent 38%, #000 50%, transparent 62%) 120% 0 / 300% 100% no-repeat;
+          mask: linear-gradient(115deg, transparent 38%, #000 50%, transparent 62%) 120% 0 / 300% 100% no-repeat;
+}
+.st-15.is-in .s15-card.is-front:not(.is-open) .s15-seal__whole::after { animation: s15-glint 4.8s cubic-bezier(.45, 0, .25, 1) calc(var(--bd, 1400ms) + 900ms) infinite; }
+@keyframes s15-glint {
+  0% { opacity: 0; -webkit-mask-position: 120% 0; mask-position: 120% 0; }
+  3% { opacity: 1; }
+  17% { opacity: 1; }
+  20%, 100% { opacity: 0; -webkit-mask-position: -20% 0; mask-position: -20% 0; }
+}
+.st-15.k-reduced .s15-seal__whole::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-15 .s15-seal__whole::after { animation: none !important; } }
+
+/* ---------- motion pass: a soft glow breathes behind the pack ---------- */
+.st-15 .s15-tex { animation: s15-glow 4.6s var(--k-ease-sway) 1s infinite alternate; }
+@keyframes s15-glow { from { opacity: .7; } to { opacity: 1; } }
+.st-15.k-reduced .s15-tex { animation: none; }
+@media (prefers-reduced-motion: reduce) { .st-15 .s15-tex { animation: none; } }

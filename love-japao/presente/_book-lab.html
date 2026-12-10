@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laboratório do livro | Love Cupido</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/livro.css">
+<link rel="stylesheet" href="../css/book/kit.css">
+<!-- _book-lab.html?p=NN abre direto na página NN (sem abertura). Extras: &reduced=1 · &tools=0 esconde a barra.
+     Barra: escolher página · recarregar o módulo da página atual sem recarregar o livro · 1:1 mostra a página plana. -->
+<script>
+  (function () {
+    var m = /[?&]p=(\d+)/.exec(location.search);
+    window.LCBOOK_LAB = { start: m ? Math.max(0, Math.min(45, +m[1])) : 1 };
+  })();
+</script>
+</head>
+<body>
+<div class="reader" id="reader" hidden></div>
+<script src="../js/musicbox.js"></script>
+<script src="../js/stories/data.js"></script>
+<script src="../js/book/manifest.js"></script>
+<script src="../js/book/data.js"></script>
+<script src="../js/book/kit.js"></script>
+<script src="../js/book/audio.js"></script>
+<script src="../js/livro.js"></script>
+<script>
+  (function () {
+    if (/[?&]tools=0/.test(location.search)) return;
+    var bar = document.createElement('div'); bar.className = 'lab';
+    var opts = LCBook.manifest.map(function (m) { return '<option value="' + m.i + '">' + m.id + ' · ' + m.title + '</option>'; }).join('');
+    bar.innerHTML = '<select aria-label="Página">' + opts + '</select><button data-r title="Recarregar o módulo">↻ módulo</button><button data-f title="Página plana 1:1">1:1</button>';
+    document.body.appendChild(bar);
+    var sel = bar.querySelector('select');
+    sel.value = String(window.LCBOOK_LAB.start);
+    sel.addEventListener('change', function () { var i = +sel.value; history.replaceState(null, '', '?p=' + i); LCBook.go(i); });
+    bar.querySelector('[data-r]').addEventListener('click', function () { var st = LCBook.state; st.live.forEach(function (id) { LCBook._reload(id); }); });
+    bar.querySelector('[data-f]').addEventListener('click', function () { document.documentElement.classList.toggle('lab-flat'); LCBook._layout(); });
+    setInterval(function () { var i = LCBook.state.i; if (document.activeElement !== sel && sel.value !== String(i)) sel.value = String(i); }, 500);
+  })();
+</script>
+<style>
+  /* 1:1 = livro sem inclinação, para conferir medidas da página */
+  .lab-flat .bk-book{transform:none!important}
+</style>
+</body>
+</html>

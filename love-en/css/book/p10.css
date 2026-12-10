@@ -1,0 +1,98 @@
+/* p10 · Pregado na memória — quadro de lembranças. Prefixo .x10- */
+.pg-p10 .x10-art{background-position:50% 50%}
+/* faixa de sol bem suave que atravessa o quadro (ambiente) */
+.x10-sun{position:absolute;left:-40cqw;top:0;width:60cqw;height:141.42cqw;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,236,200,0) 20%,rgba(255,236,200,.22) 50%,rgba(255,236,200,0) 80%);transform:skewX(-14deg)}
+.pg-p10.is-rest .x10-sun{animation:x10-sun 14s ease-in-out 3s infinite}
+@keyframes x10-sun{0%{opacity:0;transform:translateX(0) skewX(-14deg)}20%{opacity:1}60%{opacity:1}80%,100%{opacity:0;transform:translateX(150cqw) skewX(-14deg)}}
+
+/* título: já está no quadro antes da entrada (o quadro chega vazio, só com o título) */
+.pg-p10 .x10-head{top:16cqw;left:26cqw;right:26cqw;gap:1.2cqw}
+.pg-p10 .x10-head .k-in{opacity:1;animation:none}
+.pg-p10 .k-eyebrow{font-size:2.65cqw;letter-spacing:.3em;color:#8A6430;opacity:1;line-height:1.35}
+.pg-p10 .k-title{font-size:7cqw;color:#3A1E26;text-shadow:none;line-height:1.02}
+.pg-p10 .x10-hint,.pg-p10 .x10-done{position:absolute;left:24cqw;right:24cqw;top:35.2cqw;z-index:5;justify-content:center;text-align:center;color:#8E2846;text-shadow:none;font-size:3.4cqw}
+.pg-p10 .x10-hint::before{width:3.2cqw;height:3.2cqw}
+.pg-p10 .x10-done{font:600 4.4cqw/1 var(--hand);opacity:0;top:34.6cqw}
+.pg-p10.x10-all .x10-hint{visibility:hidden}
+.pg-p10.x10-all .x10-done{opacity:1}
+.x10-done.is-on{animation:x10-note .6s cubic-bezier(.16,1,.3,1) both}
+
+/* peças */
+.x10-it{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r));z-index:3}
+.x10-fl{position:relative;display:block;width:100%;text-align:center;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
+.x10-fl:active{transform:scale(.965)}
+.x10-it.is-flipped .x10-fl{transform:rotateY(180deg)}
+.x10-it.is-flipped .x10-fl:active{transform:rotateY(180deg) scale(.965)}
+.x10-f{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.x10-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;padding:2.4cqw;transform:rotateY(180deg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#4A2A32;font:600 4cqw/1.12 var(--hand);
+  background:repeating-linear-gradient(180deg,#FBF7F0 0 4.8cqw,#E9DCCB 4.8cqw 5cqw);box-shadow:0 .4cqw .8cqw rgba(40,20,20,.16),0 1.6cqw 3cqw -1cqw rgba(40,20,20,.32)}
+.x10-b b{font:600 2.65cqw/1 var(--serif);letter-spacing:.2em;color:#8E2846;font-variant-numeric:tabular-nums}
+.x10-ph{width:100%}
+.x10-ph--45{aspect-ratio:4/5}
+
+.x10-pola .x10-f{padding:1.5cqw 1.5cqw 0;background:#FBF7F0;box-shadow:0 .4cqw .8cqw rgba(40,20,20,.18),0 1.8cqw 3.6cqw -1cqw rgba(40,20,20,.36)}
+.x10-pola em{display:block;font:600 4.4cqw/1 var(--hand);font-style:normal;color:#4A2A32;padding:1.4cqw 0 2.2cqw}
+.x10-sq .x10-f{padding:1.2cqw;background:#FBF7F0;box-shadow:0 .4cqw .8cqw rgba(40,20,20,.18),0 1.6cqw 3cqw -1cqw rgba(40,20,20,.34)}
+.x10-sq .x10-ph{aspect-ratio:1}
+.x10-sq .x10-b{font-size:3.4cqw;padding:1.6cqw}
+.x10-film .k-film{box-shadow:0 1.6cqw 3cqw -1cqw rgba(30,10,10,.45)}
+.x10-film .x10-b{font-size:3.7cqw;flex-direction:row;gap:2.4cqw;text-align:left;padding:1.6cqw 3.2cqw}
+.x10-film .x10-b b{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:2.65cqw;letter-spacing:.12em}
+/* ingresso */
+.x10-tk__in{display:flex;align-items:center;gap:1.8cqw;padding:2cqw 4.6cqw 2cqw 3cqw;text-align:left;box-shadow:none;background:linear-gradient(90deg,#F7E9D2,#F1DDBE)}
+.x10-tk .x10-f{filter:drop-shadow(0 .8cqw .8cqw rgba(40,20,20,.28))}
+.x10-tk__ph{flex:none;width:8.4cqw;height:8.4cqw;border-radius:.6cqw}
+.x10-tk__t{display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.x10-tk__t small{font:600 2.65cqw/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#8E2846;white-space:nowrap}
+.x10-tk__t strong{font:italic 600 4.2cqw/1 var(--serif);color:#3A1E26;white-space:nowrap}
+.x10-tk__n{position:absolute;right:3.6cqw;top:1.4cqw;font:600 2.65cqw/1 var(--serif);color:rgba(58,30,38,.5);letter-spacing:.06em;transform:rotate(90deg) translateX(40%);transform-origin:right top}
+.x10-tk .x10-b{font-size:3.5cqw;border-radius:1.2cqw}
+/* selo */
+.x10-st__in{display:block;padding:1.2cqw;background:#FBF6EC;
+  -webkit-mask:radial-gradient(circle at .9cqw .9cqw,transparent .55cqw,#000 .6cqw) -.9cqw -.9cqw/1.8cqw 1.8cqw;mask:radial-gradient(circle at .9cqw .9cqw,transparent .55cqw,#000 .6cqw) -.9cqw -.9cqw/1.8cqw 1.8cqw}
+.x10-st .x10-f{filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.25))}
+.x10-st__ph{width:100%;aspect-ratio:4/4.4}
+.x10-st__in b{display:block;margin-top:.9cqw;font:600 2.65cqw/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#8E2846}
+.x10-st__in i{position:absolute;right:2cqw;top:2cqw;font:italic 600 2.65cqw/1 var(--serif);color:#FFF3E4;text-shadow:0 0 .8cqw rgba(0,0,0,.6)}
+.x10-st__b{background:#FBF6EC;font-size:3.4cqw;padding:1.4cqw}
+.x10-pm{position:absolute;left:58cqw;top:102.5cqw;width:28cqw;height:16.8cqw;z-index:4;color:rgba(110,28,52,.62);transform:rotate(-12deg);pointer-events:none;font-family:var(--serif);font-weight:700}
+.pg-p10 .x10-pm.k-in{transform:rotate(-12deg)}
+
+/* alfinetes e fitas entram depois da queda */
+.x10-pin{position:absolute;left:var(--px);top:var(--py);width:3.6cqw;height:3.6cqw;margin-left:-1.8cqw;border-radius:50%;z-index:7;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#F6A3B6,#B5304F 55%,#6E1129);box-shadow:.3cqw .7cqw .6cqw rgba(0,0,0,.35)}
+.x10-pin--gold{background:radial-gradient(circle at 35% 30%,#FBEBC0,#C9A25E 55%,#7C5A26)}
+.x10-tape{z-index:7}
+.pg-p10 .x10-pin,.pg-p10 .x10-tape{opacity:0}
+.pg-p10.is-shown .x10-pin,.pg-p10.is-shown .x10-tape,.pg-p10.x10-rm .x10-pin,.pg-p10.x10-rm .x10-tape{opacity:1}
+.pg-p10.is-rest .x10-pin{animation:x10-pin .32s cubic-bezier(.3,1.4,.5,1) var(--dp) both}
+.pg-p10.is-rest .x10-tape{animation:x10-tape .4s cubic-bezier(.2,1,.3,1) var(--dp) both}
+@keyframes x10-pin{from{opacity:0;transform:scale(1.7) translateY(-1.4cqw)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes x10-tape{from{opacity:0;transform:translateX(-50%) rotate(var(--r)) scaleX(.4)}to{opacity:1;transform:translateX(-50%) rotate(var(--r))}}
+
+/* o mirante balança de leve no alfinete (depois da queda) */
+.x10-sway{transform-origin:50% 0}
+.pg-p10.is-rest .x10-sway.k-in--drop{animation:k-drop .75s cubic-bezier(.2,1.25,.4,1) var(--d) both,x10-sway 5.5s ease-in-out 2.6s infinite}
+@keyframes x10-sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) + 1.5deg))}}
+
+/* bilhete e seta */
+.x10-note{position:absolute;left:50cqw;top:121.5cqw;width:18cqw;z-index:5;font-size:4cqw;color:#8E2846;text-align:center;transform:rotate(-5deg)}
+.pg-p10 .x10-note.k-in{transform:rotate(-5deg)}
+.x10-arrow{position:absolute;left:53cqw;top:112cqw;width:10cqw;height:8cqw;z-index:5;color:#6B4450;pointer-events:none}
+@keyframes x10-note{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
+
+/* poeira na luz */
+.x10-mote{position:absolute;left:var(--mx);top:var(--my);width:.9cqw;height:.9cqw;border-radius:50%;z-index:6;pointer-events:none;opacity:0;background:rgba(255,240,210,.9);box-shadow:0 0 1.2cqw rgba(255,230,180,.8)}
+.pg-p10.is-rest .x10-mote{animation:x10-mote var(--t) ease-in-out var(--dl,0s) infinite}
+@keyframes x10-mote{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}75%{opacity:.6}100%{opacity:0;transform:translate(6cqw,-14cqw)}}
+
+/* movimento reduzido: tudo no lugar, sem laços */
+.pg-p10.x10-rm .k-in{opacity:1!important;animation:none!important}
+.pg-p10.x10-rm .x10-sun,.pg-p10.x10-rm .x10-mote,.pg-p10.x10-rm .x10-pin,.pg-p10.x10-rm .x10-tape{animation:none!important}
+.pg-p10.x10-rm .x10-fl{transition-duration:.2s}
+@media (prefers-reduced-motion:reduce){
+  .pg-p10 .x10-pin,.pg-p10 .x10-tape{opacity:1;animation:none!important}
+  .pg-p10 .x10-sun,.pg-p10 .x10-mote{animation:none!important}
+}

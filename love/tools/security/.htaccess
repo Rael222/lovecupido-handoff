@@ -1,0 +1,71 @@
+# Love Cupido · cabeçalhos e bloqueios de segurança (Hostinger / LiteSpeed ou Apache).
+# Copiado para a raiz do site pelo tools/build_site.py. Testar depois de cada alteração.
+
+Options -Indexes
+ServerSignature Off
+
+# Não servir arquivos ocultos (.htaccess, .env, .git...) nem código-fonte de apoio
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(md|bak|orig|zip|log|map|test\.js|sh|py|ps1)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # No WordPress, lc-site é um destino interno das regras do domínio.
+  RewriteCond %{THE_REQUEST} "^[^ ]+[ ]+/+lc-site(?:/|[? ])" [NC]
+  RewriteRule ^ - [F,L]
+  # Bloqueia métodos de diagnóstico que não são usados pelo site
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|CONNECT)$ [NC]
+  RewriteRule .* - [F,L]
+
+  # Bloqueia o painel de demonstração, seus recursos e páginas de laboratório.
+  RewriteRule ^(?:(?:ko|ja|en)/)?(?:admin\.html$|(?:css|js)/admin(?:/|$)|presente/_[^/]+\.html$) - [F,L,NC]
+
+  # Impede acesso a arquivos de controle de versão e metadados de build.
+  RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+  RewriteRule (^|/)(?:package(?:-lock)?\.json|composer\.(?:json|lock)|tsconfig(?:\.[^/]+)?\.json)$ - [F,L,NC]
+
+  # A lista é gerada junto com robots.txt. A identificação depende do user-agent.
+  RewriteCond %{HTTP_USER_AGENT} ({{AI_CRAWLERS}}) [NC]
+  RewriteRule !^robots\.txt$ - [F,L,NC]
+
+  # Impede incorporação e fetch a partir de outras origens, inclusive com Referer suprimido.
+  # Navegação direta e links de compartilhamento para as páginas continuam disponíveis.
+  RewriteCond %{HTTP:Sec-Fetch-Site} ^(?:cross-site|same-site)$ [NC]
+  RewriteCond %{HTTP:Sec-Fetch-Mode} !^navigate$ [NC]
+  RewriteRule ^{{PROTECTED_ASSET_PATH}} - [F,L,NC]
+
+  # Navegadores legados podem enviar apenas o Referer.
+  RewriteCond %{HTTP:Sec-Fetch-Site} ^$
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^{{OFFICIAL_REFERERS}}(?:/|$) [NC]
+  RewriteRule ^{{PROTECTED_ASSET_PATH}} - [F,L,NC]
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "^/{{PROTECTED_ASSET_PATH}}" lc_protected_asset
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), usb=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Cross-Origin-Resource-Policy "same-origin" env=lc_protected_asset
+  Header always merge Vary "Sec-Fetch-Site, Sec-Fetch-Mode, Referer" env=lc_protected_asset
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; script-src 'self'{{INLINE_SCRIPT_HASHES}}; script-src-attr 'none'; connect-src 'self' data: blob: https://nominatim.openstreetmap.org; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>
+
+# Mantém o painel bloqueado mesmo sem mod_rewrite.
+<FilesMatch "^admin\.html$">
+  Require all denied
+  <IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "private, no-store"
+  </IfModule>
+</FilesMatch>

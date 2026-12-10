@@ -1,0 +1,243 @@
+/* Love Cupido · s25 · 贈りものの木 (常磐 night, a gold-line tree with origami ornaments, three washi boxes tied
+   with 水引, cards). --du = composition unit (1cqw on reference-shaped stages; shrinks on short stages so the
+   tree and the card fit between the title and the foot). */
+.st-25 {
+  --du: min(1cqw, calc(100cqh / 216.4));
+  --s25-gold: #E2C27A;
+  --s25-kin: var(--wa-kin, #C9A24A);
+  --s25-red: var(--wa-kurenai, #C1272D);
+  /* árvore: mola quase crítica (zeta .824, wn 11 rad/s), medida na referência */
+  --s25-tree: linear(0, 0.0347, 0.1187, 0.2279, 0.346, 0.4619, 0.5691, 0.6638, 0.7447, 0.8117, 0.8657, 0.9081, 0.9406, 0.9647, 0.982, 0.994, 1.0019, 1.0067, 1.0093, 1.0103, 1.0102, 1.0096, 1.0085, 1.0073, 1.0061, 1.0049, 1.0039, 1);
+  /* caixas caindo: zeta .496, wn 16.1 rad/s (passa 16 % do ponto e volta) */
+  --s25-drop: linear(0, 0.0703, 0.24, 0.4539, 0.6694, 0.8575, 1.0025, 1.0994, 1.1513, 1.1662, 1.1543, 1.126, 1.0904, 1.0546, 1.0234, 0.9994, 0.9833, 0.9748, 0.9724, 0.9744, 0.9791, 0.9851, 0.991, 0.9962, 1.0001, 1.0028, 1.0042, 1.0046, 1.0042, 1.0035, 1.0025, 1.0015, 1.0006, 1, 1);
+  /* cartão subindo da caixa: zeta .725, wn 13.8 rad/s */
+  --s25-card: linear(0, 0.0537, 0.1791, 0.3349, 0.4934, 0.6378, 0.7595, 0.8557, 0.9273, 0.977, 1.0089, 1.027, 1.0351, 1.0365, 1.0337, 1.0287, 1.0229, 1.0172, 1.0121, 1.0078, 1.0045, 1.0021, 1.0005, 0.9995, 0.9989, 0.9987, 0.9987, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-25 { --s25-tree: cubic-bezier(.25, 1.08, .4, 1); --s25-drop: cubic-bezier(.3, 1.5, .5, 1); --s25-card: cubic-bezier(.3, 1.15, .45, 1); }
+}
+
+/* ---------- background: night-green with faint snowflakes + a warm halo behind the tree ---------- */
+.st-25 .s25-bgpat {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 45% at 50% 62%, rgb(226 194 122 / .08), transparent 70%),
+    radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / .05), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg stroke='%233E7A5C' stroke-width='1' stroke-linecap='round' stroke-opacity='.45'%3E%3Cpath d='M12 7.5v9M8.1 9.75l7.8 4.5M8.1 14.25l7.8-4.5'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='1.2' fill='%233E8A68' fill-opacity='.6'/%3E%3Ccircle cx='38.5' cy='13' r='.8' fill='%233E8A68' fill-opacity='.45'/%3E%3C/svg%3E") 0 0 / calc(11.8 * var(--du)) calc(11.8 * var(--du)),
+    var(--bg);
+}
+
+/* ---------- head: gold counter kicker, poster greeting, handwritten signature ---------- */
+.st-25 .s25-head { position: absolute; z-index: 2; left: var(--k-pad); right: var(--k-pad); top: max(calc(21 * var(--k-fs)), calc(var(--lcs-top, 0px) + 2.5 * var(--k-fs))); }
+.st-25 .s25-kick { --k-dy: 2.05cqw; color: var(--s25-gold); }
+.st-25 .s25-title { margin-top: calc(2.4 * var(--k-fs)); font-size: calc(8.6 * var(--k-fs)); line-height: 1.3; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--ink); }
+.st-25 .s25-handwrap { --k-dy: 2.05cqw; margin-top: calc(1 * var(--k-fs)); }
+.st-25 .s25-hand {
+  margin: 0; font-family: var(--f-hand); font-weight: 600; font-size: calc(6.2 * var(--k-fs)); line-height: 1.3; letter-spacing: .08em;
+  color: var(--s25-gold); rotate: -3deg; transform-origin: left center; width: max-content;
+}
+
+/* ---------- pile area: tree + floor + three boxes (ref box 88.7 x 128.5cqw, bottom at 24.1cqw) ---------- */
+.st-25 .s25-pile {
+  position: absolute; z-index: 1; left: 50%; bottom: calc(24.1 * var(--du));
+  width: calc(88.7 * var(--du)); height: calc(128.5 * var(--du)); margin-left: calc(-44.35 * var(--du));
+}
+.st-25 .s25-halo {
+  position: absolute; left: 50%; top: 2%; width: 120%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 226 160 / .14), rgb(201 162 74 / .05) 55%, transparent);
+  pointer-events: none;
+}
+.st-25 .s25-tree {
+  position: absolute; left: calc(1.1 * var(--du)); top: calc(8.7 * var(--du)); width: calc(86.7 * var(--du)); height: calc(113.6 * var(--du));
+  transform-origin: 50% 100%;
+}
+.st-25 .s25-tree__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-25 .s25-floor {
+  position: absolute; left: calc(1.8 * var(--du)); top: calc(125.4 * var(--du)); width: calc(85.2 * var(--du)); height: calc(4.4 * var(--du));
+  border-radius: 50%; background: radial-gradient(closest-side, rgb(2 14 9 / .7), rgb(2 14 9 / .38) 60%, transparent);
+}
+/* ref: tree from 218 ms: translate 40px (10.3cqw) + scale .94 -> none on a near-critical spring (origin bottom),
+        opacity 0 -> 1 in 298 ms from 217 ms */
+.st-25:not(.is-in):not(.is-old):not(.is-out) .s25-tree { opacity: 0; }
+.st-25.is-in .s25-tree { animation: s25-tree .7s var(--s25-tree) 88ms both, s25-op .3s cubic-bezier(.28, .47, .7, .99) 87ms both; }
+@keyframes s25-tree { from { translate: 0 calc(10.3 * var(--du)); scale: .94; } }
+@keyframes s25-op { from { opacity: 0; } }
+
+/* idle: star breathes (scale 1 <-> 1.12, rotate 0 <-> 8deg, 2.4 s alternate), bulbs blink in sequence
+   (opacity 1 -> .35 -> 1, 1.8 s, from 900 ms + 110 ms each) */
+.st-25 .s25-star { transform-box: fill-box; transform-origin: 50% 54%; }
+.st-25.is-in .s25-star { animation: s25-star 2.4s ease-in-out infinite alternate; }
+@keyframes s25-star { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.06) rotate(5deg); } }
+.st-25.is-in .s25-bulb { animation: s25-blink 2.6s ease-in-out calc(770ms + var(--i) * 170ms) infinite; }
+@keyframes s25-blink { 0%, 100% { opacity: 1; } 44% { opacity: .5; } 50% { opacity: .78; } 56% { opacity: .45; } }
+/* the halo of each light breathes on its own beat */
+.st-25 .s25-bulb circle:first-child { transform-box: fill-box; transform-origin: 50% 50%; }
+.st-25.is-in .s25-bulb circle:first-child { animation: s25-halo 3.1s ease-in-out calc(var(--i) * -0.37s) infinite alternate; }
+@keyframes s25-halo { from { transform: scale(.7); opacity: .12; } to { transform: scale(1.25); opacity: .34; } }
+
+/* ---------- gift boxes (buttons) ---------- */
+.st-25 .s25-gift {
+  position: absolute; bottom: 0; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  aspect-ratio: 1; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transform-origin: 50% 50%;
+}
+.st-25 .s25-gift--1 { left: 26%; width: calc(35.5 * var(--du)); margin-left: calc(-17.75 * var(--du)); z-index: 2; --gr: -8deg; --gd: 288ms; }
+.st-25 .s25-gift--2 { left: 75%; width: calc(31.9 * var(--du)); margin-left: calc(-15.95 * var(--du)); z-index: 2; --gr: 8deg; --gd: 407ms; }
+.st-25 .s25-gift--3 { left: 51%; width: calc(29.3 * var(--du)); margin-left: calc(-14.65 * var(--du)); bottom: calc(13.3 * var(--du)); z-index: 1; --gr: -8deg; --gd: 527ms; }
+.st-25 .s25-gift:focus-visible { outline: none; }
+.st-25 .s25-gift:focus-visible .s25-gift__svg { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 1.4cqw rgb(226 194 122 / .9)); }
+.st-25 .s25-gift__in { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 80%; }
+.st-25 .s25-gift__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* ref: boxes fall from -120 % of their size with -8 / +8 / -8deg, ~120 ms apart, on an underdamped spring;
+        opacity 0 -> 1 in ~150 ms */
+.st-25:not(.is-in):not(.is-old):not(.is-out) .s25-gift { opacity: 0; }
+.st-25.is-in .s25-gift { animation: s25-drop .85s var(--s25-drop) var(--gd) both, s25-op .16s cubic-bezier(.15, .18, .56, 1) var(--gd) both; }
+@keyframes s25-drop { from { translate: 0 -120%; rotate: var(--gr); } }
+
+/* tap: the box rocks (370 ms), then lid and bow fly apart and fade (350 ms expo-out from +355 ms), confetti,
+   a warm puff of light, the number badge flips to a check */
+.st-25 .s25-gift.is-open .s25-gift__in { animation: s25-wiggle 370ms ease-in-out both; }
+@keyframes s25-wiggle {
+  0% { rotate: 0deg; } 18% { rotate: -1.5deg; } 35% { rotate: -4deg; } 53% { rotate: 4deg; } 72% { rotate: -2.2deg; } 88% { rotate: .8deg; } 100% { rotate: 0deg; }
+}
+.st-25 .s25-glid, .st-25 .s25-gbow, .st-25 .s25-badge { transform-box: fill-box; transform-origin: 50% 50%; }
+.st-25 .s25-gift.is-open .s25-glid { animation: s25-lid 350ms cubic-bezier(.12, .8, .3, 1) 355ms both; }
+.st-25 .s25-gift.is-open .s25-gbow { animation: s25-bowfly 350ms cubic-bezier(.12, .8, .3, 1) 355ms both; }
+@keyframes s25-lid    { to { translate: 14px -46px; rotate: 18deg; opacity: 0; } }
+@keyframes s25-bowfly { to { translate: -12px -63px; rotate: -40deg; opacity: 0; } }
+.st-25 .s25-badge__n { font-family: var(--f-poster); font-weight: 800; font-size: 11.6px; fill: var(--wa-sumi, #171412); }
+.st-25 .s25-badge__c, .st-25 .s25-badge__n { transition: fill .3s ease .4s; }
+.st-25 .s25-gift.is-open .s25-badge__c { fill: var(--wa-shu, #D9452B); }
+.st-25 .s25-gift.is-open .s25-badge__n { fill: var(--wa-shironeri, #FBF8F1); }
+.st-25 .s25-gift.is-open .s25-badge { animation: s25-badge .5s var(--k-spring) 380ms both; }
+@keyframes s25-badge { from { scale: .55; } }
+@keyframes s25-hide  { to { opacity: 0; } }
+.st-25 .s25-glow {
+  position: absolute; left: 50%; top: 30%; width: 90%; aspect-ratio: 1; margin: -45% 0 0 -45%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 240 200 / .85), rgb(226 194 122 / .35) 45%, transparent);
+  opacity: 0; pointer-events: none; mix-blend-mode: screen;
+}
+.st-25 .s25-gift.is-open .s25-glow { animation: s25-glow .9s ease-out 340ms both; }
+@keyframes s25-glow { 0% { opacity: 0; scale: .35; } 28% { opacity: .9; } 100% { opacity: 0; scale: 1.5; } }
+
+.st-25 .s25-confetti { position: absolute; left: 50%; top: 32%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.st-25 .s25-cf {
+  position: absolute; left: 0; top: 0; width: calc(2.2 * var(--du)); height: calc(2.8 * var(--du));
+  margin: calc(-1.4 * var(--du)) 0 0 calc(-1.1 * var(--du)); border-radius: 0 70% 0 70%;
+  background: var(--c); opacity: 0;
+}
+.st-25 .s25-cf--leaf { width: calc(1.4 * var(--du)); height: calc(1.2 * var(--du)); margin: calc(-.6 * var(--du)) 0 0 calc(-.7 * var(--du)); border-radius: calc(.15 * var(--du)); }
+/* ref: 12 pieces, 950 ms ease-out from ~+340 ms, opacity held to 55 % then out */
+.st-25 .s25-gift.is-open .s25-cf {
+  animation: s25-cfm 950ms cubic-bezier(.1, .65, .3, 1) calc(335ms + var(--cd)) both, s25-cfo 950ms ease-out calc(335ms + var(--cd)) both;
+}
+@keyframes s25-cfm {
+  from { translate: 0 0; scale: .4; rotate: 0deg; }
+  to { translate: calc(var(--dx) * var(--du)) calc((var(--dy) + 6) * var(--du)); scale: 1; rotate: var(--r); }
+}
+@keyframes s25-cfo { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- hint and pill ---------- */
+.st-25 .s25-hint {
+  position: absolute; z-index: 2; left: var(--k-pad); right: var(--k-pad); bottom: calc(12.1 * var(--k-fs));
+  text-align: center; color: var(--ink); opacity: .7;
+}
+.st-25 .s25-hint.is-gone { animation: s25-hintout .42s ease-out both; }
+@keyframes s25-hintout { to { opacity: 0; translate: 0 1.6cqw; } }
+.st-25 .s25-pill { z-index: 3; opacity: 0; visibility: hidden; pointer-events: none; }
+.st-25 .s25-pill.is-shown { visibility: visible; pointer-events: auto; opacity: 1; animation: s25-op .34s ease-out both, s25-pillup .6s var(--k-ease) both; }
+@keyframes s25-pillup { from { translate: 0 4.1cqw; } }
+
+/* ---------- modal card ---------- */
+.st-25 .s25-ovl {
+  position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center;
+  padding-top: calc(var(--lcs-top, 57px) * .45);
+  background: rgb(8 26 18 / .78); visibility: hidden; opacity: 0; pointer-events: none;
+}
+.st-25 .s25-ovl.is-shown { visibility: visible; opacity: 1; pointer-events: auto; animation: s25-op .24s ease-out both; }
+.st-25 .s25-ovl.is-hiding { visibility: visible; opacity: 0; animation: s25-ovout .254s cubic-bezier(.23, .4, .67, 1) both; }
+@keyframes s25-ovout { from { opacity: 1; } }
+.st-25 .s25-card {
+  display: none; position: relative; width: calc(88.7 * var(--du)); max-width: calc(100cqw - 2 * var(--k-pad));
+  background: var(--wa-shironeri, #FBF8F1); color: var(--wa-sumi, #171412); border-radius: calc(1.6 * var(--du));
+  box-shadow: 0 0 0 calc(.3 * var(--du)) rgb(201 162 74 / .7), 0 calc(3 * var(--du)) calc(9 * var(--du)) rgb(0 12 6 / .55);
+  rotate: -1deg; overflow: hidden;
+}
+.st-25 .s25-card.is-cur { display: block; }
+/* ref: card rises from the boxes: scale .55, rotate -8deg, +70.5cqw -> none (spring zeta .725), opacity 277 ms;
+        close: scale .6, rotate +6deg, +63cqw, opacity out in 250 ms */
+.st-25 .s25-ovl.is-shown .s25-card.is-cur { animation: s25-cardin .7s var(--s25-card) both, s25-op .277s cubic-bezier(.24, .12, .49, 1) both; }
+.st-25 .s25-ovl.is-hiding .s25-card.is-cur { animation: s25-cardout .46s cubic-bezier(.33, .8, .3, 1) both, s25-hide .25s cubic-bezier(.27, .15, .47, .9) both; }
+@keyframes s25-cardin  { from { scale: .55; rotate: -8deg; translate: 0 calc(70.5 * var(--du)); } }
+@keyframes s25-cardout { to { scale: .6; rotate: 6deg; translate: 0 calc(63 * var(--du)); } }
+
+.st-25 .s25-band {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  height: calc(15.7 * var(--du)); padding: 0 calc(3.4 * var(--du)) 0 calc(4.2 * var(--du));
+  background: var(--s25-red); color: var(--wa-shironeri, #FBF8F1);
+}
+.st-25 .s25-band::after {   /* stitched seam under the band */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(1.2 * var(--du));
+  background: linear-gradient(180deg, var(--s25-kin) 0 30%, transparent 30% 60%, var(--s25-kin) 60%);
+}
+.st-25 .s25-band__k {
+  font-family: var(--f-poster); font-weight: 700; font-size: calc(3.6 * var(--du));
+  line-height: 1.5; letter-spacing: .24em;
+}
+.st-25 .s25-x {
+  display: grid; place-items: center; width: calc(7.9 * var(--du)); height: calc(7.9 * var(--du)); padding: 0; border: 0;
+  border-radius: 50%; background: rgb(23 20 18 / .35); color: var(--wa-shironeri, #FBF8F1); cursor: pointer; box-shadow: inset 0 0 0 calc(.3 * var(--du)) rgb(251 248 241 / .5); -webkit-tap-highlight-color: transparent;
+  transition: scale .15s ease;
+}
+.st-25 .s25-x:active { scale: .92; }
+.st-25 .s25-x:focus-visible { outline: calc(.6 * var(--du)) solid var(--s25-gold); outline-offset: calc(.5 * var(--du)); }
+.st-25 .s25-x svg { width: calc(4.2 * var(--du)); height: calc(4.2 * var(--du)); }
+.st-25 .s25-cbody { padding: calc(5.7 * var(--du)) calc(5.6 * var(--du)) calc(6 * var(--du)); }
+.st-25 .s25-photo {
+  width: calc(68.4 * var(--du)); margin: 0 auto; padding: calc(1.8 * var(--du)); background: #fff; border-radius: calc(1 * var(--du));
+  box-shadow: 0 calc(.8 * var(--du)) calc(2.4 * var(--du)) rgb(40 30 10 / .28), 0 0 0 calc(.2 * var(--du)) rgb(201 162 74 / .5);
+  rotate: .8deg;
+}
+.st-25 .s25-photo img {
+  display: block; width: 100%; height: calc(85.5 * var(--du)); object-fit: cover; border-radius: calc(.5 * var(--du));
+  background: color-mix(in srgb, var(--wa-kinari, #F3ECDF) 70%, var(--wa-tokiwa, #1E4B37));
+}
+.st-25 .s25-ct {
+  margin: calc(4.2 * var(--du)) 0 0; font-family: var(--f-poster); font-weight: 800;
+  font-size: calc(7 * var(--du)); line-height: 1.35; letter-spacing: .04em; font-feature-settings: "palt"; word-break: auto-phrase; text-wrap: balance;
+}
+.st-25 .s25-msg { margin: calc(1.8 * var(--du)) 0 0; font-family: var(--f-ui); font-weight: 500; font-size: calc(4.1 * var(--du)); line-height: 1.75; letter-spacing: .04em; word-break: auto-phrase; }
+.st-25 .s25-sign {
+  margin: calc(.6 * var(--du)) 0 0 auto; width: max-content; font-family: var(--f-hand); font-weight: 600; font-size: calc(5.6 * var(--du));
+  line-height: 1.2; letter-spacing: .08em; color: var(--s25-red); rotate: -3deg;
+}
+.st-25 .s25-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* ---------- reduced motion ---------- */
+.st-25.k-reduced.is-in .s25-tree, .st-25.k-reduced.is-in .s25-gift { animation: k-fade .24s ease-out both; }
+.st-25.k-reduced .s25-star, .st-25.k-reduced .s25-bulb { animation: none !important; }
+.st-25.k-reduced .s25-gift.is-open .s25-gift__in, .st-25.k-reduced .s25-gift.is-open .s25-cf, .st-25.k-reduced .s25-gift.is-open .s25-glow { animation: none; }
+.st-25.k-reduced .s25-gift.is-open :is(.s25-glid, .s25-gbow) { animation: s25-hide .2s ease-out both; }
+.st-25.k-reduced .s25-gift.is-open .s25-badge { animation: none; }
+.st-25.k-reduced .s25-ovl.is-shown .s25-card.is-cur { animation: s25-op .2s ease-out both; }
+.st-25.k-reduced .s25-ovl.is-hiding .s25-card.is-cur { animation: s25-hide .18s ease-out both; }
+.st-25.k-reduced .s25-pill.is-shown { animation: s25-op .2s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .st-25.is-in .s25-tree, .st-25.is-in .s25-gift { animation: k-fade .24s ease-out both; }
+  .st-25 .s25-star, .st-25 .s25-bulb { animation: none !important; }
+  .st-25 .s25-gift.is-open .s25-gift__in, .st-25 .s25-gift.is-open .s25-cf, .st-25 .s25-gift.is-open .s25-glow { animation: none; }
+  .st-25 .s25-gift.is-open :is(.s25-glid, .s25-gbow) { animation: s25-hide .2s ease-out both; }
+  .st-25 .s25-ovl.is-shown .s25-card.is-cur { animation: s25-op .2s ease-out both; }
+  .st-25 .s25-ovl.is-hiding .s25-card.is-cur { animation: s25-hide .18s ease-out both; }
+}
+
+/* tap: a box gives under the finger and springs back */
+.st-25 .s25-gift__svg { transition: scale .5s cubic-bezier(.3, 1.25, .5, 1); transform-origin: 50% 90%; }
+.st-25 .s25-gift:active .s25-gift__svg { scale: .93 .9; transition-duration: .12s; }
+.st-25 .s25-fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.st-25 .s25-snow { opacity: .8; }
+.st-25.k-reduced .s25-bulb circle:first-child { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .st-25 .s25-bulb circle:first-child { animation: none !important; } .st-25 .s25-gift__svg { transition: none; } }
+
+/* hold-to-pause: segurar congela a cena inteira */
+.st-25.is-held, .st-25.is-held *, .st-25.is-held *::before, .st-25.is-held *::after { animation-play-state: paused !important; }

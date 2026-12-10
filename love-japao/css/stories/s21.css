@@ -1,0 +1,345 @@
+/* s21 · ひみつの言葉 (timeline in js/stories/s21.js)
+   Geometry shared with the chapter card s20 (its board sits exactly where this grid is):
+   shell padding · head 36fs · keyboard 41.5fs · mid = grid + 2.8fs + foot 4.4fs, centred, padding 3fs. */
+.st-21 .s21 {
+  /* the gap tightens past 8 letters so a long word never overflows the 390 stage */
+  --gap: min(calc(2 * var(--k-fs)), calc(16 * var(--k-fs) / var(--n, 5)));
+  /* 5 letters: 12.4fs cards; longer words (a customised d.secretWord) shrink to fit the width */
+  --tile: min(calc(12.4 * var(--k-fs)), calc((100cqw - 2 * var(--k-pad) - (var(--n, 5) - 1) * var(--gap)) / var(--n, 5)));
+  --line: calc(.36 * var(--k-fs));
+  --rad: calc(1.15 * var(--k-fs));
+  --persp: calc(110 * var(--k-fs));
+  /* 伝統色 game colours (same as s20): 常磐 right place / 山吹 elsewhere / 鼠 not in the word */
+  --g-hit: var(--wa-tokiwa, #1E4B37);
+  --g-near: var(--wa-yamabuki, #EDB12A);
+  --g-miss: #85807A;
+  --g-hit-ink: var(--wa-shironeri, #FBF8F1);
+  --g-near-ink: var(--wa-sumi, #171412);
+  --g-miss-ink: var(--wa-shironeri, #FBF8F1);
+  --g-paper: var(--wa-shironeri, #FBF8F1);
+  --g-sumi: var(--wa-sumi, #171412);
+  --g-cell: color-mix(in srgb, var(--wa-shu, #D9452B) 36%, transparent);   /* 原稿用紙 hairline */
+  --g-key: color-mix(in srgb, var(--wa-kinari, #F3ECDF) 82%, #8C7A5E);
+  --g-lift: 0 calc(.45 * var(--k-fs)) 0 color-mix(in srgb, var(--g-sumi) 14%, transparent);
+  --ease-calm: cubic-bezier(.65, 0, .35, 1);
+  --spring: linear(0, .043, .146, .28, .423, .562, .685, .79, .874, .938, .984, 1.015, 1.03, 1.034, 1.03, 1.024, 1.018, 1.012, 1.007, 1.003, 1.001, 1);
+}
+
+/* ---------------------------------------------------------------- shell: clue / board / keyboard */
+.st-21 .s21-shell {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  /* first line under the player chrome, also when the chrome is taller than 21.6fs (phone on its side) */
+  padding: max(calc(21.6 * var(--k-fs)), calc(var(--lcs-top, 57px) + 3.1 * var(--k-fs))) var(--k-pad) calc(5.1 * var(--k-fs) + var(--lcs-bottom, 0px));
+}
+.st-21 .s21-veil {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(var(--lcs-top, 57px) + 2 * var(--k-fs)); z-index: 6; pointer-events: none;
+  background: linear-gradient(var(--bg) 62%, color-mix(in srgb, var(--bg) 0%, transparent));
+}
+.st-21 .s21-head { position: relative; z-index: 2; flex: none; height: calc(36 * var(--k-fs)); }
+.st-21 .s21-kick { opacity: .62; letter-spacing: .18em; }
+.st-21 .s21-tag {
+  display: flex; margin-top: calc(2.6 * var(--k-fs));
+  background: var(--wa-shu, #D9452B); color: var(--g-paper); letter-spacing: .24em; padding-left: 3.2cqw; padding-right: 2.8cqw;
+}
+.st-21 .s21-title {
+  margin-top: calc(3.1 * var(--k-fs)); font-family: var(--f-poster); font-weight: 700; line-height: 1.24;
+  letter-spacing: .03em; font-feature-settings: "palt";
+}
+.st-21 .s21-mid {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(2.8 * var(--k-fs)); padding: calc(3 * var(--k-fs)) 0;
+}
+.st-21 .s21-glide { position: relative; z-index: 1; transform-origin: 50% 0; }
+.st-21 .s21-grid { display: grid; gap: var(--gap); }
+.st-21 .s21-row { display: grid; grid-template-columns: repeat(var(--n, 5), var(--tile)); gap: var(--gap); }
+.st-21 .s21-slot {
+  position: relative; width: var(--tile); height: var(--tile); border-radius: var(--rad);
+  background: color-mix(in srgb, var(--g-paper) 38%, transparent);
+  box-shadow: inset 0 0 0 var(--line) var(--g-cell);
+}
+
+/* active slot ring + blinking caret (朱) */
+.st-21 .s21-ring {
+  position: absolute; inset: 0; z-index: 2; display: none; border-radius: var(--rad);
+  box-shadow: inset 0 0 0 calc(1.4 * var(--line)) var(--g-sumi); pointer-events: none;
+}
+.st-21 .s21-ring.is-on { display: block; }
+.st-21 .s21-caret {
+  position: absolute; left: 50%; top: 50%; width: calc(.55 * var(--k-fs)); height: calc(5.2 * var(--k-fs));
+  margin: calc(-2.6 * var(--k-fs)) 0 0 calc(-.275 * var(--k-fs)); border-radius: calc(.3 * var(--k-fs)); background: var(--wa-shu, #D9452B);
+  animation: s21-blink 1.1s steps(1) infinite;
+}
+@keyframes s21-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* letter cards: placed, flipped, wave */
+.st-21 .s21-chip, .st-21 .s21-hop, .st-21 .s21-flip { position: absolute; inset: 0; }
+.st-21 .s21-chip { z-index: 1; }
+.st-21 .s21-flip { transform-style: preserve-3d; transform: perspective(var(--persp)) rotateX(0deg); }
+.st-21 .s21-face {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--rad);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.st-21 .s21-face b {
+  position: relative; z-index: 1;
+  font-family: var(--f-poster); font-weight: 700; font-size: calc(var(--tile) * .54); line-height: 1; padding-top: .04em;
+}
+/* 白練 washi card, sumi hairline, a little thickness below */
+.st-21 .s21-face--p { background: var(--g-paper); color: var(--g-sumi); box-shadow: inset 0 0 0 var(--line) var(--g-sumi), var(--g-lift); }
+/* karuta colours with a thin inner frame */
+.st-21 .s21-face--b { transform: rotateX(180deg); color: var(--g-miss-ink); background: var(--g-miss); box-shadow: var(--g-lift); }
+.st-21 .s21-face--b::before {
+  content: ""; position: absolute; inset: calc(.85 * var(--k-fs)); border-radius: calc(.55 * var(--k-fs));
+  box-shadow: inset 0 0 0 calc(.2 * var(--k-fs)) color-mix(in srgb, currentColor 34%, transparent);
+}
+.st-21 .s21-face--b.is-hit { background: var(--g-hit); color: var(--g-hit-ink); }
+.st-21 .s21-face--b.is-hit::before { box-shadow: inset 0 0 0 calc(.2 * var(--k-fs)) color-mix(in srgb, var(--wa-matcha, #B6C38A) 60%, transparent); }
+.st-21 .s21-face--b.is-near { background: var(--g-near); color: var(--g-near-ink); }
+
+.st-21 .s21-chip.is-new {
+  animation: s21-pop-t 260ms var(--k-ease) both, s21-pop-s 260ms var(--k-ease) both, s21-in 90ms linear both;
+}
+.st-21 .s21-chip.is-gone { animation: s21-gone 140ms cubic-bezier(.3, 0, .6, 1) both; }
+.st-21 .s21-chip.is-flip .s21-flip { animation: s21-flip var(--fdur, 520ms) var(--ease-calm) var(--fdel, 0ms) both; }
+.st-21 .s21-chip.is-hop .s21-hop { animation: s21-hop 520ms linear var(--hdel, 0ms) both; }
+@keyframes s21-pop-t { from { translate: 0 calc(-2.4 * var(--k-fs)); } }
+@keyframes s21-pop-s { from { scale: 1.1; } }
+@keyframes s21-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s21-gone { to { opacity: 0; translate: 0 calc(-2 * var(--k-fs)); scale: .9; } }
+@keyframes s21-flip {
+  from { transform: perspective(var(--persp)) rotateX(0deg); }
+  to { transform: perspective(var(--persp)) rotateX(180deg); }
+}
+@keyframes s21-hop {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  42% { translate: 0 calc(-3 * var(--k-fs)); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  100% { translate: 0 0; }
+}
+.st-21 .s21-row.is-shake { animation: s21-shake 420ms linear both; }
+@keyframes s21-shake {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  12% { translate: calc(-1.4 * var(--k-fs)) 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  34% { translate: calc(1.2 * var(--k-fs)) 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  56% { translate: calc(-.9 * var(--k-fs)) 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  78% { translate: calc(.45 * var(--k-fs)) 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { translate: 0 0; }
+}
+
+/* legend + slip ("5文字で入力してね") share the line under the board */
+.st-21 .s21-foot { position: relative; flex: none; height: calc(4.4 * var(--k-fs)); display: grid; place-items: center; }
+.st-21 .s21-legend {
+  margin: 0; display: flex; justify-content: center; gap: calc(4.6 * var(--k-fs)); white-space: nowrap;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(2.9 * var(--k-fs)); line-height: 1.5; letter-spacing: .06em;
+  transition: opacity .2s ease, translate .3s var(--k-ease);
+}
+.st-21 .s21-legend span { display: inline-flex; align-items: center; gap: calc(1.5 * var(--k-fs)); }
+.st-21 .s21-legend i { width: calc(3.1 * var(--k-fs)); aspect-ratio: 1; border-radius: calc(.6 * var(--k-fs)); background: var(--g-miss); }
+.st-21 .s21-legend i.is-hit { background: var(--g-hit); }
+.st-21 .s21-legend i.is-near { background: var(--g-near); }
+.st-21 .s21-toast {
+  position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; pointer-events: none;
+  padding: calc(1.7 * var(--k-fs)) calc(4.4 * var(--k-fs)) calc(1.6 * var(--k-fs)); border-radius: calc(.9 * var(--k-fs));
+  background: var(--g-sumi); color: var(--g-paper);
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(3.4 * var(--k-fs)); line-height: 1.3; letter-spacing: .08em;
+  opacity: 0; translate: -50% calc(-50% + 1.2 * var(--k-fs));
+  transition: opacity .22s ease, translate .4s var(--k-ease);
+}
+.st-21 .s21.is-toast .s21-toast { opacity: 1; translate: -50% -50%; }
+.st-21 .s21.is-toast .s21-legend { opacity: 0; translate: 0 calc(-1 * var(--k-fs)); }
+.st-21 .s21-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* keyboard: small washi tiles; 決定 is the sumi key, 消す a hairline key */
+.st-21 .s21-kb { flex: none; display: grid; gap: calc(1.55 * var(--k-fs)); position: relative; z-index: 2; }
+.st-21 .s21-krow { display: flex; gap: 1.3cqw; }
+.st-21 .s21-key {
+  flex: 1 1 0; min-width: 0; height: calc(12.8 * var(--k-fs)); margin: 0; padding: 0; border: 0; border-radius: var(--rad);
+  display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  background: var(--g-key); color: var(--g-sumi); box-shadow: var(--g-lift);
+  font-family: var(--f-poster); font-weight: 700; font-size: calc(4 * var(--k-fs)); line-height: 1;
+  position: relative; overflow: hidden;
+  transition: scale .45s cubic-bezier(.3, 1.25, .5, 1), translate .45s cubic-bezier(.3, 1.25, .5, 1);   /* recolour is instant (keys take their state at +1520) */
+}
+.st-21 .s21-krow:nth-child(3) .s21-key { flex: 0 0 calc((100% - 9 * 1.3cqw) / 10); }
+.st-21 .s21-krow:nth-child(3) .s21-key--wide { flex: 1 1 0; }
+.st-21 .s21-key--wide { font-family: var(--f-ui); font-weight: 700; font-size: calc(3.5 * var(--k-fs)); letter-spacing: .1em; padding-left: .1em; }
+.st-21 .s21-key--go { background: var(--g-sumi); color: var(--g-paper); }
+.st-21 .s21-key--del { background: transparent; box-shadow: inset 0 0 0 var(--line) color-mix(in srgb, var(--g-sumi) 55%, transparent); }
+.st-21 .s21-key:active { scale: .93; translate: 0 calc(.3 * var(--k-fs)); transition-duration: .08s; }
+.st-21 .s21-key:focus-visible { outline: .6cqw solid var(--wa-shu, #D9452B); outline-offset: .4cqw; }
+.st-21 .s21-key.is-hit { background: var(--g-hit); color: var(--g-hit-ink); }
+.st-21 .s21-key.is-near { background: var(--g-near); color: var(--g-near-ink); }
+.st-21 .s21-key.is-miss { background: var(--g-miss); color: color-mix(in srgb, var(--g-miss-ink) 88%, transparent); }
+
+/* ---------------------------------------------------------------- entrance (under the sakura wipe) */
+.st.is-in .s21-kick { animation: s21-ink .9s cubic-bezier(.6, 0, .2, 1) 280ms both; }
+@keyframes s21-ink { from { opacity: 0; clip-path: inset(-20% 100% -20% -2%); } 30% { opacity: .62; } to { opacity: .62; clip-path: inset(-20% -2% -20% -2%); } }
+.st.is-in .s21-tag { animation: s21-in .5s var(--k-ease) 340ms both; }
+.st.is-in .s21-legend { animation: s21-rise .45s var(--k-ease) 500ms both; }
+@keyframes s21-in-62 { from { opacity: 0; } to { opacity: .62; } }
+@keyframes s21-rise { from { opacity: 0; translate: 0 calc(2 * var(--k-fs)); } }
+.st-21:not(.is-in):not(.is-old):not(.is-out) :is(.s21-kick, .s21-tag, .s21-legend) { opacity: 0; }
+
+/* ---------------------------------------------------------------- result phase */
+.st-21 .s21-glide.is-glide { animation: s21-glide .7s var(--k-ease) both; }
+@keyframes s21-glide { from { translate: 0 var(--gy0, 0cqw); scale: var(--gs0, 1); } to { translate: 0 var(--gy1, 0cqw); scale: var(--gs1, 1); } }
+.st-21 .s21.is-result .s21-kb { pointer-events: none; animation: s21-kb-out 320ms cubic-bezier(.16, 1, .3, 1) both, s21-out 160ms linear both; }
+.st-21 .s21.is-result .s21-legend, .st-21 .s21.is-result .s21-row.is-spare { animation: s21-out 220ms ease-out both; }
+.st-21 .s21.is-back .s21-kb { animation: s21-kb-in 440ms var(--k-ease) both; }
+.st-21 .s21.is-back .s21-legend { animation: s21-in 260ms ease-out 60ms both; }
+@keyframes s21-kb-out { to { translate: 0 calc(7.7 * var(--k-fs)); } }
+@keyframes s21-kb-in { from { opacity: 0; translate: 0 calc(7.7 * var(--k-fs)); } }
+@keyframes s21-out { to { opacity: 0; } }
+
+.st-21 .s21-host { position: absolute; left: var(--k-pad); right: var(--k-pad); bottom: calc(3 * var(--k-fs) + var(--lcs-bottom, 0px)); z-index: 5; }
+.st-21 .s21-card { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; }
+.st-21 .s21-card.is-on {
+  pointer-events: auto;
+  animation: s21-card-t 700ms var(--spring) both, s21-card-r 700ms var(--k-ease) both, s21-in 320ms cubic-bezier(.25, .1, .35, 1) both;
+}
+.st-21 .s21-card.is-leaving { pointer-events: none; animation: s21-card-leave 240ms cubic-bezier(.5, 0, .75, 0) both; }
+@keyframes s21-card-t { from { translate: 0 calc(9 * var(--k-fs)); } }
+@keyframes s21-card-r { from { rotate: -1.5deg; } }
+@keyframes s21-card-leave { from { opacity: 1; } to { opacity: 0; translate: 0 calc(5 * var(--k-fs)); } }
+/* washi card with a sumi hairline and a thin gold inner frame (祝儀袋-like) */
+.st-21 .s21-card__body {
+  position: relative; background: var(--g-paper); border-radius: calc(2.2 * var(--k-fs));
+  box-shadow:
+    inset 0 0 0 var(--line) var(--g-sumi),
+    inset 0 0 0 calc(1.5 * var(--k-fs)) var(--g-paper),
+    inset 0 0 0 calc(1.72 * var(--k-fs)) color-mix(in srgb, var(--wa-kin, #C9A24A) 75%, transparent),
+    0 calc(1.6 * var(--k-fs)) calc(4 * var(--k-fs)) calc(-1.4 * var(--k-fs)) color-mix(in srgb, var(--g-sumi) 22%, transparent);
+  padding: calc(7 * var(--k-fs)) calc(6 * var(--k-fs)) calc(5.6 * var(--k-fs)); text-align: center;
+}
+.st-21 .s21-card.is-on .s21-card__body { animation: s21-thud 200ms linear 550ms both; }
+@keyframes s21-thud {
+  0% { translate: 0 0; scale: 1; }
+  30% { translate: 0 calc(.5 * var(--k-fs)); scale: .985; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  100% { translate: 0 0; scale: 1; }
+}
+.st-21 .s21-card__kick {
+  margin: 0; font-family: var(--f-ui); font-weight: 700; font-size: calc(3 * var(--k-fs)); line-height: 1.5;
+  letter-spacing: .24em; color: var(--g-sumi); opacity: .62;
+}
+.st-21 .s21-answer { display: flex; justify-content: center; gap: calc(1.6 * var(--k-fs)); margin-top: calc(2.8 * var(--k-fs)); }
+.st-21 .s21-aslot {
+  --a: min(calc(11 * var(--k-fs)), calc((100cqw - 2 * var(--k-pad) - 12 * var(--k-fs) - (var(--n, 5) - 1) * 1.6 * var(--k-fs)) / var(--n, 5)));
+  position: relative; width: var(--a); height: var(--a); border-radius: var(--rad);
+  box-shadow: inset 0 0 0 var(--line) var(--g-cell);
+}
+.st-21 .s21-aslot .s21-face b { font-size: calc(var(--a) * .55); }
+.st-21 .s21-card:not(.is-on) .s21-aslot .s21-chip { opacity: 0; }
+.st-21 .s21-kana {
+  margin: calc(2.4 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 600; font-size: calc(4 * var(--k-fs));
+  line-height: 1.3; letter-spacing: .5em; padding-left: .5em; color: var(--g-hit);
+}
+.st-21 .s21-card.is-on .s21-kana { animation: s21-in .6s var(--k-ease) 1450ms both; }
+.st-21 .s21-note {
+  margin: calc(2.6 * var(--k-fs)) auto 0; max-width: 70cqw; font-family: var(--f-hand); font-weight: 600;
+  font-size: calc(5.2 * var(--k-fs)); line-height: 1.6; color: var(--wa-suou, #7E2635);
+  word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+}
+.st-21 .s21-pill { margin-top: calc(4.4 * var(--k-fs)); height: calc(13.3 * var(--k-fs)); letter-spacing: .12em; }
+.st-21 .s21-card.is-on .s21-pill { animation: s21-rise-p .5s var(--k-ease) 800ms both; }
+@keyframes s21-rise-p { from { opacity: 0; translate: 0 calc(3 * var(--k-fs)); } }
+.st-21 .s21-card__title {
+  margin: calc(1.6 * var(--k-fs)) 0 0; font-family: var(--f-poster); font-weight: 700; font-size: calc(6.6 * var(--k-fs));
+  line-height: 1.35; letter-spacing: .04em; font-feature-settings: "palt"; color: var(--g-sumi);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.st-21 .s21-card__acts { display: grid; gap: calc(2.4 * var(--k-fs)); margin-top: calc(4.6 * var(--k-fs)); }
+.st-21 .s21-btn {
+  display: flex; align-items: center; justify-content: center; gap: calc(2 * var(--k-fs)); height: calc(13.3 * var(--k-fs));
+  margin: 0; padding: 0 6cqw; border: 0; border-radius: 99cqw; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font-family: var(--f-ui); font-weight: 700; font-size: calc(4.1 * var(--k-fs)); line-height: 1; letter-spacing: .12em;
+  transition: translate .15s ease;
+}
+.st-21 .s21-btn svg { width: calc(4.4 * var(--k-fs)); height: calc(4.4 * var(--k-fs)); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.st-21 .s21-btn--solid { background: var(--g-sumi); color: var(--g-paper); }
+.st-21 .s21-btn--line { background: transparent; color: var(--g-sumi); box-shadow: inset 0 0 0 var(--line) var(--g-sumi); }
+.st-21 .s21-btn:active { translate: 0 .5cqw; }
+.st-21 .s21-btn:focus-visible, .st-21 .s21-pill:focus-visible { outline: .6cqw solid var(--wa-shu, #D9452B); outline-offset: .8cqw; }
+
+/* 印 stamp: vermilion seal, brush lettering, worn ink; straddles the card's top edge */
+.st-21 .s21-stamp {
+  position: absolute; right: calc(4 * var(--k-fs)); top: calc(-6.4 * var(--k-fs)); z-index: 2; rotate: -6deg;
+  padding: calc(1 * var(--k-fs)); border-radius: calc(1.4 * var(--k-fs)); background: var(--g-paper);
+  color: var(--stamp, var(--wa-hanko, #C8321E)); opacity: 0;
+}
+.st-21 .s21-stamp__ink {
+  display: block; padding: calc(1.5 * var(--k-fs)) calc(3 * var(--k-fs)) calc(1.6 * var(--k-fs)); border-radius: calc(.9 * var(--k-fs));
+  border: calc(.75 * var(--k-fs)) solid currentColor;
+  font-family: var(--f-brush); font-weight: 400; font-size: calc(7 * var(--k-fs)); line-height: 1; letter-spacing: .08em;
+  padding-left: calc(3 * var(--k-fs) + .08em); white-space: nowrap;
+  -webkit-mask: var(--wa-worn) 0 0 / calc(22 * var(--k-fs)) auto; mask: var(--wa-worn) 0 0 / calc(22 * var(--k-fs)) auto;
+}
+.st-21 .s21-stamp--ink { --stamp: var(--g-sumi); }
+.st-21 .s21-stamp--ai { --stamp: var(--wa-ai, #1D4E7E); }
+.st-21 .s21-card.is-on .s21-stamp {
+  animation: s21-slam 240ms cubic-bezier(.55, 0, .9, .45) 310ms both, s21-in 80ms ease-out 310ms both;
+}
+@keyframes s21-slam { from { translate: 0 calc(-3 * var(--k-fs)); scale: 1.9; rotate: -14deg; } }
+
+/* ---------------------------------------------------------------- reduced motion */
+.st-21.k-reduced .s21-chip.is-flip .s21-flip { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+.st-21.k-reduced .s21-chip.is-new { animation: s21-in .12s linear both; }
+.st-21.k-reduced :is(.s21-chip.is-hop .s21-hop, .s21-row.is-shake, .s21-glide.is-glide, .s21-card.is-on .s21-card__body, .s21-caret) { animation: none; }
+.st-21.k-reduced .s21-glide.is-glide { translate: 0 var(--gy1, 0cqw); scale: var(--gs1, 1); }
+.st-21.k-reduced .s21-card.is-on { animation: s21-in .24s ease-out both; }
+.st-21.k-reduced .s21-card.is-on :is(.s21-stamp, .s21-pill, .s21-kana) { animation: s21-in .24s ease-out both; }
+.st-21.k-reduced :is(.s21-toast, .s21-legend) { transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .st-21 .s21-chip.is-flip .s21-flip { animation: none; transform: perspective(var(--persp)) rotateX(180deg); }
+  .st-21 .s21-chip.is-new { animation: s21-in .12s linear both; }
+  .st-21 :is(.s21-chip.is-hop .s21-hop, .s21-row.is-shake, .s21-glide.is-glide, .s21-card.is-on .s21-card__body, .s21-caret) { animation: none; }
+  .st-21 .s21-glide.is-glide { translate: 0 var(--gy1, 0cqw); scale: var(--gs1, 1); }
+  .st-21 .s21-card.is-on { animation: s21-in .24s ease-out both; }
+  .st-21 .s21-card.is-on :is(.s21-stamp, .s21-pill, .s21-kana) { animation: s21-in .24s ease-out both; }
+  .st-21 :is(.s21-toast, .s21-legend) { transition: opacity .2s ease; }
+}
+
+/* ================================================================ motion pass v2
+   entrance order: kicker ink → chip → title phrases → grid cells (diagonal cascade) → legend → keyboard rows;
+   ambient: a few far sakura petals behind everything; keys: spring squash + ink ripple;
+   win: stamp squash + ink spread + one small 花火 burst behind the stamp. */
+.st-21 .s21-air { position: absolute; inset: 0; pointer-events: none; }
+.st-21 .s21-petals { opacity: 0; }
+.st.is-in .s21-petals { animation: s21-in 2.4s ease-out 1600ms both; }
+.st.is-in .s21-slot { animation: s21-cell .6s var(--k-ease) calc(420ms + var(--cd, 0ms)) both; }
+@keyframes s21-cell { from { opacity: 0; scale: .9; } }
+.st.is-in .s21-krow { animation: s21-rise .55s var(--k-ease) both; }
+.st.is-in .s21-krow:nth-child(1) { animation-delay: 620ms; }
+.st.is-in .s21-krow:nth-child(2) { animation-delay: 690ms; }
+.st.is-in .s21-krow:nth-child(3) { animation-delay: 760ms; }
+.st-21:not(.is-in):not(.is-old):not(.is-out) :is(.s21-slot, .s21-krow) { opacity: 0; }
+/* key ink ripple */
+.st-21 .s21-key::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(16 * var(--k-fs)); aspect-ratio: 1; margin: calc(-8 * var(--k-fs)) 0 0 calc(-8 * var(--k-fs));
+  border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, currentColor 26%, transparent), transparent);
+  opacity: 0; scale: .2; pointer-events: none;
+}
+.st-21 .s21-key.is-tap::after { animation: s21-ripple .5s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes s21-ripple { from { opacity: 1; scale: .2; } to { opacity: 0; scale: 1.15; } }
+/* stamp: squash on impact, ink spreads out from the seal */
+.st-21 .s21-stamp__spread {
+  position: absolute; inset: calc(.4 * var(--k-fs)); border-radius: calc(1.6 * var(--k-fs)); pointer-events: none;
+  box-shadow: 0 0 0 calc(.5 * var(--k-fs)) currentColor; opacity: 0;
+}
+.st-21 .s21-card.is-on .s21-stamp__spread { animation: s21-spread .7s cubic-bezier(.16, 1, .3, 1) 550ms both; }
+@keyframes s21-spread { from { opacity: .45; scale: .96; } to { opacity: 0; scale: 1.28; } }
+.st-21 .s21-card.is-on .s21-stamp__ink { animation: s21-squash .42s linear 550ms both; }
+@keyframes s21-squash {
+  0% { scale: 1 1; }
+  22% { scale: 1.07 .9; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  60% { scale: .985 1.02; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  100% { scale: 1 1; }
+}
+.st-21 .s21-hanabi { --wa-hanabi-z: 1; }
+.st-21.k-reduced :is(.s21-slot, .s21-krow, .s21-stamp__ink, .s21-stamp__spread) { animation: none !important; }
+.st-21.k-reduced .s21-key::after { animation: none !important; }
+.st-21.k-reduced.is-in .s21-kick { animation: s21-in-62 .24s ease-out both; }
+.st-21.k-reduced .s21-key { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-21 :is(.s21-slot, .s21-krow, .s21-stamp__ink, .s21-stamp__spread) { animation: none !important; }
+  .st-21 .s21-key::after { animation: none !important; }
+  .st-21.is-in .s21-kick { animation: s21-in-62 .24s ease-out both; }
+  .st-21 .s21-key { transition: none; }
+}

@@ -1,0 +1,148 @@
+/* Love Cupido · tela 14 · Capítulo 03 · "Só nós dois" (lilás, três cartas lacradas)
+   Medidas da referência a 390 x 844 (1cqw = 3.9px). --du = unidade da composição: 1cqw em telas no formato
+   da referência, encolhe em telas baixas para a mesa de cartas caber entre o kicker e o título. */
+/* short stages (phone landscape: 280 x 390 column): the kit's --k-top (20.5 k-fs) would slide under the 57 px player
+   chrome; keep the first line just below it and shrink the composition unit by the same amount (no-op at 390x844) */
+.st.st-14 {
+  --s14-k0: calc(20.5 * var(--k-fs));
+  --k-top: max(var(--s14-k0), calc(var(--lcs-top) + var(--k-fs)));
+  --du: min(1cqw, calc((100cqh - 1.5 * (var(--k-top) - var(--s14-k0))) / 216.4));
+}
+.st-14 {
+  --s14-deal: linear(0, 0.034, 0.1179, 0.2296, 0.3525, 0.475, 0.5895, 0.6914, 0.7785, 0.8502, 0.9073, 0.9509, 0.9829, 1.0052, 1.0196, 1.0279, 1.0316, 1.0321, 1.0303, 1.0272, 1.0235, 1.0195, 1.0156, 1.012, 1.0089, 1.0063, 1.0041, 1.0025, 1.0012, 1.0003, 0.9996, 0.9993, 0.999, 0.999, 0.999, 0.9991, 1);
+  --s14-stamp: linear(0, 0.0598, 0.2104, 0.4105, 0.624, 0.8231, 0.989, 1.1117, 1.1889, 1.2239, 1.2241, 1.1988, 1.1577, 1.1096, 1.062, 1.0201, 0.9871, 0.9644, 0.9518, 0.9481, 0.9513, 0.9591, 0.9695, 0.9806, 0.9909, 0.9995, 1.0059, 1.0098, 1.0116, 1.0116, 1.0103, 1.0082, 1.0057, 1.0032, 1.001, 0.9993, 0.9981, 0.9975, 0.9973, 0.9975, 1);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-14 { --s14-deal: cubic-bezier(.3, 1.2, .5, 1); --s14-stamp: cubic-bezier(.3, 1.6, .5, 1); }
+}
+
+/* ---------- frame: kicker on top, deal table in the middle, title block at the bottom (reference flex column) ---------- */
+.st-14 .s14-frame {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: var(--k-top) var(--k-pad) var(--k-bottom);
+}
+.st-14 .s14-frame > .k-kicker { position: relative; z-index: 2; flex: none; }
+.st-14 .s14-table { position: relative; z-index: 2; flex: 1 1 auto; min-height: 0; }
+.st-14 .s14-float { position: absolute; inset: 0; }
+.st-14 .s14-foot { position: relative; z-index: 3; flex: none; }
+.st-14 .s14-title { font-size: calc(14 * var(--k-fs)); color: var(--ink); }
+.st-14 .s14-lede { margin-top: calc(3.1 * var(--k-fs)); max-width: 82cqw; }
+
+/* outlined chapter numeral: 52cqw, stroke 1.5px, opacity .5, slides in from the right while the wave covers */
+.st-14 .s14-num { z-index: 1; opacity: .5; pointer-events: none; }
+.st-14.is-in .s14-num { animation: s14-num .7s var(--k-ease) both; }
+@keyframes s14-num { from { translate: 5.3cqw 0; } }
+
+/* ---------- letters ---------- */
+.st-14 .s14-letter {
+  --ew: calc(46.15 * var(--du));
+  position: absolute; left: 50%; top: 50%;
+  width: var(--ew); height: calc(var(--ew) * 1.25);
+  margin: calc(var(--ew) * -.625) 0 0 calc(var(--ew) * -.5);
+}
+.st-14 .s14-l0 { z-index: 1; translate: calc(-12 * var(--du)) calc(3.08 * var(--du)); rotate: -11deg; }
+.st-14 .s14-l1 { z-index: 2; translate: 0 calc(-2.05 * var(--du)); rotate: 2deg; }
+.st-14 .s14-l2 { z-index: 3; translate: calc(12 * var(--du)) calc(4.1 * var(--du)); rotate: 12deg; }
+
+/* dealt from the bottom-right corner, one every ~320 ms (spring ζ .74 ω 11.2, 3 % overshoot); the first one is already
+   on its way when the wave uncovers it (times re-measured against the wave start: 0 / 315 / 638 ms) */
+.st-14:not(.is-in):not(.is-old) .s14-letter { opacity: 0; }
+.st-14.is-in .s14-l0 { animation: s14-deal0 .9s var(--s14-deal) 10ms both; }
+.st-14.is-in .s14-l1 { animation: s14-deal .9s var(--s14-deal) 315ms both, s14-show .15s ease-out 315ms both; }
+.st-14.is-in .s14-l2 { animation: s14-deal .9s var(--s14-deal) 638ms both, s14-show .15s ease-out 638ms both; }
+@keyframes s14-deal0 { from { translate: calc(26.7 * var(--du)) calc(30.8 * var(--du)); rotate: 20deg; } }
+@keyframes s14-deal  { from { translate: calc(60 * var(--du)) calc(76.9 * var(--du)); rotate: 34deg; } }
+@keyframes s14-show  { from { opacity: 0; } }
+
+/* the whole table breathes once everything has landed (float 3.7 s: up 5px, .7deg) */
+.st-14.is-in .s14-float { animation: s14-float 3.7s ease-in-out 1.5s infinite; }
+@keyframes s14-float { 0%, 100% { transform: none; } 50% { transform: translateY(calc(-1.28 * var(--du))) rotate(.7deg); } }
+
+/* ---------- envelope (all sizes are fractions of the letter width --ew) ---------- */
+.st-14 .s14-env { position: absolute; inset: 0; }
+.st-14 .s14-env > span { position: absolute; display: block; }
+.st-14 .s14-paper {
+  inset: 0; border-radius: calc(var(--ew) * .028); background-color: #F6EFE6;
+  box-shadow: 0 calc(var(--ew) * .011) 0 rgba(14, 8, 40, .38), 0 calc(var(--ew) * .089) calc(var(--ew) * .11) calc(var(--ew) * -.067) rgba(14, 8, 40, .6);
+}
+.st-14 .s14-paper::after {           /* paper grain */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .55;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .27  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>") 0 0 / calc(var(--ew) * .9) auto;
+}
+.st-14 .s14-frameline {
+  inset: calc(var(--ew) * .034); border: calc(var(--ew) * .0045) solid rgba(91, 52, 245, .26); border-radius: calc(var(--ew) * .017);
+}
+.st-14 .s14-ruled {
+  left: calc(var(--ew) * .125); right: calc(var(--ew) * .11); top: 70%; bottom: calc(var(--ew) * .11);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(33.3% - var(--ew) * .006), rgba(21, 10, 46, .14) calc(33.3% - var(--ew) * .006), rgba(21, 10, 46, .14) 33.3%);
+}
+.st-14 .s14-flap { left: 0; top: 0; width: 100%; height: 58%; }
+.st-14 .s14-flap__shade, .st-14 .s14-flap__face {
+  position: absolute; inset: 0; display: block;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+.st-14 .s14-flap__shade { translate: 0 calc(var(--ew) * .024); background: rgba(14, 8, 40, .16); }
+.st-14 .s14-flap__face {
+  border-radius: calc(var(--ew) * .028) calc(var(--ew) * .028) 0 0;
+  background: linear-gradient(to bottom, #F2E9DB, #E6D8C3);
+}
+/* baker's twine (red and cream), two halves meeting under the seal */
+.st-14 .s14-cord {
+  top: 58%; width: 50%; height: calc(var(--ew) * .016); margin-top: calc(var(--ew) * -.008);
+  background: repeating-linear-gradient(115deg, #C42A3B 0, #C42A3B calc(var(--ew) * .011), #F3E4D4 calc(var(--ew) * .011), #F3E4D4 calc(var(--ew) * .022));
+  box-shadow: 0 calc(var(--ew) * .0056) 0 rgba(14, 8, 40, .22);
+}
+.st-14 .s14-cord--l { left: 0; }
+.st-14 .s14-cord--r { right: 0; }
+
+/* wax seal: 30 % of the letter, centred on the flap tip; slams down from 2.4x (pale, turned 24deg) with a 23 %
+   overshoot, ~445 ms after its letter starts being dealt (445 / 768 / 1083 ms) */
+.st-14 .s14-seal {
+  left: 50%; top: 58%; width: calc(var(--ew) * .3); height: calc(var(--ew) * .3);
+  margin: calc(var(--ew) * -.15) 0 0 calc(var(--ew) * -.15);
+}
+.st-14 .s14-seal__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-14:not(.is-in):not(.is-old) .s14-seal { opacity: 0; }
+.st-14.is-in .s14-seal--0 { animation: s14-stamp .7s var(--s14-stamp) 445ms both, s14-show 80ms ease-out 445ms both; }
+.st-14.is-in .s14-seal--1 { animation: s14-stamp .7s var(--s14-stamp) 768ms both, s14-show 80ms ease-out 768ms both; }
+.st-14.is-in .s14-seal--2 { animation: s14-stamp .7s var(--s14-stamp) 1083ms both, s14-show 80ms ease-out 1083ms both; }
+@keyframes s14-stamp { from { scale: 2.4; rotate: 24deg; } }
+
+/* ---------- reduced motion: everything just fades in place ---------- */
+.st-14.k-reduced.is-in .s14-num { animation: none; }
+.st-14.k-reduced.is-in .s14-letter { animation: s14-show .24s ease-out both; }
+.st-14.k-reduced.is-in .s14-l1 { animation-delay: 110ms; }
+.st-14.k-reduced.is-in .s14-l2 { animation-delay: 220ms; }
+.st-14.k-reduced.is-in .s14-seal { animation: s14-show .24s ease-out 300ms both; }
+.st-14.k-reduced.is-in .s14-float { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-14.is-in .s14-num { animation: none; }
+  .st-14.is-in .s14-letter { animation: s14-show .24s ease-out both; }
+  .st-14.is-in .s14-l1 { animation-delay: 110ms; }
+  .st-14.is-in .s14-l2 { animation-delay: 220ms; }
+  .st-14.is-in .s14-seal { animation: s14-show .24s ease-out 300ms both; }
+  .st-14.is-in .s14-float { animation: none; }
+}
+
+/* ---------- polish: the last stamp lands with weight ----------
+   When the front seal (the one the next screen's heart opens from) hits its letter (~1.2 s): the letter gives a
+   little under the press, a thin wax-red ring spreads out from the impact, and a moment later light slides across
+   the wax as the title arrives. Transform / opacity / mask only; reduced motion skips it. */
+.st-14 .s14-seal--2::before, .st-14 .s14-seal--2::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; }
+.st-14 .s14-seal--2::after { inset: 4%; border: calc(var(--ew) * .008) solid rgb(196 42 59 / .55); }
+.st-14 .s14-seal--2::before {
+  inset: 15%; z-index: 1;
+  background: radial-gradient(circle at 50% 50%, rgb(255 238 230 / .92), rgb(255 238 230 / 0) 72%);
+  -webkit-mask: linear-gradient(115deg, transparent 38%, #000 50%, transparent 62%) 120% 0 / 300% 100% no-repeat;
+          mask: linear-gradient(115deg, transparent 38%, #000 50%, transparent 62%) 120% 0 / 300% 100% no-repeat;
+}
+.st-14.is-in .s14-seal--2::after  { animation: s14-ring 640ms cubic-bezier(.2, .7, .3, 1) 1195ms both; }
+.st-14.is-in .s14-seal--2::before { animation: s14-glint 900ms cubic-bezier(.45, 0, .25, 1) 1900ms both; }
+.st-14.is-in .s14-l2 .s14-env { animation: s14-press 420ms cubic-bezier(.3, .7, .3, 1) 1170ms both; }
+@keyframes s14-ring  { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes s14-glint { 0% { opacity: 1; -webkit-mask-position: 120% 0; mask-position: 120% 0; } 85% { opacity: 1; } 100% { opacity: 0; -webkit-mask-position: -20% 0; mask-position: -20% 0; } }
+@keyframes s14-press { 0%, 100% { scale: 1; } 35% { scale: .978; } }
+.st-14.k-reduced.is-in .s14-seal--2::before, .st-14.k-reduced.is-in .s14-seal--2::after, .st-14.k-reduced.is-in .s14-l2 .s14-env { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .st-14.is-in .s14-seal--2::before, .st-14.is-in .s14-seal--2::after, .st-14.is-in .s14-l2 .s14-env { animation: none; }
+}

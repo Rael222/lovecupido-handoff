@@ -1,0 +1,143 @@
+/* Love Cupido · stories · s34 · 今年のカード
+   和 · edição japonesa: mesa 江戸紫 com 青海波 discreto; o cartão é 和紙 生成り com painel 紺 + 麻の葉 em 金, lua dourada,
+   ano em 明朝 紅 empilhado (縦), listas com números em kanji, selo 結陽 em 印泥. Sem op-art, sem lima.
+   Stage layout in --u (1cqw on reference-shaped stages, smaller on squat ones so kicker + card always fit).
+   The card is its own inline-size container: everything inside is in card cqw (100cqw = card width),
+   on a 360 x 640 design. Do not use --u inside .s34-card. */
+.st-34 {
+  --u: min(1cqw, calc((100cqh - var(--lcs-top, 57px) - 4px) / 180));
+  --top0: max(calc(var(--lcs-top, 57px) + 4px), calc(20.5 * var(--u)));
+  --x0: calc(50cqw - 50 * var(--u));
+  --e: cubic-bezier(.16, 1, .3, 1);
+  --spring: linear(0, .13 2.75%, .43 11%, .675 18.4%, .85 25.9%, .919 30.4%, .973 35.6%, 1.003 41%, 1.017 46.8%, 1.021 52.9%, 1.019 58%, 1.009 71%, 1.005 79%, 1.002 87%, 1);
+  --cream: var(--wa-shironeri);
+  --paper: var(--wa-washi-c);
+  --sumi: var(--wa-sumi);
+  --kon: var(--wa-kon);
+  --gold: var(--wa-kin);
+  --beni: var(--wa-kurenai);
+  color: var(--cream);
+}
+@supports not (animation-timing-function: linear(0, 1)) {
+  .st-34 { --spring: cubic-bezier(.22, 1.12, .36, 1); }
+}
+.s34-scene { position: absolute; inset: 0; overflow: hidden; }
+.s34-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--wa-murasaki) 72%, var(--wa-fuji)) 0%, var(--wa-murasaki) 58%, color-mix(in srgb, var(--wa-murasaki) 78%, var(--wa-nasukon)) 100%); }
+.s34-wavebox { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; overflow: hidden; pointer-events: none; }
+.s34-wave { position: absolute; left: 0; right: -16cqw; top: 0; bottom: 0; --wa-drift-t: 30s; color: var(--wa-fuji); opacity: .1; --wa-pat-s: 16cqw; }
+.s34-settle { position: absolute; inset: 0; }
+.s34-kicker {
+  position: absolute; left: calc(var(--x0) + 5.6 * var(--u)); top: var(--top0); margin: 0;
+  font: 700 calc(3.08 * var(--u)) / 1.5 var(--f-ui); letter-spacing: .24em; color: var(--wa-shironeri);
+}
+.s34-kicker::before { content: ""; display: inline-block; width: calc(5 * var(--u)); height: 1px; margin-right: calc(2 * var(--u)); vertical-align: middle; background: var(--gold); }
+.s34-pos { position: absolute; left: calc(var(--x0) + 5.6 * var(--u)); top: calc(var(--top0) + 18 * var(--u)); width: calc(88.7 * var(--u)); aspect-ratio: 9 / 16; }
+.s34-tilt { position: absolute; inset: 0; transform-style: flat; }
+.s34-wrap { position: absolute; inset: 0; transform: rotate(-1.5deg); }
+.s34-card {
+  position: absolute; inset: 0; overflow: hidden; container-type: inline-size;
+  border-radius: calc(3.2 * 88.7 * var(--u) / 100);
+  background: var(--paper);
+  box-shadow: 0 calc(7.7 * var(--u)) calc(15.4 * var(--u)) calc(-6.2 * var(--u)) rgba(20, 10, 40, .7),
+    inset 0 0 0 calc(.5 * 88.7 * var(--u) / 100) var(--paper), inset 0 0 0 calc(.8 * 88.7 * var(--u) / 100) color-mix(in srgb, var(--gold) 70%, transparent);
+  color: var(--sumi); font-family: var(--f-ui);
+}
+.s34-card > .wa-washi { --wa-washi-o: .6; z-index: 0; }
+
+/* ---- 紺 panel with 麻の葉 in gold + gold moon (card cqw) ---- */
+.s34-frame { position: absolute; left: 18.7cqw; top: 3.9cqw; width: 77.4cqw; height: 89.7cqw; overflow: hidden; background: var(--kon); border-radius: 1cqw; }
+.s34-checker { position: absolute; left: -12cqw; top: -4cqw; width: 120cqw; height: 104cqw; color: var(--gold); opacity: .42; --wa-pat-s: 12cqw; }
+.s34-rings {
+  position: absolute; left: 44cqw; top: -10cqw; width: 42cqw; height: 42cqw; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #E9CF86 0%, var(--gold) 55%, #A9843A 100%);
+  box-shadow: 0 0 6cqw rgba(201, 162, 74, .35);
+  transform-origin: 50% 50%;
+}
+.s34-era {
+  position: absolute; left: 19.6cqw; top: 6.6cqw; margin: 0; z-index: 1; writing-mode: vertical-rl;
+  font: 600 3.3cqw / 1.2 var(--f-poster); letter-spacing: .3em; color: #E3C77E;
+}
+.s34-photo {
+  position: absolute; left: 25.4cqw; top: 10.5cqw; width: 64cqw; height: 77cqw; overflow: hidden; z-index: 1;
+  background: #1E2236; box-shadow: 0 0 0 .5cqw var(--gold), 0 2cqw 4cqw -1cqw rgba(0, 0, 0, .45);
+}
+.s34-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s34-year { position: absolute; left: 1.6cqw; top: 3.4cqw; width: 16cqw; height: 90cqw; z-index: 2; }
+.s34-yeartext {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  font: 800 21.4cqw / 1 var(--f-poster); color: var(--beni); font-variant-numeric: lining-nums;
+}
+.s34-dg { display: block; height: 22cqw; line-height: 22cqw; }
+.s34-seal { position: absolute; left: 80cqw; top: 84.5cqw; z-index: 3; line-height: 0; }
+
+/* ---- lists / stats / foot ---- */
+.s34-lists { position: absolute; left: 5.5cqw; top: 100cqw; width: 89cqw; display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 3cqw; }
+.s34-label, .s34-slabel { margin: 0; font: 700 2.8cqw / 1.4 var(--f-ui); letter-spacing: .2em; color: color-mix(in srgb, var(--gold) 72%, var(--sumi)); }
+.s34-label { padding-bottom: 1cqw; border-bottom: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); }
+.s34-list ol { list-style: none; margin: 1.8cqw 0 0; padding: 0; display: grid; row-gap: 1.4cqw; }
+.s34-list li { display: flex; gap: 1.8cqw; align-items: baseline; min-width: 0; font: 600 3.35cqw / 1.35 var(--f-poster); font-feature-settings: "palt"; }
+.s34-rank { flex: none; width: 2.6cqw; font-family: var(--f-poster); font-weight: 700; color: var(--beni); }
+.s34-item { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s34-stats { position: absolute; left: 5.5cqw; top: 135.5cqw; width: 89cqw; display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 3cqw; }
+.s34-big { margin: 1.4cqw 0 0; font: 800 8cqw / 1.2 var(--f-poster); letter-spacing: 0; font-feature-settings: "palt"; color: var(--sumi); }
+.s34-big small { font-size: .42em; font-weight: 700; margin-left: .2em; color: var(--beni); }
+.s34-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s34-songt { font-size: 7cqw; color: var(--kon); }
+.s34-foot {
+  position: absolute; left: 5.5cqw; right: 5.5cqw; top: 162cqw; display: flex; align-items: center; gap: 2.4cqw;
+  padding-top: 3cqw; border-top: 1px solid color-mix(in srgb, var(--sumi) 14%, transparent);
+}
+.s34-mark { flex: none; width: 6.4cqw; height: 6.4cqw; }
+.s34-mark circle { fill: var(--beni); }
+.s34-mark path { fill: var(--paper); }
+.s34-line { flex: 1; min-width: 0; font: 600 2.9cqw / 1.3 var(--f-poster); letter-spacing: .08em; white-space: nowrap; }
+.s34-link { flex: none; font: 500 2.5cqw / 1 var(--f-mono); letter-spacing: .08em; color: color-mix(in srgb, var(--sumi) 70%, transparent); }
+.s34-gloss {
+  position: absolute; left: -80%; top: -8%; width: 260%; height: 116%; pointer-events: none; opacity: 0; z-index: 4;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 250, 235, .12) 46%, rgba(255, 248, 225, .3) 50%, rgba(255, 250, 235, .12) 54%, transparent 62%);
+  mix-blend-mode: soft-light;
+}
+
+/* ---------------- motion (t = 0 = .is-in = start of the sakura wipe) ---------------- */
+.st-34.is-in .s34-settle { animation: s34-settle 1200ms var(--e) both; }
+.st-34.is-in .s34-wrap { animation: s34-deal 800ms var(--spring) both, s34-op 800ms var(--e) both; }
+.st-34.is-in .s34-kicker { animation: s34-up 700ms var(--e) 50ms both; }
+.st-34.is-in .s34-frame { animation: s34-frame 700ms var(--e) 150ms both; }
+.st-34.is-in .s34-dg { animation: s34-dg 800ms var(--e) calc(300ms + var(--i) * 90ms) both; }
+.st-34.is-in .s34-rings { animation: s34-rings 1100ms var(--e) 350ms both; }
+.st-34.is-in .s34-photo { animation: s34-photo 800ms cubic-bezier(.76, 0, .24, 1) 550ms both; }
+.st-34.is-in .s34-photo img { animation: s34-zoom 4500ms var(--e) 570ms both; }
+.st-34.is-in .s34-era { animation: s34-era 900ms var(--e) 700ms both; }
+.st-34.is-in .s34-checker { animation: s34-checker 14s linear 1200ms infinite; }
+.st-34.is-in .s34-label { animation: s34-lab 600ms var(--e) var(--d) both; }
+.st-34.is-in .s34-list li { animation: s34-li 600ms var(--e) var(--d) both; }
+.st-34.is-in .s34-stat--min { animation: s34-stat 600ms var(--e) 1800ms both; }
+.st-34.is-in .s34-stat--song { animation: s34-stat 600ms var(--e) 1950ms both; }
+.st-34.is-in .s34-foot { animation: s34-foot 600ms var(--e) 2200ms both; }
+
+@keyframes s34-settle { from { transform: scale(1.044); } }
+@keyframes s34-deal { from { transform: translateY(calc(20.5 * var(--u))) rotate(4deg); } to { transform: rotate(-1.5deg); } }
+@keyframes s34-op { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes s34-up { from { opacity: 0; transform: translateY(calc(2 * var(--u))); } }
+@keyframes s34-frame { from { opacity: 0; transform: scale(.94); } }
+@keyframes s34-dg { 0% { opacity: 0; transform: translateY(-40%); } 45% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes s34-rings { from { opacity: 0; transform: scale(1.4); } }
+@keyframes s34-photo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes s34-zoom { from { transform: scale(1.17); } }
+@keyframes s34-era { from { opacity: 0; transform: translateY(-3cqw); } }
+@keyframes s34-checker { to { transform: translateX(12cqw); } }
+@keyframes s34-lab { from { opacity: 0; transform: translateY(1.36cqw); } }
+@keyframes s34-li { from { opacity: 0; transform: translateX(-2cqw); } }
+@keyframes s34-stat { from { opacity: 0; transform: translateY(2.1cqw); } }
+@keyframes s34-foot { from { opacity: 0; transform: translateY(1cqw); } }
+
+/* ---------------- reduced motion: fades only, no float / drift ---------------- */
+.st-34.k-reduced.is-in :is(.s34-settle, .s34-photo img, .s34-checker) { animation: none; }
+.st-34.k-reduced.is-in :is(.s34-wrap, .s34-kicker, .s34-frame, .s34-dg, .s34-rings, .s34-photo, .s34-era, .s34-label, .s34-list li, .s34-stat, .s34-foot) {
+  animation: s34-fade .24s ease-out calc(var(--d, 0ms) * .35) both;
+}
+.st-34.k-reduced.is-in .s34-photo { clip-path: none; }
+@keyframes s34-fade { from { opacity: 0; } }
+.s34-count { position: relative; display: block; }
+.s34-csz { visibility: hidden; }
+.s34-cv-wrap { position: absolute; left: 0; top: 0; }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Love Cupido - kit das retrospectivas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,500..900&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600;700&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/stories/kit.css">
+<style>
+  html, body { margin: 0; background: #1a1418; color: #eee; font-family: Figtree, system-ui, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #120d10ee; }
+  .bar button { font: 700 13px Figtree, sans-serif; padding: 8px 14px; border-radius: 99px; border: 0; background: #fff3e4; color: #17090d; cursor: pointer; }
+  .bar span { font-size: 12px; opacity: .6; }
+  .grid { display: flex; flex-wrap: wrap; gap: 22px; padding: 18px 16px 60px; }
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .cell > b { font-size: 12px; font-weight: 600; opacity: .7; }
+  .stage { position: relative; width: 300px; aspect-ratio: 390 / 844; container-type: size; overflow: hidden; border-radius: 14px; background: #000; }
+  .st { position: absolute; inset: 0; overflow: hidden; }
+  .is-paused, .is-paused * { animation-play-state: paused !important; }
+  /* chrome stand-in (the real one belongs to the engine) */
+  .fake-chrome { position: absolute; left: 3.1cqw; right: 3.1cqw; top: 2.6cqw; height: .77cqw; display: flex; gap: .5cqw; z-index: 3; }
+  .fake-chrome i { flex: 1; border-radius: 1cqw; background: currentColor; opacity: .26; }
+  .fake-chrome i.on { opacity: 1; }
+  body.only { background: #000; }
+  body.only .bar { display: none; }
+  body.only .grid { padding: 0; gap: 0; }
+  body.only .cell > b { display: none; }
+  body.only .stage { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+  /* demo-only scene props (stand-ins for story art) */
+  .film { position: absolute; left: -6cqw; right: -6cqw; top: calc(66 * var(--k-fs)); height: calc(40 * var(--k-fs)); rotate: -4deg; background: #17090d; padding: 3.2cqw 0; box-shadow: 0 2.5cqw 5cqw rgba(0,0,0,.25); }
+  .film .k-mq__seq > span { display: inline-flex; flex-direction: column; gap: 1cqw; width: 34.2cqw; margin-right: 2.2cqw; }
+  .film small { font: 800 2.82cqw/1 var(--f-heavy); letter-spacing: .04em; color: var(--c-orange); }
+  .film em { display: block; height: calc(26 * var(--k-fs)); border-radius: .8cqw; background: linear-gradient(135deg, #e8203a, #ff8fa8 60%, #b8102c); }
+  .rowlbl { font: 700 4.4cqw/1.15 var(--f-ui); letter-spacing: -.01em; }
+  .heart { width: 9cqw; height: 9cqw; background: var(--c-rose); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.3-8-11.2C4 6.6 6.4 4.5 9 4.5c1.5 0 2.4.7 3 1.6.6-.9 1.5-1.6 3-1.6 2.6 0 5 2.1 5 5.3C20 15.7 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.3-8-11.2C4 6.6 6.4 4.5 9 4.5c1.5 0 2.4.7 3 1.6.6-.9 1.5-1.6 3-1.6 2.6 0 5 2.1 5 5.3C20 15.7 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .rings { position: absolute; left: 50%; top: calc(82 * var(--k-fs)); width: calc(84 * var(--k-fs)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 2.6cqw, rgba(243,241,255,.32) 2.6cqw 2.9cqw); -webkit-mask: radial-gradient(circle, #000 60%, transparent 71%); mask: radial-gradient(circle, #000 60%, transparent 71%); }
+  .shell { position: absolute; left: 50%; top: calc(92 * var(--k-fs)); width: 46cqw; height: 34cqw; translate: -50% 0; border-radius: 50% 50% 8cqw 8cqw / 70% 70% 30% 30%;
+    background: repeating-conic-gradient(from 270deg at 50% 100%, #fff3e4 0 6deg, #f6c9b8 6deg 12deg); box-shadow: 0 3cqw 6cqw rgba(42,12,4,.25); }
+  .sw { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+  .sw > div { padding: 2.4cqw 3cqw; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); color: var(--ink); }
+  .sw .k-title { font-size: 7cqw; }
+  .sw .k-kicker { font-size: 2.3cqw; }
+  .sw i { font: 700 2.2cqw/1 var(--f-heavy); font-style: normal; color: var(--acc); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="replay">Replay</button><button id="pause">Pause</button>
+  <span>LCKit demo - each frame is a 390x844 stage (container units). ?only=N shows one stage full screen.</span>
+</div>
+<div class="grid" id="grid">
+
+  <!-- 1. chapter card (ref story 10) -->
+  <div class="cell"><b>1 - chapter card</b><div class="stage"><section class="st tone-yellow" data-demo="chapter">
+    <div class="fake-chrome"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="k-head-block"><p class="k-kicker k-kicker--ink k-fade" style="--d:50ms">Capítulo 01</p></div>
+    <p class="k-card-num k-num-outline k-right" style="--d:50ms">01</p>
+    <div class="film k-left" style="--d:200ms;--k-dx:30cqw;--k-dur:1s" data-mq="left" data-speed="11.4">
+      <span><small>▸ 14.03.23 · 01A</small><em></em></span><span><small>▸ 02.09.23 · 02A</small><em></em></span><span><small>▸ 25.12.23 · 03A</small><em></em></span><span><small>▸ 14.03.24 · 04A</small><em></em></span><span><small>▸ 08.07.25 · 05A</small><em></em></span><span><small>▸ 14.03.26 · 06A</small><em></em></span>
+    </div>
+    <div class="k-foot-block">
+      <h2 class="k-title k-words" style="--wd:900ms;--ws:68ms" aria-label="O caminho até aqui" data-whtml="O caminho|até *aqui*"></h2>
+      <p class="k-lede k-rise" style="--d:1400ms">Cada data que virou parte de vocês dois.</p>
+    </div>
+  </section></div></div>
+
+  <!-- 2. minutes (ref story 2) -->
+  <div class="cell"><b>2 - slot roller, vertical band, seal ring</b><div class="stage"><section class="st tone-cream" data-demo="minutes">
+    <div class="fake-chrome" style="right:15.6cqw"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="k-band-v"><div data-mq="up" data-speed="23.6"><span>Bia &amp; Léo <span class="k-sep">♥</span> no relógio <span class="k-sep">♥</span></span></div></div>
+    <div class="k-head-block" style="right:17cqw">
+      <p class="k-kicker k-fade" style="--d:80ms">O relógio de vocês</p>
+      <h2 class="k-head" data-words="64" data-wd="150">Desde aquela terça, já se passaram</h2>
+    </div>
+    <div style="position:absolute;left:var(--k-pad);top:calc(62 * var(--k-fs))">
+      <p class="k-num" data-slot="minutes" data-delay="500"></p>
+      <p class="k-num-label k-up" style="--d:1500ms;margin-top:calc(2.6 * var(--k-fs))">minutos de nós dois</p>
+    </div>
+    <div class="k-fade" style="--d:2100ms;position:absolute;left:2cqw;bottom:calc(6 * var(--k-fs))">
+      <div class="k-seal k-spin k-spin--ring" style="--s:32cqw" data-ring="cada minuto conta · ao vivo · "><span class="heart" style="width:13cqw;height:13cqw"></span></div>
+    </div>
+    <p class="k-body k-up" style="--d:2300ms;position:absolute;left:36cqw;right:16cqw;bottom:calc(9 * var(--k-fs))">O minuto <b>2.000.000</b> de vocês cai em pleno <b>Ano-Novo de 2027</b>.</p>
+  </section></div></div>
+
+  <!-- 3. love in numbers (ref story 4) -->
+  <div class="cell"><b>3 - count-up rows, ghost bands, burst, hand note</b><div class="stage"><section class="st tone-cream" data-demo="numbers">
+    <div class="fake-chrome"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="k-head-block">
+      <p class="k-kicker k-kicker--ink k-fade" style="--d:50ms">Na ponta do lápis</p>
+      <h2 class="k-head" data-words="64" data-wd="150">A conta que só vocês dois fecham</h2>
+    </div>
+    <div class="k-ghost k-fade" style="--d:350ms;--k-dur:1.4s;position:absolute;left:0;right:0;top:calc(55.9 * var(--k-fs))" data-mq="left" data-speed="6.4"><span>1.363</span><span>194</span><span>46</span><span>15</span></div>
+    <ul class="k-rows" style="position:absolute;left:var(--k-pad);right:var(--k-pad);top:calc(88 * var(--k-fs))">
+      <li class="k-row"><span class="k-numchip" data-count="1363" data-delay="826"></span><span class="rowlbl k-fade" style="--d:1050ms;--k-dur:.45s">dias de Bia e Léo</span></li>
+      <li class="k-row"><span class="k-numchip" data-count="194" data-delay="1246"></span><span class="rowlbl k-fade" style="--d:1470ms;--k-dur:.45s">fins de semana a dois</span></li>
+      <li class="k-row"><span class="k-numchip" data-count="46" data-delay="1666"></span><span class="rowlbl k-fade" style="--d:1890ms;--k-dur:.45s">luas cheias</span></li>
+      <li class="k-row"><span class="k-numchip" data-count="15" data-delay="2086"></span><span class="rowlbl k-fade" style="--d:2310ms;--k-dur:.45s">estações atravessadas</span></li>
+    </ul>
+    <div class="k-ghost k-fade" style="--d:2480ms;--k-dur:1.4s;position:absolute;left:0;right:0;top:calc(164 * var(--k-fs))" data-mq="right" data-speed="6.4"><span>15</span><span>46</span><span>194</span><span>1.363</span></div>
+    <div class="k-pop" style="--d:2780ms;position:absolute;right:-6cqw;bottom:calc(22 * var(--k-fs))"><div class="k-burst k-spin" style="--s:24cqw"></div></div>
+    <p class="k-hand k-fade" style="--d:2980ms;--k-dur:.4s;position:absolute;left:var(--k-pad);bottom:calc(8 * var(--k-fs))">* e ainda parece pouco</p>
+  </section></div></div>
+
+  <!-- 4. date ticker with blur (ref story 16) -->
+  <div class="cell"><b>4 - date ticker (blur), swap kicker</b><div class="stage"><section class="st tone-night" data-demo="ticker" style="--k-tick-y:#FFE8A8">
+    <div class="fake-chrome"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="k-head-block"><p class="k-kicker k-fade" style="--d:50ms">Capítulo 04</p></div>
+    <div class="rings k-spin k-zoom" style="--k-spin:9s;--d:0ms"></div>
+    <div class="k-foot-block">
+      <p class="k-kicker k-fade" style="--d:150ms" data-swap="Hoje|Rebobinando|Aquela terça"></p>
+      <p class="k-date" style="margin-top:calc(1.4 * var(--k-fs))" data-ticker="short"></p>
+      <p class="k-meta k-fade" style="--d:3100ms;margin-top:calc(2 * var(--k-fs));font-family:var(--f-heavy);font-stretch:115%;font-weight:700;font-size:calc(2.56 * var(--k-fs));letter-spacing:.1em;text-transform:uppercase">21:30 · São Paulo, SP · 23°33'S 46°38'O</p>
+      <h2 class="k-title k-title--m" style="margin-top:calc(6 * var(--k-fs))" data-words="80" data-wd="3430">O céu que viu tudo</h2>
+    </div>
+  </section></div></div>
+
+  <!-- 5. season reveal (ref story 8): ghost fill words, char title, long ticker -->
+  <div class="cell"><b>5 - ghost fill words, char title, long ticker</b><div class="stage"><section class="st tone-coral" data-demo="season">
+    <div class="fake-chrome"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="k-ghost k-ghost--fill" style="position:absolute;left:0;right:0;top:calc(27 * var(--k-fs))" data-mq="left" data-speed="6.4"><span>Verão</span></div>
+    <div class="k-ghost k-ghost--fill" style="position:absolute;left:0;right:0;top:calc(51 * var(--k-fs))" data-mq="right" data-speed="6.4"><span>Verão</span></div>
+    <div class="k-ghost k-ghost--fill" style="position:absolute;left:0;right:0;top:calc(75 * var(--k-fs))" data-mq="left" data-speed="6.4"><span>Verão</span></div>
+    <div class="k-head-block"><p class="k-kicker k-fade" style="--d:50ms">Lá fora, naquele dia</p></div>
+    <div class="shell k-up" style="--d:200ms;--k-dy:20cqw;--k-dur:1.2s"></div>
+    <div class="k-foot-block">
+      <p class="k-kicker k-kicker--over k-up" style="--d:2700ms;--k-dy:1.5cqw">Ainda era</p>
+      <h2 class="k-title" data-chars="45" data-wd="2800">Verão</h2>
+      <p class="k-body k-fade" style="--d:3200ms;margin-top:calc(2.4 * var(--k-fs))">84º dia do verão <span style="opacity:.62">· no hemisfério sul</span></p>
+      <p class="k-meta" style="margin-top:calc(.6 * var(--k-fs))" data-ticker="long"></p>
+      <p class="k-body k-up" style="--d:3500ms;--k-dy:2cqw;margin-top:calc(2.6 * var(--k-fs));font-size:calc(3.9 * var(--k-fs))">De lá pra cá, vocês já atravessaram 15 estações.</p>
+    </div>
+  </section></div></div>
+
+  <!-- 6. section kit: header, chips, sticker, stamp, hand, hint, pill -->
+  <div class="cell"><b>6 - section header, chips, sticker, stamp, hint, pill</b><div class="stage"><section class="st tone-cream" data-demo="section">
+    <div class="fake-chrome"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="k-head-block">
+      <p class="k-kicker k-fade" style="--d:50ms">O que vem por aí</p>
+      <h2 class="k-title" data-words="80" data-wd="150">Lista de viagens</h2>
+      <p class="k-lede k-lede--soft k-rise" style="--d:650ms">Três lugares que já têm data na cabeça de vocês.</p>
+    </div>
+    <div class="k-sticker k-pop" style="--d:500ms;position:absolute;right:7cqw;top:calc(20 * var(--k-fs));--s:22cqw;--st-bg:#1E9E5A">06</div>
+    <div style="position:absolute;left:var(--k-pad);right:var(--k-pad);top:calc(92 * var(--k-fs));display:flex;flex-wrap:wrap;gap:2.4cqw;align-items:center;--d0:800ms;--step:160ms" class="k-stagger">
+      <span class="k-chip k-up">Dica</span>
+      <span class="k-chip k-chip--soft k-up">+6 meses depois</span>
+      <span class="k-chip k-chip--line k-up">01 / 03</span>
+    </div>
+    <p class="k-kicker k-fade" style="--d:1200ms;position:absolute;left:var(--k-pad);top:calc(122 * var(--k-fs))">Destino 1</p>
+    <p class="k-hand k-hand--ink k-write" style="--d:1300ms;position:absolute;left:var(--k-pad);right:30cqw;top:calc(128 * var(--k-fs));font-size:calc(6.2 * var(--k-fs));line-height:1.05">Chapada, com a barraca que o Léo jura que sabe montar.</p>
+    <span class="k-stamp k-thump" style="--d:2000ms;position:absolute;right:6cqw;top:calc(112 * var(--k-fs))">Combinado</span>
+    <p class="k-hint k-fade" style="--d:1500ms;position:absolute;left:0;right:0;top:calc(170 * var(--k-fs))">Toque num destino para abrir</p>
+    <button class="k-pill k-rise" style="--d:1100ms" type="button">Continuar</button>
+  </section></div></div>
+
+  <!-- 7. opener ribbons (ref story 0) -->
+  <div class="cell"><b>7 - ribbons, swipe hint</b><div class="stage"><section class="st tone-red" data-demo="ribbons">
+    <div class="fake-chrome"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="k-head-block"><p class="k-kicker k-fade" style="--d:900ms">Retrospectiva 2026</p></div>
+    <p class="k-num-outline k-fade" style="--d:900ms;position:absolute;left:-8cqw;top:calc(25 * var(--k-fs));font-size:calc(112 * var(--k-fs));line-height:.74;-webkit-text-stroke:.5cqw var(--c-cream);color:var(--c-cream);opacity:1">B</p>
+    <p class="k-num-outline k-fade" style="--d:945ms;position:absolute;left:40cqw;top:49cqh;font-size:calc(112 * var(--k-fs));line-height:.74;-webkit-text-stroke:0;color:var(--c-ink);opacity:1">L</p>
+    <div class="k-ribbon" style="top:64cqh;--r:-5deg"><div class="k-ribbon__big" data-mq="left" data-speed="9"><span>Bia &amp; Léo <span class="k-sep">✦</span> Retrospectiva 2026 <span class="k-sep">✦</span></span></div></div>
+    <div class="k-ribbon k-ribbon--dark" style="top:73cqh;--r:5deg"><div class="k-ribbon__small" data-mq="right" data-speed="7"><span>Juntos desde 2023 <span class="k-sep">✦</span> A história de vocês <span class="k-sep">✦</span></span></div></div>
+    <p class="k-lede k-rise" style="--d:2600ms;position:absolute;left:var(--k-pad);right:14cqw;bottom:calc(12 * var(--k-fs));color:var(--c-cream)">Três anos de Bia e Léo em minutos, lugares e luas. Aumenta o som.</p>
+    <p class="k-hint k-swipe k-fade" style="--d:3000ms;position:absolute;left:0;right:0;bottom:calc(2.6 * var(--k-fs));color:var(--c-cream);opacity:.8">Toque para continuar</p>
+  </section></div></div>
+
+  <!-- 8. palette -->
+  <div class="cell"><b>8 - palette (tone-*)</b><div class="stage"><section class="st is-in" data-demo="palette">
+    <div class="sw" id="sw"></div>
+  </section></div></div>
+</div>
+
+<script src="../js/stories/kit.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var only = params.get('only');
+  if (only) {
+    document.body.classList.add('only');
+    Array.from(document.querySelectorAll('.cell')).forEach(function (c, i) { if (String(i + 1) !== only) c.remove(); });
+  }
+  // palette swatches
+  var tones = ['red','black','night','cream','blue','pink','yellow','navy','coral','violet','lilac','mint','green','burgundy','wine','plum','lime','gold'];
+  var sw = document.getElementById('sw');
+  if (sw) tones.forEach(function (t) {
+    var d = document.createElement('div'); d.className = 'tone-' + t;
+    d.innerHTML = '<span class="k-kicker">tone-' + t + '</span><span class="k-title">Bia &amp; Léo</span><i>acc ♥</i>';
+    sw.appendChild(d);
+  });
+
+  /* minimal fake ctx: virtual clock that stops while paused */
+  var PAUSED = false;
+  function makeCtx(section) {
+    var clock = 0, last = performance.now(), timers = [], frames = [], alive = true;
+    function tick(now) {
+      if (!alive) return;
+      var dt = Math.min(now - last, 64); last = now;
+      if (!PAUSED) {
+        clock += dt;
+        timers.slice().forEach(function (t) { if (!t.done && clock >= t.due) { t.done = true; t.fn(); if (t.every) { t.done = false; t.due += t.every; } } });
+        timers = timers.filter(function (t) { return !t.done; });
+        frames.slice().forEach(function (f) { if (f.on && f.fn(clock) === false) f.on = false; });
+        frames = frames.filter(function (f) { return f.on; });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    return {
+      root: section,
+      reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      get paused() { return PAUSED; },
+      later: function (fn, ms) { var t = { fn: fn, due: clock + (ms || 0) }; timers.push(t); return function () { t.done = true; }; },
+      every: function (fn, ms) { var t = { fn: fn, due: clock + ms, every: ms }; timers.push(t); return function () { t.done = true; t.every = 0; }; },
+      frame: function (fn) { var f = { fn: fn, on: true }; frames.push(f); return function () { f.on = false; }; },
+      kill: function () { alive = false; }
+    };
+  }
+
+  var START = '2023-03-14', TODAY = '2026-12-06';
+  var ctxs = [];
+  function setup(section) {
+    var ctx = makeCtx(section); ctxs.push(ctx);
+    var K = LCKit.init(ctx, section);
+    section.querySelectorAll('[data-whtml]').forEach(function (e) { e.innerHTML = LCKit.wordsHTML(e.dataset.whtml.split('|').join(String.fromCharCode(10))); });
+    section.querySelectorAll('[data-words]').forEach(function (e) { K.words(e, { stagger: +e.dataset.words, delay: +(e.dataset.wd || 0) }); });
+    section.querySelectorAll('[data-chars]').forEach(function (e) { K.words(e, { chars: true, stagger: +e.dataset.chars, delay: +(e.dataset.wd || 0) }); });
+    section.querySelectorAll('[data-mq]').forEach(function (e) { K.marquee(e, { dir: e.dataset.mq, speed: +(e.dataset.speed || 11.5) }); });
+    section.querySelectorAll('[data-ring]').forEach(function (e) { K.ring(e, e.dataset.ring); });
+    section.querySelectorAll('[data-count]').forEach(function (e) { K.countUp(e, { to: +e.dataset.count, delay: +(e.dataset.delay || 0) }); });
+    section.querySelectorAll('[data-slot]').forEach(function (e) {
+      var mins = Math.floor((Date.parse(TODAY + 'T21:30:00') - Date.parse(START + 'T21:30:00')) / 60000);
+      var s = LCKit.fmt(mins).split('.'), txt = s.map(function (p, i) { return p + (i < s.length - 1 ? '.' : ''); }).join('\n');
+      var roller = K.slot(e, { value: txt, delay: +(e.dataset.delay || 0) });
+      K.later(function () {
+        K.timeline([[0, function () { mins++; var s2 = LCKit.fmt(mins).split('.'); roller.set(s2.map(function (p, i) { return p + (i < s2.length - 1 ? '.' : ''); }).join('\n')); }]]);
+      }, 3200);
+    });
+    section.querySelectorAll('[data-ticker]').forEach(function (e) {
+      var mode = e.dataset.ticker;
+      if (mode === 'short') K.ticker(e, TODAY, START, { format: 'short', delay: 590, dur: 2300 });
+      else K.ticker(e, '2024-03-12', START, { format: 'weekday', step: 7, delay: 740, dur: 1725, ease: LCKit.ease.scrubW });
+    });
+    section.querySelectorAll('[data-swap]').forEach(function (e) {
+      var steps = e.dataset.swap.split('|'); e.textContent = steps[0];
+      K.later(function () { K.swap(e, steps[1]); }, 700);
+      K.later(function () { K.swap(e, steps[2]); }, 2950);
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { section.classList.add('is-in'); }); });
+  }
+  var originals = new Map();
+  document.querySelectorAll('section.st[data-demo]').forEach(function (s) { if (s.dataset.demo !== 'palette') originals.set(s, s.innerHTML); });
+  function runAll() {
+    ctxs.forEach(function (c) { c.kill(); }); ctxs = [];
+    originals.forEach(function (html, s) { s.classList.remove('is-in'); s.innerHTML = html; setup(s); });
+  }
+  function start() { runAll(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  document.getElementById('replay').onclick = function () { PAUSED = false; document.querySelectorAll('.st').forEach(function (s) { s.classList.remove('is-paused'); }); runAll(); };
+  document.getElementById('pause').onclick = function () {
+    PAUSED = !PAUSED; this.textContent = PAUSED ? 'Resume' : 'Pause';
+    document.querySelectorAll('.st').forEach(function (s) { s.classList.toggle('is-paused', PAUSED); });
+  };
+  window.__kitDemo = { replay: runAll, pause: function (v) { PAUSED = v; document.querySelectorAll('.st').forEach(function (s) { s.classList.toggle('is-paused', v); }); } };
+})();
+</script>
+</body>
+</html>

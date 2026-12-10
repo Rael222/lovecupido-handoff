@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>선물 완성하기 — Love Cupido</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF8F7">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Figtree:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/gift/criar.css">
+<link rel="stylesheet" href="css/gift/checkout.css">
+<link rel="stylesheet" href="css/lang-switch.css">
+</head>
+<!-- MODO DEMONSTRAÇÃO: nenhum provedor de pagamento ligado, nenhuma chamada de rede, nenhum dado de cartão guardado. -->
+<body class="cr co">
+<header class="cr-top">
+  <div class="cr-top__bar">
+    <a class="cr-iconbtn" id="co-back" href="criar.html" aria-label="편집 화면으로 돌아가기"><svg class="ic"><use href="#i-back"/></svg></a>
+    <a href="index.html" class="logo cr-logo" aria-label="Love Cupido, 처음으로"><svg class="logo__mark"><use href="#i-logo"/></svg><span class="logo__word">Love<em>Cupido</em></span></a>
+    <span class="co-demo" title="이 페이지에서는 실제 결제가 이루어지지 않아요"><svg class="ic"><use href="#i-bolt"/></svg> 데모 모드</span>
+  </div>
+</header>
+<main class="co-main" id="main"><p class="pv-loading" role="status">주문 정보를 불러오는 중…</p></main>
+<footer class="cr-cta co-cta" id="co-cta" hidden>
+  <div class="cr-cta__in">
+    <p class="cr-cta__hint" id="co-hint" aria-live="polite"></p>
+    <div class="cr-cta__row"><button class="btn btn--primary btn--lg cr-cta__go" id="co-pay" type="button"><svg class="ic"><use href="#i-lock"/></svg><span>결제하기</span></button></div>
+  </div>
+</footer>
+<script src="js/gift/config.js"></script>
+<script src="js/gift/store.js"></script>
+<script src="js/gift/ui.js"></script>
+<script src="js/gift/qr.js"></script>
+<script src="js/gift/db.js"></script>
+<script src="js/gift/plans.js"></script>
+<script src="js/gift/pay.js"></script>
+<script src="js/gift/checkout.js?v=20261209"></script>
+<script src="js/lang-switch.js" defer></script>
+</body>
+</html>

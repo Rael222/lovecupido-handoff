@@ -1,0 +1,406 @@
+[
+  {
+    "file": "p01-retrato.webp",
+    "scene": "retrato",
+    "caption_pt": "Três anos e eu ainda escolho esse cantinho do seu ombro.",
+    "alt_pt": "Bia e Léo de rosto colado, sorrindo para a câmera no fim de tarde, na varanda",
+    "date": "2026-03-14",
+    "place": "Salvador, BA · na varanda de casa",
+    "aspect": "1:1",
+    "width": 1200,
+    "height": 1200,
+    "focus": "50% 42%",
+    "use": [
+      "vinyl",
+      "share",
+      "cover",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p02-festa-primeiro-oi.webp",
+    "scene": "festa-primeiro-oi",
+    "caption_pt": "21h30: você derrubou guaraná no meu tênis, e eu ri em vez de brigar.",
+    "alt_pt": "Na festa da Carol, Léo põe a mão na testa, sem graça, depois de derrubar refrigerante no tênis branco da Bia, que ri",
+    "date": "2023-03-14",
+    "place": "Rio Vermelho, Salvador · a festa da Carol",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 24%",
+    "use": [
+      "dayone",
+      "timeline",
+      "gallery",
+      "polaroid"
+    ],
+    "note": "O primeiro oi (dayOne.detail): foi o Léo quem derrubou o guaraná no tênis dela."
+  },
+  {
+    "file": "p03-primeiro-cafe.webp",
+    "scene": "primeiro-cafe",
+    "caption_pt": "Era só um café. Saímos com as cadeiras já em cima das mesas.",
+    "alt_pt": "Bia e Léo rindo numa mesinha de mármore de cafeteria à noite, com dois cafés e uma fatia de bolo de cenoura",
+    "date": "2023-03-18",
+    "place": "Rio Vermelho, Salvador",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 40%",
+    "use": [
+      "timeline",
+      "gallery",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p04-praia-do-forte.webp",
+    "scene": "praia-do-forte",
+    "caption_pt": "Meu chapéu gigante, o protetor esquecido e você rindo de mim a tarde toda.",
+    "alt_pt": "Bia com um chapéu de palha enorme posando na areia e Léo gargalhando ao lado, entre coqueiros e piscinas naturais",
+    "date": "2023-04-09",
+    "place": "Praia do Forte, Mata de São João · BA",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "45% 28%",
+    "use": [
+      "timeline",
+      "gallery",
+      "map",
+      "polaroid"
+    ],
+    "note": "O chapéu é da Bia (timeline: \"você rindo do meu chapéu\")."
+  },
+  {
+    "file": "p05-rio-vermelho.webp",
+    "scene": "rua-rio-vermelho",
+    "caption_pt": "Ladeira acima, de mão dada, sem nenhuma pressa de chegar.",
+    "alt_pt": "Bia puxa Léo pela mão numa rua de casinhas coloridas e murais, olhando para trás e rindo",
+    "date": "2023-05-06",
+    "place": "Rio Vermelho, Salvador",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "55% 40%",
+    "use": [
+      "map",
+      "gallery",
+      "polaroid"
+    ],
+    "note": "Lugar de cidade para o mapa (Salvador)."
+  },
+  {
+    "file": "p06-pedido-pizza.webp",
+    "scene": "pedido-pizza",
+    "caption_pt": "Farinha no nariz e, no meio da pizza, o “vamos namorar?”.",
+    "alt_pt": "Bia e Léo abrindo massa de pizza na cozinha, ele passando farinha no rosto dela, os dois rindo",
+    "date": "2023-06-12",
+    "place": "Salvador, BA · em casa",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 35%",
+    "use": [
+      "timeline",
+      "gallery"
+    ],
+    "note": "O pedido (timeline 2023-06-12)."
+  },
+  {
+    "file": "p07-piquenique.webp",
+    "scene": "piquenique",
+    "caption_pt": "Toalha xadrez, morango na boca e o celular esquecido na bolsa.",
+    "alt_pt": "Léo deitado no colo da Bia numa toalha xadrez enquanto ela lhe dá um morango, embaixo de uma árvore",
+    "date": "2023-08-19",
+    "place": "Parque da Cidade, Salvador",
+    "aspect": "1:1",
+    "width": 1200,
+    "height": 1200,
+    "focus": "60% 45%",
+    "use": [
+      "giftbox",
+      "gallery",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p08-um-ano.webp",
+    "scene": "um-ano",
+    "caption_pt": "Um ano: duas taças, uma rosa e a sua mão sem largar a minha.",
+    "alt_pt": "Bia e Léo brindam com vinho tinto à luz de velas numa cantina de paredes de tijolo",
+    "date": "2024-03-14",
+    "place": "Santo Antônio Além do Carmo, Salvador",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 42%",
+    "use": [
+      "timeline",
+      "gallery",
+      "share"
+    ]
+  },
+  {
+    "file": "p09-cachoeira.webp",
+    "scene": "cachoeira-chapada",
+    "caption_pt": "Água gelada, meu grito e você rindo de mim. A primeira viagem só nossa.",
+    "alt_pt": "Bia e Léo dentro do poço de água cor de chá ao pé de uma cachoeira, ela agarrada ao braço dele",
+    "date": "2024-07-20",
+    "place": "Chapada Diamantina · Lençóis, BA",
+    "aspect": "4:5",
+    "width": 1024,
+    "height": 1280,
+    "focus": "50% 55%",
+    "use": [
+      "timeline",
+      "gallery",
+      "map"
+    ]
+  },
+  {
+    "file": "p10-mirante.webp",
+    "scene": "mirante-pai-inacio",
+    "caption_pt": "O sol se pondo lá embaixo, e eu só conseguia olhar pra você.",
+    "alt_pt": "Bia e Léo sentados no alto do morro, rindo um para o outro, com os paredões da Chapada ao pôr do sol",
+    "date": "2024-07-21",
+    "place": "Morro do Pai Inácio, Chapada Diamantina · BA",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "45% 50%",
+    "use": [
+      "map",
+      "gallery",
+      "polaroid",
+      "share"
+    ],
+    "note": "Mirante de serra para o mapa."
+  },
+  {
+    "file": "p11-mudanca.webp",
+    "scene": "mudanca-ape-leo",
+    "caption_pt": "Seu apê novo, pizza no chão e a cópia da chave que você me deu.",
+    "alt_pt": "Bia ergue uma chave sorrindo, sentada no chão com Léo entre caixas de mudança e uma caixa de pizza",
+    "date": "2024-10-05",
+    "place": "Salvador, BA · o apê novo do Léo",
+    "aspect": "3:4",
+    "width": 1050,
+    "height": 1400,
+    "focus": "50% 40%",
+    "use": [
+      "gallery",
+      "giftbox",
+      "timeline"
+    ],
+    "note": "Mudança do Léo (morar juntos ainda é plano para 2027, no quadro de partidas)."
+  },
+  {
+    "file": "p12-show.webp",
+    "scene": "show",
+    "caption_pt": "Nos seus ombros, sem voz e sem querer que acabasse.",
+    "alt_pt": "Bia nos ombros do Léo com os braços para cima, cantando entre as luzes do palco",
+    "date": "2024-11-09",
+    "place": "Barra Funda, São Paulo · SP",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "55% 40%",
+    "use": [
+      "timeline",
+      "gallery",
+      "map"
+    ]
+  },
+  {
+    "file": "p13-pacoca.webp",
+    "scene": "pacoca",
+    "caption_pt": "O dia em que a Paçoca chegou e lambeu a sua cara inteira.",
+    "alt_pt": "Bia e Léo sentados no chão da sala com uma cachorrinha caramelo de coleira vermelha lambendo o queixo dele",
+    "date": "2024-11-23",
+    "place": "Salvador, BA · o apê do Léo",
+    "aspect": "1:1",
+    "width": 1200,
+    "height": 1200,
+    "focus": "50% 40%",
+    "use": [
+      "giftbox",
+      "gallery",
+      "polaroid"
+    ],
+    "note": "Paçoca é a vira-lata caramelo do Léo; o gato Pastel ainda vai chegar (p23)."
+  },
+  {
+    "file": "p14-itacare.webp",
+    "scene": "praia-itacare",
+    "caption_pt": "Mar verdinho, mata em volta e eu te puxando pra água.",
+    "alt_pt": "Bia e Léo saindo do mar de mãos dadas, rindo, numa praia cercada de mata",
+    "date": "2025-01-18",
+    "place": "Itacaré, BA",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 30%",
+    "use": [
+      "gallery",
+      "map",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p15-domingo-sofa.webp",
+    "scene": "domingo-sofa",
+    "caption_pt": "Domingo perfeito: manta, pipoca e a Paçoca roncando nos nossos pés.",
+    "alt_pt": "Bia deitada no peito do Léo sob uma manta de tricô no sofá, com a cachorrinha caramelo dormindo aos pés",
+    "date": "2025-02-02",
+    "place": "Salvador, BA · o sofá do Léo",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "60% 35%",
+    "use": [
+      "timeline",
+      "gallery"
+    ]
+  },
+  {
+    "file": "p16-chuva-janela.webp",
+    "scene": "chuva-janela",
+    "caption_pt": "Chuva lá fora, um coração no vidro e o seu abraço por trás.",
+    "alt_pt": "Bia desenha um coração no vidro embaçado pela chuva enquanto Léo a abraça por trás",
+    "date": "2025-05-17",
+    "place": "Salvador, BA",
+    "aspect": "1:1",
+    "width": 1200,
+    "height": 1200,
+    "focus": "55% 40%",
+    "use": [
+      "giftbox",
+      "gallery",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p17-feira.webp",
+    "scene": "feira-domingo",
+    "caption_pt": "Pastel quentinho, caldo de cana e você rindo da minha mordida.",
+    "alt_pt": "Bia morde um pastel enorme de olhos fechados enquanto Léo ri segurando um copo de caldo de cana, na feira",
+    "date": "2025-06-08",
+    "place": "Rio Vermelho, Salvador",
+    "aspect": "3:4",
+    "width": 1050,
+    "height": 1400,
+    "focus": "50% 35%",
+    "use": [
+      "gallery",
+      "polaroid",
+      "giftbox"
+    ]
+  },
+  {
+    "file": "p18-aniversario.webp",
+    "scene": "aniversario-bia",
+    "caption_pt": "Velas sopradas, pedido feito. Spoiler: era você de novo.",
+    "alt_pt": "Bia sopra as velas de um bolo de chocolate com brigadeiros enquanto Léo, atrás dela, canta parabéns",
+    "date": "2025-08-23",
+    "place": "Salvador, BA · em casa",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 40%",
+    "use": [
+      "gallery",
+      "polaroid",
+      "timeline"
+    ],
+    "note": "Aniversário da Bia."
+  },
+  {
+    "file": "p19-selfie.webp",
+    "scene": "selfie-lancha",
+    "caption_pt": "Vento no cabelo, beijo na testa e o mar inteiro atrás da gente.",
+    "alt_pt": "Selfie da Bia no convés da lancha, rindo com o vento no cabelo enquanto Léo beija a testa dela",
+    "date": "2025-10-11",
+    "place": "Baía de Todos-os-Santos · a caminho de Morro de São Paulo",
+    "aspect": "3:4",
+    "width": 1050,
+    "height": 1400,
+    "focus": "45% 38%",
+    "use": [
+      "selfie",
+      "share",
+      "gallery",
+      "polaroid"
+    ]
+  },
+  {
+    "file": "p20-reveillon.webp",
+    "scene": "reveillon-copacabana",
+    "caption_pt": "De branco, descalços, testa com testa, e os fogos de testemunha.",
+    "alt_pt": "Bia e Léo de branco na areia, abraçados de testa colada, com fogos dourados e rosa sobre o mar",
+    "date": "2025-12-31",
+    "place": "Copacabana, Rio de Janeiro · RJ",
+    "aspect": "4:5",
+    "width": 1120,
+    "height": 1400,
+    "focus": "50% 42%",
+    "use": [
+      "timeline",
+      "gallery",
+      "map",
+      "share"
+    ]
+  },
+  {
+    "file": "p21-passaporte.webp",
+    "scene": "passaporte",
+    "caption_pt": "Foto do passaporte novo: eu tentando não rir, você sério demais.",
+    "alt_pt": "Bia e Léo lado a lado, de frente para a câmera, fundo cinza-azulado liso, estilo foto de documento",
+    "date": "2026-01-20",
+    "place": "Salvador, BA",
+    "aspect": "3:4",
+    "width": 1050,
+    "height": 1400,
+    "focus": "50% 45%",
+    "use": [
+      "passport"
+    ],
+    "note": "Enquadramento de documento, fundo liso."
+  },
+  {
+    "file": "p22-cinema.webp",
+    "scene": "cinema-pb",
+    "caption_pt": "Dia dos Namorados, chuva no Pelô e um guarda-chuva só pra dois.",
+    "alt_pt": "Em preto e branco, Bia e Léo sob um guarda-chuva, de testa quase colada, numa ladeira de pedras molhadas à noite",
+    "date": "2026-06-12",
+    "place": "Pelourinho, Salvador",
+    "aspect": "3:4",
+    "width": 1050,
+    "height": 1400,
+    "focus": "50% 58%",
+    "use": [
+      "poster",
+      "gallery",
+      "share"
+    ],
+    "note": "Preto e branco, espaço vazio no alto para o título do pôster."
+  },
+  {
+    "file": "p23-pastel.webp",
+    "scene": "pastel-gatinho",
+    "caption_pt": "Conhecemos o Pastel. Ainda não está em casa, mas já é nosso.",
+    "alt_pt": "Bia segura um gatinho laranja e creme no colo enquanto Léo toca a patinha dele com a ponta do dedo",
+    "date": "2026-11-21",
+    "place": "Salvador, BA · abrigo de animais",
+    "aspect": "1:1",
+    "width": 1200,
+    "height": 1200,
+    "focus": "50% 35%",
+    "use": [
+      "giftbox",
+      "plans",
+      "polaroid"
+    ],
+    "note": "Combina com o quadro de partidas: ADOTAR UM GATO · EM BREVE · Pastel."
+  }
+]

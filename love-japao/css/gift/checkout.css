@@ -1,0 +1,219 @@
+/* Love Cupido · checkout.html · 日本版（デモモード）
+   style.css のトークンと criar.css の部品を使い、body.wa で日本の伝統色・書体に置き換える。 */
+/* ---------- 和 tokens (日本版): 日本の伝統色 + 明朝/ゴシック/手書き ----------
+   紅 #C1272D · 朱 #D9452B · 藍 #1D4E7E · 紺 #1B2A4E · 墨 #171412 · 生成り #F3ECDF · 和紙 #F7F1E6
+   白練 #FBF8F1 · 桜 #F1BCC6 · 金 #C9A24A · 抹茶 #B6C38A · 印泥 #C8321E
+   body.wa に限定して style.css / criar.css のトークンを上書きする（criar.css 自体は編集しない）。 */
+body.wa{
+  --beni:#C1272D; --shu:#D9452B; --ai:#1D4E7E; --kon:#1B2A4E; --sumi:#171412; --kinari:#F3ECDF; --washi:#F7F1E6;
+  --shironeri:#FBF8F1; --sakura:#F1BCC6; --kin:#C9A24A; --matcha:#B6C38A; --indei:#C8321E;
+  --bg:var(--washi); --paper:var(--shironeri);
+  --ink:var(--sumi); --ink-2:#4A423B; --ink-3:#6B6158;
+  --rose:var(--beni); --rose-d:#9C1F24; --wine:var(--kon); --wine-d:#121C36;
+  --blush:#F6E3DF; --blush-2:#FAF1EC; --gold:var(--kin); --gold-l:#DCC58A; --line:#E2D6C2;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --f-hand:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-serif:"Shippori Mincho B1","Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho",serif;
+  --r-sm:8px; --r:12px; --r-lg:16px;
+  --shadow-sm:0 1px 2px rgba(23,20,18,.05);
+  --shadow:0 1px 0 rgba(23,20,18,.03),0 14px 34px -22px rgba(27,42,78,.28);
+  --shadow-lg:0 26px 60px -30px rgba(27,42,78,.4);
+  font-family:var(--f-body);color:var(--ink);
+  line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;font-feature-settings:"palt" 0;
+  background:
+    radial-gradient(1100px 520px at 88% -12%,rgba(241,188,198,.18),transparent 62%),
+    radial-gradient(900px 460px at -8% 8%,rgba(201,162,74,.10),transparent 60%),
+    var(--washi);
+}
+body.wa :is(h1,h2,h3,.cr-title){word-break:auto-phrase;text-wrap:balance}
+body.wa :is(p,li,dd,small){text-wrap:pretty}
+body.wa ruby rt{font:500 .42em/1 var(--f-body);letter-spacing:.08em;color:var(--ink-3)}
+
+/* 上部バー・下部CTA */
+body.wa .cr-top{background:rgba(247,241,230,.9);border-bottom:1px solid var(--line)}
+body.wa .logo__word{font-family:"Cormorant Garamond",var(--f-display);font-weight:700;letter-spacing:-.01em}
+body.wa .logo__word em{color:var(--beni)}
+body.wa .cr-cta{background:linear-gradient(180deg,rgba(247,241,230,0),rgba(247,241,230,.95) 32%)}
+body.wa .cr-cta__go[aria-disabled="true"]{background:#D9C3BC;box-shadow:0 2px 0 #C7ABA3;color:#FBF8F1}
+body.wa .cr-cta__hint{font-size:13.5px;line-height:1.6}
+
+/* 見出し・本文 */
+body.wa .cr-kicker{font:500 12.5px/1.4 var(--f-body);letter-spacing:.18em;text-transform:none;color:var(--beni)}
+body.wa .cr-title{font:700 clamp(27px,3.8vw,42px)/1.4 var(--f-display);letter-spacing:.03em;margin-top:14px}
+body.wa .cr-title em{font-style:normal;color:var(--beni)}
+body.wa .cr-lead{font-size:16px;line-height:1.95;color:var(--ink-2);margin-top:14px}
+body.wa .cr-help{font-size:13px;line-height:1.85;color:var(--ink-3)}
+body.wa .cr-linkbtn{color:var(--beni);text-decoration-color:rgba(193,39,45,.35)}
+
+/* ボタン：ぷっくりした影ではなく、紙に押した印のような落ち着いた面 */
+body.wa .btn{font:700 15.5px/1 var(--f-body);letter-spacing:.06em;border-radius:10px}
+body.wa .btn--lg{font-size:16.5px;border-radius:12px}
+body.wa .btn--primary{background:var(--beni);color:var(--shironeri);box-shadow:0 2px 0 #8E1C21,0 12px 26px -16px rgba(193,39,45,.6)}
+body.wa .btn--primary:hover{background:#B02328;box-shadow:0 3px 0 #8E1C21,0 16px 30px -16px rgba(193,39,45,.6)}
+body.wa .btn--primary:active{box-shadow:0 1px 0 #8E1C21}
+body.wa .btn--ghost{background:var(--shironeri);border:1px solid var(--line);color:var(--ink)}
+body.wa .btn--ghost:hover{border-color:var(--beni);color:var(--beni)}
+
+/* カード */
+body.wa .cr-card{background:var(--shironeri);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+body.wa .cr-card__kicker{font:500 12px/1.4 var(--f-body);letter-spacing:.16em;text-transform:none;color:var(--ink-3)}
+body.wa .cr-card__kicker .ic{color:var(--beni)}
+body.wa .cr-card--night{background:radial-gradient(120% 90% at 30% 0%,#2A3D68,var(--kon) 55%,#111A31);border-color:#22335A;color:var(--kinari);box-shadow:var(--shadow-lg)}
+body.wa .cr-card--night .cr-card__kicker{color:#D9CCAE}
+body.wa .cr-card--night .cr-card__kicker .ic{color:var(--kin)}
+body.wa .cr-card--night .cr-help{color:#CFC6B4}
+
+/* 入力欄 */
+body.wa .cr-field__label{font:700 14px/1.4 var(--f-body);letter-spacing:.04em}
+body.wa :is(.cr-input,.cr-field input,.cr-field select,.cr-field textarea){border:1px solid var(--line);border-radius:10px;background:var(--shironeri);box-shadow:inset 0 1px 0 rgba(23,20,18,.03);font-family:var(--f-body)}
+body.wa :is(.cr-input,.cr-field input,.cr-field select):focus{border-color:var(--ai);box-shadow:0 0 0 3px rgba(29,78,126,.14);outline:0}
+body.wa .cr-field.is-invalid :is(input,select){border-color:var(--indei);box-shadow:0 0 0 3px rgba(200,50,30,.12)}
+body.wa .cr-field__err{color:var(--indei)}
+body.wa :focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+body.wa [tabindex="-1"]:focus,body.wa .cr-title:focus{outline:0}
+
+/* 手紙 */
+body.wa .cr-letter{background:linear-gradient(180deg,#FDFBF5,var(--kinari));border:1px solid #E6DAC3;color:var(--sumi);border-radius:4px;box-shadow:0 1px 0 #E6DAC3,0 24px 50px -28px rgba(27,42,78,.35)}
+body.wa .cr-letter::before{background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(193,39,45,.07) 33px 34px);background-position:0 62px}
+body.wa .cr-letter__to{font:600 19px/1.4 var(--f-display);font-style:normal;color:var(--beni)}
+body.wa .cr-letter__lines{font:400 21px/34px var(--f-hand);letter-spacing:.03em}
+body.wa .cr-letter__sign{font:600 24px/1.3 var(--f-hand);color:var(--beni)}
+
+/* 共通の状態表示 */
+.pv-loading{padding:20vh 0;text-align:center;color:var(--ink-3);letter-spacing:.08em}
+.pv-empty{max-width:520px;margin:12vh auto;text-align:center;display:grid;gap:14px;justify-items:center}
+.pv-warn{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:14px 16px;border-radius:10px;background:#FBF3E4;border:1px solid #E6CF9C;border-left:3px solid var(--kin);color:#5E4718;font-size:14px;line-height:1.8}
+.pv-warn .ic{flex:none;width:18px;height:18px;margin-top:3px;color:#A07C2C}
+
+/* ---------- チェックアウト ---------- */
+.co-demo{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#FBF3E4;color:#6B5118;border:1px solid #E6CF9C;font:500 11.5px/1 var(--f-body);letter-spacing:.12em;white-space:nowrap}
+.co-demo .ic{width:14px;height:14px;color:#A07C2C}
+@media (max-width:420px){.co-demo{font-size:10.5px;letter-spacing:.04em;padding:6px 9px}}
+.co-main{width:min(1100px,100% - 36px);margin:0 auto;padding:34px 0 calc(var(--cta-h,96px) + 48px)}
+.co-steps > .pv-warn{margin-top:18px}
+.co-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+@media (min-width:960px){.co-layout{grid-template-columns:minmax(0,1fr) 370px;gap:60px;align-items:start}.co-side{position:sticky;top:90px}.co-sum-mobile{display:none}}
+@media (max-width:959px){.co-side{display:none}}
+.co-block{margin-top:44px}
+.co-h{display:flex;align-items:center;gap:12px;font:700 21px/1.4 var(--f-display);letter-spacing:.06em;margin-bottom:16px}
+.co-h span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--beni);color:var(--beni);font:600 14px/1 var(--f-display)}
+
+/* プラン */
+.co-plans{display:grid;gap:14px}
+@media (min-width:720px){.co-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.co-plan{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:22px 18px 20px;border-radius:var(--r-lg);background:var(--shironeri);border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s,transform .2s var(--ease);font-family:var(--f-body);color:var(--ink)}
+.co-plan:hover{transform:translateY(-2px);border-color:#D4C3A6}
+.co-plan:active{transform:translateY(1px)}
+.co-plan[aria-checked="true"]{border-color:var(--beni);box-shadow:0 0 0 1px var(--beni),0 18px 36px -24px rgba(193,39,45,.45);background:linear-gradient(180deg,#FBF1EE,var(--shironeri) 46%)}
+.co-plan__kicker{font:500 12px/1.4 var(--f-body);letter-spacing:.14em;color:var(--beni)}
+.co-plan__flag{position:absolute;top:-12px;left:16px;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;background:var(--beni);color:var(--shironeri);font:500 11.5px/1 var(--f-body);letter-spacing:.12em}
+.co-plan__flag .ic{width:12px;height:12px}
+.co-plan--featured{padding-top:26px}
+.co-plan__top{display:flex;align-items:center;gap:10px}
+.co-plan__ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--kinari);color:var(--kon);border:1px solid var(--line)}
+.co-plan__ic .ic{width:19px;height:19px}
+.co-plan__name{font:700 21px/1.3 var(--f-display);letter-spacing:.06em;margin-right:auto}
+.co-plan__radio{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #CDBFA8;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.co-plan__radio .ic{width:14px;height:14px;color:var(--shironeri);transform:scale(0);transition:transform .2s var(--ease-out)}
+.co-plan[aria-checked="true"] .co-plan__radio{background:var(--beni);border-color:var(--beni)}
+.co-plan[aria-checked="true"] .co-plan__radio .ic{transform:scale(1)}
+.co-plan__desc{color:var(--ink-2);font-size:13.5px;line-height:1.85}
+.co-plan__specs{display:grid;gap:5px;font-size:13px;font-weight:500}
+.co-plan__specs span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding-bottom:5px}
+.co-plan__specs small{font-weight:400;color:var(--ink-3);font-size:12.5px}
+.co-plan__extra{display:flex;gap:6px;font-size:12.5px;color:var(--ai);font-weight:500;line-height:1.7}
+.co-plan__extra .ic{flex:none;width:15px;height:15px;margin-top:3px}
+.co-plan__price{display:grid;margin-top:auto;padding-top:8px}
+.co-plan__price s{font-size:12.5px;color:var(--ink-3)}
+.co-plan__price b{font:600 29px/1.2 var(--f-display);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.co-plan__price small{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+
+/* ご注文内容（便箋のような伝票） */
+.co-ticket{position:relative;background:var(--shironeri);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px 22px}
+.co-ticket::before,.co-ticket::after{content:"";position:absolute;top:122px;width:20px;height:20px;border-radius:50%;background:var(--washi);border:1px solid var(--line)}
+.co-ticket::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.co-ticket::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.co-ticket__gift{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin:16px 0 18px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.co-ticket__cover{width:64px;aspect-ratio:4/5;border-radius:3px;background:linear-gradient(150deg,#E8B4BE,var(--beni) 55%,var(--kon)) center/cover;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.co-ticket__gift b{display:block;font:700 16px/1.45 var(--f-display);letter-spacing:.04em}
+.co-ticket__gift span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.6}
+.co-lines{display:grid;gap:9px;font-size:14px}
+.co-lines div{display:flex;justify-content:space-between;gap:10px}
+.co-lines dt{color:var(--ink-2)}
+.co-lines dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.co-lines__save dd,.co-lines__save dt{color:#5D6E2C}
+.co-coupon{margin:16px 0;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.co-coupon summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:500 14px/1.4 var(--f-body);color:var(--beni);list-style:none}
+.co-coupon summary::-webkit-details-marker{display:none}
+.co-coupon .ic{width:16px;height:16px}
+.co-coupon__row{display:flex;gap:8px;margin-top:10px}
+.co-coupon__row .cr-input{min-height:46px;padding:10px 12px;font-size:15px;text-transform:uppercase}
+.co-coupon__row .btn{--h:46px;flex:none}
+.co-coupon__ok{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:500;color:#5D6E2C;font-size:14px}
+.co-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.co-total span{font:500 13px/1 var(--f-body);letter-spacing:.12em;color:var(--ink-3)}
+.co-total b{font:600 34px/1 var(--f-display);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--sumi)}
+.co-ticket > .cr-help{margin-top:8px}
+
+/* お支払い方法 */
+.co-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-tabs button{display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:var(--r);background:var(--shironeri);border:1px solid var(--line);text-align:left;color:var(--ink);font-family:var(--f-body);transition:border-color .2s,box-shadow .2s,transform .15s var(--ease)}
+.co-tabs button:active{transform:translateY(1px)}
+.co-tabs button[aria-selected="true"]{border-color:var(--beni);box-shadow:0 0 0 1px var(--beni)}
+.co-tabs .ic{flex:none;width:26px;height:26px;color:var(--beni)}
+.co-tabs b{display:block;font:700 16px/1.3 var(--f-body);letter-spacing:.04em}
+.co-tabs small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:3px;line-height:1.5}
+@media (max-width:420px){.co-tabs button{flex-direction:column;align-items:flex-start;gap:8px}}
+.co-pane{margin-top:14px;padding:20px;border-radius:var(--r);background:var(--shironeri);border:1px solid var(--line);animation:crOpen .22s var(--ease-out)}
+.co-howto{display:grid;gap:10px;counter-reset:s;font-size:14px;color:var(--ink-2);line-height:1.8}
+.co-howto li{counter-increment:s;display:flex;gap:10px}
+.co-howto li::before{content:counter(s);flex:none;width:23px;height:23px;margin-top:2px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--beni);color:var(--beni);font:600 12px/1 var(--f-display)}
+.co-pix{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:start;animation:crOpen .25s var(--ease-out)}
+@media (max-width:520px){.co-pix{grid-template-columns:1fr;justify-items:center}}
+.co-pix__qr{width:180px;padding:10px;border-radius:8px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.co-pix__qr svg{display:block;width:100%;height:auto}
+.co-pix__info{display:grid;gap:10px;width:100%}
+.co-pix__amount{font:600 29px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.co-pix__info .cr-input{font-size:12.5px;min-height:46px;padding:10px 12px}
+.co-demo-note{display:flex;gap:8px;font-size:12.5px;color:#5E4718;background:#FBF3E4;border:1px solid #E6CF9C;border-radius:8px;padding:11px 12px;line-height:1.75}
+.co-demo-note .ic{flex:none;width:16px;height:16px;margin-top:3px;color:#A07C2C}
+.co-card{display:grid;gap:15px}
+.co-cardviz{position:relative;display:grid;gap:18px;aspect-ratio:1.6;max-width:320px;padding:20px;border-radius:14px;color:var(--kinari);background:linear-gradient(135deg,#25385F,var(--kon) 55%,#111A31);box-shadow:0 18px 36px -20px rgba(27,42,78,.7);overflow:hidden}
+.co-cardviz::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 18px,rgba(201,162,74,.10) 18px 19px);pointer-events:none}
+.co-cardviz::after{content:"";position:absolute;right:20px;top:20px;width:36px;height:28px;border-radius:5px;background:linear-gradient(135deg,#E3C77E,var(--kin));opacity:.9}
+.co-cardviz__brand{position:relative;font:700 13px/1 var(--f-body);letter-spacing:.14em;opacity:.9}
+.co-cardviz__num{position:relative;align-self:end;font:500 18px/1 "Cormorant Garamond",var(--f-body);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.co-cardviz__row{position:relative;display:flex;justify-content:space-between;gap:10px;font:500 12px/1 var(--f-body);letter-spacing:.1em;opacity:.9;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.co-oneshot{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:8px;background:var(--kinari);color:var(--ink-2)!important}
+.co-trust{display:grid;gap:9px;margin-top:32px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.co-trust li{display:flex;gap:8px;align-items:flex-start}
+.co-trust .ic{flex:none;width:17px;height:17px;margin-top:3px;color:var(--beni)}
+.co-note{margin-top:14px}
+.co-cta .cr-cta__go.is-busy{opacity:.85}
+
+/* お届け（完了画面） */
+.co-done{display:grid;gap:6px;max-width:980px}
+.co-done__check{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--indei);color:var(--shironeri);box-shadow:0 0 0 6px rgba(200,50,30,.10),0 18px 40px -18px rgba(200,50,30,.6);margin-bottom:16px;transform:rotate(-6deg);animation:coPop .45s var(--ease-out) both}
+.co-done__check .ic{width:38px;height:38px;stroke-dasharray:30;stroke-dashoffset:30;animation:coDraw .35s .2s var(--ease-out) forwards}
+.co-done__check .ic use{stroke-dasharray:inherit}
+@keyframes coPop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:rotate(-6deg)}}
+@keyframes coDraw{to{stroke-dashoffset:0}}
+.co-done__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px}
+@media (min-width:860px){.co-done__grid{grid-template-columns:minmax(0,1fr) 320px}}
+.co-linkbox{display:flex;gap:8px;margin-top:12px}
+.co-linkbox .cr-input{font-size:13.5px;min-height:50px;padding:10px 12px}
+.co-linkbox .btn{flex:none;--h:50px}
+.co-done__btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.co-done__edit{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:14px;color:var(--ink-2);line-height:1.85}
+.co-done__qr{display:grid;gap:12px;justify-items:center;text-align:center}
+.co-done__qr .cr-card__kicker{justify-self:start}
+.co-qr{width:220px;padding:12px;border-radius:8px;background:#fff;border:1px solid var(--line);animation:coPop2 .4s .15s var(--ease-out) both}
+@keyframes coPop2{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.co-qr svg{display:block;width:100%;height:auto}
+.co-done__order{margin-top:26px;max-width:560px}
+@media (prefers-reduced-motion:reduce){
+  .co-done__check,.co-qr,.co-pix,.co-pane{animation:none}
+  .co-done__check .ic{animation:none;stroke-dashoffset:0}
+  .co-plan:hover{transform:none}
+}
